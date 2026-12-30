@@ -435,7 +435,7 @@ above. What differs is below; it follows
 | Label | every time, and so every figure, is `estimated` (decision 0049). Only Ninja and three first skills of Kunoichi were checked against footage ([`check-ninja.md`](../docs/research/game-files/check-ninja.md)) |
 | Time of a stretch | the rule of [`timing.md`](../docs/research/game-files/timing.md), plain: no hit freeze, no speed change lost to a hit, nothing added per piece. It gives 60ths of a second at the use's attack speed, so `frames` is that time, with no `1.55 / (1 + attack speed)` and no `fixed` |
 | Attack speed | `0.20 + the class's always-on passives of attack and casting speed + the higher of the class buff's and the highest attack speed buff of a skill of the combo, or of a passive its skills set off, that is up + Black Spirit's Rage's`. 0.20 is attack speed level 5. The passives are in [`class-passives.json`](../docs/research/damage/class-passives.json) and count by [decision 0060](decisions/0060-class-passives-in-a-combo.md) ("Passives", below). Hashashin: 27%. No crystal or Vell's Heart is assumed: they are not known per class. Casting speed is worth the same as attack speed, from a passive, a skill's buff, Black Spirit's Rage or the class buff; one that gives both counts once. No class and spec has one source of attack speed only and another of casting speed only (`computed` over the 58 `game-skills.json` files, `class-passives.json` and `buffs.json`, 2026-12-24, Black Spirit's Rage left out) |
-| Which start a use plays | `a`, the start from standing, for the first skill of a combo and after a wait. Else the start that the way out of the skill before leads to. In a loop the first skill of each later pass begins from the way out of the last skill |
+| Which start a use plays | `a`, the start from standing, for the first skill of a combo and after a wait; with two weapons, that of the weapon in hand ("The weapon in hand", below). Else the start that the way out of the skill before leads to. In a loop the first skill of each later pass begins from the way out of the last skill |
 | A use followed by a skill | plays to its way out into that skill: `after_hits` when there is one, else `both`, else `early`. A way out after the last piece takes the time to the end: the frame of the waiting pose is not in the file. This is a step with no number of hits, as every step the user adds |
 | A use left after some of its hits | a step with a number, such as `2157:1` ([decision 0067](decisions/0067-leaving-a-skill-after-some-of-its-hits.md)), plays to the first way out into the next skill at which exactly that many hits have landed: `early`, one of `between`, `both` or `after_hits`. Attacks at most 2 file frames apart land together and have one way out. A number the next skill does not allow counts as no number. The cooldown is the same, and starts with the use, however many hits land. A buff that an attack gives needs that attack; the others need no hit. In the app: `earlyWays` of `src/data/gameMethod.ts` |
 | A use left with 0 hits by its number | takes at least 5 frames of 1/60 s (`LEAST_WITH_NO_HIT`; the owner has not settled the number). A step with no number whose only way out is before any hit takes the time of the file, as before |
@@ -683,6 +683,33 @@ skill has one of these, read from the game's files by
 Worked example, Dark Knight Succession, 4811 Prime: Nocturne, then 3074
 Absolute: Sudden Attack ("LMB after sprinting"), which no skill leads into:
 3074 starts 20 / 60 = 0.333 s after the end of 4811.
+
+### The weapon in hand
+
+[Decision 0090](decisions/0090-the-weapon-in-hand.md). Only in a
+spec whose data has two weapons, main and awakening
+([research-data-files.md](research-data-files.md), "The weapon in hand").
+`from` of a skill takes the place of `begins` and of its `behind`.
+
+| When | The weapon in hand |
+|---|---|
+| the first skill | the only one it can begin with; with both or none, its own (`weapon`) |
+| any later skill | `ends` of the route the use before played; `back`: the one that use began with |
+| after a wait, written or not | as the use before left it |
+| the first skill of a later pass of a loop | as the last skill of the pass before left it |
+
+| The skill, when none leads into it | Then |
+|---|---|
+| can begin with the weapon in hand | it plays the `start` of that weapon, with its `moving` and its `behind` |
+| can begin with the other one only, after a written wait | a warning, "needs the main weapon" or "needs the awakening weapon". It is counted, with the start of the other weapon |
+| the same, with no wait | the Exit check fails, also for a `moving` skill |
+| only follows another skill (`from` is `{}`) | as `after`, above |
+
+Worked example, Warrior Awakening (the owner's test, 2026-12-29): 1762 Grave
+Digging IV leaves the awakening weapon. After a wait 2833 Absolute: Heavy
+Strike needs the main weapon: a warning. 4054 Dusk Slash fits a Quick Slot and
+is allowed with both, and it leaves the main weapon, so Heavy Strike after it
+has no warning. 2852 Absolute: Take Down after 1762 and a wait plays start `b`.
 
 ### Skills that share their keys
 

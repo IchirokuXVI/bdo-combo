@@ -568,13 +568,14 @@ def time_at(pieces, index, frame, speed=0.0, per_piece=0.0, lands=False):
     return done + time_to(pieces[index], frame, speed, lands=lands) + per_piece
 
 
-def next_skill(chart, pieces, skill, first_piece=None, class_no=None, speed=0.0, per_piece=0.0, wanted=None, own=None, doubt=None):
+def next_skill(chart, pieces, skill, first_piece=None, class_no=None, speed=0.0, per_piece=0.0, wanted=None, own=None, doubt=None, later=None):
     """The earliest way from a route into a skill.
 
     `wanted` attacks land first (None = all). A skill used from a quick slot
     has no transition of its own: give its first piece in `first_piece`.
     `doubt(pieces up to there, conditions)` lists the conditions of a way that
     cannot be judged: a way without any is preferred, however late.
+    `later(index, frame)` gives the first frame from this one on at which the skill can be used at all, or None.
     Returns (time in 60ths, piece index, frame, target piece, attacks landed) or
     None; with `doubt`, its list comes after them.
     """
@@ -590,6 +591,8 @@ def next_skill(chart, pieces, skill, first_piece=None, class_no=None, speed=0.0,
             continue
         if missing > 0:
             frame = max(frame, need[missing - 1] + 0.01)
+        if later and (frame := later(index, frame)) is None:
+            continue
         if frame > min(b, end) + 1e-6:
             continue
         time = time_at(pieces, index, frame, speed, per_piece)

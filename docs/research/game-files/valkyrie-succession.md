@@ -16,20 +16,20 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | hits explained | 38 |
 | hits not explained | 0 |
 | with ways into other skills | 38 |
-| starts | 74 |
-| pairs "start of A into B" with a way in | 2016 |
-| of them only with a condition that could not be judged | 70 |
+| starts | 75 |
+| pairs "start of A into B" with a way in | 2043 |
+| of them only with a condition that could not be judged | 71 |
 
 ## Checks
 
 | check | result |
 |---|---|
 | skills and ranks in the class's windows, against [`skill-classes.json`](../skill-classes.json) | 239 the same class, 0 another class, 45 not in ours |
-| names, against [`skill-tooltips.json`](../valkyrie-succession/skill-tooltips.json) (S04, 2026-12-22) | 101 of 101 |
-| cooldowns | 101 of 101 |
-| tooltip lines | 648 the same; 0 only in the game, 0 only in ours |
-| key lines | 218 the same; 0 only in the game, 0 only in ours |
-| skills with damage | 33 in both; 1 only here, 33 only in ours |
+| names, against [`skill-tooltips.json`](../valkyrie-succession/skill-tooltips.json) (S04, 2026-12-22) | 96 of 96 |
+| cooldowns | 96 of 96 |
+| tooltip lines | 627 the same; 0 only in the game, 0 only in ours |
+| key lines | 209 the same; 0 only in the game, 0 only in ours |
+| skills with damage | 32 in both; 4 only here, 33 only in ours |
 | hits against the tooltip | 30 same; 4 same, with a key held or pressed; 2 same, with every max used; 1 within the tooltip's max; 1 same, line by line |
 | the time rule against the lengths stored in the class's file | 4228 of 4232 directly, 4 more when counted in steps of 1/100 s; 50 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 320 of 142193: word 216 320 |
@@ -71,9 +71,12 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | 3218 | Absolute: Celestial Spear | damage only in ours | | replaced here by 4217 Prime: Celestial Spear III |
 | 3219 | Absolute: Shining Dash | damage only in ours | | replaced here by 4144 Prime: Shining Dash |
 | 4857 | Succession: Ultimate Righteous Charge | damage only in ours | | replaced here by 3220 Absolute: Ultimate Righteous Charge |
+| 784 | Flow: Spinning Shield | damage only here | | ours has the tooltip of its Succession version, 4836 |
+| 1483 | Ultimate: Severing Light | damage only here | | ours has the tooltip of its Succession version, 5325 |
+| 3220 | Absolute: Ultimate Righteous Charge | damage only here | | ours has the tooltip of its Succession version, 4857 |
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
 
-Conditions that could not be judged, by the pairs that need them: `not learned(1984)` 70.
+Conditions that could not be judged, by the pairs that need them: `not learned(1984)` 71.
 
 ## Succession forms
 
@@ -108,7 +111,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 753 | Ultimate: Righteous Charge | 8 | 5158% x1 | same | 140 |
 | 775 | Ultimate: Celestial Spear | 15 | 2298% x2 | same | 64, 64 |
 | 784 | Flow: Spinning Shield | 0 | 5385% x4 | within the tooltip's max | 182, 182 |
-| 1483 | Ultimate: Severing Light | 0 | 5439% x2 | same | 188 |
+| 1483 | Ultimate: Severing Light | 0 | 5439% x4 | same | 188 |
 | 1984 | Gladius Gloriae | 8 | 7201% x3 | same | 259, 150, 150 |
 | 2748 | Celestial Smite | 8 | 3285% x2 | same | 108 |
 | 2815 | Divine Slam | 7 | 7607% x2 | same | 198 |
@@ -135,7 +138,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 4215 | Prime: Judgment of Light III | 13 | 8753% x2, 8753% x2 | same | 299, 260, 269 |
 | 4217 | Prime: Celestial Spear III | 7 | 2298% x2 | same | 89, 77 |
 | 4220 | Prime: Sword of Judgment IV | 6 | 4219% x1, 9715% x2 | same, with a key held or pressed | 176, 225, 205, 138 |
-| 4222 | Prime: Shield Throw III | 7 | 5385% x1 | same, with every max used | 167, 167, 140, 160 |
+| 4222 | Prime: Shield Throw III | 7 | 5385% x1 | same, with every max used | 167, 167, 140, 160, 160 |
 | 4223 | Prime: Glaring Slash IV | 6 | 6134% x3 | same | 159 |
 | 4226 | Prime: Divine Power IV | 10 | 3895% x2, 9720% x4 | same, line by line | 138, 211 |
 | 7745 | Prime: Severing Light | 7 | 3626% x2 | same | 185 |

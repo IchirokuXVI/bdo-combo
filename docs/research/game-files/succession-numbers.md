@@ -103,8 +103,7 @@ that Prime replaces too, is listed for the second. In the game's skill table eac
 | Warrior | 577 Ultimate: Ground Smash | 2836 Absolute: Ground Smash |
 | Woosa | 7532 Chain: Fan Kick | 7577 Absolute: Fan Kick |
 
-- 2348 has the damage, the cooldown and the animation of 4794 Prime: Enforcement III, and its key line is "in certain situations". If the two do
-  not share a cooldown in the game is `unverified`. The generator does not need it: without it, its best is 83,472 %/s, with it 83,181.
+- 2348 is no skill beside 4794 Prime: Enforcement III: every way that uses it uses that one too. The app has only 4794 since 2026-12-30 ([decision 0091](../../../specs/decisions/0091-enforcement-is-one-skill.md)).
 - The nine Heuklang skills are used while riding him. In the data only other Heuklang skills lead into them, so no combo can reach them. They can go in a slot of a layout.
 
 ## Hidden by a passive of the same name
@@ -252,14 +251,15 @@ the Succession version's (`FACTOR_OF` of `game_files_class.py`). Three skills ch
 2551 and 2684 rest on the game's table alone.
 
 Only the factor is taken. The Succession version of some skills also names more attacks. Those of Prime: Discharge
-Energy (Striker) are in our data since the same day ([how](../striker-succession/mechanics.md#the-attacks-of-discharge-energy)). Not in it: a second attack of x2 for Valkyrie's 1483 Ultimate: Severing Light, of which we count only the first.
+Energy (Striker) are in our data since the same day ([how](../striker-succession/mechanics.md#the-attacks-of-discharge-energy)), and so are the second
+attack of Valkyrie's 1483 Ultimate: Severing Light, with LMB held, and the fifth hit of Striker's 2557 ([how](succession-numbers-review.md#1-attacks-that-were-not-counted)).
+The starts of 2551 at its second attack have 4367.1% since then too: they had 3259%.
 
 ## Still open
 
+Looked into on 2026-12-29: [succession-numbers-review.md](succession-numbers-review.md). Two of its questions are decided since 2026-12-30 ([0091](../../../specs/decisions/0091-enforcement-is-one-skill.md), [0092](../../../specs/decisions/0092-replaced-skills-are-not-listed.md)). What is left:
+
 | question | how to answer it |
 |---|---|
-| Can 2348 Ultimate: Enforcement be used while 4794 is on cooldown? | a Dark Knight in Succession on a scarecrow |
+| Which add-on tier have the skills that replace one under another name? The planner (S56) has the tier of the old skill, and no name joins the two, so the app gives them no add-ons: 2922 (Tamer, both), 3220 (Valkyrie, both), 3124 and 3125 (Ninja Awakening), and nine Primes of the Witch and of the Wizard, such as Prime: Blizzard: Domain | read the add-ons of one of them in the game: with the tier of the old skill, `replaced` of `skill-classes.json` can join all of them |
 | Do the four "Absolute: Command" skills of Nova go away with the Primes? | the skill window of a Nova in Succession |
-| 2554, 2551 and 2684: the damage of a hit | a scarecrow, beside a hit of Crimson Fang or Thunder Pound |
-| Valkyrie's 1483 Ultimate: Severing Light: does its second attack always follow, or only with the key held? | its pieces in the action file; a Valkyrie in Succession on a scarecrow |
-| Rows with no data that a Prime replaces under another name, such as Absolute: Blizzard of the Witch, are still listed | not looked at here |

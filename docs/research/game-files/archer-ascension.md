@@ -16,8 +16,8 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | hits explained | 50 |
 | hits not explained | 0 |
 | with ways into other skills | 49 |
-| starts | 112 |
-| pairs "start of A into B" with a way in | 3468 |
+| starts | 117 |
+| pairs "start of A into B" with a way in | 3586 |
 | of them only with a condition that could not be judged | 41 |
 
 ## Checks
@@ -30,7 +30,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | tooltip lines | 604 the same; 0 only in the game, 0 only in ours |
 | key lines | 206 the same; 0 only in the game, 0 only in ours |
 | skills with damage | 43 in both; 1 only here, 16 only in ours |
-| hits against the tooltip | 27 same; 7 same, with every max used; 7 same, with a key held or pressed; 2 same, line by line, over all its pieces; 2 within the tooltip's max; 1 each tooltip line alone, over all its pieces; 1 same, line by line, over all its versions; 1 same, line by line, on one enemy; 1 same, line by line; 1 within the tooltip's max, by its summon |
+| hits against the tooltip | 26 same; 7 same, with every max used; 7 same, with a key held or pressed; 3 within the tooltip's max; 2 same, line by line, over all its pieces; 1 each tooltip line alone, over all its pieces; 1 same, line by line, over all its versions; 1 same, line by line, on one enemy; 1 same, line by line; 1 within the tooltip's max, by its summon |
 | the time rule against the lengths stored in the class's file | 4178 of 4182 directly, 4 more when counted in steps of 1/100 s; 58 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 4 of 80501: word 75 4 |
 
@@ -42,16 +42,16 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | 3341 | Meteor Dive III | damage only in ours | | replaced here by 3342 Absolute: Meteor Dive |
 | 3345 | Earth Kick III | damage only in ours | | replaced here by 3346 Absolute: Earth Kick |
 | 3352 | Gaping Darkness IV | damage only in ours | | replaced here by 3353 Absolute: Gaping Darkness |
-| 3355 | Flow: Shadow Hack II | damage only in ours | | no way in the class's file starts it; 2 attacks of other skills' pieces have its number |
+| 3355 | Flow: Shadow Hack II | damage only in ours | | replaced by 3356 Absolute: Shadow Hack |
 | 3362 | Arrow Explosion VI | damage only in ours | | replaced here by 3363 Absolute: Arrow Explosion |
 | 3371 | Earth Shatter V | damage only in ours | | replaced here by 3372 Absolute: Earth Shatter |
-| 3375 | Flow: Volant Kick III | damage only in ours | | no way in the class's file starts it; 24 attacks of other skills' pieces have its number |
-| 3408 | Flow: Ascending Spirit IV | damage only in ours | | no way in the class's file starts it; 10 attacks of other skills' pieces have its number |
+| 3375 | Flow: Volant Kick III | damage only in ours | | replaced by 3376 Absolute: Volant Kick |
+| 3408 | Flow: Ascending Spirit IV | damage only in ours | | replaced by 3409 Absolute: Ascending Spirit |
 | 3412 | Vine Cutter III | damage only in ours | | replaced here by 3413 Absolute: Vine Cutter |
 | 3421 | Bolt of Radiance V | damage only in ours | | replaced here by 3422 Absolute: Bolt of Radiance |
 | 3425 | Winged Strike III | damage only in ours | | replaced here by 3426 Absolute: Winged Strike |
 | 3436 | Wrath of Nature V | damage only in ours | | replaced here by 3437 Absolute: Wrath of Nature |
-| 3439 | Flow: Verdure Clout II | damage only in ours | | no way in the class's file starts it; 8 attacks of other skills' pieces have its number |
+| 3439 | Flow: Verdure Clout II | damage only in ours | | replaced by 3440 Absolute: Verdure Clout |
 | 3446 | Covering Fire V | damage only in ours | | replaced here by 3457 Absolute: Covering Fire |
 | 3452 | Storm of Light V | damage only in ours | | replaced here by 3453 Absolute: Storm of Light |
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
@@ -101,10 +101,10 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 3453 | Absolute: Storm of Light | 60 | 3878% x2 | same, line by line, over all its pieces | 284 |
 | 3457 | Absolute: Covering Fire | 5 | 7032% x2 | same, line by line, on one enemy | 231, 183 |
 | 3559 | Godslayer: Force Palm | 120 | 16889% x1, 16889% x2 | same | 438 |
-| 3914 | Greatbow Training X | 0 | 884% x1, 884% x1, 1149% x1, 884% x2, 1149% x1, 884% x1 | same, with a key held or pressed | 112, 142, 172, 112, 140, 127, 108, 64, 108, 64 |
+| 3914 | Greatbow Training X | 0 | 884% x1, 884% x1, 1149% x1, 884% x2, 1149% x1, 884% x1 | same, with a key held or pressed | 112, 142, 172, 112, 140, 127, 108, 64, 96, 64 |
 | 3919 | Spear of Sylvia IV | 6 | 10568% x2 | same | 156, 117, 99 |
 | 3922 | Flow: Echoes of the Call | 0 | 7438% x8 | within the tooltip's max | 236 |
-| 3923 | Righteous Fire | 0 | 743% x1 | same | 52, 381, 207, 52, 196, 329, 202, 365, 111, 119, 502, 138, 72, 141, 205, 42, 427, 104, 104, 62, 44, 108, 113, 226, 328, 106, 119 |
+| 3923 | Righteous Fire | 0 | 743% x1 | same | 52, 381, 207, 52, 196, 329, 202, 365, 111, 119, 502, 138, 72, 141, 205, 42, 427, 104, 104, 62, 44, 108, 113, 226, 328, 106, 119, 148, 96, 116, 64, 64 |
 | 3926 | Uproot III | 7 | 7134% x2, 4077% x2 | same, with a key held or pressed | 380 |
 | 3927 | Flow: Light's Trail | 8 | 10513% x2 | same | 366 |
 | 3928 | Low Sweep | 3 | 4077% x2 | same | 346 |
@@ -113,7 +113,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 3937 | Radiant Explosion IV | 6 | 10513% x2 | same | 146, 161 |
 | 3938 | Shadebound Beam | 90 | 2911% x2 | same, with a key held or pressed | 115 |
 | 3941 | Piercing Light III | 15 | 7972% x2, 11304% x2 | same, line by line | 142 |
-| 3942 | Light's Path | 0 | 1591.2% x1 | same | 124, 99, 99, 136 |
+| 3942 | Light's Path | 0 | 2652% x4 | within the tooltip's max | 124, 99, 99, 136 |
 | 3943 | Tactical Strike | 9 | 2214% x2 | same | 122, 112, 113 |
 | 3946 | Full Bloom III | 7 | 6802% x2, 1545% x1 | same, with every max used | 169 |
 | 3947 | Glissade | 6 | 4287% x2, 4287% x1 | same, with every max used | 134 |

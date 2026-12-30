@@ -558,7 +558,7 @@ exists, at its highest rank
 | Awakening | Absolute, else base. Never Prime | the highest rank |
 | Ascension, Talent | as Awakening | none exist |
 
-Which skill a version belongs to is in the table (`top`, `base`), from the game's files
+Which skill a version belongs to is in the table (`top`, `base`, `replaced`), from the game's files
 ([decision 0089](decisions/0089-one-number-for-a-succession-skill.md)):
 
 | A skill | Its row |
@@ -566,6 +566,7 @@ Which skill a version belongs to is in the table (`top`, `base`), from the game'
 | with a "Succession: ..." version that starts nothing itself | the number and the name of the base, for every spec: 2490 Flow: Savage Fang, never 5368. In Succession its tooltip is that of 5368 |
 | whose name only ends like that of an Absolute or a Prime | a row of its own: Ultimate: Whirlwind Cut (1520) beside Prime: Whirlwind Cut (4185) |
 | with a passive of its name | both have a row: Wrath of Vedir (2758) and Succession: Wrath of Vedir (4780) |
+| that another skill replaces in that spec (`replaced`), under any name | none: the other one stands for it. The Witch's Absolute: Blizzard (3139) has a row in Awakening, and in Succession only Prime: Blizzard: Domain (4949) ([decision 0092](decisions/0092-replaced-skills-are-not-listed.md)) |
 | that the Witch and the Wizard have under a number each | the class's own: Prime: Voltaic Pulse is 4964 for the Witch, 4963 for the Wizard |
 
 Skills whose name starts with `Black Spirit:` are left out. A Prime with no
@@ -634,6 +635,7 @@ would be such a step says the same text on its line and can be added:
 | before the skill it needs | "Flow: Cry of Darkness needs Blade of Darkness before it" |
 | the same keys, after a skill | "Prime: Cloudveil cannot follow Absolute: Fogbloom, because Prime: Flow: Rising Slash III has the same keys and comes out first" |
 | the same keys, from standing | "X cannot start here, because Z has the same keys and comes out first" |
+| the other weapon | "Wraith Hunt IV needs the awakening weapon" |
 
 A skill that waits by itself (0.3 s) has that wait in the strip and in the
 Timeline like any wait, with no button to remove it: it goes with the skill.

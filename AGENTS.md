@@ -231,8 +231,10 @@ Research code in `scripts/research/` gets no test suite. Verify it with
 - Each agent works on its own branch, in its own git worktree, never in
   the main checkout and never on `main`. Name the branch after the work
   (`research/ninja-el-start`, `spec/dps-method`), and create the worktree
-  outside this folder (for example `git worktree add ../bdo-combo-<branch>
-  -b <branch>`) so it is never committed.
+  in `.claude/worktrees/` of the main checkout, never beside it in the
+  parent folder. From the main checkout:
+  `git worktree add .claude/worktrees/<name> -b <branch>`. Git ignores that
+  folder, so it is never committed.
 - One piece of work per branch. Two agents never work on the same branch.
 - `main` is the development branch and `production` is the live site
   ([decision 0026](specs/decisions/0026-main-and-production-branches.md)).

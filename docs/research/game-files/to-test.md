@@ -1,6 +1,6 @@
 # Skills the files cannot settle
 
-Checked: 2026-12-28. Client 3561, EU install. Region: NA/EU.
+Checked: 2026-12-30. Client 3561, EU install. Region: NA/EU.
 Figures are the damage of one use, `computed` by the app's code from
 `game-skills.json`. The rules named here are in
 [`dps-method.md`](../../../specs/dps-method.md), "A class from the game's files".
@@ -17,6 +17,7 @@ Ultimate: Nemesis Slash of Musa, 3 hits of 3120% as the files have it, the blade
 | class and spec | skill | keys | in the files | counted now | if the test shows | then |
 |---|---|---|---|---|---|---|
 | Witch, both | 2169 Earthen Eruption, "2452% x3, 3538% x4, 4046% x3" | F, played to its end | the last three attacks have lines 3, 2 and 2; another start of the skill has line 3 three times | 33646 | hits 9 and 10 weaker than hit 8 | 32630 |
+| Archer | 3942 Light's Path, x3 of Greatbow Training X | RMB, beside one LMB arrow that is not the last | every arrow has line 3, which has no percentage | 2652 an arrow, 3 times the LMB one | 3.9 times the LMB arrow | 3447 an arrow |
 
 ## Left unchanged
 
@@ -38,7 +39,7 @@ starts them by itself, but the app lets a combo begin with them.
 | Maehwa, both | 1520 Ultimate: Whirlwind Cut | no problem: a way into it asks for D + LMB, so it is a key press |
 | Musa, both | 1451 Ultimate: Nemesis Slash | the same as 1566. Confirmed in the game: 3 hits of 3120% after the 2 of Nemesis Slash (the owner, 2026-12-28) |
 | Archer | 4851 Sunfall | follows Earth Shatter with no key and holds its attacks, but it can also go in a quick slot |
-| Valkyrie, both | 1483 Ultimate: Severing Light | follows Severing Light with no key |
+| Valkyrie, both | 1483 Ultimate: Severing Light | follows Severing Light with no key. In Succession its second attack asks for LMB held (files, 2026-12-29) |
 | Valkyrie, both | 775 Ultimate: Celestial Spear | follows Celestial Spear with no key and does its two hits once more. A step since 2026-12-28, only right after that skill |
 
 Not looked at one by one: the other skills whose keys say "Auto-activated".

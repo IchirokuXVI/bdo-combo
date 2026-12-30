@@ -11,14 +11,14 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 
 | | |
 |---|---|
-| active skills | 74 |
-| with damage | 55 |
-| hits explained | 55 |
+| active skills | 73 |
+| with damage | 54 |
+| hits explained | 54 |
 | hits not explained | 0 |
-| with ways into other skills | 54 |
-| starts | 81 |
-| pairs "start of A into B" with a way in | 2088 |
-| of them only with a condition that could not be judged | 46 |
+| with ways into other skills | 53 |
+| starts | 80 |
+| pairs "start of A into B" with a way in | 1979 |
+| of them only with a condition that could not be judged | 45 |
 
 ## Checks
 
@@ -30,9 +30,9 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | tooltip lines | 604 the same; 2 only in the game, 2 only in ours |
 | key lines | 208 the same; 0 only in the game, 0 only in ours |
 | skills with damage | 49 in both; 1 only here, 21 only in ours |
-| hits against the tooltip | 39 same; 6 same, with a key held or pressed; 4 same, with every max used; 2 same, line by line, over all its pieces; 1 same, line by line, by its summon; 1 each tooltip line alone; 1 same, line by line; 1 within the tooltip's max |
+| hits against the tooltip | 38 same; 6 same, with a key held or pressed; 4 same, with every max used; 2 same, line by line, over all its pieces; 1 same, line by line, by its summon; 1 each tooltip line alone; 1 same, line by line; 1 within the tooltip's max |
 | the time rule against the lengths stored in the class's file | 4309 of 4313 directly, 4 more when counted in steps of 1/100 s; 74 with slow motion left out |
-| ways into a skill, on foot, with a condition that has no name | 13192 of 94707: kind 21 12898, word 216 289, word 246 5 |
+| ways into a skill, on foot, with a condition that has no name | 294 of 94707: word 216 289, word 246 5 |
 
 ## Differences
 
@@ -50,7 +50,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | 2332 | Pervasive Darkness III | damage only in ours | | replaced here by 3082 Absolute: Pervasive Darkness |
 | 2335 | Kamasylvia Slash IV | damage only in ours | | replaced here by 3088 Absolute: Kamasylvia Slash |
 | 2337 | Split Second | damage only in ours | | replaced here by 3087 Absolute: Split Second |
-| 2339 | Ultimate: Hidden Strike | damage only in ours | | no way in the class's file starts it; 4 attacks of other skills' pieces have its number |
+| 2339 | Ultimate: Hidden Strike | damage only in ours | | replaced by 3076 Absolute: Hidden Strike |
 | 2342 | Lunacy of Vedir | damage only in ours | | replaced here by 3080 Absolute: Lunacy of Vedir |
 | 2347 | Enforcement IV | damage only in ours | | replaced here by 3086 Absolute: Enforcement |
 | 2361 | Ravage Rake IV | damage only in ours | | replaced here by 3083 Absolute: Ravage Rake |
@@ -63,13 +63,13 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 
 Left out of the table: 2 lines that differ by an "x" the website dropped.
 
-Conditions that could not be judged, by the pairs that need them: `not learned(2415)` 46.
+Conditions that could not be judged, by the pairs that need them: `not learned(2415)` 45.
 
 ## Left out
 
-47 skills of the class's windows are not used here. All are in `left_out` of the data file, with the reason:
+48 skills of the class's windows are not used here. All are in `left_out` of the data file, with the reason:
 
-- 21: replaced by a later version, or the form or a stronger version of a skill
+- 22: replaced by a later version, or the form or a stronger version of a skill
 - 15: Succession only
 - 9: nothing starts it: a passive or not in use
 - 2: a core: one is chosen, and none is taken as chosen
@@ -86,7 +86,6 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 |---|---|---|---|---|---|
 | 2341 | Ultimate: Stinger | 25 | 1486% x2 | same | 126, 173, 118 |
 | 2346 | Flow: Termination | 0 | 2704% x2 | same | 176 |
-| 2348 | Ultimate: Enforcement | 5 | 2704% x2 | same | 212 |
 | 2358 | Shadow Bullet: Air | 5 | 636% x1 | same | 134 |
 | 2377 | Phantasmal Snare | 12 | 1524% x1 | same, line by line, by its summon | 163, 172 |
 | 2378 | Imperious Command | 0 | 515% x1, 1029% x1 | same, line by line, over all its pieces | 58 |

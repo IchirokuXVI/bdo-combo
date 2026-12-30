@@ -30,7 +30,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | tooltip lines | 733 the same; 0 only in the game, 0 only in ours |
 | key lines | 226 the same; 0 only in the game, 0 only in ours |
 | skills with damage | 31 in both; 8 only here, 36 only in ours |
-| hits against the tooltip | 29 same; 8 same, with a key held or pressed; 3 same, line by line, over all its pieces; 3 same, line by line; 1 other hits than the tooltip's; 1 same, on one enemy |
+| hits against the tooltip | 30 same; 8 same, with a key held or pressed; 3 same, line by line, over all its pieces; 3 same, line by line; 1 other hits than the tooltip's |
 | the time rule against the lengths stored in the class's file | 4788 of 4795 directly, 6 more when counted in steps of 1/100 s; 93 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 422 of 287131: word 216 420, word 246 2 |
 
@@ -129,7 +129,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 2551 | Combo: Hurricane | 3 | 3259% x2 | other hits than the tooltip's | 53, 205, 223 |
 | 2553 | Flow: Deathstrike | 3 | 3259% x2 | same | 212, 191 |
 | 2554 | Flow: Bombardment | 3 | 3259% x2 | same | 222, 260 |
-| 2557 | Rising Blast Combo | 0 | 3907% x4 | same, on one enemy | 232, 299 |
+| 2557 | Rising Blast Combo | 0 | 3907% x5 | same | 232, 299 |
 | 2759 | Rising Wolf Fang | 10 | 2881% x2, 2881% x2 | same | 314 |
 | 2910 | Perfect Blow | 15 | 2502% x2 | same | 185 |
 | 2911 | Iron Fist Fury | 15 | 3134% x2 | same | 499 |

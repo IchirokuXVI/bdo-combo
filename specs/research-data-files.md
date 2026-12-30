@@ -502,6 +502,7 @@ An entry of `skills`:
 | `spec` | no | `Succession` or `Awakening`: every skill of the awakening window of a class with a Succession, free ones, passives and cores too ([decision 0088](decisions/0088-succession-has-no-awakening-skills.md)). Left out: neither, or not known |
 | `top` | no | on a lower rank of a skill: the `no` of its highest rank (same name without the rank number, same classes). Left out on the highest rank, and on every skill of the game-file data: each is a last rank, also when two skills share a name (Drakania's two halberd forms). A skill that a later version with another name replaces has that one: Crush III (9543) of Wukong has Crush to Bits! (9544), and so has its empowered version (9625). A "Succession: ..." skill of `versions` in `skill-versions.json` has its base: 5368 has 2490 |
 | `base` | no | on the highest rank of a `Prime:`, `Succession:` or `Absolute:` skill: the `no` of the highest ranks of the skills it is a version of, ascending: of several with a fitting name only the one it asks for in the game, where `base` of `skill-versions.json` says so. Left out when none is found: it is a skill of its own. How they are found: [skill-classes.md](../docs/research/skill-classes.md), "Versions of a skill" |
+| `replaced` | no | spec → class → the `no` of the skill that takes this one's place there, from `left_out` of the game-file data: 3139 has `{"Succession": {"Witch": 4949, "Wizard": 4949}}`. The app does not list it in that spec ([decision 0092](decisions/0092-replaced-skills-are-not-listed.md)). Also where `base` already says so. Not on a skill with a `top` |
 
 A skill of every class (evasion, the Black Spirit's Rage transfer) is not in
 the file. A skill of several classes is. A number that is not in the file
@@ -704,7 +705,7 @@ No combo or layout offers it; the Skills page shows it, with why
 | `lines` | no | the percentage of each line number of the attacks, line 1 first, where the tooltip's order gives a line more attacks than its "max" allows and another order does not, or where the lines used on cooldown stand between the others (each percentage then twice), or where hits taken from another skill ("A hit", below) do a percentage `damage` does not have |
 | `line_elsewhere` | no | `true`: a start has as many attacks as `tooltip_hits` but none of some damage line, and another piece of the class does that line: another key, form or ammo |
 | `part_of` | no | the skill the game plays this one with, by itself: its keys all say "Auto-activated when using ...", and its pieces hold that skill's attacks too. Never a step of a combo |
-| `damage_of` | no | skill numbers: the tooltip gives this skill's damage as theirs, and its attacks have their numbers. Each attack then has its `percent` |
+| `damage_of` | no | skill numbers: the tooltip gives this skill's damage as theirs, and its attacks have their numbers. Each attack then has its `percent`. In Succession, how many times that damage and how many attacks are what the "Succession: ..." version says. Where the tooltip gives how many times by the other skill's ranks, the last ones count, and a held key goes on for as many attacks as the other skill's: Light's Path, 4 arrows |
 | `crit` | yes | the skill's own Critical Hit Rate bonus in points: 100 is +100%. For a skill that applies "all effects" of another one, in one sentence with the damage or on a line of its own (`damage_of`), that skill's |
 | `damage_without_hits` | no | percentages of tooltip lines that give no number of hits |
 | `tooltip_hits` | yes | the hits the tooltip promises. A line the tooltip repeats counts each time, so for 70 skills it is more than the sum over `damage` |
@@ -715,17 +716,47 @@ No combo or layout offers it; the Skills page shows it, with why
 | `hits_check` | no, on a skill with damage | how the attacks in the pieces compare with the tooltip, in the words of [`classes.md`](../docs/research/game-files/classes.md). One that starts with `NO` is not explained: the app counts the hits the pieces give and says "estimated" |
 | `hits_under` | no | the skill whose number, and so whose damage and buffs, every attack of this one carries. Its own number: `damage` is our value, of a skill counted "on one enemy" or one whose every start lands more attacks than our value has hits (Absolute: Last Words), and counts in full in place of the attacks |
 | `versions` | no | skill number → `name`, `damage` of a stronger version that does the damage of the hits with `version`. No skill has it today: Wukong's are always the stronger one (`always_up`, below) |
-| `starts` | yes | start (`a`, `b`, …) → a route, below: the ways the skill can begin. `{}`: a skill with no damage, which has no time |
+| `starts` | yes | start (`a`, `b`, …, after `z` `aa`, `ab`, …) → a route, below: the ways the skill can begin. `{}`: a skill with no damage, which has no time |
 | `continues` | no | a route: the pieces when a key is held or pressed on, for a skill that does more damage so and no start of which is `held` |
 | `form` | no | what the skill becomes in Succession: `no`, `name`, `damage`, `hits_check`, and a route (`pieces`, `cuts`) when it has attacks of its own. Its damage counts in place of the skill's |
 | `begins` | no | `moving`: only out of a step, a run, a sprint, a jump, a dodge or a guard. `after`: only out of another skill. Missing: from standing or from a Quick Slot ([dps-method.md](dps-method.md), "What can start a combo") |
 | `needs` | no | skill numbers: one of them must have been used before, from `steps.json` |
 | `behind` | no | skill numbers: skills with the same keys that the game looks at first from standing ([dps-method.md](dps-method.md), "Skills that share their keys"). Only pairs in which neither fits a Quick Slot |
+| `weapon` | in a spec with two weapons, on a skill with a start | `main` or `awakening`: the skill's own weapon, by its awakening type in `skilltype.dbss` |
+| `from` | the same | how it begins with each weapon in hand, below. In place of `begins` and `behind` |
 | `usable_on_cooldown` | no | `true`: the game lets it be used on cooldown (`usable_in_cooldown` of its table). The damage it then does is not in the files |
 | `not_in` | no | the styles that never use it, from `steps.json`: `low-apm` |
 | `summons` | no | `{character, pieces}`: attacks of what the skill calls. A piece as below; frames count from when it appears |
 | `changed` | no | one entry for each field we changed, below |
 | `sheet` | no | attacks whose damage only a class sheet gives: `what` they are, `game` (the damage of those the files give, `[percent, hits]`), `damage` (the same with the sheet's), `why`, `source`, from `sheet-figures.json`. They are already in `passive_hits`; this says where they are from |
+
+### The weapon in hand
+
+A spec has two weapons when skills begin from the standing poses of both and
+the two do not give the same skills with the same pieces: the 26 Awakening
+specs, Archer, Scholar and Shai. Only their files have `weapon`, `from` and
+`ends`; a spec has them on every skill with a start, or on none. The script is
+[`game_files_weapon.py`](../scripts/research/game_files_weapon.py), and what
+the game's files say is in
+[`skilltype.md`](../docs/research/game-files/skilltype.md). How the app
+follows the weapon through a combo: [dps-method.md](dps-method.md), "The
+weapon in hand".
+
+`from`: `main` and `awakening`, each only when the skill can begin with that
+weapon. `{}`: only out of another skill. An entry has
+
+| field | required | values |
+|---|---|---|
+| `start` | yes | the start it then plays |
+| `moving` | no | `true`: only out of a step, a run, a sprint, a jump, a dodge or a guard with that weapon. A piece of the other weapon is no such step, except for a skill that begins with neither weapon otherwise: Flow: Recoil Slam (2685) and Absolute: Death Clout (3063) of Mystic Awakening come out of the swap to their weapon |
+| `slot` | no | `true`: only from a Quick Slot. The list of stances of the skill allows the weapon, and its keys do not work with it from standing |
+| `behind` | no | from standing with that weapon: skills with the same keys that the game looks at first |
+
+Where the piece the game plays is in no start of the file, `start` is `a`, as
+the app plays it today; the script prints each of these.
+
+`ends` of a route: the weapon it leaves, `main`, `awakening`, or `back` for the
+one it was used with (Godslayer: Force Palm).
 
 ### A buff
 
@@ -767,6 +798,7 @@ given when the skill is used.
 | `pieces` | yes | the pieces in playing order, below |
 | `cuts` | yes | skill number → the ways out into that skill, below. A skill that is not here cannot follow. The skill itself is here only when it can be used twice in a row at full damage (`again` of `steps.json`) |
 | `also` | no | on a start with a way with its keys held, or pressed once more, and one without: the one that is not the start's own, as a route with its own pieces and ways out. A combo asks for it by its number of hits: [`dps-method.md`](dps-method.md), "Both ways of a skill" |
+| `ends` | in a spec with two weapons | the weapon it leaves: "The weapon in hand", above |
 | `held` | no | `true` on a start that is written with its keys held or pressed on: [`dps-method.md`](dps-method.md), "A key held or pressed on". A piece may then come several times, and `end` is the frame the key ends it at |
 
 ### A piece
@@ -898,7 +930,7 @@ Head: `checked`, `region`, `patch`. `steps`: a list of entries with `spec`,
 | `holds` | `buff`; `variables`, if its ways ask for one | this skill is read as used with the buff on, as the skill all its ways in come out of gives it: Charged Stub Arrow, with the arrows of Stub Arrow. With `variables` (name → value) the ways into it from any skill count as met: whether the player has it is then a rule of `class-mechanics.json` |
 | `own_pieces` | `pieces` | these pieces are the skill's own, though the ways into them name another skill: the shot of the last arrow |
 | `goes_on` | `from`, `to`, `repeats` | the skill begins with the piece `from`, and a tap of its key leaves that one for `to`, which has the attacks of the skill `repeats`: the first shot of Stub Arrow. The skill then has that one's damage and critical hit bonus, and `damage_of` names it |
-| `begins` | `begins` | `moving` or `after`, over what the script read |
+| `begins` | `begins` | `moving` or `after`, over what the script read. In a spec with two weapons `after` empties `from`, and `moving` is put on each entry of it |
 | `needs` | `of` | one of these skills must have been used before |
 | `not_in` | `styles` | styles that never use it: `low-apm` |
 | `again` | none | used a second time right after itself it does its full damage, and only the use after that is one on cooldown. The skill then has a way out into itself, to a start of its own that has none. One that also `holds` `variables` can go on for as long as it has them |

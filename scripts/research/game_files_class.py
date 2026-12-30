@@ -35,6 +35,8 @@ that loops until a key ends it and has no way out found otherwise, and "continue
 A skill whose tooltip gives its damage as another skill's ("applies Fan Kick's damage x3") has "damage_of", the
 skills whose numbers its attacks carry; `damage` is then what those attacks add up to. One that also "applies all
 effects" of the other skill has its critical hit rate.
+In a spec with two weapons "weapon", "from" and "ends" take the place of "begins" and of the skill's own "behind": how it begins with
+each weapon in hand, and the one a route leaves (game_files_weapon.py).
 "called" holds the skills with damage that no key starts: another skill's piece
 gives them and their summon hits. "form" of a Succession skill is the "Succession: ..."
 skill it becomes, which nothing starts: its damage, and the pieces and cuts of the
@@ -56,6 +58,7 @@ from pathlib import Path
 
 import game_files_lib
 import game_files_starts
+import game_files_weapon
 from game_files_tooltips import key_lines
 from game_files_lib import (CLASS_FILES, COMPARE, LEARNED, PLAYER, VARIABLES, Chart, _met, asks_variables, buff_damage, buffs_on, change_variables, describe, doubts, gated, follows, goes_on, hits, is_attack, is_own, is_wait, landing, last_frame, next_skill, open_for, own_next, plain, route, states,
                             terms, time_at, time_to, tooltip, u32, unpack, used_skill, ways_out, window)
@@ -215,16 +218,33 @@ TEXT_OF = {}
 # {skill: its form}, where both do another skill's damage: how many times is what the form's tooltip says, as the game shows that
 # one with Succession learned. Flow: Bombardment (2554) says x1.5, 5367 does not (decision 0089, point 6). Filled for each spec.
 FACTOR_OF = {}
-text_of = lambda n: tooltip(S[TEXT_OF.get(n, as_played(n)), 1]["script"], LINES)  # noqa: E731
+FORM_ATTACK = re.compile(r"All (?:(?:extra )?attack (?:\d+ )?|Discharge Energy )?damage applies (?!.*Discharge Energy damage)")
+RANK_LINE = re.compile("<[IVX]+ - [IVX]+>")
+by_rank = functools.cache(lambda n: any(RANK_LINE.fullmatch(x) for x in tooltip(S[n, 1]["script"], LINES)))
+text_of = lambda n: at_last_rank(tooltip(S[TEXT_OF.get(n, as_played(n)), 1]["script"], LINES))  # noqa: E731
+
+
+def at_last_rank(lines):
+    """Tooltip lines without those of lower ranks of the skill whose damage it does: Light's Path (3942) has x1.8 under "<I - IV>",
+    x2.25 under "<V - VIII>" and x3 under "<IX - X>", the ranks of Greatbow Training. "x3" is then written "x3.0": it is no 3 hits."""
+    ranks = [i for i, x in enumerate(lines) if RANK_LINE.fullmatch(x)]
+    return lines[:ranks[0]] + [re.sub(r"(damage x\d+)$", r"\1.0", x) for x in lines[ranks[-1] + 1:]] if ranks else lines
 
 
 def lent_lines(n):
     """[(times the other skill's damage, hits, most hits)] of a tooltip that gives a skill's damage as another's."""
+    if by_rank(n) and n in LENT:
+        # One for a tap. With its key held it shoots on as the other skill does: Greatbow Training's attack 1, attack 2 "max 2 hits" and last attack.
+        shots = [m for x in tooltip(S[min(LENT[n] - {n}), 1]["script"], LINES) if (m := re.match(r"(?:Attack \d+|Last attack) damage [\d.]+% x(\d+)(?:, max (\d+) hits)?", x))]
+        return [(factor, count, max(most, sum(int(m[1]) * int(m[2] or 1) for m in shots))) for factor, count, most in lent_in(n, text_of(n))]
     if n not in FACTOR_OF:
         return lent_in(n, text_of(n))
-    # Only how many times: a line that the form has more is damage of its own, such as that of Prime: Discharge Energy.
-    form = lent_in(n, tooltip(S[FACTOR_OF[n], 1]["script"], LINES))
-    return [(form[i][0] if i < len(form) else factor, *counts) for i, (factor, *counts) in enumerate(lent_in(n, text_of(n)))]
+    # How many times, and the attacks only the form names: the second of Ultimate: Severing Light (1483), with the key held, and
+    # Rising Blast Combo's (2557) for Discharge Energy. One that does another skill's Discharge Energy damage is a passive's (`passive_hits`).
+    says = tooltip(S[FACTOR_OF[n], 1]["script"], LINES)
+    form, plain = lent_in(n, says), lent_in(n, text_of(n))
+    more = lent_in(n, [x for x in says if FORM_ATTACK.match(x)])[len(plain):]
+    return [(form[i][0] if i < len(form) else factor, *counts) for i, (factor, *counts) in enumerate(plain)] + more
 
 
 def lent_in(n, text):
@@ -470,6 +490,18 @@ for n in skills:
 for old, prime in {5736: 5958, 5775: 5970, 5796: 5964, 5802: 5969}.items():
     if {old, prime} <= skills:
         replaced_by[old].add(prime)
+# Dark Knight's Ultimate: Enforcement (2348) is no skill beside Enforcement: every way that uses it uses a rank of that one too, and its
+# damage is that one's. So it is one more way to press it, and the versions of that name replace it (decision 0091).
+used_with = collections.defaultdict(list)
+for piece in on_foot:
+    for row in ways_out(piece)[1]:
+        for n in (used := set(used_skill(row[3]))) & skills:
+            used_with[n].append(used - {n})
+for n in (n for n in used_with if name_of(n).startswith("Ultimate: ") and any(map(lends, tooltip(S[n, 1]["script"], LINES)))):
+    a_version = lambda m: re.sub("^(Prime|Absolute): ", "", base(m)) == base(n).removeprefix("Ultimate: ")  # noqa: E731,B023
+    if all(any(map(a_version, others)) for others in used_with[n]):
+        replaced_by[n] |= set(filter(a_version, skills))
+        print("ALWAYS USED WITH A VERSION OF ITSELF", n, name_of(n), sorted(replaced_by[n]))
 SOLE = "talent" if CLASS == 17 else "ascension"  # the one spec of a class without Prime skills, as our folders call it
 specs = {"succession": [], "awakening": []} if PASSIVE else {SOLE: []}
 AWAKENING = {n for n in skills if WINDOW[n] == "awakening"}
@@ -951,6 +983,8 @@ def held_route(n, first, by_sum=False, ends=None, pressed=False):
                 loops |= counted
                 if target == natural and not counted or not can_go(rest, n, after, plays):
                     continue
+                if by_rank(n) and (n in used_skill(rest) or 40 in rest[0] and "LMB" not in " ".join(key_lines(tables["keys"].get(n, "")))):
+                    continue  # Light's Path (3942): its next use, or LMB, which shoots on with Greatbow Training's own arrows
                 keeper = has_forms(n) and any(c[0] == 30 for c in rest[1])
                 if 1 in rest[0]:
                     forced |= counted and rest[0] == [1]
@@ -1210,6 +1244,47 @@ for spec, numbers in specs.items():
             **({"damage_of": sorted(LENT[n] - {n})} if n in LENT else {}),
             "starts": {},
         }
+    # Which weapon is in hand: only where two have skills of their own. Succession has no awakening weapon.
+    allowed_in = {n: tables["types"][as_played(n)][4] for n in damaging}
+    poses = game_files_starts.poses_of(chart, damaging, first_piece, route)
+    if spec == "succession":
+        poses = [name for name in poses if game_files_weapon.of_pose(name) == "main"]
+    into = lambda pose: frozenset((n, way[3]) for n in damaging for way in game_files_lib.follow_ups(chart, [chart.by_name[pose][0]], as_played(n), CLASS))  # noqa: E731
+    by_weapon = None if spec == "succession" else game_files_weapon.split(poses, into)
+    print("poses", {name: len({n for n, _ in into(name)}) for name in poses}, "two weapons" if by_weapon else "one weapon")
+    # Whose piece a skill can begin with: one it replaces, or the one it charges (Charged Stub Arrow: Stub Arrow).
+    its_own = lambda n: {m for m in skills if n in replaced_by.get(m, ()) or bare_name(n) == "Charged " + bare_name(m)}  # noqa: E731
+    how_with = {weapon: game_files_starts.ways_to_begin(chart, CLASS, data, damaging, as_played, those, begins, lambda n: (n, 1) in S and bool(damage_lines(n)), its_own, weapon)
+                for weapon, those in (by_weapon or {None: poses}).items()}
+
+    @functools.cache
+    def begins_with(n):
+        """{weapon: {"how": None from standing, "moving" or "slot", "pieces": those it can begin with, the first choice first}} of a spec
+        with two weapons: each only if the skill can begin with it."""
+        out, slot = {}, n in quick_only or game_files_starts.fits_slot(data[n])
+        # Death Clout and Recoil Slam of Mystic, alone, come out of nothing but the swap to their weapon: only then a swap counts as a step.
+        for swap in (False, True):
+            for weapon, how in how_with.items():
+                if swap and weapon == game_files_weapon.of_piece(first_piece(n)):
+                    continue
+                kind, pieces = how(n, swap)
+                if kind and slot and weapon in game_files_weapon.allowed(allowed_in[n]):
+                    kind, pieces = "slot", [first_piece(n)]
+                if kind != "after":
+                    out[weapon] = {"how": kind, "pieces": sorted(pieces, key=lambda name: name != first_piece(n)), "swap": swap}
+            if out:
+                break
+        return out
+
+    swaps = lambda n: any(x["swap"] for x in begins_with(n).values())  # noqa: E731
+
+    def begun_with(n, first):
+        """The weapons a skill can have in hand as it begins with this piece. For one that only another skill leads to: those it may be used with."""
+        if swaps(n):
+            return [game_files_weapon.of_piece(first)]
+        found = [weapon for weapon, x in begins_with(n).items() if first in x["pieces"]]
+        return found or game_files_weapon.allowed(allowed_in[n])
+
     # 2. Pieces of every start that can be reached, and where each is cut.
     def as_cut(way):
         return [way[1], round(way[2], 2), way[3], way[4]] + ([sorted(set(way[5]))] if way[5] else [])
@@ -1217,14 +1292,16 @@ for spec, numbers in specs.items():
     def cuts_of(n, pieces, own=None):
         PLAYER["begins"] = begins.get(n, {})
         own, cuts = own or numbers_of(n), {}
-        groups = groups_of(pieces, own)
+        groups, begun = groups_of(pieces, own), begun_with(n, pieces[0].name) if by_weapon else None
         for other in damaging:
             # Into itself: only a second use at full damage, and not out of that second use.
             if other == n and (n not in again or pieces[0].name in again[n] and n not in HOLDS):
                 continue
             # A skill used with something the one before may not give: whether it is there is a rule of the app, not of the way.
             PLAYER["begins"] = {**begins.get(n, {}), **HOLDS.get(other, {})}
-            way_into = lambda wanted: next_skill(chart, pieces, as_played(other), first_piece(other) if other in quick_only else None, CLASS, 0.0, 0.0, wanted, own, doubts)  # noqa: E731,B023
+            # A Quick Slot gives a skill only while a weapon is out that its list of stances allows.
+            later = (lambda index, frame: game_files_weapon.fits_from(pieces, index, frame, begun, allowed_in[other])) if by_weapon and other in quick_only else None  # noqa: B023
+            way_into = lambda wanted: next_skill(chart, pieces, as_played(other), first_piece(other) if other in quick_only else None, CLASS, 0.0, 0.0, wanted, own, doubts, later)  # noqa: E731,B023
             ways = {key: way for key, wanted in (("early", None if REPEATS.get(n) == other else 0), ("after_hits", None)) if (way := way_into(wanted))}
             if not ways:
                 continue
@@ -1244,6 +1321,14 @@ for spec, numbers in specs.items():
                     data[other]["starts"][way[3]] = None
         return cuts
 
+    def weapon_left(n, pieces, own=None):
+        """{"ends": the weapon a route leaves}, in a spec with two weapons."""
+        if not by_weapon:
+            return {}
+        PLAYER["begins"] = begins.get(n, {})
+        own = own or numbers_of(n)
+        return {"ends": game_files_weapon.leaves_from(pieces, own, game_files_weapon.of_piece(pieces[0].name)) if swaps(n) else game_files_weapon.leaves(pieces, own)}
+
     def pieces_data(n, pieces):
         """A route's pieces as stored, with the damage of each attack where it is another skill's."""
         out, each = [], factors(n)
@@ -1258,17 +1343,30 @@ for spec, numbers in specs.items():
                 if (h["frame"], h["line"]) in once:
                     h["extra"] = True
                 once.add((h["frame"], h["line"]))
-        if each:
-            for i, h in enumerate(h for p in out for h in p.get("hits", [])):
-                h["percent"] = [round(x * each[min(i, len(each) - 1)], 1) for x in h["percent"]]
         return out
+
+    def fill_factors():
+        """How many times the other skill's damage each attack of every start does, once all the starts are known."""
+        for n in damaging:
+            each = factors(n)
+            ways = [[h for p in way["pieces"] for h in p.get("hits", [])] for v in data[n]["starts"].values() for way in (v, v["held"]) if way]
+            # Combo: Hurricane (2551) can begin at its second attack: a way with every attack says which line does how many times the damage.
+            of_line = collections.defaultdict(set)
+            for way in ways:
+                if len(way) == len(each):
+                    for h, times in zip(way, each, strict=True):
+                        of_line[h["line"]].add(times)
+            for way in ways if each else []:
+                for i, h in enumerate(way):
+                    times = min(of_line[h["line"]]) if len(of_line[h["line"]]) == 1 else each[min(i, len(each) - 1)]
+                    h["percent"] = [round(x * times, 1) for x in h["percent"]]
 
     def fill_starts():
         while waiting := [(n, first) for n in damaging for first, v in data[n]["starts"].items() if v is None]:
             for n, first in waiting:
                 PLAYER["begins"] = begins.get(n, {})
                 pieces = route(chart, first)
-                data[n]["starts"][first] = {"pieces": pieces_data(n, pieces), "cuts": cuts_of(n, pieces)}
+                data[n]["starts"][first] = {"pieces": pieces_data(n, pieces), "cuts": cuts_of(n, pieces), **weapon_left(n, pieces)}
 
     def left_at(pieces, cuts):
         """{next skill: the time of a use} to its way out after every attack has landed; None: to its end."""
@@ -1319,7 +1417,7 @@ for spec, numbers in specs.items():
                     continue
                 PLAYER["begins"] = begins.get(n, {})
                 better = not plain_worth or not asked and (has_forms(n) or bool(summons_of(n)) or as_fast(found[0], left_at(path, cuts), plain_worth, left_at(pieces, v["cuts"])))
-                v["held"] = {"pieces": pieces_data(n, path), "cuts": cuts, "better": better}
+                v["held"] = {"pieces": pieces_data(n, path), "cuts": cuts, **weapon_left(n, path), "better": better}
                 hit = [h for p in v["held"]["pieces"] for h in p.get("hits", [])]
                 if has_forms(n) and not summons_of(n) and 0 < len(hit) < tooltip_hits(n):
                     # Fissure Wave: the form's pieces have fewer attacks than its tooltip promises. They share its damage.
@@ -1328,6 +1426,47 @@ for spec, numbers in specs.items():
                         h["percent"] = [round(share, 1)]
                     v["held"]["shared"] = True
         fill_starts()
+
+    def weapon_fields():
+        """`weapon`, `from` and `ends` of each skill, and what does not agree (game_files_weapon.py)."""
+        behind = {weapon: game_files_starts.behind_standing(chart, CLASS, data, damaging, as_played, those, choices, begins, [
+            n for n in damaging if n not in quick_only and not game_files_starts.fits_slot(data[n]) and weapon in begins_with(n) and not begins_with(n)[weapon]["how"]], weapon)
+            for weapon, those in by_weapon.items()}
+        for n in damaging:
+            data[n]["weapon"] = game_files_weapon.WEAPONS[tables["types"][as_played(n)][1]]
+            data[n]["from"] = {}
+            for weapon, x in begins_with(n).items():
+                known = [name for name in x["pieces"] if name in data[n]["starts"]]
+                if not known:
+                    print("   A START THAT IS NOT IN THE DATA", n, name_of(n), weapon, x)
+                data[n]["from"][weapon] = {"start": (known or [first_piece(n)])[0], **({x["how"]: True} if x["how"] else {}), **({"behind": behind[weapon][n]} if n in behind[weapon] else {})}
+
+    def print_weapons():
+        """What the files say twice and does not agree, and how many pairs of skills with a wait between them cannot be used."""
+        count, pairs, own = collections.Counter(), collections.Counter(), [n for n in damaging if plays_with(n, data, numbers_of(n)) is None]
+        left = lambda n, weapon: weapon if (end := data[n]["starts"][data[n]["from"][weapon]["start"]].get("ends", "back")) == "back" else end  # noqa: E731
+        for n in own:
+            those = data[n]["from"]
+            count["both" if len(those) == 2 else f"{next(iter(those))} only" if those else "after another skill only"] += 1
+            count["both, thanks to a Quick Slot"] += len(those) == 2 and any("slot" in x for x in those.values())
+            for weapon, x in those.items():
+                count[f"{weapon} moving"] += "moving" in x
+                if "moving" not in x and "slot" not in x and weapon not in game_files_weapon.allowed(allowed_in[n]):
+                    print("   ITS KEYS WORK WITH A WEAPON ITS LIST FORBIDS", n, name_of(n), weapon, allowed_in[n])
+            for weapon in {left(n, weapon) for weapon in those}:
+                for m in own:
+                    if data[m]["from"]:
+                        pairs["all"] += 1
+                        pairs["wrong"] += weapon not in data[m]["from"]
+                        pairs["wrong, though it fits a Quick Slot"] += weapon not in data[m]["from"] and (m in quick_only or game_files_starts.fits_slot(data[m]))
+        for n in damaging:
+            PLAYER["begins"] = begins.get(n, {})
+            for first, v in data[n]["starts"].items():
+                pieces = [p for p in route(chart, first) if not is_wait(p.name)]
+                out = [weapon for p in pieces for at, weapon in game_files_weapon.shown(p) if at <= last_frame(p)]
+                if out and v.get("ends") and v["ends"] != out[-1] and v["ends"] != "back":
+                    print("   THE WEAPON SHOWN IS NOT THAT OF THE POSE", n, name_of(n), first, "shown", out[-1], "pose", v["ends"])
+        print("weapons", dict(count), "| pairs with a wait", dict(pairs))
 
     def counts(n):
         """Hits of each start, and {number of hits: pieces} with keys held or pressed."""
@@ -1386,17 +1525,22 @@ for spec, numbers in specs.items():
         if paths:
             path = min(paths, key=lambda path: (count(path) != promised, len(path)))
             path = path[:-1] + tuple(p for p in route(chart, path[-1].name) if p not in path[:-1])
-            data[n]["form"].update(pieces=[dict(name=p.name, **piece_data(p, own, state, n)) for p, state in zip(path, states(path, own)) if not is_wait(p.name)], cuts=cuts_of(n, path, own))
+            data[n]["form"].update(pieces=[dict(name=p.name, **piece_data(p, own, state, n)) for p, state in zip(path, states(path, own)) if not is_wait(p.name)], cuts=cuts_of(n, path, own), **weapon_left(n, path, own))
             fill_starts()
     while any(v is None or "held" not in v for n in damaging for v in data[n]["starts"].values()):
         fill_held()
-    # Whose piece a skill can begin with: one it replaces, or the one it charges (Charged Stub Arrow: Stub Arrow).
-    its_own = lambda n: {m for m in skills if n in replaced_by.get(m, ()) or bare_name(n) == "Charged " + bare_name(m)}  # noqa: E731
-    poses = game_files_starts.poses_of(chart, damaging, first_piece, route)
-    for n, how in game_files_starts.begins(chart, CLASS, data, damaging, as_played, quick_only, poses, begins, lambda n: (n, 1) in S and bool(damage_lines(n)), its_own).items():
-        data[n]["begins"] = how
+    fill_factors()
     choices = [[s["no"] for s in c["skills"]] for c in CHOICES.get(f"{result['class'].lower().replace(' ', '-')}-{spec}", [])]
-    print("shared keys", game_files_starts.add_behind(chart, CLASS, data, damaging, as_played, quick_only, poses, choices, begins))
+    print("shared keys", game_files_starts.add_behind(chart, CLASS, data, damaging, as_played, quick_only, choices, begins))
+    if by_weapon:
+        weapon_fields()
+        print_weapons()
+    else:
+        for n, how in game_files_starts.begins(data, damaging, quick_only, how_with[None]).items():
+            data[n]["begins"] = how
+        standing = [n for n in damaging if n not in quick_only and not game_files_starts.fits_slot(data[n]) and "begins" not in data[n]]
+        for n, those in game_files_starts.behind_standing(chart, CLASS, data, damaging, as_played, poses, choices, begins, standing).items():
+            data[n]["behind"] = those
     result["specs"][spec] = data
     by = collections.defaultdict(set)
     for n in active:
@@ -1481,6 +1625,8 @@ for spec, numbers in specs.items():
             how += ", on one enemy"  # extra attacks never reach the enemy the others hit
         if n in held:
             path, cuts = held[n]
+            if left := weapon_left(n, path):
+                data[n]["continues_ends"] = left["ends"]
             data[n]["continues"], data[n]["continues_cuts"] = {p.name: piece_data(p, own, state) for p, state in zip(path, states(path, own)) if not is_wait(p.name)}, cuts
         summoned = [{"character": k, "pieces": [piece_data(p, own) for p in other.pieces if landing(p, own)]} for k, other, _ in summons_of(n)]
         if any(x["pieces"] for x in summoned):
@@ -1530,7 +1676,7 @@ for spec, numbers in specs.items():
 # Our own names in place of the file's: a skill's starts are a, b, c... and its
 # pieces 1, 2, 3...
 for data in result["specs"].values():
-    letters = {(n, first): chr(97 + i) for n, d in data.items() for i, first in enumerate(d["starts"])}
+    letters = {(n, first): chr(97 + i) if i < 26 else "a" + chr(71 + i) for n, d in data.items() for i, first in enumerate(d["starts"])}
     for n, d in data.items():
         ids = {}
         name_piece = lambda x: ids.setdefault(x, str(len(ids) + 1))  # noqa: E731
@@ -1540,12 +1686,15 @@ for data in result["specs"].values():
         for first, start in d["starts"].items():
             for p in start["pieces"]:
                 p["id"] = name_piece(p.pop("name"))
-            shown[letters[n, first]] = {"pieces": start["pieces"], "cuts": letter(start["cuts"])}
+            shown[letters[n, first]] = {**start, "cuts": letter(start["cuts"])}
+            shown[letters[n, first]].pop("held", None)
             if held := start.get("held"):
                 for p in held["pieces"]:
                     p["id"] = name_piece(p.pop("name"))
                 shown[letters[n, first]]["held"] = {**held, "cuts": letter(held["cuts"])}
         d["starts"] = shown
+        for x in d.get("from", {}).values():
+            x["start"] = letters[n, x["start"]]
         if "continues" in d:
             d["continues_cuts"] = letter(d["continues_cuts"])
             d["continues"] = [dict(id=name_piece(k), **v) for k, v in d["continues"].items()]
