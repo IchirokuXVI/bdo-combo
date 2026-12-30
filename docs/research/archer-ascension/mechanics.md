@@ -92,6 +92,8 @@ Missing: nothing that changes a normal combo.
 
 **Buffs, 2026-12-29** (`computed`): 4851 gives its monster DP -15 for 10 s. The best of the generator at 10 s stays as it was. [How it was found](../game-files/uncounted-buffs.md).
 
+**Light's Path, 2026-12-29** (`computed`): 3942 does 2652% an arrow, x3 of Greatbow Training X, where the app had 1591.2%. The best of the generator stays as it was. [How it was found](../game-files/succession-numbers-review.md#archer-3942-lights-path).
+
 ## Open questions
 
 - What each direction of Breath of the Spirit gives.

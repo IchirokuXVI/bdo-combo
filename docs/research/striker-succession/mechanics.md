@@ -131,7 +131,8 @@ Still missing: nothing that keeps it from being built. The factor 1.211 is measu
 
 ## The attacks of Discharge Energy
 
-2026-12-29, client 3561. 5357, 5356, 5348, 2557, 5344 and 5359 have the attack in their own tooltip, and our data had it. In five more skills the
+2026-12-29, client 3561. 5357, 5356, 5348, 2557, 5344 and 5359 have the attack in their own tooltip, and our data had it, but did not count that of 2557 (its fifth hit)
+until later that day ([how it was found](../game-files/succession-numbers-review.md#1-attacks-that-were-not-counted)). In five more skills the
 piece goes on by itself into a second one, `..._Power`, and our data left its attacks out. "Files": the action file, by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py) (`adds_by_itself`). The tooltip is that of the skill's "Succession: ..." version.
 

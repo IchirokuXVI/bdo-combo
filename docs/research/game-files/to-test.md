@@ -38,7 +38,7 @@ starts them by itself, but the app lets a combo begin with them.
 | Maehwa, both | 1520 Ultimate: Whirlwind Cut | no problem: a way into it asks for D + LMB, so it is a key press |
 | Musa, both | 1451 Ultimate: Nemesis Slash | the same as 1566. Confirmed in the game: 3 hits of 3120% after the 2 of Nemesis Slash (the owner, 2026-12-28) |
 | Archer | 4851 Sunfall | follows Earth Shatter with no key and holds its attacks, but it can also go in a quick slot |
-| Valkyrie, both | 1483 Ultimate: Severing Light | follows Severing Light with no key |
+| Valkyrie, both | 1483 Ultimate: Severing Light | follows Severing Light with no key. In Succession its second attack asks for LMB held (files, 2026-12-29) |
 | Valkyrie, both | 775 Ultimate: Celestial Spear | follows Celestial Spear with no key and does its two hits once more. A step since 2026-12-28, only right after that skill |
 
 Not looked at one by one: the other skills whose keys say "Auto-activated".
