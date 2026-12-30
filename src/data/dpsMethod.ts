@@ -20,6 +20,7 @@ import { isState, ON_COOLDOWN, type ClassStates, type StateNow } from './classSt
 import type { ClassMechanics } from './classMechanics.ts'
 import { countedPassives, PASSIVE, withOneSpeed, type TimedPassive } from './classPassives.ts'
 import type { AddOnKind, Monster, SkillAddOn, Stats } from './parameters.ts'
+import type { Weapon } from './gameSkills.ts'
 import type { ComboKind, SkillCode } from './researchData.ts'
 import { parseSeq } from './seq.ts'
 import { BUFFS, ZONES } from './skillData.ts'
@@ -112,6 +113,8 @@ export type Use = {
   landed?: boolean
   /** How many of the skill's own hits have landed. Left out where the data does not say. */
   landings?: number
+  /** The weapon it leaves in hand; `back`: the one it was used with. Left out: the class and spec has one weapon. */
+  ends?: Weapon | 'back'
   /** The link into the next skill was not seen in footage. */
   unseen?: boolean
   /** The game's files: every way into the next skill needs a condition that could not be judged. */
@@ -176,9 +179,19 @@ export type MethodSource = {
   /**
    * How the skill begins when no skill leads into it (dps-method.md, "What
    * can start a combo"): `moving` only out of a step, a run, a jump or a
-   * dodge, `after` only out of another skill. None: from standing.
+   * dodge, `after` only out of another skill. None: from standing. `weapon`:
+   * the one in hand; left out, or one it cannot begin with: whichever it can.
    */
-  begins: (skill: string) => 'moving' | 'after' | undefined
+  begins: (skill: string, weapon?: Weapon) => 'moving' | 'after' | undefined
+  /** The weapons of a class and spec that has skills of two (decision 0090); none for one weapon. */
+  weapons?: {
+    /** The weapon a combo has in hand when it begins with this skill. */
+    first: (skill: string) => Weapon
+    /** The weapon the skill needs, when it can begin with one but not with this one. */
+    needed: (skill: string, weapon: Weapon) => Weapon | undefined
+    /** What it begins from with this weapon in hand when no skill leads into it, as `from`; none: as with no weapon. */
+    start: (skill: string, weapon: Weapon) => string | undefined
+  }
   /** Whether `skill`, played to its end, still leads into `next`. */
   openAtEnd: (skill: string, from: string | undefined, next: string) => boolean
   /** Skills of which one must have been used before this one, however long ago. */
@@ -186,12 +199,13 @@ export type MethodSource = {
   /**
    * The skills with the same keys as `next` that the game looks at first
    * when `skill` goes on ("Skills that share their keys"). `skill` left out:
-   * from standing.
+   * from standing, with this `weapon` in hand.
    */
   behind: (
     skill: string | undefined,
     from: string | undefined,
     next: string,
+    weapon?: Weapon,
   ) => readonly string[]
   /** Whether the skill comes out while it is on cooldown. */
   usableOnCooldown: (skill: string) => boolean
@@ -389,17 +403,19 @@ export type ComboBreak = {
  * "What can start a combo" and "Skills that share their keys"). `first` and
  * `after-wait`: it begins only out of another skill. `needs`: none of the
  * skills it needs is used before it. `keys`: `by` has the same keys and comes
- * out in its place.
+ * out in its place. `weapon`: it cannot begin with the weapon in hand (decision 0090).
  */
 export type ComboWarning = {
   /** The step, counted from 1. */
   step: number
-  kind: 'first' | 'after-wait' | 'needs' | 'keys'
+  kind: 'first' | 'after-wait' | 'needs' | 'keys' | 'weapon'
   skill: string
   /** The skill before it, for `keys`. None: from standing. */
   before?: string
   /** For `keys`: the skill that comes out. For `needs`: one it needs. */
   by?: string
+  /** For `weapon`: the one it needs. */
+  weapon?: Weapon
 }
 
 /**
@@ -463,8 +479,10 @@ export type StepResult = {
   gain?: number
   /** When each hit it lands does so, seconds from its start, and how many the skill has. Where the data says it. */
   hits?: { times: readonly number[]; of: number }
-  /** The start the use before it led into. None: from standing. Counted steps only. */
+  /** The start it plays: that the use before led into or, with two weapons, that of the one in hand. None: the usual one from standing. Counted steps only. */
   from?: string
+  /** The weapon in hand when it starts; none for a class and spec with one. */
+  weapon?: Weapon
   damage?: number
   /** Of the combo's damage, 0 to 1. */
   share?: number
@@ -915,6 +933,8 @@ export type Begun = {
   hits?: number
   /** What was up when it started. */
   up?: ReadonlySet<string>
+  /** The weapon in hand when it started; none for a class and spec with one. */
+  weapon?: Weapon
 }
 
 /** How a step follows the use before it. */
@@ -925,6 +945,8 @@ export type Follows = {
   /** Seconds waited, over the use before played in full. */
   wait: number
   from?: string
+  /** The weapon in hand when it starts. */
+  weapon?: Weapon
   /** It is used on cooldown, which it does not start again. */
   again?: true
 }
@@ -939,7 +961,13 @@ export type Asked = {
   wait: boolean
   /** Seconds waited between them, written or not. */
   waited: number
+  /** The weapon in hand when it starts. */
+  weapon?: Weapon
 }
+
+/** The weapon in hand after a use that began with `weapon`. */
+export const weaponAfter = (use: Use | undefined, weapon: Weapon | undefined): Weapon | undefined =>
+  weapon && use?.ends && use.ends !== 'back' ? use.ends : weapon
 
 /** The rules of the method for one player and these effects. */
 export type Rules = ReturnType<typeof rulesOf>
@@ -1210,20 +1238,27 @@ export function rulesOf(
       if (since === undefined || length === undefined) return []
       return [{ code, seconds: exact(since + length - at) }]
     })
+  /** The weapon a skill needs when it cannot begin with the one in hand. */
+  const neededBy = (skill: string, weapon: Weapon | undefined) =>
+    weapon && source.weapons?.needed(skill, weapon)
   /**
    * How a use ends before `skill`, and the least wait between the two: some,
    * when `skill` begins out of a step or a run and the use before does not
-   * lead into it. No use: it cannot follow.
+   * lead into it. That only with a weapon it can begin with, unless a wait is
+   * written. No use: it cannot follow.
    */
   const leading = (
-    prev: Pick<Begun, 'skill' | 'from' | 'hits'>,
+    prev: Pick<Begun, 'skill' | 'from' | 'hits' | 'weapon'>,
     skill: string,
     wait: boolean,
   ): { use?: Use; least: number } => {
-    const moving = source.begins(skill) === 'moving'
     const direct = wait ? undefined : source.before(prev.skill, prev.from, skill, prev.hits)
-    if (direct || !(wait || moving)) return { use: direct, least: 0 }
-    return { use: source.inFull(prev.skill, prev.from), least: moving ? MOVE_WAIT : 0 }
+    if (direct) return { use: direct, least: 0 }
+    const use = source.inFull(prev.skill, prev.from)
+    const weapon = weaponAfter(use, prev.weapon)
+    const moving = source.begins(skill, weapon) === 'moving'
+    if (!wait && !(moving && neededBy(skill, weapon) === undefined)) return { least: 0 }
+    return { use, least: moving ? MOVE_WAIT : 0 }
   }
   /**
    * Why the game may not let a step come out that `follow` allows. `lastUse`:
@@ -1232,21 +1267,23 @@ export function rulesOf(
    */
   const doubtOf = (
     lastUse: ReadonlyMap<string, number>,
-    { skill, start, prev, wait, waited }: Asked,
+    { skill, start, prev, wait, waited, weapon }: Asked,
     comesOut: (skill: string) => boolean,
   ): Omit<ComboWarning, 'step'> | undefined => {
     // A written wait of 0 s only lets the use before it play in full.
     const follows =
       waited <= EPSILON && (!wait || (prev && source.openAtEnd(prev.skill, prev.from, skill)))
     const direct = follows ? prev : undefined
-    if (!direct && source.begins(skill) === 'after') {
-      return { kind: prev ? 'after-wait' : 'first', skill }
+    if (!direct) {
+      if (source.begins(skill, weapon) === 'after') return { kind: prev ? 'after-wait' : 'first', skill }
+      const needed = neededBy(skill, weapon)
+      if (needed) return { kind: 'weapon', skill, weapon: needed }
     }
     const needs = source.needs(skill)
     if (needs.length > 0 && !needs.some((one) => lastUse.has(keyOf(one)))) {
       return { kind: 'needs', skill, by: needs[0] }
     }
-    const by = source.behind(direct?.skill, direct?.from, skill).find((one) => {
+    const by = source.behind(direct?.skill, direct?.from, skill, weapon).find((one) => {
       if (!comesOut(one)) return false
       const last = lastUse.get(keyOf(one))
       const cooldown = cooldownOf(one)
@@ -1261,7 +1298,8 @@ export function rulesOf(
    * How a step follows the use before it, or why it cannot: the entry and
    * exit rules, the wait, and the cooldown. `lastUse`: when each skill was
    * last used. `upAfter`: what is up when the step starts, after the use before
-   * it and a wait or none. Nothing is changed.
+   * it and a wait or none. `held`: the weapon in hand before the first step; none:
+   * the one that step begins with. Nothing is changed.
    */
   const follow = (
     lastUse: ReadonlyMap<string, number>,
@@ -1269,6 +1307,7 @@ export function rulesOf(
     step: { skill: string; wait: boolean },
     first?: string,
     upAfter?: (use: Use | undefined, start: number, waited: boolean) => ReadonlySet<string>,
+    held?: Weapon,
   ): { broken: Omit<ComboBreak, 'step'> } | Follows => {
     const { skill } = step
     const afterWait = prev !== undefined && step.wait
@@ -1288,6 +1327,9 @@ export function rulesOf(
       start = prev.start + toSeconds(use, prev.speed) + wait
       from = use.into
     }
+    const weapon = prev ? weaponAfter(use, prev.weapon) : (held ?? source.weapons?.first(skill))
+    // Nothing leads into it: it plays the start of the weapon in hand.
+    if (weapon) from ??= source.weapons?.start(skill, weapon)
     const form = states && upAfter && states.refused(skill, upAfter(use, start, wait > EPSILON))
     if (form) return { broken: { kind: 'form', skill, form } }
     const state = states && upAfter && states.empties(skill, upAfter(use, start, wait > EPSILON))
@@ -1301,7 +1343,7 @@ export function rulesOf(
       if (states && upAfter && start - last < cooldown - EPSILON) {
         const again = states.onCooldown(skill, upAfter(use, start, wait > EPSILON), from)
         // After a written wait it is ready again, unless it does as much on cooldown.
-        if (again && (again === 'either' || !afterWait)) return { use, start, wait, from, again: true }
+        if (again && (again === 'either' || !afterWait)) return { use, start, wait, from, weapon, again: true }
       }
       if (afterWait) {
         const more = Math.max(0, cooldown - (start - last))
@@ -1314,7 +1356,7 @@ export function rulesOf(
         return { broken: { kind: 'cooldown', skill, ready: cooldown - (start - last) } }
       }
     }
-    return { use, start, wait, from }
+    return { use, start, wait, from, weapon }
   }
 
   // Damage in hit points (0058, points 11 and 17): the user's net AP and
@@ -1438,6 +1480,8 @@ function score(
     speed: number
     /** What the use before led into. */
     from?: string
+    /** The weapon in hand when it starts. */
+    weapon?: Weapon
     /** How the use ends: set once the step after it is known. */
     use?: Use
   }
@@ -1456,7 +1500,7 @@ function score(
       use,
       without?.step === w.i ? without.code : undefined,
     )
-  const walk = (started: Map<string, number>, first?: string): Pass => {
+  const walk = (started: Map<string, number>, first?: string, held?: Weapon): Pass => {
     const walked: Walked[] = []
     const lastUse = new Map<string, number>()
     const firstUse = new Map<string, number>()
@@ -1470,11 +1514,11 @@ function score(
         if (use) apply(then, prev, use)
         if (waited) states?.wait(then)
         return upAt(then, start)
-      })
+      }, held)
       if ('broken' in next) {
         return { walked, broken: { step: i + 1, ...next.broken }, lastUse, firstUse }
       }
-      const { use, start, wait, from, again } = next
+      const { use, start, wait, from, weapon, again } = next
       if (use) {
         prev.use = use
         apply(started, prev, use)
@@ -1497,7 +1541,7 @@ function score(
       // One that does as much on cooldown need not be ready again in the next pass of a loop.
       const free = again || states?.onCooldown(sequence[i].skill, up) === 'either'
       if (!free && !firstUse.has(key)) firstUse.set(key, start + (early.get(key) ?? 0))
-      walked.push({ i, start, wait, up, speed: speedOf(up), from })
+      walked.push({ i, start, wait, up, speed: speedOf(up), from, weapon })
     }
     return { walked, lastUse, firstUse }
   }
@@ -1512,7 +1556,7 @@ function score(
     const lastSkill = sequence[last.i].skill
     const rule = source.entryBreak(firstStep.skill, lastSkill, firstStep.wait)
     const { use, least } = rules.leading(
-      { skill: lastSkill, from: last.from, hits: sequence[last.i].hits },
+      { skill: lastSkill, from: last.from, weapon: last.weapon, hits: sequence[last.i].hits },
       firstStep.skill,
       firstStep.wait,
     )
@@ -1600,6 +1644,7 @@ function score(
           const other = now.walked[k]
           return (
             Math.abs(w.start - other.start) < EPSILON &&
+            w.weapon === other.weapon &&
             w.up.size === other.up.size &&
             [...w.up].every((code) => other.up.has(code))
           )
@@ -1624,7 +1669,11 @@ function score(
       if (restart.wait > EPSILON) states?.wait(started)
       for (const [code, at] of started) started.set(code, at - restart.end)
       from = new Map(started)
-      pass = walk(started, sequence[pass.walked[0].i].wait ? undefined : restart.use?.into)
+      pass = walk(
+        started,
+        sequence[pass.walked[0].i].wait ? undefined : restart.use?.into,
+        weaponAfter(restart.use, lastWalked.weapon),
+      )
       if (pass.broken) {
         // A later pass starts with more buffs up, so it is faster and
         // reaches a skill before it is ready.
@@ -1742,6 +1791,7 @@ function score(
           prev: before && { skill: sequence[before.i].skill, from: before.from },
           wait: before !== undefined && wait,
           waited,
+          weapon: w.weapon,
         },
         takesKeys,
       )
@@ -1818,6 +1868,7 @@ function score(
         hits: { times: use.hits.times(w.speed).map((time) => time / FRAME_RATE), of: use.hits.of },
       }),
       ...(w.from !== undefined && { from: w.from }),
+      ...(w.weapon && { weapon: w.weapon }),
       damage: damages[n],
       share: damage ? damages[n] / damage : undefined,
       ...stepBuffs[n],

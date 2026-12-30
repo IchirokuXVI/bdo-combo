@@ -58,7 +58,7 @@ The player wrote keys; the numbers are ours, from the keys of `game-skills.json`
 | A, 3922 Flow: Echoes of the Call: left out, no time in our data | `our data` | it has no time in `game-skills.json`: no attack or no start of its own was read, so no step can use it |
 | A, 3927 Flow: Light's Trail: left out, no time in our data | `our data` | it has no time in `game-skills.json`: no attack or no start of its own was read, so no step can use it |
 | A, 3948 Righteous Smite: cannot follow Luthraghon's Call IV (exit); put a wait before it | `not known` | ways into the skill in the action files; the player may press something in between |
-| B, 3946 Full Bloom III: cannot follow Absolute: Covering Fire (exit); put a wait before it | `not known` | ways into the skill in the action files; the player may press something in between |
+| B, 3946 Full Bloom III: cannot follow Absolute: Covering Fire (exit); put a wait before it, and it then needs the awakening weapon | `not known` | ways into the skill in the action files; Covering Fire leaves the main weapon and Full Bloom works only with the greatbow, so the player may swap (C) in between |
 | B, 3946 Full Bloom III: cannot follow Luthraghon's Call IV (exit); put a wait before it | `not known` | ways into the skill in the action files; the player may press something in between |
 | 3932 Luthraghon's Call IV: in both combos, in none of our three | `our data` | it counts 0 in the app: its attacks, behind a charge, were not read |
 

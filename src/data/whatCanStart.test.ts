@@ -1,12 +1,13 @@
 // What can start a combo or follow a wait, and skills that share their keys
-// (dps-method.md, "What can start a combo" and "Skills that share their
-// keys"), through the score, the builder and the generator, with the real
+// (dps-method.md, "What can start a combo", "The weapon in hand" and "Skills
+// that share their keys"), through the score, the builder and the generator, with the real
 // data files. Expected values are those sections' own.
 import { describe, expect, test } from 'vitest'
 import darkKnightFile from '../../docs/research/dark-knight-succession/game-skills.json'
 import dosaFile from '../../docs/research/dosa-succession/game-skills.json'
 import shaiFile from '../../docs/research/shai-talent/game-skills.json'
 import sorceressFile from '../../docs/research/sorceress-awakening/game-skills.json'
+import warriorFile from '../../docs/research/warrior-awakening/game-skills.json'
 import { fromSeq, scoreBuilding } from './comboBuilder.ts'
 import { methodOptions } from './comboFigures.ts'
 import { generateCombos } from './comboSearch.ts'
@@ -21,6 +22,7 @@ const darkKnight = dataOf(darkKnightFile, 'dark-knight-succession')
 const dosa = dataOf(dosaFile, 'dosa-succession')
 const shai = dataOf(shaiFile, 'shai-talent')
 const sorceress = dataOf(sorceressFile, 'sorceress-awakening')
+const warrior = dataOf(warriorFile, 'warrior-awakening')
 
 const scored = (seq: string, data: typeof dosa, loop = false) => scoreBuilding(fromSeq(seq), loop, data)
 /** The combos of the generator, each as its skills, from these ones only. */
@@ -54,6 +56,13 @@ const HOP_THREE = '3869'
 const BLADE = '1800'
 const CRY = '1801'
 const DEAD_HUNT = '1788'
+// Warrior: the first two need the greatsword, Heavy Strike the main weapon. Dusk Slash fits a
+// Quick Slot with either and leaves the main weapon (tested in the game, 2026-12-29).
+const GRAVE_DIGGING = '1762'
+const SOLAR_FLARE = '1736'
+const HEAVY_STRIKE = '2833'
+const DUSK_SLASH = '4054'
+const TAKE_DOWN = '2852'
 
 describe('a skill that begins out of a step, a run or a jump', () => {
   test('waits 20 frames by itself, but not as the first skill', () => {
@@ -93,6 +102,43 @@ test('a skill that needs what another one leaves can come any time after it, nev
     { step: 2, kind: 'needs', skill: CRY, by: BLADE },
   ])
   expect(scored(`${BLADE} ${DEAD_HUNT} ~${CRY}`, sorceress).warnings).toEqual([])
+})
+
+describe('the weapon in hand', () => {
+  const needsMain = { step: 2, kind: 'weapon', skill: HEAVY_STRIKE, weapon: 'main' }
+
+  test('is kept through a wait: a skill of the other weapon has a warning, and is counted', () => {
+    const { warnings, counted } = scored(`${GRAVE_DIGGING} ~${HEAVY_STRIKE}`, warrior)
+    expect(warnings).toEqual([needsMain])
+    expect(counted).toBe(2)
+  })
+
+  test('is settled by the first skill, whichever it is of', () => {
+    expect(scored(`${GRAVE_DIGGING} ~${SOLAR_FLARE}`, warrior).warnings).toEqual([])
+    expect(scored(`${HEAVY_STRIKE} ~${HEAVY_STRIKE}`, warrior).warnings).toEqual([])
+  })
+
+  test('does not matter to a Quick Slot skill allowed with both, which can change it', () => {
+    expect(scored(`${GRAVE_DIGGING} ~${DUSK_SLASH}`, warrior).warnings).toEqual([])
+    expect(scored(`${GRAVE_DIGGING} ~${DUSK_SLASH} ~${HEAVY_STRIKE}`, warrior).warnings).toEqual([])
+  })
+
+  test('decides which start a skill plays after a wait', () => {
+    expect(scored(`${GRAVE_DIGGING} ~${TAKE_DOWN}`, warrior).steps[1].from).toBe('b')
+    expect(scored(`${HEAVY_STRIKE} ~${TAKE_DOWN}`, warrior).steps[1].from).toBeUndefined()
+  })
+
+  test('is kept through the restart of a loop', () => {
+    expect(scored(`~${GRAVE_DIGGING} ~${DUSK_SLASH}`, warrior, true).warnings).toEqual([
+      { step: 1, kind: 'weapon', skill: GRAVE_DIGGING, weapon: 'awakening' },
+    ])
+  })
+
+  test('is never the wrong one in a generated combo', () => {
+    const combos = made(`${GRAVE_DIGGING} ${SOLAR_FLARE} ${HEAVY_STRIKE}`, GRAVE_DIGGING, warrior).flat()
+    expect(combos).toContain(SOLAR_FLARE)
+    expect(combos).not.toContain(HEAVY_STRIKE)
+  })
 })
 
 describe('two skills with the same keys', () => {
