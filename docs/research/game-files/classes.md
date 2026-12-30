@@ -56,14 +56,14 @@ was tested with footage of Ninja and Kunoichi only. For Ranger Awakening, 29 of
 | [Maehwa Succession](maehwa-succession.md) | 57 | 41 | 40 | 41 | 1598 | 67 |
 | [Hashashin Awakening](hashashin-awakening.md) | 63 | 45 | 45 | 44 | 2612 | 146 |
 | [Valkyrie Awakening](valkyrie-awakening.md) | 76 | 54 | 54 | 54 | 2327 | 60 |
-| [Archer Ascension](archer-ascension.md) | 64 | 50 | 50 | 49 | 3468 | 41 |
+| [Archer Ascension](archer-ascension.md) | 64 | 50 | 50 | 49 | 3400 | 41 |
 | [Warrior Succession](warrior-succession.md) | 59 | 41 | 40 | 41 | 2063 | 66 |
-| [Striker Succession](striker-succession.md) | 59 | 45 | 45 | 45 | 2656 | 202 |
+| [Striker Succession](striker-succession.md) | 59 | 45 | 45 | 45 | 2662 | 202 |
 | [Mystic Succession](mystic-succession.md) | 59 | 47 | 46 | 47 | 3254 | 118 |
 | [Maehwa Awakening](maehwa-awakening.md) | 74 | 54 | 54 | 53 | 1938 | 90 |
 | [Corsair Awakening](corsair-awakening.md) | 66 | 51 | 51 | 51 | 3106 | 71 |
 | [Sage Succession](sage-succession.md) | 42 | 29 | 29 | 29 | 1086 | 86 |
-| [Valkyrie Succession](valkyrie-succession.md) | 65 | 41 | 41 | 41 | 2116 | 70 |
+| [Valkyrie Succession](valkyrie-succession.md) | 60 | 38 | 38 | 38 | 2043 | 71 |
 | [Tamer Awakening](tamer-awakening.md) | 78 | 55 | 54 | 55 | 1874 | 119 |
 | [Tamer Succession](tamer-succession.md) | 65 | 42 | 41 | 42 | 1194 | 71 |
 | [Ranger Succession](ranger-succession.md) | 51 | 36 | 36 | 35 | 1217 | 146 |
