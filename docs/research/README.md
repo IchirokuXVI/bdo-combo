@@ -21,6 +21,7 @@ Every file states the date, region and patch it was checked against.
 | [game-files/timing.md](game-files/timing.md) | Where start, end and speed are stored, and the rule that turns them into a time | 2026-12-23 |
 | [game-files/cancels.md](game-files/cancels.md) | How the files say which skill can cut which, with a table for Succession Ninja | 2026-12-23 |
 | [game-files/effects.md](game-files/effects.md) | Where damage, effects, buffs, costs, cooldowns and keys are stored, checked on all 98 Ninja skills | 2026-12-23 |
+| [game-files/skilltype.md](game-files/skilltype.md) | Which weapon, main or awakening, each skill can be used with and which one it leaves | 2026-12-30 |
 | [game-files/fixed-damage.md](game-files/fixed-damage.md) | Skills that counted 0, too little or too much damage: the causes, what each fix changed in the best combos, what is still open and what to record | 2026-12-26 |
 | [game-files/succession-numbers.md](game-files/succession-numbers.md) | Skills the app lists in Succession by a number with no data, or not at all: every pair, whether it is the same skill, the effect on the generator, and the damage of Flow: Bombardment | 2026-12-29 |
 | [game-files/succession-numbers-review.md](game-files/succession-numbers-review.md) | Review of what decision 0089 left open: second attacks that are not counted, older tooltip files, old rows a Prime replaces, and the one test left for the game. The first is built | 2026-12-29 |

@@ -1,5 +1,6 @@
 import preview from '../../../.storybook/preview'
 import hashashinFile from '../../../docs/research/hashashin-succession/game-skills.json'
+import warriorFile from '../../../docs/research/warrior-awakening/game-skills.json'
 import { builderChecks, type BuilderSkills } from '../../data/builderView.ts'
 import { fromSeq, placeWaits, scoreBuilding } from '../../data/comboBuilder.ts'
 import { sourceData } from '../../data/dpsMethod.ts'
@@ -19,16 +20,20 @@ function checks(seq: string, { loop = false, waits = false } = {}) {
 }
 
 // Hashashin Succession has its times from the game's files (decision 0049).
-const hashashin = hashashinFile as unknown as GameSkillsFile
-const fromFiles: BuilderSkills = {
-  source: sourceFor('Hashashin', 'Succession'),
-  data: sourceData(gameSource(hashashin), 'hashashin-succession'),
-  nameOf: (number) => hashashin.skills[number]?.name ?? number,
-  iconOf: () => undefined,
+const skillsOf = (json: unknown, className: string, spec: string, folder: string): BuilderSkills => {
+  const file = json as GameSkillsFile
+  return {
+    source: sourceFor(className, spec),
+    data: sourceData(gameSource(file), folder),
+    nameOf: (number) => file.skills[number]?.name ?? number,
+    iconOf: () => undefined,
+  }
 }
-function fileChecks(seq: string) {
+const hashashin = skillsOf(hashashinFile, 'Hashashin', 'Succession', 'hashashin-succession')
+const warrior = skillsOf(warriorFile, 'Warrior', 'Awakening', 'warrior-awakening')
+function fileChecks(seq: string, from = hashashin) {
   const steps = fromSeq(seq)
-  return builderChecks(scoreBuilding(steps, false, fromFiles.data!), steps, false, fromFiles)
+  return builderChecks(scoreBuilding(steps, false, from.data!), steps, false, from)
 }
 
 const meta = preview.meta({ component: CheckList })
@@ -79,6 +84,12 @@ export const PairNotSure = meta.story({
 export const LearnedTogether = meta.story({
   name: 'Skills that cannot be learned together',
   args: { checks: fileChecks('5711 5673 5710') },
+})
+
+/** Heavy Strike after a wait, with the greatsword of Grave Digging still out (decision 0090). */
+export const OtherWeapon = meta.story({
+  name: 'A skill of the other weapon',
+  args: { checks: fileChecks('1762 ~2833', warrior) },
 })
 
 /** An empty combo: no buff is applied yet, but Melee AP +20 is up at the start (decision 0063). */

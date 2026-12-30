@@ -635,6 +635,7 @@ would be such a step says the same text on its line and can be added:
 | before the skill it needs | "Flow: Cry of Darkness needs Blade of Darkness before it" |
 | the same keys, after a skill | "Prime: Cloudveil cannot follow Absolute: Fogbloom, because Prime: Flow: Rising Slash III has the same keys and comes out first" |
 | the same keys, from standing | "X cannot start here, because Z has the same keys and comes out first" |
+| the other weapon | "Wraith Hunt IV needs the awakening weapon" |
 
 A skill that waits by itself (0.3 s) has that wait in the strip and in the
 Timeline like any wait, with no button to remove it: it goes with the skill.

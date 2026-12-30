@@ -17,7 +17,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | hits not explained | 0 |
 | with ways into other skills | 53 |
 | starts | 80 |
-| pairs "start of A into B" with a way in | 2015 |
+| pairs "start of A into B" with a way in | 1979 |
 | of them only with a condition that could not be judged | 45 |
 
 ## Checks

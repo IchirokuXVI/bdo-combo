@@ -200,8 +200,9 @@ def piece_out(piece, gone):
     return out
 
 
-def route_out(pieces, cuts, gone):
-    """Pieces in playing order, and the cuts into each other skill. "between" stands between the two it lies between."""
+def route_out(pieces, cuts, gone, ends=None):
+    """Pieces in playing order, and the cuts into each other skill. "between" stands between the two it lies between.
+    `ends`: the weapon it leaves, in a spec with two."""
     out = {}
     for other, cut in cuts.items():
         if other in gone:
@@ -209,7 +210,21 @@ def route_out(pieces, cuts, gone):
         out[other] = {'both': cut['early']} if cut.get('early') == cut.get('after_hits') else {k: cut[k] for k in ('early', 'between', 'after_hits') if k in cut}
         if behind := [n for n in cut.get('behind', []) if str(n) not in gone]:
             out[other]['behind'] = behind
-    return {'pieces': [piece_out(p, gone) for p in pieces], 'cuts': out}
+    return {'pieces': [piece_out(p, gone) for p in pieces], 'cuts': out, **({'ends': ends} if ends else {})}
+
+
+def from_out(begun, gone):
+    """How a skill begins with one weapon in hand, without the ignored skills that would take its keys."""
+    behind = [n for n in begun.get('behind', []) if str(n) not in gone]
+    return {**{k: v for k, v in begun.items() if k != 'behind'}, **({'behind': behind} if behind else {})}
+
+
+def begins_by_hand(skill, how):
+    """The skill with what steps.json says of how it begins: `begins`, or in a spec with two weapons what stays of `from`."""
+    if 'from' not in skill:
+        skill['begins'] = how
+    else:
+        skill['from'] = {} if how == 'after' else {weapon: {'start': x['start'], 'moving': True} for weapon, x in skill['from'].items()}
 
 
 def start_out(start, gone):
@@ -217,19 +232,20 @@ def start_out(start, gone):
     and under `also` the other one (decision 0057, point 2)."""
     held = start.get('held')
     if not held:
-        return route_out(start['pieces'], start['cuts'], gone)
+        return route_out(start['pieces'], start['cuts'], gone, start.get('ends'))
     best, other = (held, start) if held['better'] else (start, held)
-    out = {**route_out(best['pieces'], best['cuts'], gone), **({'held': True} if held['better'] else {})}
-    also = route_out(other['pieces'], other['cuts'], gone)
+    out = {**route_out(best['pieces'], best['cuts'], gone, best.get('ends')), **({'held': True} if held['better'] else {})}
+    also = route_out(other['pieces'], other['cuts'], gone, other.get('ends'))
     return {**out, 'also': also} if also['cuts'] else out
 
 
 def led_to(skills):
-    """{(skill, start)} some skill goes to."""
+    """{(skill, start)} some skill goes to, or a skill begins with in one of two weapons."""
     routes = [r for s in skills.values() for v in s['starts'].values() for r in (v, v.get('held', {}))]
     routes += [{'cuts': s[k]} for s in skills.values() for k in ('continues_cuts',) if k in s] + [s.get('form', {}) for s in skills.values()]
     ways = lambda cut: [*(cut[key] for key in ('early', 'after_hits') if key in cut), *cut.get('between', [])]  # noqa: E731
-    return {(other, way[2]) for r in routes for other, cut in r.get('cuts', {}).items() for way in ways(cut)}
+    begun = {(number, x['start']) for number, s in skills.items() for x in s.get('from', {}).values()}
+    return begun | {(other, way[2]) for r in routes for other, cut in r.get('cuts', {}).items() for way in ways(cut)}
 
 
 def is_middle(name, starts):
@@ -331,6 +347,8 @@ def skill_out(number, skill, gone, led, given):
             out[k] = skill[k]
     if behind := [n for n in skill.get('behind', []) if str(n) not in gone]:
         out['behind'] = behind
+    if 'from' in skill:
+        out['weapon'], out['from'] = skill['weapon'], {weapon: from_out(x, gone) for weapon, x in skill['from'].items()}
     out['keys'], out['tooltip'] = skill['keys'], skill['tooltip']
     from_base = {i for i, b in enumerate(skill['buffs']) if has_line(b, skill.get('said', ()))}
     out['buffs'] = buffs_out(skill['buffs'], skill['tooltip'], of_mark(skill, given) | from_base)
@@ -345,14 +363,14 @@ def skill_out(number, skill, gone, led, given):
     slower = [] if any('held' in s for s in out['starts'].values()) else [s['held'] for s in skill['starts'].values() if 'held' in s]
     if slower:
         most = max(slower, key=lambda r: sum(len(p.get('hits', [])) for p in r['pieces']))
-        out['continues'] = route_out(most['pieces'], most['cuts'], gone)
+        out['continues'] = route_out(most['pieces'], most['cuts'], gone, most.get('ends'))
     elif 'continues' in skill:
-        out['continues'] = route_out(skill['continues'], skill['continues_cuts'], gone)
+        out['continues'] = route_out(skill['continues'], skill['continues_cuts'], gone, skill.get('continues_ends'))
     form = skill.get('form')
     if form and str(form['no']) not in gone:
         out['form'] = {k: form[k] for k in ('no', 'name', 'damage', 'hits_check')}
         if 'pieces' in form:
-            out['form'].update(route_out(form['pieces'], form['cuts'], gone))
+            out['form'].update(route_out(form['pieces'], form['cuts'], gone, form.get('ends')))
     summons = [{'character': s['character'], 'pieces': [piece_out(p, gone) for p in s['pieces']]} for s in skill.get('summons', [])]
     if summons:
         out['summons'] = summons
@@ -411,7 +429,10 @@ def build(folder, data, spec, skills, entries, choices, figures=(), steps=(), gi
             out[number]['changed'] = changed
         for e in steps:
             if e['spec'] == folder and str(e['skill']) == number and e['kind'] in STEP_KINDS:
-                out[number][e['kind']] = e[STEP_KINDS[e['kind']]]
+                if e['kind'] == 'begins':
+                    begins_by_hand(out[number], e['begins'])
+                else:
+                    out[number][e['kind']] = e[STEP_KINDS[e['kind']]]
         for figure in figures:
             if figure['spec'] == folder and str(figure['skill']) == number:
                 add_sheet(out[number], figure)

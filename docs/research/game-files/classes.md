@@ -39,7 +39,7 @@ was tested with footage of Ninja and Kunoichi only. For Ranger Awakening, 29 of
 | [Mystic Awakening](mystic-awakening.md) | 76 | 62 | 61 | 61 | 4900 | 246 |
 | [Ranger Awakening](ranger-awakening.md) | 68 | 48 | 48 | 46 | 1661 | 166 |
 | [Sorceress Awakening](sorceress-awakening.md) | 71 | 49 | 49 | 48 | 1655 | 85 |
-| [Dark Knight Awakening](dark-knight-awakening.md) | 73 | 54 | 54 | 53 | 2015 | 45 |
+| [Dark Knight Awakening](dark-knight-awakening.md) | 73 | 54 | 54 | 53 | 1979 | 45 |
 | [Sorceress Succession](sorceress-succession.md) | 55 | 39 | 39 | 39 | 1553 | 54 |
 | [Warrior Awakening](warrior-awakening.md) | 77 | 54 | 52 | 54 | 2325 | 59 |
 | [Shai Talent](shai-talent.md) | 49 | 21 | 21 | 21 | 555 | 0 |
@@ -56,7 +56,7 @@ was tested with footage of Ninja and Kunoichi only. For Ranger Awakening, 29 of
 | [Maehwa Succession](maehwa-succession.md) | 57 | 41 | 40 | 41 | 1598 | 67 |
 | [Hashashin Awakening](hashashin-awakening.md) | 63 | 45 | 45 | 44 | 2612 | 146 |
 | [Valkyrie Awakening](valkyrie-awakening.md) | 76 | 54 | 54 | 54 | 2327 | 60 |
-| [Archer Ascension](archer-ascension.md) | 64 | 50 | 50 | 49 | 3640 | 41 |
+| [Archer Ascension](archer-ascension.md) | 64 | 50 | 50 | 49 | 3586 | 41 |
 | [Warrior Succession](warrior-succession.md) | 59 | 41 | 40 | 41 | 2063 | 66 |
 | [Striker Succession](striker-succession.md) | 59 | 45 | 45 | 45 | 2662 | 202 |
 | [Mystic Succession](mystic-succession.md) | 59 | 47 | 46 | 47 | 3254 | 118 |
@@ -89,6 +89,7 @@ built last that skill is the class's own Abyssal Legacy skill, such as Morning F
 | `early`, `after_hits` | the first way out, and the first after every attack landed |
 | `between` of a way out | the ways out after more hits than `early` and fewer than all, one for each number of hits. Attacks at most 2 frames apart land together |
 | `summons` | attacks of what the skill calls, with the time since it appeared |
+| `weapon`, `from`, `ends` | in a spec with two weapons: which one a skill can begin with and which one a route leaves ([`skilltype.md`](skilltype.md)) |
 | `held` of a start, `better` | the way with the keys held or pressed on, below, and whether the app plays it in place of the start |
 | `damage_of` | the skills whose damage this one does, below |
 | `hits_check` | how the attacks compare with the tooltip: below |

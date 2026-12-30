@@ -13,6 +13,7 @@ import {
 import {
   FRAME_RATE,
   MOVE_WAIT,
+  weaponAfter,
   scoreCombo,
   type ComboBreak,
   type ComboInput,
@@ -181,7 +182,7 @@ export function placeWaits(
   }
   for (let i = 0; i < current.length; i++) {
     // One that begins out of a step or a run waits that long with no wait written.
-    const own = data.source.begins(current[i].skill) === 'moving' ? MOVE_WAIT : 0
+    const own = data.source.begins(current[i].skill, result.steps[i].weapon) === 'moving' ? MOVE_WAIT : 0
     if (!current[i].wait || (result.steps[i].wait ?? 0) > own + EPSILON) continue
     const tried = current.map((step, n) => (n === i ? { ...step, wait: false } : step))
     const triedResult = scoreBuilding(tried, loop, data, options)
@@ -226,6 +227,8 @@ export function keepHits(steps: readonly BuildStep[], loop: boolean, data: Metho
   const timed = steps.flatMap(({ skill }, at) => (source.hasTime(skill) ? [at] : []))
   const kept = [...steps]
   let from: string | undefined
+  let weapon = timed.length > 0 ? source.weapons?.first(steps[timed[0]].skill) : undefined
+  if (weapon) from = source.weapons?.start(steps[timed[0]].skill, weapon)
   for (const [n, at] of timed.entries()) {
     const step = steps[at]
     const next = steps[timed[n + 1] ?? (loop ? timed[0] : -1)]
@@ -236,7 +239,10 @@ export function keepHits(steps: readonly BuildStep[], loop: boolean, data: Metho
       !next.wait &&
       source.leaves(step.skill, from, next.skill).includes(hits)
     if (hits !== undefined && !allowed) kept[at] = whole
-    from = next && !next.wait ? source.before(step.skill, from, next.skill, hits)?.into : undefined
+    if (!next) break
+    const led = next.wait ? undefined : source.before(step.skill, from, next.skill, hits)
+    weapon = weaponAfter(led ?? source.inFull(step.skill, from), weapon)
+    from = led?.into ?? (weapon && source.weapons?.start(next.skill, weapon))
   }
   return kept
 }
@@ -443,6 +449,8 @@ export function warningText(warning: ComboWarning, nameOf: (code: string) => str
       return warning.before === undefined
         ? `${name} cannot start here, because ${by} has the same keys and comes out first`
         : `${name} cannot follow ${nameOf(warning.before)}, because ${by} has the same keys and comes out first`
+    case 'weapon':
+      return `${name} needs the ${warning.weapon} weapon`
   }
 }
 

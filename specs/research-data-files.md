@@ -722,11 +722,41 @@ No combo or layout offers it; the Skills page shows it, with why
 | `begins` | no | `moving`: only out of a step, a run, a sprint, a jump, a dodge or a guard. `after`: only out of another skill. Missing: from standing or from a Quick Slot ([dps-method.md](dps-method.md), "What can start a combo") |
 | `needs` | no | skill numbers: one of them must have been used before, from `steps.json` |
 | `behind` | no | skill numbers: skills with the same keys that the game looks at first from standing ([dps-method.md](dps-method.md), "Skills that share their keys"). Only pairs in which neither fits a Quick Slot |
+| `weapon` | in a spec with two weapons, on a skill with a start | `main` or `awakening`: the skill's own weapon, by its awakening type in `skilltype.dbss` |
+| `from` | the same | how it begins with each weapon in hand, below. In place of `begins` and `behind` |
 | `usable_on_cooldown` | no | `true`: the game lets it be used on cooldown (`usable_in_cooldown` of its table). The damage it then does is not in the files |
 | `not_in` | no | the styles that never use it, from `steps.json`: `low-apm` |
 | `summons` | no | `{character, pieces}`: attacks of what the skill calls. A piece as below; frames count from when it appears |
 | `changed` | no | one entry for each field we changed, below |
 | `sheet` | no | attacks whose damage only a class sheet gives: `what` they are, `game` (the damage of those the files give, `[percent, hits]`), `damage` (the same with the sheet's), `why`, `source`, from `sheet-figures.json`. They are already in `passive_hits`; this says where they are from |
+
+### The weapon in hand
+
+A spec has two weapons when skills begin from the standing poses of both and
+the two do not give the same skills with the same pieces: the 26 Awakening
+specs, Archer, Scholar and Shai. Only their files have `weapon`, `from` and
+`ends`; a spec has them on every skill with a start, or on none. The script is
+[`game_files_weapon.py`](../scripts/research/game_files_weapon.py), and what
+the game's files say is in
+[`skilltype.md`](../docs/research/game-files/skilltype.md). How the app
+follows the weapon through a combo: [dps-method.md](dps-method.md), "The
+weapon in hand".
+
+`from`: `main` and `awakening`, each only when the skill can begin with that
+weapon. `{}`: only out of another skill. An entry has
+
+| field | required | values |
+|---|---|---|
+| `start` | yes | the start it then plays |
+| `moving` | no | `true`: only out of a step, a run, a sprint, a jump, a dodge or a guard with that weapon. A piece of the other weapon is no such step, except for a skill that begins with neither weapon otherwise: Flow: Recoil Slam (2685) and Absolute: Death Clout (3063) of Mystic Awakening come out of the swap to their weapon |
+| `slot` | no | `true`: only from a Quick Slot. The list of stances of the skill allows the weapon, and its keys do not work with it from standing |
+| `behind` | no | from standing with that weapon: skills with the same keys that the game looks at first |
+
+Where the piece the game plays is in no start of the file, `start` is `a`, as
+the app plays it today; the script prints each of these.
+
+`ends` of a route: the weapon it leaves, `main`, `awakening`, or `back` for the
+one it was used with (Godslayer: Force Palm).
 
 ### A buff
 
@@ -768,6 +798,7 @@ given when the skill is used.
 | `pieces` | yes | the pieces in playing order, below |
 | `cuts` | yes | skill number → the ways out into that skill, below. A skill that is not here cannot follow. The skill itself is here only when it can be used twice in a row at full damage (`again` of `steps.json`) |
 | `also` | no | on a start with a way with its keys held, or pressed once more, and one without: the one that is not the start's own, as a route with its own pieces and ways out. A combo asks for it by its number of hits: [`dps-method.md`](dps-method.md), "Both ways of a skill" |
+| `ends` | in a spec with two weapons | the weapon it leaves: "The weapon in hand", above |
 | `held` | no | `true` on a start that is written with its keys held or pressed on: [`dps-method.md`](dps-method.md), "A key held or pressed on". A piece may then come several times, and `end` is the frame the key ends it at |
 
 ### A piece
@@ -899,7 +930,7 @@ Head: `checked`, `region`, `patch`. `steps`: a list of entries with `spec`,
 | `holds` | `buff`; `variables`, if its ways ask for one | this skill is read as used with the buff on, as the skill all its ways in come out of gives it: Charged Stub Arrow, with the arrows of Stub Arrow. With `variables` (name → value) the ways into it from any skill count as met: whether the player has it is then a rule of `class-mechanics.json` |
 | `own_pieces` | `pieces` | these pieces are the skill's own, though the ways into them name another skill: the shot of the last arrow |
 | `goes_on` | `from`, `to`, `repeats` | the skill begins with the piece `from`, and a tap of its key leaves that one for `to`, which has the attacks of the skill `repeats`: the first shot of Stub Arrow. The skill then has that one's damage and critical hit bonus, and `damage_of` names it |
-| `begins` | `begins` | `moving` or `after`, over what the script read |
+| `begins` | `begins` | `moving` or `after`, over what the script read. In a spec with two weapons `after` empties `from`, and `moving` is put on each entry of it |
 | `needs` | `of` | one of these skills must have been used before |
 | `not_in` | `styles` | styles that never use it: `low-apm` |
 | `again` | none | used a second time right after itself it does its full damage, and only the use after that is one on cooldown. The skill then has a way out into itself, to a start of its own that has none. One that also `holds` `variables` can go on for as long as it has them |
