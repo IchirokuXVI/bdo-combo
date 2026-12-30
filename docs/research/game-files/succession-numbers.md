@@ -252,14 +252,16 @@ the Succession version's (`FACTOR_OF` of `game_files_class.py`). Three skills ch
 2551 and 2684 rest on the game's table alone.
 
 Only the factor is taken. The Succession version of some skills also names more attacks. Those of Prime: Discharge
-Energy (Striker) are in our data since the same day ([how](../striker-succession/mechanics.md#the-attacks-of-discharge-energy)). Not in it: a second attack of x2 for Valkyrie's 1483 Ultimate: Severing Light, of which we count only the first.
+Energy (Striker) are in our data since the same day ([how](../striker-succession/mechanics.md#the-attacks-of-discharge-energy)), and so are the second
+attack of Valkyrie's 1483 Ultimate: Severing Light, with LMB held, and the fifth hit of Striker's 2557 ([how](succession-numbers-review.md#1-attacks-that-were-not-counted)).
+The starts of 2551 at its second attack have 4367.1% since then too: they had 3259%.
 
 ## Still open
 
+Looked into on 2026-12-29: [succession-numbers-review.md](succession-numbers-review.md). What is left of it:
+
 | question | how to answer it |
 |---|---|
-| Can 2348 Ultimate: Enforcement be used while 4794 is on cooldown? | a Dark Knight in Succession on a scarecrow |
+| 2348 Ultimate: Enforcement is a way to press 4794, by the files: should the app stop listing it? | a decision of the owner |
 | Do the four "Absolute: Command" skills of Nova go away with the Primes? | the skill window of a Nova in Succession |
-| 2554, 2551 and 2684: the damage of a hit | a scarecrow, beside a hit of Crimson Fang or Thunder Pound |
-| Valkyrie's 1483 Ultimate: Severing Light: does its second attack always follow, or only with the key held? | its pieces in the action file; a Valkyrie in Succession on a scarecrow |
-| Rows with no data that a Prime replaces under another name, such as Absolute: Blizzard of the Witch, are still listed | not looked at here |
+| Rows with no data that a Prime replaces under another name, such as Absolute: Blizzard of the Witch, are still listed: should they be? | a decision of the owner; the review has the list and a rule |

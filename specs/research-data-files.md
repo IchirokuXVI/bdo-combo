@@ -704,7 +704,7 @@ No combo or layout offers it; the Skills page shows it, with why
 | `lines` | no | the percentage of each line number of the attacks, line 1 first, where the tooltip's order gives a line more attacks than its "max" allows and another order does not, or where the lines used on cooldown stand between the others (each percentage then twice), or where hits taken from another skill ("A hit", below) do a percentage `damage` does not have |
 | `line_elsewhere` | no | `true`: a start has as many attacks as `tooltip_hits` but none of some damage line, and another piece of the class does that line: another key, form or ammo |
 | `part_of` | no | the skill the game plays this one with, by itself: its keys all say "Auto-activated when using ...", and its pieces hold that skill's attacks too. Never a step of a combo |
-| `damage_of` | no | skill numbers: the tooltip gives this skill's damage as theirs, and its attacks have their numbers. Each attack then has its `percent` |
+| `damage_of` | no | skill numbers: the tooltip gives this skill's damage as theirs, and its attacks have their numbers. Each attack then has its `percent`. In Succession, how many times that damage and how many attacks are what the "Succession: ..." version says |
 | `crit` | yes | the skill's own Critical Hit Rate bonus in points: 100 is +100%. For a skill that applies "all effects" of another one, in one sentence with the damage or on a line of its own (`damage_of`), that skill's |
 | `damage_without_hits` | no | percentages of tooltip lines that give no number of hits |
 | `tooltip_hits` | yes | the hits the tooltip promises. A line the tooltip repeats counts each time, so for 70 skills it is more than the sum over `damage` |
