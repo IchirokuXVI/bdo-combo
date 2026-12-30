@@ -52,6 +52,8 @@ Every file states the date, region and patch it was checked against.
 | [sources.md](sources.md) | Source list with reliability tier and date checked | 2026-12-25 |
 | [ninja-succession/skills.md](ninja-succession/skills.md) | Skill data: inputs, damage, cooldown, animation time; second sheet compared | 2026-12-18 |
 | [ninja-succession/quickslot-skills.md](ninja-succession/quickslot-skills.md) | Which Succession skills can go in a quickslot, from the BDO Codex tooltips; the number the game's files know each skill by, and where the sources disagree | 2026-12-15 |
+| [ui-layout/guardian-rows.md](ui-layout/guardian-rows.md) | UI layout for Succession Guardian, for the loop L1 and Delynth's combo C1, with fillers, movement skills and the class buff | 2026-12-31 |
+| [guardian-succession/combos.json](guardian-succession/combos.json) | Data: two combos of Succession Guardian in skill numbers, a loop of the generator and Delynth's combo. Shape: `specs/research-data-files.md` | 2026-12-31 |
 | [ninja-succession/combos.json](ninja-succession/combos.json) | Data: Succession Ninja skill codes, strings, openers, combos, loops and community combos (orders only, no results). Shape: `specs/research-data-files.md` | 2026-12-18 |
 | [ninja-succession/skills.json](ninja-succession/skills.json) | Data: Succession Ninja skill data (hits, crit bonus, cooldowns, inputs, frames, link pairs, effects and their bonus), read by the scripts and the app. Shape: `specs/research-data-files.md` | 2026-12-18 |
 | [ninja-succession/combos.md](ninja-succession/combos.md) | Combos with total DPS and per-skill breakdown | 2026-12-25 |

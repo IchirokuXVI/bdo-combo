@@ -1,0 +1,10 @@
+{
+ "checked": "2026-12-31",
+ "region": "NA/EU",
+ "patch": "client 3561",
+ "skills": {},
+ "combos": [
+  {"id": "L1", "kind": "loop", "name": "Eight-skill loop", "seq": "5197 5190 5200 5210 5124 5193:8 5204 5063", "source": "computed: scripts/research/combo_compare.mjs", "note": "The first loop of the generator, Low APM, passes of 12 s at most, Tenebraum Castle at 1,950 AP. Chosen by the user on 2026-12-31. Savage Hack lands its 8 hits, so the pass is longer than the 9 s cooldowns"},
+  {"id": "C1", "kind": "combo", "name": "Delynth's combo", "seq": "5197 5190 5200 5210 5124 5204 5063 5212 5208", "source": "computed: scripts/research/combo_compare.mjs", "note": "Combo A of mechanics.md: by Delynth, from the class sheet (S71), tab 20/8/26, with our times. The order is unverified: read from the formula of the sheet. Added at the user's request, 2026-12-31"}
+ ]
+}

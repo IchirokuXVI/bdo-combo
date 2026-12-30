@@ -203,6 +203,8 @@ parameters of a first visit, `computed` 2026-12-29 from `game-skills.json`
 | B2 | S12 | off | 989272.11 | none |
 | B3 | S14 | off | 781321.52 | none |
 | B4 | S16 | off | 842288.44 | none |
+| Succession Guardian L1, a loop | `computed` | on | 702655 a pass | 76442 `%/s` at 37%, 9.19 s, `computed` 2026-12-31 |
+| Succession Guardian C1 | `computed` | on | 766720 with buffs | 62595 `%/s` at 37%, 12.25 s, `computed` 2026-12-31 |
 
 A missing figure counts as 0 when combos are put in order (user,
 2026-12-18).
