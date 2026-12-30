@@ -115,5 +115,6 @@ Research findings are not specs. They live in
 | [0087](decisions/0087-ap-and-monster-dp-of-passives.md) | AP and monster DP that a passive gives for a time count too (changes 0060, point 1) | accepted |
 | [0088](decisions/0088-succession-has-no-awakening-skills.md) | Succession has no skill of the awakening window, free ones and passives included | accepted |
 | [0089](decisions/0089-one-number-for-a-succession-skill.md) | A skill with a Succession version is listed and saved by its base number, the one the game puts in a slot | accepted |
+| [0090](decisions/0090-the-weapon-in-hand.md) | The app follows which weapon is in hand; a skill that needs the other one has a warning | accepted |
 
 Template: [decisions/TEMPLATE.md](decisions/TEMPLATE.md)

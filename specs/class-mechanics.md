@@ -973,7 +973,7 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/berserker-awa
 
 Status: draft, not accepted. Page: [mechanics.md](../docs/research/scholar-ascension/mechanics.md).
 
-**Rule**: a circle gives 30 fixed damage on critical hits for 10 s. The two weapons only decide what can follow, which the app already knows.
+**Rule**: a circle gives 30 fixed damage on critical hits for 10 s. The two weapons only decide what can follow ([decision 0090](decisions/0090-the-weapon-in-hand.md)).
 
 **Simplification**: left out. It is on for the whole combo and the same for every critical hit, so it can only favour skills with many small hits, and by little.
 
@@ -1007,7 +1007,7 @@ Status: draft, not accepted. Page: [mechanics.md](../docs/research/ninja-awakeni
 
 **Rule**: Asura (2109) is the class buff, 30 s of 180: AP +20, and 2094 charged at once.
 
-**Simplification**: left out, as for other classes. Stances are only ways from one skill into the next, which the app knows.
+**Simplification**: left out, as for other classes. Stances only decide what can follow ([decision 0090](decisions/0090-the-weapon-in-hand.md)).
 
 **Data to add**: none.
 

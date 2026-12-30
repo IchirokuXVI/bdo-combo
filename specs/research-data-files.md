@@ -737,9 +737,9 @@ specs, Archer, Scholar and Shai. Only their files have `weapon`, `from` and
 `ends`; a spec has them on every skill with a start, or on none. The script is
 [`game_files_weapon.py`](../scripts/research/game_files_weapon.py), and what
 the game's files say is in
-[`skilltype.md`](../docs/research/game-files/skilltype.md). The app does not
-follow the weapon through a combo yet: it takes both entries of `from`
-together, as `begins` and `behind` did.
+[`skilltype.md`](../docs/research/game-files/skilltype.md). How the app
+follows the weapon through a combo: [dps-method.md](dps-method.md), "The
+weapon in hand".
 
 `from`: `main` and `awakening`, each only when the skill can begin with that
 weapon. `{}`: only out of another skill. An entry has

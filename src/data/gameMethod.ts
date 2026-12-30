@@ -24,6 +24,7 @@ import type {
   GameRoute,
   GameSkill,
   GameSkillsFile,
+  Weapon,
 } from './gameSkills.ts'
 import { landingHits, specFolder } from './gameSkills.ts'
 import { routeTime } from './gameTimes.ts'
@@ -203,24 +204,19 @@ export function filesDamage(skill: GameSkill): FilesDamage | undefined {
   return { damage, hits, from: at < starts.length ? at + 1 : 'held' }
 }
 
-/** How a skill begins when no skill leads into it, whichever of two weapons is in hand. */
-function beginsOf(skill: GameSkill | undefined): Begins | undefined {
+/** How a skill begins when no skill leads into it: with this weapon, or whichever of the two it can when it cannot with this one. */
+function beginsOf(skill: GameSkill | undefined, weapon?: Weapon): Begins | undefined {
   if (!skill?.from) return skill?.begins
+  const own = weapon && skill.from[weapon]
+  if (own) return own.moving ? 'moving' : undefined
   const ways = Object.values(skill.from)
   if (ways.length === 0) return 'after'
   return ways.every(({ moving }) => moving) ? 'moving' : undefined
 }
 
-/** The skills that take its keys from standing, whichever of two weapons is in hand: those that do with both, or with the one where fewer do. */
-function behindOf(skill: GameSkill | undefined): readonly number[] | undefined {
-  if (!skill?.from) return skill?.behind
-  const [first, ...rest] = Object.values(skill.from)
-    .filter(({ moving }) => !moving)
-    .map(({ behind }) => behind ?? [])
-  if (!first) return undefined
-  const both = first.filter((number) => rest.every((numbers) => numbers.includes(number)))
-  return both.length > 0 ? both : [first, ...rest].reduce((a, b) => (b.length < a.length ? b : a))
-}
+/** The skills that take its keys from standing with this weapon in hand. */
+const behindOf = (skill: GameSkill | undefined, weapon: Weapon | undefined): readonly number[] | undefined =>
+  skill?.from ? weapon && skill.from[weapon]?.behind : skill?.behind
 
 /** Skill numbers as the method names them. */
 const texts = (numbers: readonly number[] = []): readonly string[] => numbers.map(String)
@@ -553,6 +549,7 @@ export function gameSource(file: GameSkillsFile, learned: readonly string[] = []
         : landed.length > 0 || line.hits.length === 0,
       landings: attacks.landed,
       into: cut?.[2],
+      ends: line.route.ends,
       unsure: cut !== undefined && cut.length > 4,
     }
   }
@@ -624,7 +621,25 @@ export function gameSource(file: GameSkillsFile, learned: readonly string[] = []
     whole: (number) => number,
     cooldown: (number) => skills[number]?.cooldown,
     entryBreak: () => undefined,
-    begins: (number) => beginsOf(skills[number]),
+    begins: (number, weapon) => beginsOf(skills[number], weapon),
+    ...(Object.values(skills).some(({ from }) => from) && {
+      weapons: {
+        first: (number) => {
+          const { from, weapon = 'main' } = skills[number] ?? {}
+          const [only, other] = Object.keys(from ?? {}) as Weapon[]
+          return only && !other ? only : weapon
+        },
+        needed: (number, weapon) => {
+          const from = skills[number]?.from
+          return from && !from[weapon] ? (Object.keys(from)[0] as Weapon | undefined) : undefined
+        },
+        start: (number, weapon) => {
+          const from = skills[number]?.from
+          const start = (from?.[weapon] ?? Object.values(from ?? {})[0])?.start
+          return start === STANDING ? undefined : start
+        },
+      },
+    }),
     // A way out stays open until its piece ends (docs/research/game-files/cancels.md).
     openAtEnd: (number, from, next) => {
       const line = routeInto(number, from, next)
@@ -633,10 +648,10 @@ export function gameSource(file: GameSkillsFile, learned: readonly string[] = []
       return line !== undefined && last !== undefined && last[0] >= line.route.pieces.length - 1
     },
     needs: (number) => texts(skills[number]?.needs),
-    behind: (number, from, next) =>
+    behind: (number, from, next, weapon) =>
       texts(
         number === undefined
-          ? behindOf(skills[next])
+          ? behindOf(skills[next], weapon)
           : routeInto(number, from, next)?.route.cuts[next]?.behind,
       ),
     usableOnCooldown: (number) => skills[number]?.usable_on_cooldown ?? false,
