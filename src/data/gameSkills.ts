@@ -109,12 +109,29 @@ export type GameCuts = {
 /** How a skill begins when no skill leads into it and it does not begin from standing. */
 export type Begins = 'moving' | 'after'
 
+/** The weapon in hand, in a class and spec with two. */
+export type Weapon = 'main' | 'awakening'
+
+/** How a skill begins with one weapon in hand, when no skill leads into it. */
+export type BeginsWith = {
+  /** The start it then plays. */
+  start: string
+  /** Only out of a step, a run, a jump, a dodge or a guard. */
+  moving?: true
+  /** Only from a Quick Slot. */
+  slot?: true
+  /** From standing, as `behind` of a way out. */
+  behind?: readonly number[]
+}
+
 /** The pieces in playing order, and the ways out into each other skill, by its number. */
 export type GameRoute = {
   pieces: readonly GamePiece[]
   cuts: Readonly<Record<string, GameCuts>>
   /** On a start: the other way of playing it, with the key held or without, with its own ways out (decision 0057, point 2). */
   also?: GameRoute
+  /** The weapon it leaves in hand, in a class and spec with two. `back`: the one it was used with. */
+  ends?: Weapon | 'back'
 }
 
 export type GameSkill = {
@@ -151,6 +168,13 @@ export type GameSkill = {
   begins?: Begins
   /** From standing, as `behind` of a way out. */
   behind?: readonly number[]
+  /** The skill's own weapon, in a class and spec with two. */
+  weapon?: Weapon
+  /**
+   * With which weapon in hand it can begin, and how; in place of `begins` and
+   * `behind` in a class and spec with two. Empty: only out of another skill.
+   */
+  from?: Readonly<Partial<Record<Weapon, BeginsWith>>>
   /** One of these must have been used before it, however long ago. */
   needs?: readonly number[]
   /** The styles of the generator and the suggestions that leave it out. */

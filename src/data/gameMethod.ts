@@ -16,6 +16,7 @@ import { additionsOf, CLASS_MECHANICS, countsWhenLearned, landedOf, leftOutOf, s
 import { conditionalOf, holdsWith, isConditional, ON_COOLDOWN, statesOf, versionOf } from './classStates.ts'
 import { givesText } from './format.ts'
 import type {
+  Begins,
   GameCut,
   GameCuts,
   GameDamage,
@@ -200,6 +201,25 @@ export function filesDamage(skill: GameSkill): FilesDamage | undefined {
   // More hits with no more damage (Flame Pummel): the lines were not read right.
   if (damage <= tooltipDamage(skill.damage)) return undefined
   return { damage, hits, from: at < starts.length ? at + 1 : 'held' }
+}
+
+/** How a skill begins when no skill leads into it, whichever of two weapons is in hand. */
+function beginsOf(skill: GameSkill | undefined): Begins | undefined {
+  if (!skill?.from) return skill?.begins
+  const ways = Object.values(skill.from)
+  if (ways.length === 0) return 'after'
+  return ways.every(({ moving }) => moving) ? 'moving' : undefined
+}
+
+/** The skills that take its keys from standing, whichever of two weapons is in hand: those that do with both, or with the one where fewer do. */
+function behindOf(skill: GameSkill | undefined): readonly number[] | undefined {
+  if (!skill?.from) return skill?.behind
+  const [first, ...rest] = Object.values(skill.from)
+    .filter(({ moving }) => !moving)
+    .map(({ behind }) => behind ?? [])
+  if (!first) return undefined
+  const both = first.filter((number) => rest.every((numbers) => numbers.includes(number)))
+  return both.length > 0 ? both : [first, ...rest].reduce((a, b) => (b.length < a.length ? b : a))
 }
 
 /** Skill numbers as the method names them. */
@@ -604,7 +624,7 @@ export function gameSource(file: GameSkillsFile, learned: readonly string[] = []
     whole: (number) => number,
     cooldown: (number) => skills[number]?.cooldown,
     entryBreak: () => undefined,
-    begins: (number) => skills[number]?.begins,
+    begins: (number) => beginsOf(skills[number]),
     // A way out stays open until its piece ends (docs/research/game-files/cancels.md).
     openAtEnd: (number, from, next) => {
       const line = routeInto(number, from, next)
@@ -616,7 +636,7 @@ export function gameSource(file: GameSkillsFile, learned: readonly string[] = []
     behind: (number, from, next) =>
       texts(
         number === undefined
-          ? skills[next]?.behind
+          ? behindOf(skills[next])
           : routeInto(number, from, next)?.route.cuts[next]?.behind,
       ),
     usableOnCooldown: (number) => skills[number]?.usable_on_cooldown ?? false,

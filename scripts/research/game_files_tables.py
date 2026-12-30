@@ -10,7 +10,8 @@ The pickle holds game data: keep the cache folder out of the repository.
 
 skills    {(skill no, level): dict}, all fields of skill.dbss we use
 buffs     {buff id: dict}, as the program names them
-types     {skill no: (kind, awakening type, exclusive skills)} of skilltype.dbss
+types     {skill no: (kind, awakening type, icon path, Korean name, stances)} of skilltype.dbss. Stances: those the skill is
+          allowed in, 0 no weapon out, 1 main weapon, 2 awakening weapon; empty = any (docs/research/game-files/skilltype.md)
 commands  [dict] of skillcommand.dbss, with skill_no
 addons    [dict] of skillawakeningability.dbss
 windows   {(class number, "combat", "awakening" or "enhanced"): [(tab name, [skill no of each rank])]}
@@ -86,13 +87,50 @@ def skill(data, offset, size):
     return s
 
 
+def stances(data, row):
+    """The stances a skill is allowed in: one list of a record of skilltype.dbss, layout 5 (client 2259 on), which the program
+    reads past. The whole record is read, so that a new layout is an error and not a wrong list."""
+    at = row.offset
+
+    def take(fmt):
+        nonlocal at
+        value, = struct.unpack_from("<" + fmt, data, at)
+        at += struct.calcsize("<" + fmt)
+        return value
+
+    def past(count, width):
+        nonlocal at
+        size = take(count) * width
+        at += size
+
+    at += 4  # the key
+    past("Q", 2), past("Q", 2)  # name, group name
+    at += 6  # kind
+    past("I", 4)  # the next ranks
+    at += 35
+    past("Q", 1), past("Q", 2), past("Q", 2)  # icon path, a text, description
+    at += 5
+    allowed = tuple(take("I") for _ in range(take("Q")))
+    at += 4  # awakening type and three flags
+    past("I", 4), past("I", 2)  # content groups, exclusive skills
+    at += 1
+    past("Q", 2)  # the name of its key line
+    at += 10
+    past("Q", 2)
+    if at != row.offset + row.size or not set(allowed) <= {0, 1, 2}:
+        raise ValueError(f"skill type {row.entry_id >> 16}: read to {at}, record ends at {row.offset + row.size}, stances {allowed}")
+    return allowed
+
+
 raw = read("skill.dbss")
 out = {"skills": {}}
 for row in parse_pabr_u32_offset_rows(read("skilloffset.dbss")):
     s = skill(raw, row.offset, row.size)
     out["skills"][s["no"], s["level"]] = s
 out["buffs"] = {b["buff_id"]: b for b in parse_buff_records(read("buff.dbss"), read("buffoffset.dbss"))}
-out["types"] = {t.skill_no: (t.kind, t.awakening_type, t.icon_path, t.name_kr) for t in parse_skilltype_records(read("skilltype.dbss"), read("skilltypeoffset.dbss"))}
+raw = read("skilltype.dbss")
+allowed_in = {row.entry_id >> 16: stances(raw, row) for row in parse_pabr_u32_offset_rows(read("skilltypeoffset.dbss"))}
+out["types"] = {t.skill_no: (t.kind, t.awakening_type, t.icon_path, t.name_kr, allowed_in[t.skill_no]) for t in parse_skilltype_records(raw, read("skilltypeoffset.dbss"))}
 out["commands"] = parse_skillcommand_records(read("skillcommand.dbss"))
 out["addons"] = parse_skillawakeningability_records(read("skillawakeningability.dbss"))
 records = _parse_all_loc_records(read("languagedata_en.loc"))
