@@ -103,8 +103,7 @@ that Prime replaces too, is listed for the second. In the game's skill table eac
 | Warrior | 577 Ultimate: Ground Smash | 2836 Absolute: Ground Smash |
 | Woosa | 7532 Chain: Fan Kick | 7577 Absolute: Fan Kick |
 
-- 2348 has the damage, the cooldown and the animation of 4794 Prime: Enforcement III, and its key line is "in certain situations". If the two do
-  not share a cooldown in the game is `unverified`. The generator does not need it: without it, its best is 83,472 %/s, with it 83,181.
+- 2348 is no skill beside 4794 Prime: Enforcement III: every way that uses it uses that one too. The app has only 4794 since 2026-12-30 ([decision 0091](../../../specs/decisions/0091-enforcement-is-one-skill.md)).
 - The nine Heuklang skills are used while riding him. In the data only other Heuklang skills lead into them, so no combo can reach them. They can go in a slot of a layout.
 
 ## Hidden by a passive of the same name
@@ -258,10 +257,9 @@ The starts of 2551 at its second attack have 4367.1% since then too: they had 32
 
 ## Still open
 
-Looked into on 2026-12-29: [succession-numbers-review.md](succession-numbers-review.md). What is left of it:
+Looked into on 2026-12-29: [succession-numbers-review.md](succession-numbers-review.md). Two of its questions are decided since 2026-12-30 ([0091](../../../specs/decisions/0091-enforcement-is-one-skill.md), [0092](../../../specs/decisions/0092-replaced-skills-are-not-listed.md)). What is left:
 
 | question | how to answer it |
 |---|---|
-| 2348 Ultimate: Enforcement is a way to press 4794, by the files: should the app stop listing it? | a decision of the owner |
+| Which add-on tier have the skills that replace one under another name? The planner (S56) has the tier of the old skill, and no name joins the two, so the app gives them no add-ons: 2922 (Tamer, both), 3220 (Valkyrie, both), 3124 and 3125 (Ninja Awakening), and nine Primes of the Witch and of the Wizard, such as Prime: Blizzard: Domain | read the add-ons of one of them in the game: with the tier of the old skill, `replaced` of `skill-classes.json` can join all of them |
 | Do the four "Absolute: Command" skills of Nova go away with the Primes? | the skill window of a Nova in Succession |
-| Rows with no data that a Prime replaces under another name, such as Absolute: Blizzard of the Witch, are still listed: should they be? | a decision of the owner; the review has the list and a rule |

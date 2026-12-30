@@ -134,7 +134,7 @@ def class_skills(table, name, spec):
     for version in alone:
         if is_absolute(version) or succession:
             add(version)
-    return rows
+    return [e for e in rows if name not in e.get('replaced', {}).get(spec, {})]
 
 
 def built():

@@ -216,18 +216,24 @@ TEXT_OF = {}
 # one with Succession learned. Flow: Bombardment (2554) says x1.5, 5367 does not (decision 0089, point 6). Filled for each spec.
 FACTOR_OF = {}
 FORM_ATTACK = re.compile(r"All (?:(?:extra )?attack (?:\d+ )?|Discharge Energy )?damage applies (?!.*Discharge Energy damage)")
+RANK_LINE = re.compile("<[IVX]+ - [IVX]+>")
+by_rank = functools.cache(lambda n: any(RANK_LINE.fullmatch(x) for x in tooltip(S[n, 1]["script"], LINES)))
 text_of = lambda n: at_last_rank(tooltip(S[TEXT_OF.get(n, as_played(n)), 1]["script"], LINES))  # noqa: E731
 
 
 def at_last_rank(lines):
     """Tooltip lines without those of lower ranks of the skill whose damage it does: Light's Path (3942) has x1.8 under "<I - IV>",
     x2.25 under "<V - VIII>" and x3 under "<IX - X>", the ranks of Greatbow Training. "x3" is then written "x3.0": it is no 3 hits."""
-    ranks = [i for i, x in enumerate(lines) if re.fullmatch("<[IVX]+ - [IVX]+>", x)]
+    ranks = [i for i, x in enumerate(lines) if RANK_LINE.fullmatch(x)]
     return lines[:ranks[0]] + [re.sub(r"(damage x\d+)$", r"\1.0", x) for x in lines[ranks[-1] + 1:]] if ranks else lines
 
 
 def lent_lines(n):
     """[(times the other skill's damage, hits, most hits)] of a tooltip that gives a skill's damage as another's."""
+    if by_rank(n) and n in LENT:
+        # One for a tap. With its key held it shoots on as the other skill does: Greatbow Training's attack 1, attack 2 "max 2 hits" and last attack.
+        shots = [m for x in tooltip(S[min(LENT[n] - {n}), 1]["script"], LINES) if (m := re.match(r"(?:Attack \d+|Last attack) damage [\d.]+% x(\d+)(?:, max (\d+) hits)?", x))]
+        return [(factor, count, max(most, sum(int(m[1]) * int(m[2] or 1) for m in shots))) for factor, count, most in lent_in(n, text_of(n))]
     if n not in FACTOR_OF:
         return lent_in(n, text_of(n))
     # How many times, and the attacks only the form names: the second of Ultimate: Severing Light (1483), with the key held, and
@@ -481,6 +487,18 @@ for n in skills:
 for old, prime in {5736: 5958, 5775: 5970, 5796: 5964, 5802: 5969}.items():
     if {old, prime} <= skills:
         replaced_by[old].add(prime)
+# Dark Knight's Ultimate: Enforcement (2348) is no skill beside Enforcement: every way that uses it uses a rank of that one too, and its
+# damage is that one's. So it is one more way to press it, and the versions of that name replace it (decision 0091).
+used_with = collections.defaultdict(list)
+for piece in on_foot:
+    for row in ways_out(piece)[1]:
+        for n in (used := set(used_skill(row[3]))) & skills:
+            used_with[n].append(used - {n})
+for n in (n for n in used_with if name_of(n).startswith("Ultimate: ") and any(map(lends, tooltip(S[n, 1]["script"], LINES)))):
+    a_version = lambda m: re.sub("^(Prime|Absolute): ", "", base(m)) == base(n).removeprefix("Ultimate: ")  # noqa: E731,B023
+    if all(any(map(a_version, others)) for others in used_with[n]):
+        replaced_by[n] |= set(filter(a_version, skills))
+        print("ALWAYS USED WITH A VERSION OF ITSELF", n, name_of(n), sorted(replaced_by[n]))
 SOLE = "talent" if CLASS == 17 else "ascension"  # the one spec of a class without Prime skills, as our folders call it
 specs = {"succession": [], "awakening": []} if PASSIVE else {SOLE: []}
 AWAKENING = {n for n in skills if WINDOW[n] == "awakening"}
@@ -962,6 +980,8 @@ def held_route(n, first, by_sum=False, ends=None, pressed=False):
                 loops |= counted
                 if target == natural and not counted or not can_go(rest, n, after, plays):
                     continue
+                if by_rank(n) and (n in used_skill(rest) or 40 in rest[0] and "LMB" not in " ".join(key_lines(tables["keys"].get(n, "")))):
+                    continue  # Light's Path (3942): its next use, or LMB, which shoots on with Greatbow Training's own arrows
                 keeper = has_forms(n) and any(c[0] == 30 for c in rest[1])
                 if 1 in rest[0]:
                     forced |= counted and rest[0] == [1]
@@ -1317,8 +1337,6 @@ for spec, numbers in specs.items():
                 pieces = route(chart, first)
                 counts = collections.Counter(percent_in(h, n) for p, state in zip(pieces, states(tuple(pieces), own)) for h in on_one(landing(p, own, state)) if h["frame"] <= last_frame(p))
                 v["held"], plain_worth, ends = None, worth(counts, most), []
-                if n in LENT and sum(counts.values()) == sum(most.values()):
-                    continue  # Light's Path (3942) has its one attack: with LMB held, the next ones are Greatbow Training's own
                 found = held_route(n, first, ends=ends)
                 if not found and not plain_worth and all("max" not in x for x in tooltip(S[n, 1]["script"], LINES) if re.search(r"damage [\d.]+%", x)):
                     found = held_route(n, first, by_sum=True)
@@ -1557,7 +1575,7 @@ for spec, numbers in specs.items():
 # Our own names in place of the file's: a skill's starts are a, b, c... and its
 # pieces 1, 2, 3...
 for data in result["specs"].values():
-    letters = {(n, first): chr(97 + i) for n, d in data.items() for i, first in enumerate(d["starts"])}
+    letters = {(n, first): chr(97 + i) if i < 26 else "a" + chr(71 + i) for n, d in data.items() for i, first in enumerate(d["starts"])}
     for n, d in data.items():
         ids = {}
         name_piece = lambda x: ids.setdefault(x, str(len(ids) + 1))  # noqa: E731
