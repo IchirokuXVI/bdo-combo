@@ -40,7 +40,7 @@ script, not in the program.
 | File | Holds |
 |---|---|
 | `skill.dbss` | cooldown, cost, buffs, linked cooldowns of each skill rank |
-| `skilltype.dbss`, `skillsimply.dbss` | name, icon path, learning rules |
+| `skilltype.dbss`, `skillsimply.dbss` | name, icon path, learning rules, the stances a skill is allowed in ([`skilltype.md`](skilltype.md)) |
 | `skillcommand.dbss`, `commandtooltip.dbss` | keys |
 | `buff.dbss` | value, length and stacking of each buff |
 | `skillawakeningability.dbss` | add-ons |

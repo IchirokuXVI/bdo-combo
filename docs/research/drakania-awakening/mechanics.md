@@ -70,7 +70,7 @@ For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game
 | The form is one variable of the client, `WhatForm`: 0 is Hexeblood, 1 is Dragonblood | files | ways into 6992 to 7041 |
 | Skills that ask for Hexeblood: 6992, 6996, 6999, 7002, 7008, 7013, 7014. For Dragonblood: 7024, 7028, 7031, 7034, 7035, 7040, 7041 | files | the ways into each ask `WhatForm` |
 | Skills that set Hexeblood: 7009, 7017, 7019, 7063 (and 7013, 7014, which need it already). Dragonblood: 7020, 7036, 7042 (and 7034, 7040). 7048 sets the other one | files | event that sets `WhatForm` |
-| Drawing the trion from the other weapon sets Hexeblood | files | `STANCE_CHANGE_BASIC_ARO` |
+| Drawing the trion with no weapon out sets Hexeblood, and so does standing with none (`WAIT`). A change from the main weapon (`STANCE_CHANGE_ARO`) leaves the form as it is | files; the owner, tested in the game 2026-12-29 | `STANCE_CHANGE_BASIC_ARO` |
 | The two buffs of the form are given with every switch and last 3600 s: 12717 or 12718 attack speed, and AP by 12719 (Dragonblood) or 12723 (Hexeblood). So they are always on in a combo | files | buffs of 7048, groups 2314, 2315, 2322 |
 | 7034 Storm Piercer follows 7040 Sundering Roar with F, but only from the end piece of 7040 (`BT_Aro_Skill_FlameStrike_Att_End_Dragon`); with S + RMB from 365 other pieces | files | ways into 7034 |
 | 6988 Impale, 7007 and 7016 Fate Beckons work in both forms, with an attack of their own for each | files | attack events ask `WhatForm` |

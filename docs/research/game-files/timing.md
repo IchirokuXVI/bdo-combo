@@ -84,7 +84,7 @@ nothing added per piece. Times in 60ths of a second, from the start of the skill
 | Dark Knight Awakening, 2402 Seed of Catastrophe IV, start `a` | 2 | a speed change | its end | 219.833 | 183.194 | 141.828 |
 | Valkyrie Awakening, 1971 Verdict: Lancia Iustitiae IV, start `a` | 3 | a speed change, slow motion | cut into 1954 Lancia Training V: piece 2, frame 50 | 197.417 | 164.814 | 128.004 |
 | Valkyrie Awakening, 1971 Verdict: Lancia Iustitiae IV, start `a` | 3 | a speed change, slow motion | its end | 371.817 | 310.147 | 240.520 |
-| Warrior Awakening, 1762 Grave Digging IV, start `a` | 3 | a piece attack speed does not change, a speed change, slow motion | cut into 1138 Upper Shield Strike II: piece 1, frame 20 | 107.500 | 91.833 | 74.145 |
+| Warrior Awakening, 1762 Grave Digging IV, start `a` | 3 | a piece attack speed does not change, a speed change, slow motion | cut into 1753 Pulverize III: piece 1, frame 20 | 107.500 | 91.833 | 74.145 |
 | Warrior Awakening, 1762 Grave Digging IV, start `a` | 3 | a piece attack speed does not change, a speed change, slow motion | its end | 400.300 | 356.233 | 306.481 |
 
 What each example tries: Hourglass of Death has only speed changes that last (0 seconds).

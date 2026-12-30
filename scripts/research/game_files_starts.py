@@ -3,11 +3,13 @@
 Used by game_files_class.py, which calls it once the pieces and ways out of a class and spec are known; it is
 not run by itself. Rules: specs/dps-method.md, "What can start a combo" and "Skills that share their keys".
 
+In a spec with two weapons each of the two is worked out for each weapon alone (game_files_weapon.py).
+
 begins()   how a skill begins when no skill leads into it:
              (nothing)  from standing, or from a Quick Slot;
              "moving"   only out of a step, a run, a sprint, a jump, a dodge or a guard;
              "after"    only out of another skill, or when a guard blocks a hit.
-behind()   for each way into a skill, and for the skill from standing, the skills the game looks at first that have
+behind     for each way into a skill, and for the skill from standing, the skills the game looks at first that have
            the same keys. Neither fits a Quick Slot: with one of them there, the other keeps its keys (the owner,
            2026-12-28).
 
@@ -21,6 +23,7 @@ import itertools
 import re
 
 import game_files_lib as lib
+import game_files_weapon
 from game_files_lib import PLAYER, _met, doubts, follow_ups, hits, is_attack, is_wait, other_choice, own_next, terms, transitions, unpack, used_skill
 
 # Pieces that are no fight: a film, a mount, a rope. A step through one of them starts no skill.
@@ -59,11 +62,15 @@ def poses_of(chart, damaging, first_piece, route_of):
     return poses
 
 
-def begins(chart, class_no, data, damaging, as_played, quick_only, poses, variables, hurts, before):
-    """{skill: "moving" or "after"}, for those that begin neither from standing nor from a Quick Slot.
+def ways_to_begin(chart, class_no, data, damaging, as_played, poses, variables, hurts, before, weapon=None):
+    """how(skill): (None from standing, "moving" or "after", the pieces it can begin with), by its keys alone.
 
     `hurts(skill)`: it does damage, also when the spec has a later one in its place. `before(skill)`: those whose piece it can begin with.
+    `weapon`: the poses are those of one weapon only. The game's variable for it then has that value, and no step through a piece
+    of the other one counts: a swap is no step, by its key or by a jump that begins with one weapon and lands with the other.
+    how(skill, True) counts them all the same, for a skill that begins with neither weapon otherwise.
     """
+    in_hand = {game_files_weapon.VARIABLE: game_files_weapon.VALUE[weapon]} if weapon else {}
     in_file = lambda name: chart.by_name[name][0]  # noqa: E731
     fights = {m for k in damaging if data[k]["damage"] for m in (k, as_played(k))}
 
@@ -71,41 +78,55 @@ def begins(chart, class_no, data, damaging, as_played, quick_only, poses, variab
         """Conditions the files do not settle. A guard gauge with something in it is the normal case."""
         return [d for d in doubts([piece], rest) if not d.startswith("guard gauge")]
 
-    def reached(with_skills, own=frozenset()):
+    @functools.cache
+    def reached(with_skills, own=frozenset(), swap=False):
         """The pieces reached from standing by keys alone or, `with_skills`, by skills that do no damage as well, and by those of `own`."""
-        seen, waiting = set(), [(name, 0) for name in poses]
+        PLAYER["begins"] = in_hand
+        seen, waiting = {}, [(name, 0) for name in poses]
         for name, steps in waiting:
             if name in seen or name not in chart.by_name:
                 continue
             piece = in_file(name)
             if piece.package != chart.main or NO_FIGHT.search(name) or steps and any(map(is_attack, hits(piece))):
                 continue
-            seen.add(name)
+            if weapon and not swap and steps and (game_files_weapon.of_piece(name) != weapon or any(out != weapon for _, out in game_files_weapon.shown(piece))):
+                continue
+            seen[name] = True
             if steps == STEPS:
                 continue
             for _, _, _, target, rest, _ in follow_ups(chart, [piece], None, class_no):
                 used = {*used_skill(rest), *lib.BASIC.get(target, ()), *([lib.PRESSED[target]] if target in lib.PRESSED else [])}
                 if not {u for u in used - own if u in fights or hurts(u)} and (with_skills or not used) and not unsettled(piece, rest):
                     waiting.append((target, steps + 1))
-        return [in_file(name) for name in seen - set(poses)]
+        return [in_file(name) for name in seen if name not in poses]
 
     def ways(pieces, k):
-        """Conditions the files do not settle, for each way of these pieces into skill k."""
-        PLAYER["begins"] = variables.get(k, {})
-        found = [unsettled(piece, rest) for piece in pieces for *_, rest, _ in follow_ups(chart, [piece], as_played(k), class_no)]
+        """(conditions the files do not settle, the piece it leads to) for each way of these pieces into skill k."""
+        PLAYER["begins"] = {**variables.get(k, {}), **in_hand}
+        found = [(unsettled(piece, rest), target) for piece in pieces for _, _, _, target, rest, _ in follow_ups(chart, [piece], as_played(k), class_no)
+                 if not weapon or all(game_files_weapon.holds(c, weapon) for c in rest[1])]
         PLAYER["begins"] = {}
         return found
 
     standing, moving = [in_file(name) for name in poses], [*reached(False), *reached(True)]
-    out = {}
-    for k in damaging:
+    # The ways with no condition left open come first.
+    pieces_of = lambda found: list(dict.fromkeys(target for d, target in sorted(found, key=lambda way: bool(way[0]))))  # noqa: E731
+    settled = lambda found: [way for way in found if not way[0]]  # noqa: E731
+
+    def how(k, swap=False):
         # A way that hangs on a state (a full gauge, a form) is a way: the state is not counted here.
-        if k in quick_only or fits_slot(data[k]) or not data[k]["starts"] or ways(standing, k):
-            continue
-        settled = lambda pieces: any(not d for d in ways(pieces, k))  # noqa: E731
+        if found := ways(standing, k):
+            return None, pieces_of(found)
         # A charged shot begins with the piece of the plain one: that is its own beginning.
-        out[k] = "moving" if settled(moving) or (own := before(k)) and settled(reached(True, frozenset(own))) else "after"
-    return out
+        if (found := settled(ways([*reached(False, swap=True), *reached(True, swap=True)] if swap else moving, k))) or (own := before(k)) and (found := settled(ways(reached(True, frozenset(own), swap), k))):
+            return "moving", pieces_of(found)
+        return "after", []
+    return how
+
+
+def begins(data, damaging, quick_only, how):
+    """{skill: "moving" or "after"}, for those that begin neither from standing nor from a Quick Slot. `how`: of `ways_to_begin`."""
+    return {k: found for k in damaging if k not in quick_only and not fits_slot(data[k]) and data[k]["starts"] and (found := how(k)[0])}
 
 
 def held(keys):
@@ -177,9 +198,8 @@ def order_of(chart, class_no, data, damaging, as_played, choices):
     return behind
 
 
-def add_behind(chart, class_no, data, damaging, as_played, quick_only, poses, choices, variables):
-    """Put `behind` on the ways into each skill that others take the keys of, in every route of the spec, and on the
-    skill itself where they take them from standing."""
+def add_behind(chart, class_no, data, damaging, as_played, quick_only, choices, variables):
+    """Put `behind` on the ways into each skill that others take the keys of, in every route of the spec."""
     behind = order_of(chart, class_no, data, damaging, as_played, choices)
     count = collections.Counter()
     for k in damaging:
@@ -199,17 +219,21 @@ def add_behind(chart, class_no, data, damaging, as_played, quick_only, poses, ch
                     # The skills that take it whenever it is left, or those of the way with the fewest.
                     cut["behind"] = sorted(set.intersection(*sets) or min(sets, key=len))
                     count["behind another"] += 1
-    for m in damaging:
-        if m in quick_only or fits_slot(data[m]) or "begins" in data[m]:
-            continue
-        PLAYER["begins"] = variables.get(m, {})
+    PLAYER["begins"] = {}
+    return dict(count)
+
+
+def behind_standing(chart, class_no, data, damaging, as_played, poses, choices, variables, skills, weapon=None):
+    """{skill: those that take its keys from standing}, of these `skills`, which begin from these poses by their keys alone."""
+    behind, out = order_of(chart, class_no, data, damaging, as_played, choices), {}
+    for m in skills:
+        PLAYER["begins"] = {**variables.get(m, {}), **({game_files_weapon.VARIABLE: game_files_weapon.VALUE[weapon]} if weapon else {})}
         sets = []
         for pose in (chart.by_name[name][0] for name in poses):
             for _, a, _, _, rest, _ in follow_ups(chart, [pose], as_played(m), class_no):
                 if not doubts([pose], rest):
                     sets.append(set(behind([pose], 0, a, m)))
         if sets and all(sets):
-            data[m]["behind"] = sorted(set.intersection(*sets) or min(sets, key=len))
-            count["behind another from standing"] += 1
+            out[m] = sorted(set.intersection(*sets) or min(sets, key=len))
     PLAYER["begins"] = {}
-    return dict(count)
+    return out

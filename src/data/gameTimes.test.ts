@@ -21,7 +21,7 @@ describe('routeTime', () => {
     // Slow motion among lasting changes.
     [file(valkyrieFile), '1971', '1954', [197.417, 164.814, 128.004], [371.817, 310.147, 240.52]],
     // Changes of 1 s, slow motion, and a last piece attack speed does not change.
-    [file(warriorFile), '1762', '1138', [107.5, 91.833, 74.145], [400.3, 356.233, 306.481]],
+    [file(warriorFile), '1762', '1753', [107.5, 91.833, 74.145], [400.3, 356.233, 306.481]],
   ])('gives the worked examples of timing.md: %#', (data, skill, next, toCut, toEnd) => {
     const { pieces, cuts } = data.skills[skill].starts.a
     const cut = cuts[next].both ?? cuts[next].after_hits

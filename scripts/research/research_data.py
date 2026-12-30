@@ -868,6 +868,26 @@ def _behind(value, no, skills):
     return isinstance(value, list) and value and all(type(v) is int and str(v) in skills and str(v) != no for v in value)
 
 
+def _weapon_problems(w, no, skill, skills, routes):
+    """Problems in `weapon`, `from` and `ends`: all skills with a start of a spec have the first two, or none has any."""
+    two = any('from' in s for s in skills.values())
+    if not two or not skill['starts']:
+        return [f'{w}: weapon, from and ends only with a start, in a spec with two weapons'] if {'weapon', 'from'} & set(skill) or any('ends' in r for r in routes) else []
+    out = []
+    if skill.get('weapon') not in ('main', 'awakening') or not isinstance(skill.get('from'), dict) or set(skill['from']) - {'main', 'awakening'}:
+        return [f'{w}: needs weapon (main or awakening) and from, with an entry for main, awakening or both']
+    if {'begins', 'behind'} & set(skill):
+        out.append(f'{w}: from takes the place of begins and behind')
+    for weapon, x in skill['from'].items():
+        if set(x) - {'start', 'moving', 'slot', 'behind'} or x.get('start') not in skill['starts'] or x.get('moving', True) is not True or x.get('slot', True) is not True or {'moving', 'slot'} <= set(x):
+            out.append(f'{w}: from {weapon} needs a start of the skill, and may have moving or slot (true) and behind')
+        if 'behind' in x and ({'moving', 'slot'} & set(x) or not _behind(x['behind'], no, skills)):
+            out.append(f'{w}: from {weapon}: behind must be a list of other skills, of a skill that begins from standing')
+    if any(r.get('ends') not in ('main', 'awakening', 'back') for r in routes):
+        out.append(f'{w}: each route needs ends: main, awakening or back')
+    return out
+
+
 def _texts(value):
     return isinstance(value, list) and all(isinstance(v, str) for v in value)
 
@@ -941,6 +961,7 @@ def game_skill_problems():
                 out += _route_problems(wr, route, s, skills)
             if s.get('begins', 'moving') not in ('moving', 'after') or s.get('usable_on_cooldown', True) is not True:
                 out.append(f'{w}: begins must be moving or after, and usable_on_cooldown true')
+            out += _weapon_problems(w, no, s, skills, [route for _, route in routes])
             for k in ('behind', 'needs'):
                 if k in s and not _behind(s[k], no, skills):
                     out.append(f'{w}: {k} must be a list of other skills')

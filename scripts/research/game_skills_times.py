@@ -35,7 +35,7 @@ SPEEDS = (0, 20, 55)  # attack speed bonus, percent
 EXAMPLES = [('hashashin-succession', '5493', 'a', '5523'),
             ('dark-knight-awakening', '2402', 'a', '2377'),
             ('valkyrie-awakening', '1971', 'a', '1954'),
-            ('warrior-awakening', '1762', 'a', '1138')]
+            ('warrior-awakening', '1762', 'a', '1753')]
 
 
 class Piece:

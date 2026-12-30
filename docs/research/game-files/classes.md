@@ -89,6 +89,7 @@ built last that skill is the class's own Abyssal Legacy skill, such as Morning F
 | `early`, `after_hits` | the first way out, and the first after every attack landed |
 | `between` of a way out | the ways out after more hits than `early` and fewer than all, one for each number of hits. Attacks at most 2 frames apart land together |
 | `summons` | attacks of what the skill calls, with the time since it appeared |
+| `weapon`, `from`, `ends` | in a spec with two weapons: which one a skill can begin with and which one a route leaves ([`skilltype.md`](skilltype.md)) |
 | `held` of a start, `better` | the way with the keys held or pressed on, below, and whether the app plays it in place of the start |
 | `damage_of` | the skills whose damage this one does, below |
 | `hits_check` | how the attacks compare with the tooltip: below |
