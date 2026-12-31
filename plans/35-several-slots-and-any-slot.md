@@ -21,7 +21,7 @@ that is not on the layout.
 | B | `feat: move a skill to another slot` | 215 to 217 | A merged: both change `ComboPage.tsx` |
 | C | `feat!: set a skill in a slot that is not on the layout` | 218 to 220 | B merged: its window has B's button |
 
-Plans 33 and 34 (Share, Stats; pull request 184) also change `ComboPage.tsx` and `app-screens.md`. Any order works, but not two at the same time.
+Plans [33](33-share.md) and [34](34-stats-and-navbar.md) (Share, Stats) also change `ComboPage.tsx` and `app-screens.md`. Any order works, but not two at the same time.
 If Share is built first, C also has to try a shared layout with a slot that is not shown.
 
 In each part, look up the components first (`component-docs`), then write the stories (`write-stories`), as `AGENTS.md` says. Specs change in the

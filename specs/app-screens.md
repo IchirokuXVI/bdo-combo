@@ -1178,11 +1178,13 @@ works it all out.
 
 ## Accepted, not built yet
 
-This file describes the app as it is. This changes it, and the change that
-builds it also rewrites the sections it names.
+This file describes the app as it is. These three change it, and the change
+that builds each one also rewrites the sections it names.
 
 | Decision | Mocks | Sections |
 |---|---|---|
+| [0094](decisions/0094-one-set-of-stats-and-a-flat-navbar.md): Stats and Characters as dialogs from the navbar, no menus, a combo keeps the stats it was made with | 191 to 202 | "Navbar", "Parameters", "The game's folder, characters and backups" |
+| [0093](decisions/0093-sharing-with-links-and-images.md): Share. Until then its button is not available | 186 to 190 | "Details that come from the approved mocks" |
 | [0095](decisions/0095-several-slots-and-any-slot.md): select and move several slots, move a skill to another slot number, a skill in a slot that is not on the layout | 211 to 220 | "Telling slots apart while editing", "Skills in a layout of a class with no research", "Details that come from the approved mocks", "Quick slot keys", "Import my keybinds", "Applying a layout" |
 
 ## Open questions
@@ -1262,7 +1264,5 @@ builds it also rewrites the sections it names.
   `%USERPROFILE%\Documents\Black Desert` in mock 40. That the browser's
   folder window accepts it is `unverified`, and it is wrong when OneDrive has
   moved Documents.
-- How sharing works while everything is local. The mocks show a disabled
-  button.
 - Combos with the same figure, such as several with none: which comes
   first. For now they keep the order of the data file.
