@@ -447,7 +447,19 @@ export type StepBuilt = {
   ended: ReadonlySet<string>
 }
 
+/** What a use does to a cooldown, its own or that of another skill. With neither `sooner` nor `byOther`: it starts it. */
+export type CooldownChange = {
+  /** The skill the cooldown is of: the whole one, for a part. */
+  skill: string
+  /** The seconds it takes off. Before the skill's first use in a loop, they count for the pass before. */
+  sooner?: number
+  /** Another skill's use starts it: until the last of those, it has not started. */
+  byOther?: true
+}
+
 export type StepResult = {
+  /** What it does to cooldowns. Counted steps only. A use on cooldown does not start its own. */
+  cooldowns?: readonly CooldownChange[]
   /** Counted steps of a class that builds something up, or that has other damage on cooldown. */
   built?: StepBuilt
   skill: string
@@ -1484,6 +1496,7 @@ function score(
     weapon?: Weapon
     /** How the use ends: set once the step after it is known. */
     use?: Use
+    cooldowns: readonly CooldownChange[]
   }
   type Pass = {
     walked: Walked[]
@@ -1528,11 +1541,16 @@ function score(
       // A skill does not gain from the buff it applies itself: its own is
       // applied once the step after it is known.
       const up = upAt(started, start)
+      const cooldowns: CooldownChange[] = []
       if (again) up.add(ON_COOLDOWN)
-      else lastUse.set(key, start)
+      else {
+        lastUse.set(key, start)
+        cooldowns.push({ skill: key })
+      }
       const direct = wait > EPSILON || !prev ? undefined : sequence[prev.i].skill
       for (const [skill, seconds] of states?.shortens(sequence[i].skill, direct) ?? []) {
         const used = lastUse.get(keyOf(skill))
+        cooldowns.push({ skill: keyOf(skill), ...(seconds === undefined ? { byOther: true } : { sooner: seconds }) })
         if (seconds === undefined) {
           if (used !== undefined) lastUse.set(keyOf(skill), start)
         } else if (used !== undefined) lastUse.set(keyOf(skill), used - seconds)
@@ -1541,7 +1559,7 @@ function score(
       // One that does as much on cooldown need not be ready again in the next pass of a loop.
       const free = again || states?.onCooldown(sequence[i].skill, up) === 'either'
       if (!free && !firstUse.has(key)) firstUse.set(key, start + (early.get(key) ?? 0))
-      walked.push({ i, start, wait, up, speed: speedOf(up), from, weapon })
+      walked.push({ i, start, wait, up, speed: speedOf(up), from, weapon, cooldowns })
     }
     return { walked, lastUse, firstUse }
   }
@@ -1858,6 +1876,7 @@ function score(
       state: 'counted',
       wait: n === 0 && loopEnd !== undefined ? restartWait : w.wait,
       start: w.start,
+      cooldowns: w.cooldowns,
       attackSpeed: w.speed,
       bestFrames: use.best,
       frames: use.frames(w.speed),

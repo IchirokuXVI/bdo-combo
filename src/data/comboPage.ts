@@ -14,6 +14,8 @@ import { comboScore, FIRST_PARAMETERS, speedNote } from './browse.ts'
 import { classLine } from './classLine.ts'
 import { monsterLine, speedsText } from './comboFigures.ts'
 import { noTimings } from './format.ts'
+import { methodDataOf } from './gameMethod.ts'
+import { specFolder } from './gameSkills.ts'
 import { shortInput } from './inputText.ts'
 import { ownSpacing, withSpacing } from './layoutSpacing.ts'
 import { cardLink, ownLinks } from './links.ts'
@@ -196,6 +198,10 @@ export function comboSteps(
   const note = scored && speedNote(source, entry, scored)
   const attackSpeed = speedsText(scored?.speeds)
   const codes = skillsOfSeq(entry.seq)
+  const method = methodDataOf({ ...source, folder: specFolder(source) })?.source
+
+  const wholeOf = (code: string) => method?.whole(code) ?? code
+  const held = layout ? namedSlots(layout) : []
 
   const steps = codes.map((code, i): ComboStep => {
     const result = score?.steps[i]
@@ -208,7 +214,12 @@ export function comboSteps(
       icon: iconOf(source, code),
       press: pressOf(context, code),
       slot: stepSlot(context, i + 1, code),
+      slots: held.flatMap(({ name, skill }) =>
+        skill !== null && wholeOf(skill) === wholeOf(code) ? [name] : [],
+      ),
       cooldown: cooldownOf(source, code),
+      whole: wholeOf(code),
+      cooldowns: result?.cooldowns,
       start: result?.start,
       seconds: result?.seconds,
       damage: result?.damage,
@@ -454,9 +465,12 @@ export type PlayState = {
 
 /**
  * The step being pressed at `time`, the next one, and each slot's icon: the
- * current step's slot is lit; a slot used before shows its cooldown's
- * seconds left, rounded up, counted from the start of its last use. A combo
- * with no times stays on its first step. A step with no slot lights nothing.
+ * current step's slot is lit, and every slot of a skill used so far shows its
+ * cooldown's seconds left, rounded up. A cooldown counts from the start of
+ * the use, also while the skill is pressed; a use on cooldown leaves it as it
+ * is, some skills take seconds off another's, and one that other skills start
+ * (the arrows of Stub Arrow) counts from the last of them. A combo with no
+ * times stays on its first step. A step with no slot lights nothing.
  */
 export function playAt(steps: readonly ComboStep[], time: number): PlayState {
   if (steps.length === 0) return { slots: {} }
@@ -464,23 +478,34 @@ export function playAt(steps: readonly ComboStep[], time: number): PlayState {
   for (const [i, step] of steps.entries()) {
     if (step.start !== undefined && step.start <= time + EPSILON) current = i
   }
-  const slots: Record<string, SlotPlay> = {}
+  // When the cooldown of each skill counts from.
+  const from = new Map<string, number>()
   for (const step of steps.slice(0, current + 1)) {
-    if (!step.slot) continue
-    if (step === steps[current]) {
-      slots[step.slot] = { current: true }
-      continue
-    }
-    const left =
-      step.cooldown !== undefined && step.start !== undefined
-        ? step.cooldown - (time - step.start)
-        : 0
-    if (left > EPSILON) {
-      slots[step.slot] = { seconds: Math.ceil(left - EPSILON), left: left / step.cooldown! }
-    } else {
-      delete slots[step.slot]
+    for (const { skill, sooner } of step.cooldowns ?? []) {
+      const since = from.get(skill)
+      if (sooner === undefined) from.set(skill, step.start!)
+      else if (since !== undefined) from.set(skill, since - sooner)
     }
   }
+  // One that a later step starts, before the skill is used again, has not started yet.
+  const later = new Set<string>()
+  for (const { skill, sooner, byOther } of steps.slice(current + 1).flatMap((step) => step.cooldowns ?? [])) {
+    if (sooner !== undefined || later.has(skill)) continue
+    later.add(skill)
+    if (byOther) from.delete(skill)
+  }
+  const slots: Record<string, SlotPlay> = {}
+  for (const step of steps.slice(0, current + 1)) {
+    const since = from.get(step.whole ?? step.skill)
+    const left =
+      step.cooldown !== undefined && since !== undefined ? step.cooldown - (time - since) : 0
+    if (left <= EPSILON) continue
+    for (const slot of step.slots ?? []) {
+      slots[slot] = { seconds: Math.ceil(left - EPSILON), left: left / step.cooldown! }
+    }
+  }
+  const pressed = steps[current].slot
+  if (pressed) slots[pressed] = { current: true, ...slots[pressed] }
   return {
     current,
     next: current + 1 < steps.length ? current + 1 : undefined,

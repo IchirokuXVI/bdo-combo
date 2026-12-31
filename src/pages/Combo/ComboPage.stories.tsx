@@ -183,7 +183,7 @@ export const WithDamagePhone = meta.story({
 /** Mock 3: C1 to C20 and Q1 to Q20. A ready-made layout has no keys. */
 export const C1LayoutTab = meta.story({ name: 'C1, Layout tab', args: { tab: 'layout' } })
 
-/** Mock 2 at 2.40 s: Heart Aiming lit, its row marked, the cooldowns of the skills before. */
+/** Mock 2 at 2.40 s: Heart Aiming lit, its row marked, its cooldown and those of the skills before. */
 export const PlayingAt240 = meta.story({ name: 'Playing at 2.40 s', args: { startTime: 2.4 } })
 
 /**
@@ -331,7 +331,10 @@ export const MoveToAStep = meta.story({
     fireEvent.change(canvas.getByRole('slider', { name: 'Position in the combo' }), {
       target: { value: '4.1' },
     })
-    await expect(canvas.getByRole('img', { name: 'C10, Prime: Black Moonlight III, pressed now' })).toBeVisible()
+    // It has just started: its 10 s of cooldown run while it is pressed.
+    await expect(
+      canvas.getByRole('img', { name: 'C10, Prime: Black Moonlight III, pressed now, 10 s of cooldown left' }),
+    ).toBeVisible()
     const rows = canvas.getAllByRole('row').filter((row) => row.getAttribute('aria-current') === 'step')
     await expect(rows).toHaveLength(1)
     await expect(rows[0]).toHaveTextContent('Prime: Black Moonlight III')

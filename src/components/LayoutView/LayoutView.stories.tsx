@@ -48,18 +48,25 @@ export const Freestyle = meta.story({
 })
 
 /**
- * C1 at 2.40 s, as mock 2: Heart Aiming is pressed; Beheading the Dead shows 8
- * seconds of cooldown left and Shuriken Malice 2.
+ * C1 at 2.40 s: Heart Aiming is pressed, and its 10 seconds of cooldown run
+ * already; Beheading the Dead has 8 left. Shuriken Malice is in three slots:
+ * all of them show its 3 seconds.
  */
 export const PlayingAt240 = meta.story({
   name: 'Playing at 2.40 s',
   args: { play: playAt(c1.combo!.steps, 2.4).slots },
 })
 
+/** Story data: Heart Aiming as a skill with no cooldown, which has the ring alone. */
+export const PressedWithNoCooldown = meta.story({
+  name: 'Pressed, with no cooldown',
+  args: { play: { ...playAt(c1.combo!.steps, 2.4).slots, C6: { current: true } } },
+})
+
 /**
  * Mock 53: the text of each skill on one line under its icon, as in the game.
- * The ones on cooldown show their seconds. Story data: a long note on Fatal
- * Blow, shown whole, under the icons beside it.
+ * The ones on cooldown show their seconds, and the pressed one its text too.
+ * Story data: a long note on Fox Claw, shown whole, under the icons beside it.
  */
 export const SkillInputs = meta.story({
   name: 'Skill inputs',
@@ -67,7 +74,7 @@ export const SkillInputs = meta.story({
     texts: true,
     play: playAt(c1.combo!.steps, 2.4).slots,
     slots: c1.layout!.slots.map((slot) =>
-      slot.skill === '4721' ? { ...slot, text: 'After Crescent Slash only and then Fatal Blow' } : slot,
+      slot.skill === '4720' ? { ...slot, text: 'After Crescent Slash only and then Fatal Blow' } : slot,
     ),
   },
 })
