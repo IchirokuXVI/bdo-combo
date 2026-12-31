@@ -1,6 +1,8 @@
 @use '../../styles/mixins' as *;
 
 .navbar {
+  // The glow under More is wider than the room to its right.
+  overflow-x: clip;
   position: relative;
   z-index: var(--layer-navbar);
   border-bottom: var(--line-1) solid var(--color-line);
@@ -10,17 +12,27 @@
 .bar {
   display: flex;
   align-items: center;
-  gap: var(--space-32);
   box-sizing: border-box;
   max-width: var(--width-page);
   min-height: var(--height-navbar);
   margin: 0 auto;
   padding: 0 var(--space-24);
 
+  // The room between the app's name and the pages, which gives way first on a
+  // window hardly wider than a phone.
+  &::before {
+    content: '';
+    flex: 0 1 var(--space-32);
+    order: 1;
+  }
+
   @include phone {
-    display: block;
-    min-height: 0;
-    padding: 0 var(--space-8);
+    min-height: var(--height-navbar-phone);
+    padding: 0 var(--space-4) 0 var(--space-16);
+
+    &::before {
+      flex: 1;
+    }
   }
 }
 
@@ -39,47 +51,53 @@
   text-decoration: none;
   white-space: nowrap;
 
-  @include phone {
-    margin: 0;
-    padding: 0 var(--space-16);
-  }
-
   &:focus-visible {
     outline: var(--line-2) solid var(--color-text);
     outline-offset: calc(-1 * var(--line-2));
   }
 }
 
-.sections {
+.main {
+  order: 2;
+}
+
+.links {
   display: flex;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.section {
-  position: relative;
+.buttons {
+  display: flex;
+  order: 3;
+  // The last word ends at the page's edge.
+  margin-right: calc(-1 * var(--space-16));
+  margin-left: auto;
 }
 
 .name {
   position: relative;
-  // Over the menu, so that the diamond stays whole.
-  z-index: 2;
   display: flex;
   align-items: center;
   gap: var(--space-8);
   box-sizing: border-box;
   min-height: var(--height-navbar);
   padding: 0 var(--space-16);
+  border: 0;
+  background: none;
   color: var(--color-quiet-text);
+  font-family: inherit;
   font-size: var(--text-16);
   font-weight: var(--weight-500);
   line-height: 1;
   text-decoration: none;
   white-space: nowrap;
+  cursor: pointer;
 
   @include phone {
-    min-height: var(--height-pressable);
+    min-height: var(--height-navbar-phone);
+    padding: 0 var(--space-8);
   }
 
   &:hover,
@@ -95,7 +113,7 @@
   }
 }
 
-// The diamond and the glow are centred on the word, not on the word and its arrow.
+// The diamond and the glow are centred on the word.
 .word {
   position: relative;
   isolation: isolate;
@@ -122,58 +140,59 @@
         transparent
       );
       pointer-events: none;
+
+      @include phone {
+        width: var(--width-navbar-glow-phone);
+        height: var(--height-navbar-glow-phone);
+      }
     }
   }
 }
 
-.arrow {
-  width: var(--space-12);
-  height: var(--space-12);
-}
+.more {
+  // Over the box, so that the diamond stays whole.
+  z-index: 2;
+  justify-content: center;
+  width: var(--height-pressable);
+  padding: 0;
 
-.menu {
-  position: absolute;
-  top: calc(100% + var(--line-1));
-  left: 0;
-  z-index: 1;
-  box-sizing: border-box;
-  min-width: var(--width-navbar-menu);
-  margin: 0;
-  padding: var(--space-4);
-  border: var(--line-1) solid var(--color-border);
-  border-radius: var(--corner-control);
-  background: var(--color-raised);
-  box-shadow: 0 var(--space-8) var(--space-24)
-    color-mix(in srgb, var(--color-black) 60%, transparent);
-  list-style: none;
-  // Hidden, not taken away, so that the pointer is seen to leave the section
-  // after a page is chosen.
-  visibility: hidden;
-
-  // The pointer crosses the navbar's line without leaving the section.
-  &::before {
-    content: '';
-    position: absolute;
-    inset: calc(-1 * var(--space-4)) 0 100%;
+  svg {
+    width: var(--icon-more);
+    height: var(--icon-more);
   }
 }
 
-.open {
-  visibility: visible;
+.box {
+  position: absolute;
+  top: 100%;
+  right: var(--space-8);
+  z-index: 1;
+  box-sizing: border-box;
+  width: var(--width-navbar-more);
+  margin: 0;
+  padding: 0;
+  border: var(--line-1) solid var(--color-border);
+  background: var(--color-raised);
+  list-style: none;
 }
 
-.page {
+.choice {
   display: flex;
   align-items: center;
+  gap: var(--space-12);
   box-sizing: border-box;
+  width: 100%;
   min-height: var(--height-pressable);
-  padding: 0 var(--space-12);
-  border-radius: var(--corner-icon);
+  padding: 0 var(--space-16);
+  border: 0;
+  background: none;
   color: var(--color-text);
+  font-family: inherit;
   font-size: var(--text-16);
   line-height: 1;
   text-decoration: none;
   white-space: nowrap;
+  cursor: pointer;
 
   &:hover {
     background: var(--color-line);
@@ -187,5 +206,29 @@
   &[aria-current='page'] {
     color: var(--color-accent);
     font-weight: var(--weight-600);
+  }
+}
+
+.name,
+.choice {
+  > svg,
+  .noIcon {
+    flex: none;
+    width: var(--icon-control);
+    height: var(--icon-control);
+  }
+}
+
+.notPhone {
+  @include phone {
+    display: none;
+  }
+}
+
+.phoneOnly {
+  order: 3;
+
+  @include not-phone {
+    display: none;
   }
 }

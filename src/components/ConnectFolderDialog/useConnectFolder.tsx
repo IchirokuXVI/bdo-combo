@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react'
-import { Button } from '../../components/Button/Button.tsx'
-import { ConnectFolderDialog } from '../../components/ConnectFolderDialog/ConnectFolderDialog.tsx'
-import { WrongFolderDialog } from '../../components/WrongFolderDialog/WrongFolderDialog.tsx'
+import { Button } from '../Button/Button.tsx'
+import { ConnectFolderDialog } from './ConnectFolderDialog.tsx'
+import { WrongFolderDialog } from '../WrongFolderDialog/WrongFolderDialog.tsx'
 import type { ChooseResult, FolderState } from '../../data/gameFolder.ts'
 
 /** The game's folder, as a dialog of the page connects it. */

@@ -9,15 +9,13 @@ import {
   restoreBackup,
 } from '../../data/backups.ts'
 import { applyingOf, startScreen } from '../../data/applying.ts'
-import { CLASS_SPECS, CLASSES } from '../../data/classes.ts'
+import { CLASS_SPECS } from '../../data/classes.ts'
 import { useCharacters } from '../../data/foundCharacters.ts'
 import { sinceWhen } from '../../data/format.ts'
 import {
   allowFolder,
   chooseFolder,
   closeDifference,
-  gameCharacters,
-  gameFace,
   readGame,
   retryFolder,
   useFolder,
@@ -30,9 +28,7 @@ import { lastSpacing } from '../../data/lastSpacing.ts'
 import {
   createLayout,
   editSaved,
-  nameCharacter,
   removeSaved,
-  removeSavedCharacter,
 } from '../../data/savedActions.ts'
 import {
   cardsNameSkillNumbers,
@@ -47,13 +43,12 @@ import { savedPageData } from '../../data/savedItems.ts'
 import { useSkillInfo } from '../../data/skillInfo.ts'
 import { useSkillTable } from '../../data/skillVersions.ts'
 import { useSaved } from '../../data/savedStore.ts'
-import { useParameters } from '../../data/useParameters.ts'
+import { useParametersLater } from '../../data/useParameters.ts'
+import { ConnectedStats } from '../../components/StatsDialog/ConnectedStats.tsx'
 import { useOpenBuilder } from '../Builder/useOpenBuilder.ts'
 import { UNLOCKED } from '../Combo/openState.ts'
 import { useGameLayouts } from './useGameLayouts.ts'
 import { LibraryPage, type LibraryFilters, type LibraryItem } from './LibraryPage.tsx'
-
-const classes: readonly string[] = CLASSES
 
 /** Reads the filters from the address (`#/library?show=layouts&class=Ninja&spec=Succession&character=<id>`). */
 function readFilters(params: URLSearchParams, characters: readonly Character[]): LibraryFilters {
@@ -98,7 +93,7 @@ export function LibraryRoute() {
   const navigate = useNavigate()
   const { records, unreadable } = useSaved()
   // The cards show no figure (app-screens.md, mock 4); the combo a layout is played with has them.
-  const [parameters] = useParameters()
+  const parameters = useParametersLater()
   const folder = useFolder()
   const characters = useCharacters(records)
   // The table of every skill is large: only a card that names a skill number needs it.
@@ -128,67 +123,63 @@ export function LibraryRoute() {
   const { class: name, spec } = filters
   useEffect(() => keepClass({ class: name, spec }), [name, spec])
   return (
-    <LibraryPage
-      items={items}
-      layoutOf={({ recordId }) =>
-        savedPageData(records, recordId, undefined, table, parameters)?.layout ?? undefined
-      }
-      game={game}
-      unreadable={unreadable.length}
-      characters={characters}
-      classes={classes}
-      classSpecs={CLASS_SPECS}
-      filters={filters}
-      // A filter replaces the address rather than adding a step to Back.
-      onFiltersChange={(next) => setParams(writeFilters(next), { replace: true })}
-      folder={{
-        state: barState(folder),
-        difference: folder.difference,
-        unused: folder.unused,
-        onCloseDifference: closeDifference,
-        onChoose: chooseFolder,
-        onConnectAgain: () => void (folder.kind === 'ask' ? allowFolder() : retryFolder()),
-        readCharacters: gameCharacters,
-        readFace: gameFace,
-        readVersions: earlierVersions,
-      }}
-      backups={{
-        onExport: exportEverything,
-        onReadFile: readBackup,
-        changesOf,
-        onBringBack: (backup, { download }) =>
-          restoreBackup(backup, { inFolder: folder.kind === 'connected', download }),
-      }}
-      applying={{
-        startSpacing: lastSpacing,
-        startScreen,
-        readGame,
-        onApply: async (item, ...args) => {
-          const result = await applying(item).onApply(...args)
-          // The layouts from the game show what was written.
-          readAgain()
-          return result
-        },
-        onCheck: (item, ...args) => applying(item).onCheck(...args),
-        onChange: (item, ...args) => applying(item).onChange(...args),
-      }}
-      onSaveCharacter={({ account, number }, values) =>
-        nameCharacter({ account, number, ...values })
-      }
-      onRemoveCharacter={({ id }) => removeSavedCharacter(id)}
-      onGoToBrowse={() => navigate('/')}
-      onEdit={(item, values) => editSaved(item.recordId, values)}
-      onRemove={(item) => removeSaved(item.recordId)}
-      newCombo={{
-        unsaved: builder.unsaved,
-        onOpen: (of) => builder.open({ ...of, seq: '', loop: false }),
-      }}
-      onCreateLayout={({ name, characters: chosen, of }) => {
-        const result = createLayout({ name, characters: chosen, ...of! })
-        if ('notSaved' in result) return result.notSaved
-        navigate(`/saved/${result.id}?tab=layout`, { state: UNLOCKED })
-        return undefined
-      }}
-    />
+    <>
+      <LibraryPage
+        items={items}
+        layoutOf={({ recordId }) =>
+          savedPageData(records, recordId, undefined, table, parameters)?.layout ?? undefined
+        }
+        game={game}
+        unreadable={unreadable.length}
+        characters={characters}
+        classSpecs={CLASS_SPECS}
+        filters={filters}
+        // A filter replaces the address rather than adding a step to Back.
+        onFiltersChange={(next) => setParams(writeFilters(next), { replace: true })}
+        folder={{
+          state: barState(folder),
+          difference: folder.difference,
+          unused: folder.unused,
+          onCloseDifference: closeDifference,
+          onChoose: chooseFolder,
+          onConnectAgain: () => void (folder.kind === 'ask' ? allowFolder() : retryFolder()),
+          readVersions: earlierVersions,
+        }}
+        backups={{
+          onExport: exportEverything,
+          onReadFile: readBackup,
+          changesOf,
+          onBringBack: (backup, { download }) =>
+            restoreBackup(backup, { inFolder: folder.kind === 'connected', download }),
+        }}
+        applying={{
+          startSpacing: lastSpacing,
+          startScreen,
+          readGame,
+          onApply: async (item, ...args) => {
+            const result = await applying(item).onApply(...args)
+            // The layouts from the game show what was written.
+            readAgain()
+            return result
+          },
+          onCheck: (item, ...args) => applying(item).onCheck(...args),
+          onChange: (item, ...args) => applying(item).onChange(...args),
+        }}
+        onGoToBrowse={() => navigate('/')}
+        onEdit={(item, values) => editSaved(item.recordId, values)}
+        onRemove={(item) => removeSaved(item.recordId)}
+        newCombo={{
+          unsaved: builder.unsaved,
+          onOpen: (of) => builder.open({ ...of, seq: '', loop: false }),
+        }}
+        onCreateLayout={({ name, characters: chosen, of }) => {
+          const result = createLayout({ name, characters: chosen, ...of! })
+          if ('notSaved' in result) return result.notSaved
+          navigate(`/saved/${result.id}?tab=layout`, { state: UNLOCKED })
+          return undefined
+        }}
+      />
+      <ConnectedStats of={filters} />
+    </>
   )
 }

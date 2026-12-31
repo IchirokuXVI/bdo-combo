@@ -4,7 +4,7 @@
 // order Monster, Your stats, Skill add-ons, Equipment and buffs (mock 103).
 // The left one is 480 px at its narrowest, the right one 560 px and 1.3
 // times as wide.
-.tab {
+.form {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-start;
@@ -63,6 +63,11 @@
 
 .quiet {
   margin-top: 0;
+}
+
+// Clear of "Untick all", which is in the heading's line.
+.underButton {
+  margin-top: var(--space-12);
 }
 
 .beforeRows {

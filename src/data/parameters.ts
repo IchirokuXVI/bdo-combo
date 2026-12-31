@@ -157,6 +157,48 @@ export type AddOnSkillsFile = {
   no_tier: Readonly<Record<string, readonly { no: number; name: string }[]>>
 }
 
+// Whose stats: the user's, or still those of a first visit (0094).
+
+/** The parameters that count for a combo of a class and spec folder: all of them, with the add-ons of that folder only. */
+export function statsFor(parameters: Parameters, folder: string): Parameters {
+  const rows = parameters.addOns[folder]
+  return { ...parameters, addOns: rows ? { [folder]: rows } : {} }
+}
+
+/** What counts of the parameters, as text: `2,220` as `2220`, ticks in any order, no row that gives nothing. */
+function countedText({ typed, monster, ticks, alwaysOn, addOns, ...levels }: Parameters): string {
+  const inOrder = (values: readonly string[]) => [...values].sort()
+  const rows = Object.entries(addOns).map(([folder, slots]) => [
+    folder,
+    inOrder(
+      slots.flatMap(({ skill, addOns: kinds }) =>
+        skill === undefined || kinds.length === 0 ? [] : [JSON.stringify([skill, inOrder(kinds)])],
+      ),
+    ),
+  ])
+  return JSON.stringify([
+    (Object.keys(defaultParameters().typed) as (keyof TypedStats)[]).map(
+      (stat) => typedNumber(typed[stat]) ?? null,
+    ),
+    [levels.attackSpeedLevel, levels.critRateLevel],
+    monster ?? null,
+    inOrder(ticks),
+    inOrder(alwaysOn),
+    rows.filter(([, slots]) => slots.length > 0).sort(([a], [b]) => (a < b ? -1 : 1)),
+  ])
+}
+
+/** Whether two sets of stats count the same, however they were typed. */
+export const sameStats = (a: Parameters, b: Parameters): boolean => countedText(a) === countedText(b)
+
+/**
+ * Whether the user has set stats for a class and spec folder: they are not
+ * those of a first visit (0094, point 8). Until then no figure is called
+ * theirs, and nothing warns about their attack speed (point 12).
+ */
+export const hasSetStats = (parameters: Parameters, folder: string): boolean =>
+  !sameStats(statsFor(parameters, folder), defaultParameters())
+
 // From here on: from what the user set to what the method and the page use.
 
 /** How many rows "Skill add-ons" has (0059, point 1). */

@@ -3,7 +3,7 @@
 // outside). The rules: app-screens.md, "Details that come from the approved
 // mocks"; the figures: dps-method.md, with the user's parameters, through
 // `scoreWith` only (decision 0058, point 10).
-import type { Figures } from '../components/ComboFigures/ComboFigures.tsx'
+import type { Figures, FiguresStats } from '../components/ComboFigures/ComboFigures.tsx'
 import type { SlotPlay, ViewSlot } from '../components/LayoutView/LayoutView.tsx'
 import type { SkillText } from '../components/SkillTextDialog/SkillTextDialog.tsx'
 import type { SkillChoice } from '../components/SkillDialog/SkillDialog.tsx'
@@ -12,7 +12,8 @@ import type { ComboStep } from '../components/StepTable/StepTable.tsx'
 import type { ComboPageData, PageLayout } from '../pages/Combo/ComboPage.tsx'
 import { comboScore, FIRST_PARAMETERS, speedNote } from './browse.ts'
 import { classLine } from './classLine.ts'
-import { monsterLine, speedsText } from './comboFigures.ts'
+import { monsterLine, speedsText, type ScoredClass } from './comboFigures.ts'
+import type { ComboInput, MethodData } from './dpsMethod.ts'
 import { noTimings } from './format.ts'
 import { methodDataOf } from './gameMethod.ts'
 import { specFolder } from './gameSkills.ts'
@@ -20,7 +21,7 @@ import { shortInput } from './inputText.ts'
 import { ownSpacing, withSpacing } from './layoutSpacing.ts'
 import { cardLink, ownLinks } from './links.ts'
 import { duplicates, SLOTS_OF_EACH_KIND, slotName, type SlotKind } from './layoutEditing.ts'
-import type { Parameters } from './parameters.ts'
+import { hasSetStats, type Parameters } from './parameters.ts'
 import { keyLabel } from './quickSlotKeys.ts'
 import {
   COMBO_SOURCES,
@@ -172,8 +173,10 @@ export type PlayedCombo = {
   steps: ComboStep[]
   figures: Figures
   untimed?: string
-  /** "Hermesia Castle, 2,220 AP" (0058, point 9). A combo with a DPS only: no other figure counts them. */
-  line?: string
+  /** Whose stats the figures are for (0094). A combo with a DPS only: no other figure counts them. */
+  stats?: FiguresStats
+  /** What was scored, for the Stats dialog to say what each tick adds. With a DPS only. */
+  scored?: { input: ComboInput; data: MethodData; skills: ScoredClass['skills'] }
   /** The user's attack speed does not fit (0058, point 15): the words in bold, then the sentence. */
   speed?: { what: string; detail: string }
 }
@@ -195,7 +198,7 @@ export function comboSteps(
   const context: Context = { source, layout, link }
   const scored = comboScore(source, entry, parameters)
   const score = scored?.result
-  const note = scored && speedNote(source, entry, scored)
+  const note = scored && speedNote(source, entry, scored, parameters)
   const attackSpeed = speedsText(scored?.speeds)
   const codes = skillsOfSeq(entry.seq)
   const method = methodDataOf({ ...source, folder: specFolder(source) })?.source
@@ -247,7 +250,13 @@ export function comboSteps(
           passDamage: score.passDamage,
         }),
     },
-    ...(score?.dps !== undefined && { line: monsterLine(parameters) }),
+    ...(scored?.result.dps !== undefined && {
+      stats: {
+        whose: hasSetStats(parameters, specFolder(source)) ? 'yours' : 'typical',
+        line: monsterLine(parameters),
+      },
+      scored: { input: entry, data: scored.data, skills: source.file.skills },
+    }),
     ...(note && { speed: { what: note.what, detail: note.detail } }),
     // Some steps have a time and some have none: the page says how many are left out.
     untimed:

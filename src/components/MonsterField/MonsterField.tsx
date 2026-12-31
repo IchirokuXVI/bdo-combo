@@ -52,7 +52,7 @@ const figures = (zone: MonsterZone) =>
   `Monster DP ${wholeNumber(zone.dp)}, AP Cap ${wholeNumber(zone.cap)}`
 
 /**
- * The Monster field of the Parameters view (mocks 98 to 100, 102 and 103):
+ * The Monster field of the Stats dialog (mocks 98 to 100, 102 and 103):
  * one box to pick a grind zone from a list or to type a monster DP of one's
  * own, and the line under it. Typing searches the zones as `zoneSearch` says:
  * words find a name or a type of monster, a number a monster DP, and from 100

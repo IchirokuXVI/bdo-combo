@@ -3,7 +3,7 @@ import { expect, fn, mocked, waitFor, within } from 'storybook/test'
 import preview from '../../../.storybook/preview'
 import '../../data/ninjaLoaded.ts'
 import type { NotSavedReason } from '../../components/NotSavedMessage/NotSavedMessage.tsx'
-import { CLASS_SPECS, CLASSES, FIRST_CLASS } from '../../data/classes.ts'
+import { CLASS_SPECS, FIRST_CLASS } from '../../data/classes.ts'
 import { COMBO_SOURCES, LAYOUTS } from '../../data/researchData.ts'
 import { layoutPageData } from '../../data/comboPage.ts'
 import { knownCharacters } from '../../data/knownCharacters.ts'
@@ -109,9 +109,6 @@ const notConnected: LibraryFolder = {
   onCloseDifference: fn(),
   onChoose: fn(async (): Promise<ChooseResult> => ({ kind: 'connected' })),
   onConnectAgain: fn(),
-  // Characters 1 to 4 are in the game; the fifth named one is not any more.
-  readCharacters: async () => found,
-  readFace: sampleFace,
   readVersions: async () => [
     {
       id: 'one',
@@ -166,7 +163,6 @@ const meta = preview.meta({
     layoutOf: () => layoutPageData(freestyle.id)!.layout!,
     unreadable: 0,
     characters,
-    classes: CLASSES,
     classSpecs: CLASS_SPECS,
     filters: { ...FIRST_CLASS, show: 'all', character: '' },
     onFiltersChange: fn(),
@@ -175,8 +171,6 @@ const meta = preview.meta({
     onRemove: saves(),
     onCreateLayout: saves(),
     newCombo: { unsaved: () => false, onOpen: fn() },
-    onSaveCharacter: saves(),
-    onRemoveCharacter: saves(),
     folder: notConnected,
     backups: {
       onExport: fn(),
@@ -353,25 +347,6 @@ export const ConnectTheFolder = meta.story({
     await expect(await canvas.findByRole('alert')).toHaveTextContent('You chose UserCache.')
     await userEvent.click(canvas.getByRole('button', { name: 'Choose again' }))
     await waitFor(() => expect(canvas.queryByRole('dialog')).toBeNull())
-  },
-})
-
-/** Removing a character names its items, and Cancel goes back to Characters. */
-export const RemoveACharacter = meta.story({
-  name: 'Remove a character',
-  args: { folder: connected },
-  play: async ({ args, canvas, userEvent }) => {
-    await userEvent.click(canvas.getByRole('button', { name: 'Characters' }))
-    const remove = { name: 'Remove Sample Ninja E' }
-    await userEvent.click(await canvas.findByRole('button', remove))
-    await expect(canvas.getByRole('dialog')).toHaveTextContent(
-      'It is taken off 1 saved item: Freestyle: strings in rows, grouped by role.',
-    )
-    await userEvent.click(canvas.getByRole('button', { name: 'Cancel' }))
-    await userEvent.click(await canvas.findByRole('button', remove))
-    await userEvent.click(canvas.getByRole('button', { name: 'Remove' }))
-    await expect(args.onRemoveCharacter).toHaveBeenCalledOnce()
-    await expect(canvas.getByRole('dialog', { name: 'Characters' })).toBeVisible()
   },
 })
 

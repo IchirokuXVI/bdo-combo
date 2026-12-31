@@ -153,7 +153,7 @@ export function OtherSourcesPage({
           }))}
         />
         <Part
-          title="Parameters and texts"
+          title="Stats and texts"
           about="Values taken as a whole from other sites, or chosen by us."
           columns={[
             { id: 'what', label: 'Values', width: 42 },

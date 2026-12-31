@@ -24,7 +24,7 @@ written (marked **added**). Links are many-to-many:
 | [`../docs/research/damage/class-mechanics.json`](../docs/research/damage/class-mechanics.json) | What the mechanic of a class adds to a skill: helpers' hits, stronger versions ([decision 0080](decisions/0080-a-file-for-what-a-class-adds.md), `proposed`) |
 | [`../docs/research/damage/sheet-figures.json`](../docs/research/damage/sheet-figures.json) | Damage that only a class sheet gives ([decision 0076](decisions/0076-figures-only-a-class-sheet-has.md)) |
 | [`../docs/research/damage/zones.json`](../docs/research/damage/zones.json) | Zones: the monsters' damage reduction, the AP cap, the recommended total AP |
-| [`../docs/research/damage/parameters.json`](../docs/research/damage/parameters.json) | What the Parameters view counts: more zones, items, lightstone sets, add-ons, levels |
+| [`../docs/research/damage/parameters.json`](../docs/research/damage/parameters.json) | What the Stats dialog counts: more zones, items, lightstone sets, add-ons, levels |
 | [`../docs/research/damage/monster-hp.json`](../docs/research/damage/monster-hp.json) | The HP of monsters, measured from public videos and the owner's recordings |
 | [`../docs/research/damage/addon-skills.json`](../docs/research/damage/addon-skills.json) | The skills that take add-ons, for each class and spec, with their tiers |
 | [`../docs/research/ui-layout/layouts.json`](../docs/research/ui-layout/layouts.json) | Built-in UI layouts of every class, and the links between layouts and combos |
@@ -344,7 +344,7 @@ code. `research_data.py` checks the shape of these files.
 For decisions [0058](decisions/0058-parameters-typed-before-consumables.md) and
 [0059](decisions/0059-how-skill-add-ons-count.md). Research and sources:
 [parameters.md](../docs/research/damage/parameters.md). The app reads it in
-`src/data/parameterTicks.ts`, for the Parameters tab of the combo builder and
+`src/data/parameterTicks.ts`, for the Stats dialog and
 every figure. `zones.json`, which alone has recommended AP, is read only where a
 combo is scored without the parameters: `dps_method.py` and the app's tests.
 
