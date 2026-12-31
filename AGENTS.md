@@ -27,6 +27,7 @@ the approved screens, starting with Succession Ninja. Application code is in
 | `docs/design/` | Approved screens as web pages: the target for development | Until the screen is built and accepted |
 | `src/` | Application code: React components, each with its stories beside it | Permanent |
 | `.storybook/` | Storybook's configuration | Permanent |
+| `scripts/build/` | Code that adds to the built app: the previews that chats show of links | Permanent |
 | `scripts/research/` | Code written to do the research: measuring footage, computing and searching combos | Kept while useful; not application code |
 | `.agents/skills/` | Reusable agent skills; `skills-lock.json` records where the installed ones came from | Permanent |
 | `.github/` | GitHub Actions workflows: checks on pull requests, the deploy to GitHub Pages | Permanent |
@@ -53,7 +54,7 @@ site's path on GitHub Pages, so the dev server's address ends in it too.
 | Command | Does |
 |---|---|
 | `npm install` | installs the packages |
-| `npx playwright install chromium` | installs the browser the story tests use, once per computer |
+| `npx playwright install chromium` | installs the browser that the story tests and the previews use, once per computer |
 | `npm run dev` | runs the app |
 | `npm run storybook` | runs Storybook on port 6006 |
 | `npm run storybook:stop` | stops the Storybook servers an agent started from this folder; one that is for the user keeps running |
@@ -61,6 +62,7 @@ site's path on GitHub Pages, so the dev server's address ends in it too.
 | `npm run lint` | checks the code with Oxlint |
 | `npm run typecheck` | checks the types |
 | `npm run build` | checks the types and builds the app into `dist/` |
+| `npm run build:previews` | after `npm run build`: adds to `dist/` the pages that Share's links to ready-made items open, with their previews for chats. Without it, and in `npm run dev`, those links open Browse |
 | `npm run preview` | serves the built `dist/`, as the live site would |
 | `npm run build-storybook` | builds Storybook into `storybook-static/` |
 
@@ -254,16 +256,16 @@ Research code in `scripts/research/` gets no test suite. Verify it with
 
 | Workflow | Runs on | Does |
 |---|---|---|
-| `.github/workflows/checks.yml` | pull requests into `main` or `production`, pushes to `main`, each deploy | job `checks`: install, lint, build, story tests, Storybook build, `research_data.py` |
+| `.github/workflows/checks.yml` | pull requests into `main` or `production`, pushes to `main`, each deploy | job `checks`: install, lint, build, previews, story tests, Storybook build, `research_data.py` |
 | `.github/workflows/pr-title.yml` | pull requests into `main` or `production` | job `pr-title`: the title follows the form below |
-| `.github/workflows/deploy.yml` | pushes to `production`, or by hand | runs `checks`, then publishes `dist/` to <https://ichirokuxvi.github.io/bdo-combo/> |
+| `.github/workflows/deploy.yml` | pushes to `production`, or by hand | runs `checks`, then builds the app and its previews and publishes `dist/` to <https://ichirokuxvi.github.io/bdo-combo/> |
 
 The rulesets require the jobs `checks` and `pr-title` by those names: do
 not rename them, give them a `name:` or a matrix, add path filters, or use
 `[skip ci]`, or pull requests wait for ever. Pin each action to a full
 commit, with its version in a comment.
 
-To try `main` before a release: `npm run build`, then `npm run preview`,
+To try `main` before a release: `npm run build`, `npm run build:previews`, then `npm run preview`,
 and open the address it prints (ending in `/bdo-combo/`).
 
 ### Undoing a release

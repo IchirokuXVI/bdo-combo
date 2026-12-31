@@ -48,7 +48,7 @@ const meta = preview.meta({
 export const Combo = meta.story({
   play: async ({ canvas, userEvent }) => {
     const field = canvas.getByRole<HTMLInputElement>('textbox', { name: 'Link' })
-    await waitFor(() => expect(field.value).toMatch(/#\/combo\/ninja-succession\/C1$/))
+    await waitFor(() => expect(field.value).toMatch(/\/combo\/ninja-succession\/C1\/$/))
     await userEvent.click(canvas.getByRole('button', { name: 'Copy link' }))
     await expect(navigator.clipboard.writeText).toHaveBeenCalledWith(field.value)
     await expect(await canvas.findByRole('button', { name: 'Copied' })).toBeVisible()
@@ -112,7 +112,7 @@ export const OwnScreenshot = meta.story({
 export const WithMyStats = meta.story({
   play: async ({ canvas, userEvent }) => {
     const field = canvas.getByRole<HTMLInputElement>('textbox', { name: 'Link' })
-    await waitFor(() => expect(field.value).toMatch(/#\/combo\//))
+    await waitFor(() => expect(field.value).toMatch(/\/combo\//))
     await drawn(canvas)
     await document.fonts.ready
     const top = () => canvas.getByRole('button', { name: 'Copy image' }).getBoundingClientRect().top
@@ -125,7 +125,7 @@ export const WithMyStats = meta.story({
     await expect(top()).toBe(was)
 
     await userEvent.click(mySwitch)
-    await waitFor(() => expect(field.value).toMatch(/#\/combo\//))
+    await waitFor(() => expect(field.value).toMatch(/\/combo\//))
   },
 })
 
