@@ -219,9 +219,9 @@ Screens 186 to 190 are Share
 ([decision 0093](../../specs/decisions/0093-sharing-with-links-and-images.md)) and
 191 to 202 are Stats and the navbar
 ([decision 0094](../../specs/decisions/0094-one-set-of-stats-and-a-flat-navbar.md)).
-The owner approved them on 2026-12-31. 191, 195 to 198 and 200 to 202 are built, and of 194
-the first two states; they stay here until the owner accepts the build. 192, 193, 199, the
-rest of 194 and Share are not built yet. The same day the owner asked for
+The owner approved them on 2026-12-31. 191 to 202 are built, without the four states of 194
+for a combo opened from a link; they stay here until the owner accepts the build. Those four
+and Share are not built yet. The same day the owner asked for
 "Share with my stats" and for no warning about attack speed before stats are set:
 186 to 189, 191, 194 and 201 were drawn again, and the owner approved those too.
 

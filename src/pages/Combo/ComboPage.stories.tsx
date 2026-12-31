@@ -325,6 +325,79 @@ export const SavedLoopPhone = meta.story({
   args: built(loop, true),
 })
 
+// Mocks 192 and 193: made with 2,413 AP and 40% attack speed; the user has 2,220 AP and 50%.
+const madeWith: Parameters = {
+  ...parameters,
+  typed: { ...parameters.typed, ap: '2310', attackSpeed: '5' },
+}
+const madeCombo = saveBuilt(
+  {
+    seq: COMBO_SOURCES[0].file.combos.find(({ id }) => id === 'C1')!.seq,
+    loop: false,
+    class: 'Ninja',
+    spec: 'Succession',
+    stats: madeWith,
+  },
+  { name: 'My first Ninja combo', characters: [] },
+  { now: new Date('2026-12-31T10:00:00.000Z'), newId: () => 'made-combo' },
+)
+
+/** The page of that combo, which keeps whether it is seen with its own stats, as its route does. */
+function MadeWithOtherStats({ user, ...props }: ComboPageProps & { user: Parameters }) {
+  const [itsOwn, setItsOwn] = useState(false)
+  const data = savedPageData([madeCombo], madeCombo.id, undefined, undefined, user, itsOwn)!
+  return <ComboPage {...props} {...built('')} {...data} onSeeStats={setItsOwn} />
+}
+
+/**
+ * Mocks 192 and 193: a saved combo made with other stats is seen with them,
+ * and back. The warning is about the user's own speed in both, and the button
+ * does not move. A different time starts the player again.
+ */
+export const MadeWithOthers = meta.story({
+  name: 'Made with other stats',
+  render: (args) => <MadeWithOtherStats {...args} user={withApAndMonster} />,
+  play: async ({ canvas, userEvent }) => {
+    const dps = () => canvas.getByText('DPS (%/s)').parentElement!.textContent
+    const before = dps()
+    const position = canvas.getByRole('slider', { name: 'Position in the combo' })
+    fireEvent.change(position, { target: { value: '4.1' } })
+    const see = canvas.getByRole('button', { name: 'See it with those stats' })
+    const place = (button: HTMLElement) => {
+      const { x, y, width } = button.getBoundingClientRect()
+      return { x, y: y + window.scrollY, width }
+    }
+    // A font that is still loading changes the width of every button.
+    await document.fonts.ready
+    const was = place(see)
+
+    await userEvent.click(see)
+    await expect(canvas.getByText(/With this combo's stats: Hermesia Castle, 2,413 AP/)).toBeVisible()
+    await expect(dps()).not.toBe(before)
+    await expect(position).toHaveValue('0')
+    const back = canvas.getByRole('button', { name: 'Back to my stats' })
+    await expect(back).toHaveFocus()
+    await expect(place(back)).toEqual(was)
+
+    await userEvent.click(back)
+    await expect(canvas.getByText(/With your stats: Hermesia Castle, 2,220 AP/)).toBeVisible()
+    await expect(dps()).toBe(before)
+  },
+})
+
+/** Mock 199: the button under the text, and Change combo after the messages. */
+export const MadeWithOthersPhone = meta.story({
+  name: 'Made with other stats, on a phone',
+  globals: { viewport: { value: 'phone' } },
+  render: (args) => <MadeWithOtherStats {...args} user={withApAndMonster} />,
+})
+
+/** The user has set no stats: no warning, and the way back is to the typical ones (mock 194). */
+export const MadeWithOthersTypical = meta.story({
+  name: 'Made with other stats, no stats set',
+  render: (args) => <MadeWithOtherStats {...args} user={parameters} />,
+})
+
 /** Moving the position to a step lights its slot and marks its row. */
 export const MoveToAStep = meta.story({
   name: 'Move to a step',

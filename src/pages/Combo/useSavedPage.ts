@@ -45,7 +45,8 @@ function withDraft(records: readonly SavedRecord[], { id, slots }: Draft) {
  * layout and returns why it could not; the changes stay then. `partner` is the
  * id of the layout or combo shown with it, when not the one it starts with.
  * `table` names the skills. The combo's figures
- * are those with `parameters`.
+ * are those with `parameters`, or with the stats it was made with while
+ * `withItsStats`.
  */
 export function useSavedPage(
   records: readonly SavedRecord[],
@@ -57,6 +58,7 @@ export function useSavedPage(
   ) => ReturnType<Extract<PageEditing, { kind: 'own' }>['onSave']>,
   partner?: string,
   table?: SkillTable,
+  withItsStats = false,
 ) {
   const [draft, setDraft] = useState<Draft>()
 
@@ -66,7 +68,7 @@ export function useSavedPage(
   const base = there ? records : draft.records
   const shown = draft ? withDraft(base, draft) : base
   const item = savedItems(shown).find((one) => one.id === id)
-  const data = savedPageData(shown, id, partner, table, parameters)
+  const data = savedPageData(shown, id, partner, table, parameters, withItsStats)
   if (!item || !data) return undefined
 
   const prefix = `${SAVED_FOLDER}:`

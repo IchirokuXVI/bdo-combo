@@ -123,12 +123,18 @@ export function speedNote(
   entry: ComboInput,
   scored: ScoredCombo,
   parameters: Parameters,
+  /** The page shows the figures for other stats than these. */
+  elsewhere = false,
 ) {
   if (!hasSetStats(parameters, specFolder(source))) return undefined
-  return speedMessage(scored, {
-    skill: (code) => skillName(source, code),
-    buff: (code) => buffName(source, entry.seq, code),
-  })
+  return speedMessage(
+    scored,
+    {
+      skill: (code) => skillName(source, code),
+      buff: (code) => buffName(source, entry.seq, code),
+    },
+    elsewhere,
+  )
 }
 
 /**

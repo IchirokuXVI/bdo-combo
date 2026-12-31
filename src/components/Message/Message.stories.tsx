@@ -32,3 +32,9 @@ export const WithAButton = meta.story({
     ),
   },
 })
+
+/** Something to know that changed nothing, such as the stats a combo was made with. */
+export const Quiet = meta.story({ args: { ...WithAButton.input.args, outline: 'quiet' } })
+
+/** A view of the page that is on now. */
+export const Marked = meta.story({ args: { ...WithAButton.input.args, outline: 'marked' } })

@@ -59,6 +59,7 @@ browser's storage), `src/data/snapshots.ts` (files with many records),
 | `from` | no | the ready-made item it was copied from: `ninja-succession/C1`, `ninja-succession:c1`. Also on a combo saved from the combo builder that was opened from a ready-made one; see "The saved copy of a ready-made item" |
 | `characters` | yes | ids of character records, none or more |
 | `entry` | yes | of a combo: its entry in `combos.json` without `id` and `name`; `kind` is `combo` or `loop`. One saved from the combo builder has only `kind`, `seq` and `source`; in its `seq` a wait (`~`) may stand before any step, and a step may be a skill number. `2157:1` is a skill left after 1 hit, `~2157:1` the same after a wait; a number can also ask for the other way of a skill, its key held or not ([decision 0057](decisions/0057-scoring-a-class-from-the-game-files.md), point 2) ([decision 0067](decisions/0067-leaving-a-skill-after-some-of-its-hits.md)); with no number it lands all the hits it can before the next skill. The number stays as saved, and counts only while the next skill allows it. An older version of the app cannot read it. Of a layout: `cd`, `qs` and the optional `inputs` of `layouts.json`, where the `skill` of a slot may also be `null`: no skill chosen yet, or a skill number of `skill-classes.json`, written as text (`"3121"`), for a class with no `combos.json` ([decision 0042](decisions/0042-skills-in-a-layout-of-any-class.md)); a layout holds only codes or only numbers, never both; the optional `keys`, see "The keys of quick slots"; and the optional `spacing`, on a layout saved from the game and on one whose spacing the app worked out: `{"rows": 25, "columns": 0}`, each a whole number from 0 to 100 in steps of 5, written also when both are 0. Left out means not known, and the app works it out from the places. The `dx` and `dy` of such a layout may have decimals ([app-screens.md](app-screens.md), "The spacing a saved layout remembers"). Other fields: [research-data-files.md](research-data-files.md) |
+| `stats` | no; a combo only | the user's stats when the combo builder last saved the combo, in the shape the browser keeps them in (`Parameters` in `src/data/parameters.ts`), with the `addOns` of the combo's own class and spec only ([decision 0094](decisions/0094-one-set-of-stats-and-a-flat-navbar.md), point 10). A note: only the combo's page uses it. Edit keeps it. A ready-made combo that is saved, and a combo saved before 2026-12-31, have none. It is read part by part, as the browser's own: a zone or a tick that is gone is left out, and the combo is still read |
 
 ### `data` of a link
 
@@ -328,6 +329,10 @@ change to the shape comes with, in the same change:
    run one after another and are never removed;
 2. a sample file of the old version in the repository, and a test that
    converts it.
+
+The stats of a saved combo have the shape of those in the browser, so a change
+in what one of their fields means now changes records too. The browser's own
+could be left behind under another key; these cannot.
 
 Skill codes and the ids of ready-made combos and layouts are in users' files.
 Renaming or removing one counts as a change of shape, and a code is never used

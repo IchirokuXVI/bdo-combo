@@ -67,6 +67,15 @@ const c1WithParameters = {
   attackSpeed: 'Up to 50%',
 }
 
+/** Mock 193: seen with the stats the combo was made with, which nobody changes. */
+export const ItsOwnStats = meta.story({
+  name: "This combo's stats",
+  args: {
+    figures: c1WithParameters,
+    stats: { whose: 'combo', line: 'Hermesia Castle, 2,413 AP', onOpen: fn() },
+  },
+})
+
 /** Mock 112: AP or monster not set, so skill percent only. */
 export const NoDamage = meta.story({
   name: 'No damage',

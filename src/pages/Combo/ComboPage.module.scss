@@ -96,11 +96,33 @@
   gap: var(--space-16) var(--space-24);
 }
 
+// On a phone it comes after the messages (mock 199).
+.changeCombo {
+  @include phone {
+    order: 1;
+  }
+}
+
 // A row of its own, as wide as the page, closer to the line it is about.
-.speed {
+.messages {
+  display: flex;
   flex: 1 0 100%;
+  flex-direction: column;
+  gap: var(--space-12);
   min-width: 0;
   margin-top: calc(var(--space-12) - var(--space-16));
+}
+
+.see {
+  align-self: center;
+
+  @include phone {
+    flex: 1 0 100%;
+
+    > button {
+      width: 100%;
+    }
+  }
 }
 
 .stack {

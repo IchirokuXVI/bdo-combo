@@ -699,6 +699,9 @@ screens 183 to 185 and [decision 0084](decisions/0084-gear-as-ticks.md), built o
 | Over a combo's page, a layout's page that plays one, or the builder | "DPS (%/s)", "Duration" and, not on a phone, "Attack speed needed" stay in view over what is asked, with "Community combo, with these stats"; a combo with no name yet is "Your combo". Each tick and add-on says what it adds |
 | Over a page with no combo, or a combo with no DPS | no figures, and nothing at the end of a row. The skills with add-ons are one list, and none says "Not in this combo" |
 | Whose stats | the line under a combo's figures: "With typical stats: Hermesia Castle, 2,220 AP" with the button "Set yours", or "With your stats: ..." with "Change". They are typical while the stats that count for the combo's class are those of a first visit; add-ons of another class do not count for it |
+| A combo made with other stats | only the page of a saved combo says so, and only when the stats kept with it count differently from the user's (mocks 192 to 194 and 199). A message under the figures, after the one about attack speed: "This combo was made with other stats", "Hermesia Castle, 2,413 AP and 40% attack speed.", with the button "See it with those stats". It says the same when only other stats, such as crystals or buffs, differ (owner, 2026-12-31) |
+| Seen with those stats | figures, chart, steps and player are for them, and the player starts again. The line is "With this combo's stats: ...", with no button; the message has an amber outline, "You are seeing this combo's stats" and "Back to my stats", or "See typical stats" while the user has set none. The box and its button keep their size and place. Leaving or reloading the page, or opening Stats, goes back to the user's |
+| Attack speed, seen with those stats | the warning stays about the user's own: "Too fast for this combo with your stats.", without the sentence on the figures. When the combo's own speed is too fast as well, its message ends with "The figures are for 46%." |
 | Figures | "DPS (%/s)"; "Damage per second" and "Damage of one pass" only when AP and monster are given; "Duration"; "Attack speed needed". Under them whose stats they are, the zone and the AP used: "With your stats: Hermesia Castle, 2,213 AP"; with a custom DP, "Monster with 1,900 DP, 2,213 AP" |
 | Attack speed does not fit | nothing says so while the stats are typical: the user never set that speed (0094, point 12). Once they are the user's, a message in a row of its own, as wide as the page or the panel: "Too fast for this combo.", with the user's attack speed, the skill and step that is not ready, and the attack speed the figures are for; "Too slow for this combo.", with the buff that runs out and the step. On a card, a warning icon beside the attack speed opens the details: "Too fast for this combo. You have 50%. It works up to 43%. The figures are for 43%." or "Too slow for this combo. You have 35%. It needs 42%. A buff runs out, so it does less damage." (mocks 137 to 139) |
 | Attack speed on a card | written short, so that nothing wraps: "≤43%", "42–72%" or "Any", with the label "Atk speed". Screen readers hear "Attack speed needed". Owner, 2026-12-25 |
@@ -1186,12 +1189,11 @@ works it all out.
 
 ## Accepted, not built yet
 
-This file describes the app as it is. These three change it, and the change
+This file describes the app as it is. These two change it, and the change
 that builds each one also rewrites the sections it names.
 
 | Decision | Mocks | Sections |
 |---|---|---|
-| [0094](decisions/0094-one-set-of-stats-and-a-flat-navbar.md), points 6 to 11: a combo keeps the stats it was made with, and its page can show it with them. The rest of 0094 is built | 192 to 194, 199 | "Stats" |
 | [0093](decisions/0093-sharing-with-links-and-images.md): Share. Until then its button is not available | 186 to 190 | "Details that come from the approved mocks" |
 | [0095](decisions/0095-several-slots-and-any-slot.md): select and move several slots, move a skill to another slot number, a skill in a slot that is not on the layout | 211 to 220 | "Telling slots apart while editing", "Skills in a layout of a class with no research", "Details that come from the approved mocks", "Quick slot keys", "Import my keybinds", "Applying a layout" |
 

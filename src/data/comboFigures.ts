@@ -21,7 +21,9 @@ import {
   alwaysOnAddOns,
   apAndMonster,
   gaveApAndMonster,
+  sameStats,
   skillAddOns,
+  statsFor,
   statsOf,
   stepNames,
   TYPICAL_ZONE,
@@ -240,33 +242,63 @@ export function monsterLine(parameters: Parameters): string {
   return `${place}, ${wholeNumber(ap)} AP`
 }
 
+/** Too fast: the attack speed the figures are for. */
+const figuresAt = ({ speed }: ScoredCombo) => `The figures are for ${speed}%.`
+
+/** Whether two sets of stats give a combo of this class and spec the same figures against the same monster. */
+export function countTheSame(a: Parameters, b: Parameters, of: ScoredClass): boolean {
+  const counted = (stats: Parameters) => JSON.stringify([monsterLine(stats), methodOptions(stats, of)])
+  return sameStats(statsFor(a, of.folder), statsFor(b, of.folder)) || counted(a) === counted(b)
+}
+
+/**
+ * What a combo's page says of the stats it was made with (0094, point 4):
+ * "Hermesia Castle, 2,413 AP and 40% attack speed." `seen` is the text while the
+ * figures are for them: a speed that is too fast is named there.
+ */
+export function madeWithTexts(
+  stats: Parameters,
+  scored: ScoredCombo,
+): { unseen: string; seen: string } {
+  const unseen = `${monsterLine(stats)} and ${scored.used}% attack speed.`
+  return {
+    unseen,
+    seen: scored.fit === 'too-fast' ? `${unseen} ${figuresAt(scored)}` : unseen,
+  }
+}
+
 /**
  * The message when the user's attack speed does not fit (mock 112): the
  * words in bold, the sentence for the builder's panel and a combo's page,
  * and the lines of a card's details. `skill` names a step's skill, `buff` a buff
- * as `runsOut` names it.
+ * as `runsOut` names it. With `elsewhere` the page shows the figures for other
+ * stats than the user's: the message says whose speed it is about, and
+ * nothing of figures that are not there (0094, point 6).
  */
 export function speedMessage(
   scored: ScoredCombo,
   names: { skill: (code: string) => string; buff: (code: string) => string },
+  elsewhere = false,
 ): { what: string; detail: string; lines: string[] } | undefined {
+  const combo = elsewhere ? 'this combo with your stats' : 'this combo'
   if (scored.fit === 'too-fast') {
     const { early } = scored
+    const figures = elsewhere ? '' : ` ${figuresAt(scored)}`
     return {
-      what: 'Too fast for this combo.',
+      what: `Too fast for ${combo}.`,
       detail: early
-        ? `At your ${scored.used}% attack speed, ${names.skill(early.skill)} in step ${early.step} is not ready yet. The figures are for ${scored.speed}%.`
-        : `You have ${scored.used}% attack speed. The figures are for ${scored.speed}%.`,
+        ? `At your ${scored.used}% attack speed, ${names.skill(early.skill)} in step ${early.step} is not ready yet.${figures}`
+        : `You have ${scored.used}% attack speed.${figures}`,
       lines: [
         `You have ${scored.used}%. It works up to ${scored.speed}%.`,
-        `The figures are for ${scored.speed}%.`,
+        figuresAt(scored),
       ],
     }
   }
   if (scored.fit === 'too-slow') {
     const out = scored.runsOut
     return {
-      what: 'Too slow for this combo.',
+      what: `Too slow for ${combo}.`,
       detail: out
         ? `At your ${scored.used}% attack speed, ${names.buff(out.buff)} runs out before step ${out.step}. The combo still works, with less damage.`
         : `At your ${scored.used}% attack speed a buff runs out. The combo still works, with less damage.`,

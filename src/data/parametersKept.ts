@@ -81,19 +81,13 @@ function readAddOns(value: unknown): Parameters['addOns'] {
 }
 
 /**
- * The parameters in the text of the entry. Each part that cannot be read
+ * The parameters in a value read from JSON, such as the entry or a saved combo. Each part that cannot be read
  * falls back alone to its default: a zone that is gone leaves no monster,
  * a tick that no longer exists is dropped, and the rest is kept. A skill of
  * an add-on row is not checked here: `skillAddOns` gives nothing for one
  * that is gone.
  */
-export function readParameters(text: string | null): Parameters {
-  let stored: unknown
-  try {
-    stored = JSON.parse(text ?? 'null')
-  } catch {
-    return defaultParameters()
-  }
+export function parametersIn(stored: unknown): Parameters {
   if (!isRecord(stored)) return defaultParameters()
   const start = defaultParameters()
   const monster = readMonster(stored.monster)
@@ -105,6 +99,15 @@ export function readParameters(text: string | null): Parameters {
     ticks: readTicks(stored.ticks),
     alwaysOn: readAlwaysOn(stored.alwaysOn),
     addOns: readAddOns(stored.addOns),
+  }
+}
+
+/** The parameters in the text of the entry; those of a first visit when it is not JSON. */
+export function readParameters(text: string | null): Parameters {
+  try {
+    return parametersIn(JSON.parse(text ?? 'null'))
+  } catch {
+    return defaultParameters()
   }
 }
 
