@@ -290,9 +290,11 @@ export async function drawShareImage(image: ShareImage): Promise<Blob> {
     drawSkill(pen, { code, picture: loaded(url) }, place, colors)
   })
 
-  return new Promise((resolve, reject) =>
-    canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('The image was not made'))), 'image/png'),
-  )
+  // Not toBlob: Chromium makes its PNG only while the page is idle, so on a
+  // busy computer the image took more than 5 seconds.
+  const data = canvas.toDataURL('image/png')
+  if (!data.startsWith('data:image/png')) throw new Error('The image was not made')
+  return (await fetch(data)).blob()
 }
 
 /** Downloads the image, for a browser that does not copy it. */
