@@ -118,5 +118,6 @@ Research findings are not specs. They live in
 | [0090](decisions/0090-the-weapon-in-hand.md) | The app follows which weapon is in hand; a skill that needs the other one has a warning | accepted |
 | [0091](decisions/0091-enforcement-is-one-skill.md) | Ultimate: Enforcement of the Dark Knight is no skill beside Enforcement (changes 0089, point 3) | accepted |
 | [0092](decisions/0092-replaced-skills-are-not-listed.md) | A skill that another one replaces in a spec is not listed there | accepted |
+| [0095](decisions/0095-several-slots-and-any-slot.md) | Several slots of a layout are selected and moved together; a skill can be moved to any slot number, and set in a slot that is not on the layout | accepted |
 
 Template: [decisions/TEMPLATE.md](decisions/TEMPLATE.md)

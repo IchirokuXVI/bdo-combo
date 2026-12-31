@@ -1176,6 +1176,15 @@ works it all out.
 | A source | `user, <date>` reads "Tested in-game by Ichiroku, <date>". A link is named by what it is, with who made it and its date: "Video by Kslpx, 2026-09-09", "Class sheet by Netherax, read <date>", "Patch notes, read <date>" |
 | Not shown | `form` and `summons`: no mock draws them |
 
+## Accepted, not built yet
+
+This file describes the app as it is. This changes it, and the change that
+builds it also rewrites the sections it names.
+
+| Decision | Mocks | Sections |
+|---|---|---|
+| [0095](decisions/0095-several-slots-and-any-slot.md): select and move several slots, move a skill to another slot number, a skill in a slot that is not on the layout | 211 to 220 | "Telling slots apart while editing", "Skills in a layout of a class with no research", "Details that come from the approved mocks", "Quick slot keys", "Import my keybinds", "Applying a layout" |
+
 ## Open questions
 
 - A ready-made combo opened in the builder and saved: are its layouts
