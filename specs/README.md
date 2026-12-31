@@ -120,5 +120,6 @@ Research findings are not specs. They live in
 | [0092](decisions/0092-replaced-skills-are-not-listed.md) | A skill that another one replaces in a spec is not listed there | accepted |
 | [0093](decisions/0093-sharing-with-links-and-images.md) | Share copies a link that holds the combo and layout, and an image of the layout; previews in a chat for ready-made items only; the user's stats go along only with "Share with my stats" | accepted |
 | [0094](decisions/0094-one-set-of-stats-and-a-flat-navbar.md) | One set of stats for every combo, in a dialog from the navbar; a combo keeps the stats it was made with, as a note its page can show; no menus in the navbar | accepted |
+| [0095](decisions/0095-several-slots-and-any-slot.md) | Several slots of a layout are selected and moved together; a skill can be moved to any slot number, and set in a slot that is not on the layout | accepted |
 
 Template: [decisions/TEMPLATE.md](decisions/TEMPLATE.md)

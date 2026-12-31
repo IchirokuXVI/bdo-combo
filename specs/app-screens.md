@@ -1178,13 +1178,14 @@ works it all out.
 
 ## Accepted, not built yet
 
-This file describes the app as it is. These two change it, and the change
+This file describes the app as it is. These three change it, and the change
 that builds each one also rewrites the sections it names.
 
 | Decision | Mocks | Sections |
 |---|---|---|
 | [0094](decisions/0094-one-set-of-stats-and-a-flat-navbar.md): Stats and Characters as dialogs from the navbar, no menus, a combo keeps the stats it was made with | 191 to 202 | "Navbar", "Parameters", "The game's folder, characters and backups" |
 | [0093](decisions/0093-sharing-with-links-and-images.md): Share. Until then its button is not available | 186 to 190 | "Details that come from the approved mocks" |
+| [0095](decisions/0095-several-slots-and-any-slot.md): select and move several slots, move a skill to another slot number, a skill in a slot that is not on the layout | 211 to 220 | "Telling slots apart while editing", "Skills in a layout of a class with no research", "Details that come from the approved mocks", "Quick slot keys", "Import my keybinds", "Applying a layout" |
 
 ## Open questions
 

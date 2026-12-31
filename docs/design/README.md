@@ -8,7 +8,7 @@ Where the design and a spec disagree, the spec wins.
 ## Reading it
 
 - **To look at it:** open a page in a browser. Make the window 1440 px wide,
-  390 for the phone pages (15, 16, 25, 50, 51, 52, 59, 68, 72, 75, 95, 96, 97, 103, 136, 139, 143, 152, 153, 156, 157, 158, 162, 165, 168, 173, 178, 181, 182, 188, 199, 200, 202), 820 for 174, 844 x 390 for page 26,
+  390 for the phone pages (15, 16, 25, 50, 51, 52, 59, 68, 72, 75, 95, 96, 97, 103, 136, 139, 143, 152, 153, 156, 157, 158, 162, 165, 168, 173, 178, 181, 182, 188, 199, 200, 202, 220), 820 for 174, 844 x 390 for page 26,
   or 1920 for pages 78 to 82.
 - **To build from it:** read the page's HTML. Spacing and layout are in the
   styles; shared values are in
@@ -242,6 +242,22 @@ Cancel loop and others) are no longer in the data. Real content comes from
 `combos.json` and `layouts.json`
 ([research-data-files.md](../../specs/research-data-files.md)).
 
+Screens 211 to 220 are selecting and moving several slots of a layout, moving a
+skill to another slot, and skills in slots that are not on the layout
+([decision 0095](../../specs/decisions/0095-several-slots-and-any-slot.md)).
+The owner approved them on 2026-12-31. They are not built yet.
+
+- 214 and 217 are not pages of the app: 214 has the bar in each state and the table
+  of what each press and drag does, 217 the states of the slot's button and of the
+  window that changes the slot.
+- 215 and 217 win over 37 for the head of the box beside a slot. 218 wins over 31
+  and 37 for the lists: unlocked, every row can be pressed and every quick slot has
+  its key button. In 213, 215 and 216 the rows of unused slots are still the
+  old ones; do not copy them.
+- 219 is the skill window for a slot that is not on the layout. For a slot
+  that is, screens 30 and 33 stay the target, with "Move to another slot" over "Remove slot".
+- The navbar is a copy of the one built when they were drawn. The target is that of 198.
+
 ## Saving a design
 
 Export each approved screen from Claude Design as one HTML page with no
@@ -259,7 +275,7 @@ Every screen also needs [app-screens.md](../../specs/app-screens.md),
 | Browse | 1, 11, 12, 15, 85, 137 to 139 | 0011, 0012, 0054, 0058, 0069 |
 | Combo page, Combo tab | 2, 13, 16 | 0013, 0020 |
 | Combo page, Layout tab | 3, 25 | 0013, 0014, 0015 |
-| Building and editing a layout | 19, 29, 30, 31, 33, 36, 37 | 0007, 0014, 0015, 0020 |
+| Building and editing a layout | 19, 29, 30, 31, 33, 36, 37, 211 to 220 | 0007, 0014, 0015, 0020, 0095 |
 | Grid, spacing and options | 10 | 0018 |
 | Skill inputs and notes | 53 | 0009, 0015 |
 | Quick slot keys | 54, 55, 56, 57 | 0014, 0037 |
