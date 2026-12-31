@@ -72,6 +72,7 @@ site's path on GitHub Pages, so the dev server's address ends in it too.
 | `vercel-react-best-practices` | how React code performs; skip its Next.js and server rules |
 | `vercel-composition-patterns` | how to split and shape components |
 | `vite`, `vitest` | configuring the build and the tests |
+| `class-combo-layout` | combos and a layout for another class, as a file to import; written here, so not in `skills-lock.json` |
 
 The rules in this file and the specs win over a skill. Add a skill with
 `npx skills add <repository> -s <skill> -a universal -p --copy`, which writes
