@@ -12,7 +12,7 @@ function Controlled(props: TextFieldProps) {
       value={value}
       onChange={(next) => {
         setValue(next)
-        props.onChange(next)
+        props.onChange?.(next)
       }}
     />
   )
@@ -61,6 +61,18 @@ export const LongestText = meta.story({
 export const WithAUnit = meta.story({
   name: 'With a unit',
   args: { label: 'Seconds', labelHidden: true, unit: 's', value: '10' },
+})
+
+/** Mock 186: a link to copy. A press selects all of it. */
+export const ReadOnly = meta.story({
+  name: 'Only to read',
+  args: { label: 'Link', value: 'https://ichirokuxvi.github.io/bdo-combo/', readOnly: true },
+  play: async ({ canvas, userEvent }) => {
+    const box = canvas.getByRole<HTMLInputElement>('textbox', { name: 'Link' })
+    await userEvent.click(box)
+    await expect(box.selectionStart).toBe(0)
+    await expect(box.selectionEnd).toBe(box.value.length)
+  },
 })
 
 /** Mock 151: it keeps its value. */

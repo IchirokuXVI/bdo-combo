@@ -21,10 +21,12 @@ import {
   saveCombo,
   saveLayout,
   saveOwnLayout,
+  saveShared,
   showOnCard,
   unassign,
   type CharacterData,
   type Choices,
+  type LiveRecord,
   type SavedRecord,
 } from './savedRecords.ts'
 import { bringIn } from './snapshots.ts'
@@ -130,6 +132,20 @@ export function saveGameLayout(
   const { id } = written[0]
   const notSaved = keep([...written, ...firstPicked(records, choices.characters)])
   return notSaved ? { notSaved } : { id }
+}
+
+/**
+ * Saves the combo and the layout of a shared link together, or nothing.
+ * `ids` are those of their records.
+ */
+export function saveFromLink(
+  shared: readonly LiveRecord<'combo' | 'layout' | 'link'>[],
+  named: 'combo' | 'layout',
+  choices: Choices,
+): { ids: { combo?: string; layout?: string } } | { notSaved: NotSaved } {
+  const { write, ids } = saveShared(shared, named, choices, making())
+  const notSaved = keep([...write, ...firstPicked(saved.read().records, choices.characters)])
+  return notSaved ? { notSaved } : { ids }
 }
 
 /** Assigns a layout to a combo; nothing when it is already. */

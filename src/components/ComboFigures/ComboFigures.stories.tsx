@@ -76,6 +76,15 @@ export const ItsOwnStats = meta.story({
   },
 })
 
+/** Mock 194: opened from a link with stats. */
+export const SharedStats = meta.story({
+  name: 'The shared stats',
+  args: {
+    figures: c1WithParameters,
+    stats: { whose: 'shared', line: 'Hermesia Castle, 2,413 AP', onOpen: fn() },
+  },
+})
+
 /** Mock 112: AP or monster not set, so skill percent only. */
 export const NoDamage = meta.story({
   name: 'No damage',

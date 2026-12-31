@@ -18,6 +18,7 @@ import {
   saveCombo,
   savedCopy,
   saveLayout,
+  saveShared,
   showOnCard,
   unassign,
   type LiveRecord,
@@ -121,6 +122,24 @@ describe('the links of a saved combo', () => {
     const then = saveLayout(comboFirst, c1Layout, choices, at(noon))
     expect(then.find(isLink)!.data.layout).toEqual({ saved: then[0].id })
   })
+})
+
+test('saving a shared combo and layout replaces nothing, and joins the two copies', () => {
+  const layouts = saveLayout([], c1Layout, choices, at(morning))
+  // The user has the very items of the link: they shared them themselves.
+  const mine = [...layouts, ...saveCombo(layouts, c1, LAYOUTS.links, choices, at(morning))]
+  const shared = mine as Parameters<typeof saveShared>[0]
+  const { write, ids } = saveShared(shared, 'combo', { name: 'Theirs', characters: ['me'] }, at(noon))
+
+  expect(write.map(({ id }) => id).filter((id) => mine.some((one) => one.id === id))).toEqual([])
+  const link = write.find((record): record is LiveRecord<'link'> => record.kind === 'link')!
+  expect(link.data).toMatchObject({ combo: { saved: ids.combo }, layout: { saved: ids.layout } })
+  const names = write.flatMap((record) =>
+    record.kind === 'combo' || record.kind === 'layout'
+      ? [[record.kind, (record as LiveRecord<'combo'>).data.name]]
+      : [],
+  )
+  expect(names).toEqual([['layout', 'Mine'], ['combo', 'Theirs']])
 })
 
 describe('the layout on the card of a saved combo', () => {

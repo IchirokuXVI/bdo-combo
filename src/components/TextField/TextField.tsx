@@ -5,7 +5,8 @@ export type TextFieldProps = {
   /** The field's name, shown above it, such as "Name (optional)". */
   label: string
   value: string
-  onChange: (value: string) => void
+  /** Left out only with `readOnly`. */
+  onChange?: (value: string) => void
   /** A line under the box, such as what happens when it is left empty. */
   help?: string
   /** The most characters it takes. */
@@ -18,6 +19,8 @@ export type TextFieldProps = {
   labelHidden?: boolean
   /** Not available: dashed, and it shows its value. */
   disabled?: boolean
+  /** Only to read and copy, such as a link: a press selects all of it. */
+  readOnly?: boolean
 }
 
 /**
@@ -34,6 +37,7 @@ export function TextField({
   unit,
   labelHidden = false,
   disabled = false,
+  readOnly = false,
 }: TextFieldProps) {
   const id = useId()
   const helpId = `${id}help`
@@ -51,8 +55,10 @@ export function TextField({
           value={value}
           maxLength={maxLength}
           disabled={disabled}
+          readOnly={readOnly}
+          onClick={readOnly ? (event) => event.currentTarget.select() : undefined}
           aria-describedby={help ? helpId : undefined}
-          onChange={(event) => onChange(event.target.value)}
+          onChange={(event) => onChange?.(event.target.value)}
           onBlur={onBlur}
         />
         {unit && (

@@ -18,7 +18,7 @@ const meta = preview.meta({
 
 const comboActions = (
   <>
-    <Button kind="unavailable">Share (later)</Button>
+    <Button kind="other">Share</Button>
     <Button kind="other">Open in combo builder</Button>
     <Button kind="main">Save</Button>
   </>

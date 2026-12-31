@@ -22,7 +22,7 @@ export const Pressed = meta.story({
 
 export const NotAvailable = meta.story({
   name: 'Not available',
-  args: { kind: 'unavailable', children: 'Share (later)' },
+  args: { kind: 'unavailable', children: 'Apply layout' },
 })
 
 export const Minor = meta.story({

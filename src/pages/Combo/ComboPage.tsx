@@ -44,6 +44,7 @@ import {
   ScreenshotDialog,
   type ScreenshotDialogProps,
 } from '../../components/ScreenshotDialog/ScreenshotDialog.tsx'
+import { ShareDialog, type ShareDialogProps } from '../../components/ShareDialog/ShareDialog.tsx'
 import { SkillDialog, type SkillChoice } from '../../components/SkillDialog/SkillDialog.tsx'
 import { SkillTextDialog, type SkillText } from '../../components/SkillTextDialog/SkillTextDialog.tsx'
 import { SlotBox } from '../../components/SlotBox/SlotBox.tsx'
@@ -161,9 +162,10 @@ export type PageEditing =
       /** Opens the page unlocked. */
       startUnlocked?: boolean
     }
-  /** A ready-made layout never changes: Unlock first saves a copy. */
+  /** A ready-made layout never changes, and that of a shared link is not saved: Unlock first saves a copy. */
   | {
       kind: 'ready-made'
+      shared?: boolean
       characters: readonly SaveCharacter[]
       /** Saves the copy, and returns why it could not. */
       onSaveCopy: (values: SaveValues) => NotSavedReason | undefined
@@ -217,6 +219,8 @@ export type ComboPageProps = ComboPageData & {
   apply?: PageApply
   change: PageChange
   builder: PageBuilder
+  /** The link and the image of what is on the page. */
+  share: Omit<ShareDialogProps, 'onClose'>
   /** The picture behind every layout: one choice for the whole app. */
   screenshot: Pick<
     ScreenshotDialogProps,
@@ -279,25 +283,30 @@ function SpeedMessage({ what, detail, also }: NonNullable<PageCombo['speed']>) {
   )
 }
 
-const MADE_WITH = ['This combo was made with other stats', "You are seeing this combo's stats"] as const
+const MADE_WITH = {
+  own: ['This combo was made with other stats', "You are seeing this combo's stats"],
+  shared: ['This combo was shared with other stats', 'You are seeing the shared stats'],
+} as const
 
 /**
- * The combo was made with other stats: shows it with those, and back. Its
+ * The combo was made, or shared, with other stats: shows it with those, and back. Its
  * box and its button keep their size and place in both.
  */
 function MadeWithMessage({
   seen,
   texts,
   typical,
+  shared,
   onSee,
 }: NonNullable<PageCombo['madeWith']> & { onSee: (itsOwn: boolean) => void }) {
   const see = 'See it with those stats'
   const back = typical ? 'See typical stats' : 'Back to my stats'
+  const titles = MADE_WITH[shared ? 'shared' : 'own']
   return (
     <Message
       kind="information"
       outline={seen ? 'marked' : 'quiet'}
-      title={<StableLabel text options={MADE_WITH} value={MADE_WITH[seen ? 1 : 0]} />}
+      title={<StableLabel text options={titles} value={titles[seen ? 1 : 0]} />}
       action={
         <span className={styles.see}>
           <Button kind="other" onClick={() => onSee(!seen)}>
@@ -339,6 +348,7 @@ export function ComboPage({
   apply,
   change: pageChange,
   builder,
+  share,
   screenshot,
   keyboard,
   keyCharacters,
@@ -372,7 +382,7 @@ export function ComboPage({
   // What Rows was before the texts made room, until the user changes Rows.
   const [rowsBefore, setRowsBefore] = useState<number>()
   const [asking, setAsking] = useState<
-    'save' | 'unlock' | 'combo' | 'layout' | 'new layout' | 'screenshot' | 'builder' | 'apply'
+    'save' | 'unlock' | 'combo' | 'layout' | 'new layout' | 'screenshot' | 'builder' | 'apply' | 'share'
   >()
   const [applied, setApplied] = useState<AppliedMessage>()
   // New layout was opened from Change layout: Cancel goes back there.
@@ -717,7 +727,9 @@ export function ComboPage({
         emblem={<Emblem {...emblem} />}
         actions={
           <>
-            <Button kind="unavailable">Share (later)</Button>
+            <Button kind="other" onClick={() => setAsking('share')}>
+              Share
+            </Button>
             {combo && (
               <Button
                 kind="other"
@@ -897,7 +909,13 @@ export function ComboPage({
       )}
       {asking === 'unlock' && layout && editing?.kind === 'ready-made' && (
         <SaveDialog
-          task={{ kind: 'unlock', item: 'layout', name: layout.name, class: layout.class }}
+          task={{
+            kind: 'unlock',
+            item: 'layout',
+            name: layout.name,
+            class: layout.class,
+            shared: editing.shared,
+          }}
           characters={editing.characters}
           onSave={(values) => {
             const refused = editing.onSaveCopy(values)
@@ -907,6 +925,7 @@ export function ComboPage({
           onClose={() => setAsking(undefined)}
         />
       )}
+      {asking === 'share' && <ShareDialog {...share} onClose={() => setAsking(undefined)} />}
       {asking === 'apply' && layout && apply && (
         <ConnectedApply
           target={{ layout: layout.name, facts: apply.facts }}

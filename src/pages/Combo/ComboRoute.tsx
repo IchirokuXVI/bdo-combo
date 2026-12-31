@@ -46,7 +46,9 @@ import {
   sizeText,
   userScreen,
 } from '../../data/appScreenshots.ts'
-import { chooseScreenshot, useScreenshot } from '../../data/screenshot.ts'
+import { pageShareImage, shareStats, shareTarget } from '../../data/pageShare.ts'
+import { chooseScreenshot, sharePicture, useScreenshot } from '../../data/screenshot.ts'
+import { downloadImage } from '../../data/shareImage.ts'
 import type { SavedRecord } from '../../data/savedRecords.ts'
 import { useSaved } from '../../data/savedStore.ts'
 import { useParametersLater } from '../../data/useParameters.ts'
@@ -75,7 +77,7 @@ function automaticText(): string | undefined {
 }
 
 /** The page with its tab kept in the address, as `?tab=layout`. */
-function PageWithTab(
+export function PageWithTab(
   props: Omit<
     ComboPageProps,
     | 'apply'
@@ -86,21 +88,26 @@ function PageWithTab(
     | 'keyboard'
     | 'keyCharacters'
     | 'builder'
+    | 'share'
     | 'onStats'
   > & {
-    from: 'browse' | 'library'
+    /** What the page is of. */
+    kind: 'combo' | 'layout'
+    from: 'browse' | 'library' | 'shared'
     /** The records with the changes of the page that are not saved yet. Default: the saved ones. */
     shownRecords?: readonly SavedRecord[]
     /** The characters the saved item is for. */
     characterIds?: readonly string[]
   },
 ) {
-  const { from, shownRecords, characterIds = [], ...page } = props
+  const { kind, from, shownRecords, characterIds = [], ...page } = props
   const { choice, resolution, picture } = useScreenshot()
   const keyboard = useKeyboard()
   const folder = useFolder()
   const keyCharacter = useKeyCharacter()
   const { records } = useSaved()
+  const pageRecords = shownRecords ?? records
+  const parameters = useParametersLater()
   const known = useCharacters(records)
   const builder = useOpenBuilder(records)
   const { show } = useContext(OpenDialogContext)
@@ -110,8 +117,10 @@ function PageWithTab(
   // What the page shows, with the changes that are not saved yet.
   const applied =
     page.layout &&
-    layoutById(page.layout.id, everyFile(shownRecords ?? records).layoutsFile.layouts)
+    layoutById(page.layout.id, everyFile(pageRecords).layoutsFile.layouts)
   const { combo } = page
+  const shared = { ...page, kind }
+  const ownScreenshot = choice === 'own' ? picture : undefined
   return (
     <>
       <ComboPage
@@ -133,9 +142,27 @@ function PageWithTab(
         builder={{
           unsaved: builder.unsaved,
           onOpen: () => {
-            const opening = comboId && comboOpening(comboId, records)
-            if (opening) builder.open(opening)
+            const opening = comboId && comboOpening(comboId, pageRecords)
+            if (!opening) return
+            // A shared combo is in no place the builder can find again.
+            builder.open(from === 'shared' && isSavedId(comboId) ? { ...opening, from: undefined } : opening)
           },
+        }}
+        share={{
+          kind,
+          name: page.title,
+          withOther: page.combo !== null && page.layout !== null,
+          stats: shareStats(shared, parameters),
+          hasOwnScreenshot: ownScreenshot !== undefined && page.layout !== null,
+          link: (withStats) => shareTarget(shared, pageRecords, withStats ? parameters : undefined),
+          image: ({ withStats, ownScreenshot: own }) =>
+            pageShareImage(
+              shared,
+              pageRecords,
+              own ? ownScreenshot : sharePicture(),
+              withStats ? parameters : undefined,
+            ),
+          onDownload: (image) => downloadImage(page.title, image),
         }}
         keyboard={keyboard}
         keyCharacters={{
@@ -153,7 +180,9 @@ function PageWithTab(
         back={
           from === 'browse'
             ? { href: `${base}#/${lastSearch('browse')}`, label: 'Back to Browse' }
-            : { href: `${base}#/library${lastSearch('library')}`, label: 'Back to Library' }
+            : from === 'library'
+              ? { href: `${base}#/library${lastSearch('library')}`, label: 'Back to Library' }
+              : { href: `${base}#/`, label: 'Go to Browse' }
         }
         screenshot={{
           current: choice,
@@ -226,6 +255,7 @@ export function ComboRoute({ kind }: { kind: 'combo' | 'layout' }) {
       key={`${kind}:${from}:${shown}`}
       {...data}
       change={change}
+      kind={kind}
       from="browse"
       saving={
         copy
@@ -349,6 +379,7 @@ function SavedPage({ id }: { id: string }) {
     <PageWithTab
       {...data}
       change={change}
+      kind={item.kind}
       from="library"
       shownRecords={page.records}
       characterIds={characters}

@@ -57,6 +57,15 @@ export const UnlockReadyMadeLayout = meta.story({
   },
 })
 
+/** The layout of a shared link: it is saved with its combo. */
+export const UnlockSharedLayout = meta.story({
+  name: 'Unlock a shared layout',
+  args: {
+    task: { kind: 'unlock', item: 'layout', name: 'My layout', class: 'Ninja', shared: true },
+    characters: [ninja('A'), witch],
+  },
+})
+
 /** New layout on the page of a combo, which says the class. */
 export const NewLayoutForACombo = meta.story({
   name: 'New layout for a combo',

@@ -30,7 +30,7 @@ export type NavbarProps = {
   links: readonly NavbarLink[]
   buttons: readonly NavbarButton[]
   /** The id of the link of the page being shown. */
-  current: string
+  current?: string
   /**
    * Called when the user chooses a page with a plain click. When given, the
    * browser does not follow the link, so a router can show the page. A click
