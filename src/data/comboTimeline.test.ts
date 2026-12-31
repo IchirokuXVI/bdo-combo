@@ -1,5 +1,8 @@
-import { expect, test } from 'vitest'
+import { describe, expect, test } from 'vitest'
 import kunoichiFile from '../../docs/research/kunoichi-awakening/game-skills.json'
+import deadeyeFile from '../../docs/research/deadeye-ascension/game-skills.json'
+import maehwaFile from '../../docs/research/maehwa-succession/game-skills.json'
+import wizardFile from '../../docs/research/wizard-succession/game-skills.json'
 import { fromSeq, scoreBuilding } from './comboBuilder.ts'
 import { comboTimeline } from './comboTimeline.ts'
 import { sourceData } from './dpsMethod.ts'
@@ -80,4 +83,42 @@ test('a skill can have the lengths at which the next one can start, and no other
   // Half Moon Slash is ready 3 s after its first use: only after all 4 hits.
   expect(lengths('2158 2148 2127 2157', 3)).toEqual([0, 2, 4])
   expect(lengths('2157 2158 2148 2127 2157', 4)).toBeUndefined()
+})
+
+describe('the cooldown of a skill that another skill changes', () => {
+  /** The lane of a skill, with the starts of the steps. */
+  const laneOf = (file: unknown, folder: string, seq: string, code: string, loop = false) => {
+    const data = sourceData(gameSource(file as GameSkillsFile), folder)
+    const steps = fromSeq(seq)
+    const timeline = comboTimeline(scoreBuilding(steps, loop, data), steps, loop, { ...FOOTAGE_SKILLS, data }, 40)!
+    const lane = timeline.cooldowns.find((one) => one.code === code)!
+    return { ...timeline, lane, starts: timeline.steps.map(({ start }) => start) }
+  }
+
+  // class-mechanics.md, "Maehwa Succession": the 14 s of Stub Arrow count from the third 4244.
+  test('is drawn from the last arrow of Stub Arrow', () => {
+    const { lane, starts, details } = laneOf(maehwaFile, 'maehwa-succession', '3183 4244 4244 4244 ~3183', '3183')
+    expect(lane.spans[0].from).toBeCloseTo(starts[3], 6)
+    expect(lane.spans[0].to).toBeCloseTo(starts[3] + 14, 6)
+    expect(lane.uses.map(({ at }) => at)).toEqual([0, starts[4]])
+    const { note } = details(0, 'seconds').facts.find(({ label }) => label === 'Cooldown')!
+    expect(note).toContain(`Ready at ${(starts[3] + 14).toFixed(2)} s`)
+  })
+
+  // class-mechanics.md, "Deadeye": 8990 straight after 8953 makes it ready again.
+  test('ends at the skill that makes it ready again', () => {
+    const { lane, starts } = laneOf(deadeyeFile, 'deadeye-ascension', '8953 8990 8953', '8953')
+    expect(lane.spans[0].from).toBe(0)
+    expect(lane.spans[0].to).toBeCloseTo(starts[1], 6)
+  })
+
+  // class-mechanics.md, "Wizard Succession": 6 s off by 4963, 4 s by 5308, of 30 s. The pass lasts 20 s, so
+  // 4999 is just ready in the next one, also when 4963 comes before it and cuts it for the pass before.
+  test('ends sooner by the skills of the next pass of a loop', () => {
+    const { lane, end, starts } = laneOf(wizardFile, 'wizard-succession', '~4963 4999 5308', '4999', true)
+    expect(end).toBeCloseTo(20, 6)
+    // What the pass before left is over when 4999 is used.
+    expect(lane.spans[0].from).toBe(0)
+    expect(lane.spans[0].to).toBeCloseTo(starts[1], 6)
+  })
 })

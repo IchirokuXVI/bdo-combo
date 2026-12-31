@@ -1,3 +1,4 @@
+import type { CooldownChange } from '../../data/dpsMethod.ts'
 import { change, damagePercent, seconds, share, wholeNumber } from '../../data/format.ts'
 import { SkillIcon } from '../SkillIcon/SkillIcon.tsx'
 import styles from './StepTable.module.scss'
@@ -14,8 +15,14 @@ export type ComboStep = {
   press?: string
   /** The slot it lights in the layout, such as C16; none when the layout has no such slot. */
   slot?: string
+  /** Every slot of the layout that holds its skill: all show its cooldown. */
+  slots?: readonly string[]
   /** Its cooldown, seconds. */
   cooldown?: number
+  /** The skill its cooldown is kept for: the whole one, for a part. */
+  whole?: string
+  /** What it does to cooldowns, its own and those of other skills. */
+  cooldowns?: readonly CooldownChange[]
   /** Seconds from the combo's start. */
   start?: number
   /** Seconds it takes. */

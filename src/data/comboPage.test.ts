@@ -3,10 +3,11 @@
 import { describe, expect, test } from 'vitest'
 import { comboPageData, comboSteps, findCombo, playAt } from './comboPage.ts'
 import { loadGameSkills } from './gameSkills.ts'
-import { COMBO_SOURCES, LAYOUTS } from './researchData.ts'
+import { COMBO_SOURCES, LAYOUTS, sourceFor } from './researchData.ts'
 
 // The times of Succession Ninja are in the game's files.
 await loadGameSkills({ class: 'Ninja', spec: 'Succession' })
+await loadGameSkills({ class: 'Maehwa', spec: 'Succession' })
 
 const c1 = comboPageData('ninja-succession', 'C1')!
 
@@ -20,6 +21,47 @@ describe('the number on a used icon', () => {
     // after its start 1.85 left shows 2 (from its end it would be 3).
     const { slots } = playAt(steps, steps[1].start! + 2.15)
     expect(slots.C12.seconds).toBe(2)
+  })
+
+  /** The steps of a combo of our own, on a layout with its first skill in C1. */
+  const stepsOf = (className: string, seq: string) => {
+    const entry = { id: 'one', name: 'One', kind: 'combo' as const, seq, source: 'computed' }
+    const cd = [{ slot: 0, skill: seq.split(' ')[0], dx: 0, dy: 0 }]
+    const layout = { id: 'one', name: 'One', class: className, spec: 'Succession', cd, qs: [] }
+    return comboSteps({ source: sourceFor(className, 'Succession'), entry }, layout).steps
+  }
+
+  test('shows from the first frame of the skill, with its ring', () => {
+    // Beheading the Dead, step 1: the whole 10 s are left as it starts.
+    expect(playAt(c1.combo!.steps, 0).slots.C16).toEqual({ current: true, seconds: 10, left: 1 })
+  })
+
+  test('shows on every slot of the skill, and the ring only on the one pressed', () => {
+    // Shuriken Malice, 4 s, is in C12, Q10 and Q12: step 2 presses C12, step 12 Q10.
+    const { steps } = c1.combo!
+    const { C12, Q10, Q12 } = playAt(steps, steps[1].start!).slots
+    expect(C12).toEqual({ current: true, seconds: 4, left: 1 })
+    expect([Q10, Q12]).toEqual([{ seconds: 4, left: 1 }, { seconds: 4, left: 1 }])
+    const later = playAt(steps, steps[11].start!).slots
+    expect(later.Q10).toEqual({ current: true, seconds: 4, left: 1 })
+    expect(later.C12).toEqual({ seconds: 4, left: 1 })
+  })
+
+  test('goes on when the skill is used on cooldown', () => {
+    // Fox Claw has 6 s: 5 s after its first use 1 s is left, whenever the second was.
+    const steps = stepsOf('Ninja', '4720 4711 4720')
+    expect(steps[2].start).toBeLessThan(5)
+    const { C1 } = playAt(steps, 5).slots
+    expect(C1.current).toBe(true)
+    expect(C1.left).toBeCloseTo(1 / 6, 6)
+  })
+
+  test('starts with the last arrow of Stub Arrow, not with the shot that loads them', () => {
+    // class-mechanics.md, "Maehwa Succession": 14 s from the third 4244.
+    const steps = stepsOf('Maehwa', '3183 4244 4244 4244 ~3183')
+    expect(playAt(steps, steps[2].start!).slots.C1).toBeUndefined()
+    expect(playAt(steps, steps[3].start!).slots.C1).toEqual({ seconds: 14, left: 1 })
+    expect(playAt(steps, steps[3].start! + 4).slots.C1.seconds).toBe(10)
   })
 })
 
