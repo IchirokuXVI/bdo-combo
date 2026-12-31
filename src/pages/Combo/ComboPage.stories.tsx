@@ -138,13 +138,15 @@ const meta = preview.meta({
     keyCharacters: noFolder,
     tab: 'combo',
     onTabChange: fn(),
+    onStats: fn(),
   },
 })
 
 /**
  * Mocks 2 and 112, stopped, with the parameters of a first visit: 93,287
- * %/s, 10.95 s, attack speed up to 46%, and "Hermesia Castle, 2,220 AP" under
- * them. The first visit has 50%, so it says that this is too fast. No damage: the user gave neither AP nor monster. Every slot in view.
+ * %/s, 10.95 s, attack speed up to 46%, and "With typical stats: Hermesia
+ * Castle, 2,220 AP" under them. No warning about the 50% of a first visit,
+ * which the user never set (mock 194). No damage: the user gave neither AP nor monster. Every slot in view.
  */
 export const C1ComboTab = meta.story({ name: 'C1, Combo tab' })
 
@@ -269,7 +271,7 @@ export const SavedEmptyLayout = meta.story({
   name: 'Saved layout with no slots',
   args: {
     ...savedPageData([empty], empty.id, undefined, undefined, parameters)!,
-    back: { href: '#/library', label: 'Back to Saved' },
+    back: { href: '#/library', label: 'Back to Library' },
     saving: {
       task: { kind: 'edit', item: 'layout', name: 'New layout', class: 'Warrior', characters: [] },
       characters: [],
@@ -288,7 +290,7 @@ function built(seq: string, loop = false): Partial<ComboPageProps> {
   )
   return {
     ...savedPageData([record], record.id, undefined, undefined, parameters)!,
-    back: { href: '#/library', label: 'Back to Saved' },
+    back: { href: '#/library', label: 'Back to Library' },
     saving: {
       task: { kind: 'edit', item: 'combo', name: 'Test combo', class: 'Ninja', characters: [] },
       characters: [],
@@ -498,7 +500,7 @@ function SavedLayout(
       {...rest}
       {...page.data}
       apply={{ ...apply, cannot: page.data.layout!.duplicates.length > 0 }}
-      back={{ href: '#/library', label: 'Back to Saved' }}
+      back={{ href: '#/library', label: 'Back to Library' }}
       saving={{
         task: { kind: 'edit', item: 'layout', name, class: page.data.class, characters: [] },
         characters: [],

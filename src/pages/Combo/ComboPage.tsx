@@ -7,7 +7,11 @@ import {
 } from '../../components/ApplyDialog/ConnectedApply.tsx'
 import { Button } from '../../components/Button/Button.tsx'
 import { ChangeDialog, type ChangeItem } from '../../components/ChangeDialog/ChangeDialog.tsx'
-import { ComboFigures, type Figures } from '../../components/ComboFigures/ComboFigures.tsx'
+import {
+  ComboFigures,
+  type Figures,
+  type FiguresStats,
+} from '../../components/ComboFigures/ComboFigures.tsx'
 import { DamageChart, type ChartStep } from '../../components/DamageChart/DamageChart.tsx'
 import { Emblem, type EmblemProps } from '../../components/Emblem/Emblem.tsx'
 import { FullScreen } from '../../components/FullScreen/FullScreen.tsx'
@@ -65,6 +69,7 @@ import {
   type LayoutSlots,
   type SlotKind,
 } from '../../data/layoutEditing.ts'
+import type { PlayedCombo } from '../../data/comboPage.ts'
 import { ConnectedImportDialog } from './ConnectedImportDialog.tsx'
 import { ConnectedKeyDialog, type PageKeyCharacters } from './ConnectedKeyDialog.tsx'
 import styles from './ComboPage.module.scss'
@@ -80,8 +85,10 @@ export type PageCombo = {
   figures: Figures
   /** "2 skills have no timings. They add no time and no damage.", when some steps have none. */
   untimed?: string
-  /** The line under the figures: the zone, or the custom DP, and the AP used (decision 0058, point 9). */
-  line?: string
+  /** Whose stats the figures are for, with the zone, or the custom DP, and the AP used (decision 0094). */
+  stats?: FiguresStats
+  /** What was scored, for the Stats dialog. The page does not use it. */
+  scored?: PlayedCombo['scored']
   /** The user's attack speed does not fit the combo (mock 112): the words in bold, then the sentence. */
   speed?: { what: string; detail: string }
 }
@@ -220,6 +227,8 @@ export type ComboPageProps = ComboPageData & {
   keyboard: KeyboardSetting
   /** The characters of the game's folder: the key picker shows the keys one of them uses. */
   keyCharacters: PageKeyCharacters
+  /** Opens the Stats dialog, from the line under the figures. */
+  onStats: () => void
   /** The user is leaving the layout with unsaved changes: asks first. */
   leaving?: {
     onStay: () => void
@@ -281,6 +290,7 @@ export function ComboPage({
   screenshot,
   keyboard,
   keyCharacters,
+  onStats,
   leaving,
   tab,
   onTabChange,
@@ -529,10 +539,20 @@ export function ComboPage({
   const comboTab = combo ? (
     <div className={styles.stack}>
       <div className={styles.figuresRow}>
-        <ComboFigures figures={combo.figures} line={combo.line} speed={combo.speed} />
+        <ComboFigures
+          figures={combo.figures}
+          stats={combo.stats && { ...combo.stats, onOpen: onStats }}
+        />
         <Button kind="other" onClick={() => setAsking('combo')}>
           <StableLabel options={CHANGE_LABELS} value="Change combo" />
         </Button>
+        {combo.speed && (
+          <div className={styles.speed}>
+            <Message kind="information" title={combo.speed.what}>
+              {combo.speed.detail}
+            </Message>
+          </div>
+        )}
       </div>
       {combo.untimed && <p className={styles.about}>{combo.untimed}</p>}
       {combo.about && <p className={styles.about}>{combo.about}</p>}

@@ -12,7 +12,8 @@ import { COMBO_SOURCES, LAYOUTS } from '../../data/researchData.ts'
 import { savedCopy } from '../../data/savedRecords.ts'
 import { useSaved } from '../../data/savedStore.ts'
 import { useSkillInfo } from '../../data/skillInfo.ts'
-import { useParameters } from '../../data/useParameters.ts'
+import { useParametersLater } from '../../data/useParameters.ts'
+import { ConnectedStats } from '../../components/StatsDialog/ConnectedStats.tsx'
 import { BrowsePage, type BrowseFilters, type BrowseItem } from './BrowsePage.tsx'
 
 const recordKind = (item: BrowseItem) => (item.kind === 'layout' ? 'layout' : 'combo')
@@ -57,7 +58,7 @@ export function BrowseRoute() {
   const info = useSkillInfo(READY_MADE_CLASSES)
   const game = useGameSkills(READY_MADE_SPECS)
   // The user's parameters: every card and the order by DPS follow them (decision 0058, point 10).
-  const [parameters] = useParameters()
+  const parameters = useParametersLater()
   // `info` and `game` change when they arrive: the items are worked out again with them.
   const items = useMemo(
     () => (info + game >= 0 ? browseItems(COMBO_SOURCES, LAYOUTS, parameters) : []),
@@ -78,20 +79,23 @@ export function BrowseRoute() {
   const { class: name, spec } = filters
   useEffect(() => keepClass({ class: name, spec }), [name, spec])
   return (
-    <BrowsePage
-      items={items}
-      layoutOf={({ id }) =>
-        layoutPageData(id, COMBO_SOURCES, LAYOUTS, undefined, parameters)?.layout ?? undefined
-      }
-      filters={filters}
-      // A filter replaces the address rather than adding a step to Back.
-      onFiltersChange={(next) => setParams(writeFilters(next), { replace: true })}
-      saved={saved}
-      characters={pickable(characters)}
-      onSave={(item, values) => saveShipped(recordKind(item), item.id, values)}
-      onOpenSaved={(item) =>
-        navigate(`/saved/${savedCopy(records, recordKind(item), item.id)!.id}`)
-      }
-    />
+    <>
+      <BrowsePage
+        items={items}
+        layoutOf={({ id }) =>
+          layoutPageData(id, COMBO_SOURCES, LAYOUTS, undefined, parameters)?.layout ?? undefined
+        }
+        filters={filters}
+        // A filter replaces the address rather than adding a step to Back.
+        onFiltersChange={(next) => setParams(writeFilters(next), { replace: true })}
+        saved={saved}
+        characters={pickable(characters)}
+        onSave={(item, values) => saveShipped(recordKind(item), item.id, values)}
+        onOpenSaved={(item) =>
+          navigate(`/saved/${savedCopy(records, recordKind(item), item.id)!.id}`)
+        }
+      />
+      <ConnectedStats of={filters} />
+    </>
   )
 }

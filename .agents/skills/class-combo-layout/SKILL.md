@@ -58,7 +58,7 @@ instructions.
 
 ## 3. Compare before going on
 
-Compare like with like: a loop with a loop, at the same Parameters. A
+Compare like with like: a loop with a loop, with the same stats. A
 repeating combo scored as a one-off looks far worse, because the last skill
 plays out in full.
 

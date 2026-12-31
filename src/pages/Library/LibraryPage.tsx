@@ -14,17 +14,11 @@ import {
 import { Button } from '../../components/Button/Button.tsx'
 import { ClassField } from '../../components/ClassField/ClassField.tsx'
 import { Card } from '../../components/Card/Card.tsx'
-import type { CharacterValues } from '../../components/CharacterCard/CharacterCard.tsx'
 import {
   ChangesDialog,
   type BringBackRefusal,
   type Changes,
 } from '../../components/ChangesDialog/ChangesDialog.tsx'
-import {
-  CharactersDialog,
-  type FoundCharacter,
-  type ListedCharacter,
-} from '../../components/CharactersDialog/CharactersDialog.tsx'
 import { Dialog } from '../../components/Dialog/Dialog.tsx'
 import { ConnectFolderDialog } from '../../components/ConnectFolderDialog/ConnectFolderDialog.tsx'
 import {
@@ -97,8 +91,6 @@ export type LibraryFolder = {
   onChoose: () => Promise<ChooseResult>
   /** Asks for access again, or tries the copy again. */
   onConnectAgain: () => void
-  readCharacters: () => Promise<readonly FoundCharacter[]>
-  readFace: (number: string) => Promise<ImageBitmap | undefined>
   readVersions: () => Promise<readonly LibraryVersion[]>
 }
 
@@ -146,8 +138,6 @@ export type LibraryPageProps = {
    * with a record, each with the class and spec that count for it.
    */
   characters: readonly Character[]
-  /** Every class of the game, for the Class field of Characters. */
-  classes: readonly string[]
   /** Every class with each of its specs, for a new layout. */
   classSpecs: readonly SaveClass[]
   filters: LibraryFilters
@@ -165,11 +155,6 @@ export type LibraryPageProps = {
     /** Opens the builder with an empty combo of this class and spec. */
     onOpen: (of: SaveClass) => void
   }
-  onSaveCharacter: (
-    character: ListedCharacter,
-    values: CharacterValues,
-  ) => NotSavedReason | undefined
-  onRemoveCharacter: (character: Character) => NotSavedReason | undefined
   folder: LibraryFolder
   backups: LibraryBackups
   applying: LibraryApplying
@@ -198,25 +183,12 @@ type Open =
   | { dialog: 'save game'; layout: GameLayoutItem; task: GameSaveTask }
   | { dialog: 'new layout' }
   | { dialog: 'new combo' }
-  | { dialog: 'characters' }
-  | { dialog: 'remove character'; character: Character }
   | { dialog: 'backups'; refused?: ImportRefusal }
   | { dialog: 'restore' | 'import'; details: string; backup: Snapshot; changes: Changes }
   // These two go back to the dialog they were opened from, if any.
   | { dialog: 'connect'; back: Open; failed?: boolean }
   | { dialog: 'wrong folder'; back: Open; name: string; inside: boolean }
   | null
-
-function ConnectedCharacters({
-  folder,
-  ...props
-}: { folder: LibraryFolder } & Omit<
-  Parameters<typeof CharactersDialog>[0],
-  'listed' | 'readFace'
->) {
-  const listed = useFromFolder(folder.state.kind, folder.readCharacters)
-  return <CharactersDialog {...props} listed={listed} readFace={folder.readFace} />
-}
 
 function ConnectedBackups({
   folder,
@@ -244,15 +216,6 @@ const connectLabels: Partial<Record<FolderBarState['kind'], string>> = {
   failed: 'Try again',
 }
 
-/** What removing a character does to its items (mock 45). */
-function takenOff(names: readonly string[]): string {
-  if (names.length === 0) return 'It is on no saved item.'
-  const list = new Intl.ListFormat('en-GB').format(names)
-  return names.length === 1
-    ? `It is taken off 1 saved item: ${list}. It stays in the Library.`
-    : `It is taken off ${names.length} saved items: ${list}. ${names.length === 2 ? 'Both' : 'All'} stay in the Library.`
-}
-
 /**
  * What the user saved for one class and spec, as cards in rows, filtered by
  * list and character (mocks 14, 32, 34 and 159), under the layouts of the game while its
@@ -266,7 +229,6 @@ export function LibraryPage({
   game,
   unreadable,
   characters,
-  classes,
   classSpecs,
   filters,
   onFiltersChange,
@@ -275,8 +237,6 @@ export function LibraryPage({
   onRemove,
   onCreateLayout,
   newCombo,
-  onSaveCharacter,
-  onRemoveCharacter,
   folder,
   backups,
   applying,
@@ -313,9 +273,6 @@ export function LibraryPage({
     setOpen({ dialog: 'import', details: file.name, backup, changes })
   }
 
-  const itemNames = (id: string) =>
-    items.filter((item) => item.characterIds.includes(id)).map((item) => item.name)
-
   // The button that opened the dialog goes with the removed card, so the
   // focus goes to the list.
   const main = useRef<HTMLElement>(null)
@@ -335,7 +292,7 @@ export function LibraryPage({
   return (
     <>
       <PageHeader
-        title="Saved"
+        title="Library"
         emblem={<Emblem symbol="library" />}
         fields={
           <ClassField
@@ -360,9 +317,6 @@ export function LibraryPage({
         }
         actions={
           <>
-            <Button kind="other" onClick={() => setOpen({ dialog: 'characters' })}>
-              Characters
-            </Button>
             <Button kind="other" onClick={() => setOpen({ dialog: 'backups' })}>
               Backups
             </Button>
@@ -694,39 +648,6 @@ export function LibraryPage({
             newCombo.onOpen(of)
           }}
           onClose={close}
-        />
-      )}
-      {open?.dialog === 'characters' && (
-        <ConnectedCharacters
-          folder={folder}
-          named={characters
-            .filter(({ saved }) => saved)
-            .map(({ id, account, number, name, set }) => ({
-              id,
-              account,
-              number,
-              name,
-              ...set,
-              items: itemNames(id).length,
-            }))}
-          classes={classes}
-          connect={connectButton(open)}
-          onSave={onSaveCharacter}
-          onRemove={({ id }) =>
-            setOpen({
-              dialog: 'remove character',
-              character: characters.find((one) => one.id === id)!,
-            })
-          }
-          onClose={close}
-        />
-      )}
-      {open?.dialog === 'remove character' && (
-        <RemoveDialog
-          name={nameOrClass(open.character)}
-          stays={takenOff(itemNames(open.character.id))}
-          onRemove={() => onRemoveCharacter(open.character)}
-          onClose={() => setOpen({ dialog: 'characters' })}
         />
       )}
       {open?.dialog === 'backups' && (

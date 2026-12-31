@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { expect, fn, waitFor } from 'storybook/test'
 import preview from '../../../.storybook/preview'
 import combosFile from '../../../docs/research/ninja-succession/combos.json'
-import { SkillIcon } from '../../components/SkillIcon/SkillIcon.tsx'
+import { SkillIcon } from '../SkillIcon/SkillIcon.tsx'
 import type { ClassSpec } from '../../data/classes.ts'
 import { ADD_ON_SKILLS, type ScoredClass } from '../../data/comboFigures.ts'
 import { methodData, sourceData, type MethodData } from '../../data/dpsMethod.ts'
@@ -13,15 +13,15 @@ import { defaultParameters, stepNames, type Parameters } from '../../data/parame
 import type { CombosFile } from '../../data/researchData.ts'
 import { NINJA_SUCCESSION_SKILLS } from '../../data/skillData.ts'
 import { SKILL_ICON_URLS } from '../../data/skillIconUrls.ts'
-import { ParametersTab, type ParametersTabProps, type TabCombo } from './ParametersTab.tsx'
+import { StatsForm, type StatsFormProps, type StatsCombo } from './StatsForm.tsx'
 
 const NINJA = 'ninja-succession'
 const ninjaSkills = (combosFile as unknown as CombosFile).skills
 const ninja: ScoredClass = { folder: NINJA, skills: ninjaSkills }
 const ninjaData = methodData(NINJA_SUCCESSION_SKILLS, ninjaSkills, NINJA)
 
-/** A combo of Succession Ninja as the builder gives it to the tab. */
-const ninjaCombo = (seq: string, kind: 'combo' | 'loop' = 'combo'): TabCombo => ({
+/** A combo of Succession Ninja as a page gives it to the form. */
+const ninjaCombo = (seq: string, kind: 'combo' | 'loop' = 'combo'): StatsCombo => ({
   input: { seq, kind, source: 'user' },
   data: ninjaData,
 })
@@ -76,10 +76,10 @@ const MOCK_184: Parameters = {
 }
 
 // Keeps the parameters, as the page does: never in the browser's storage.
-function Kept(props: ParametersTabProps) {
+function Kept(props: StatsFormProps) {
   const [parameters, setParameters] = useState(props.parameters)
   return (
-    <ParametersTab
+    <StatsForm
       {...props}
       parameters={parameters}
       onChange={(next) => {
@@ -92,7 +92,7 @@ function Kept(props: ParametersTabProps) {
 
 /** The data of a class from the game's files, made once for each file: a loader has fetched it. */
 const gameData = new Map<string, MethodData>()
-function fromGameFiles(of: ClassSpec, seq: string): { of: ScoredClass; combo: TabCombo } {
+function fromGameFiles(of: ClassSpec, seq: string): { of: ScoredClass; combo: StatsCombo } {
   const folder = specFolder(of)
   const file = loadedGameSkills(of)
   if (!file) throw new Error(`No game-file data was read for ${of.class}, ${of.spec}`)
@@ -107,7 +107,7 @@ function fromGameFiles(of: ClassSpec, seq: string): { of: ScoredClass; combo: Ta
 const GUARDIAN: ClassSpec = { class: 'Guardian', spec: 'Awakening' }
 
 const meta = preview.meta({
-  component: ParametersTab,
+  component: StatsForm,
   render: (args) => <Kept {...args} />,
   args: {
     parameters: MOCK_184,
@@ -116,10 +116,12 @@ const meta = preview.meta({
     combo: MOCK_COMBO,
     icon: iconOf(ninja),
   },
-  // The room the tab has in the builder: the page is 1320 px wide at most.
+  // The room it has in the dialog.
   decorators: [
     (Story) => (
-      <div style={{ maxWidth: 'var(--width-page)', margin: '0 auto' }}>
+      <div
+        style={{ maxWidth: 'calc(var(--width-dialog-wide) - 2 * var(--space-24))', margin: '0 auto' }}
+      >
         <Story />
       </div>
     ),
@@ -154,10 +156,10 @@ export const OneStatTyped = meta.story({
   args: { parameters: { ...start, typed: { ...start.typed, critDamage: '48.5' } } },
 })
 
-/** No combo in the builder: no row says what it adds (plan 20, default 8). */
-export const EmptyBuilder = meta.story({
-  name: 'Empty builder',
-  args: { parameters: start, combo: undefined },
+/** No combo on the page: no row says what it adds, and no skill "Not in this combo". */
+export const NoCombo = meta.story({
+  name: 'No combo',
+  args: { parameters: { ...start, addOns: FIVE_ROWS }, combo: undefined },
 })
 
 /** A monster DP of the user's own: no AP Cap, and a draught against one type of monster always counts. */

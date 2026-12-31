@@ -50,9 +50,9 @@ export function StatRows({ label, groups, onChange }: StatRowsProps) {
         return (
           <div key={group.title ?? ''} className={styles.group}>
             {group.title && (
-              <h3 id={groupId} className={styles.title}>
+              <h4 id={groupId} className={styles.title}>
                 {group.title}
-              </h3>
+              </h4>
             )}
             <div
               role="table"

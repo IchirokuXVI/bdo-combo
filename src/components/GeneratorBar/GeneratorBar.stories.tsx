@@ -122,14 +122,14 @@ export const ChoicesNotAvailable = meta.story({
   args: {
     builder: { unavailable: 'It is empty' },
     endReasons: {
-      damage: 'Set your AP in Parameters',
+      damage: 'Set your AP in Stats',
       monster: 'No measured HP for this zone yet',
     },
   },
   play: async ({ args, canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('combobox', { name: 'End the combo' }))
     const damage = canvas.getByRole('option', {
-      name: 'At a total damage, Set your AP in Parameters',
+      name: 'At a total damage, Set your AP in Stats',
     })
     await expect(damage).toHaveAttribute('aria-disabled', 'true')
     await userEvent.click(damage)

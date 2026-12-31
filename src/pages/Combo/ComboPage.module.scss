@@ -96,6 +96,13 @@
   gap: var(--space-16) var(--space-24);
 }
 
+// A row of its own, as wide as the page, closer to the line it is about.
+.speed {
+  flex: 1 0 100%;
+  min-width: 0;
+  margin-top: calc(var(--space-12) - var(--space-16));
+}
+
 .stack {
   display: flex;
   flex-direction: column;

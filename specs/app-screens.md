@@ -23,8 +23,8 @@ screen needs. Where a mock and a decision disagree, the decision wins.
 | Browse (landing page) | Cards of the combos and layouts of one class; Class field in the header, loops-only filter, order by DPS or duration; save button; full screen of a layout | 0011, 0012, 0054, 0069 |
 | Combo and layout page | Layout or placeholder, showing every slot and able to zoom and move, its controls and menu; Combo tab and Layout tab; quickslot keys; building a layout; opening the combo in the builder | 0013, 0014, 0015, 0020, 0030, 0037 |
 | Layout on the full screen | The layout and the play controls; the only way to see it on a phone. Also opened from a layout's card, with no play controls | 0013, 0017, 0054 |
-| Library (saved items) | What the user saved for one class; Class field in the header, filter by character; apply layout; create a new layout or combo; the state of the copy in the game's folder; Characters and Backups; the layouts saved in the game | 0012, 0032, 0033, 0034, 0054, 0069 |
-| Combo builder | Build a combo or edit an existing one, for any class; Combo, Parameters and Generator tabs; suggestions of what to add next; whole combos made from a few settings | 0013, 0016, 0039, 0040, 0053, 0058, 0059, 0060, 0064, 0066 |
+| Library (saved items) | What the user saved for one class; Class field in the header, filter by character; apply layout; create a new layout or combo; the state of the copy in the game's folder; Backups; the layouts saved in the game | 0012, 0032, 0033, 0034, 0054, 0069 |
+| Combo builder | Build a combo or edit an existing one, for any class; Combo and Generator tabs; suggestions of what to add next; whole combos made from a few settings | 0013, 0016, 0039, 0040, 0053, 0058, 0059, 0060, 0064, 0066 |
 | Skills | Every skill of a class: damage, effects, frames, cancels, pieces and buffs, with the values we changed marked; and a page with every value that is not from the game's files. See "Skills" | 0047, 0048, 0049, 0056, 0078 |
 
 | Dialog | Asks |
@@ -36,7 +36,8 @@ screen needs. Where a mock and a decision disagree, the decision wins.
 | Key of a quick slot | Which key triggers it, or none; see "Quick slot keys" |
 | New layout, from the Library | Class, name (optional), characters of that class (none or more) |
 | Connect folder | Says what the user gets, what the app writes and where (a game file only when a layout is applied, after a copy), and what it reads; then opens the browser's folder window |
-| Characters | The class and spec of each character in the game's folder, found by the app or chosen by the user, and an optional name |
+| Stats, from the navbar | What the user has in the game, for every combo: monster, stats, skill add-ons, equipment and buffs. See "Stats" |
+| Characters, from the navbar | The class and spec of each character in the game's folder, found by the app or chosen by the user, and an optional name |
 | Backups | Export everything, import a file, restore an earlier version |
 | Restore, Import | Whether to go on, with how many items are added, replaced and not changed |
 | Unlock an unsaved layout | The same as Save, then unlocks it |
@@ -45,31 +46,30 @@ screen needs. Where a mock and a decision disagree, the decision wins.
 
 ## Navbar
 
-Approved by the owner on 2026-12-24 with mocks 125 to 132. Its
+Mocks 195 to 198, approved by the owner on 2026-12-31
+([decision 0094](decisions/0094-one-set-of-stats-and-a-flat-navbar.md)). Its
 look is in [design-standard.md](design-standard.md), "Page header".
 
-| Section | Its pages, in order | A click on the name opens |
+| In the bar, in order | Opens | On a phone |
 |---|---|---|
-| Library | Browse, Saved | Browse |
-| Combo builder | Combo, Parameters | Combo |
-| Skills | none: a single link, with no arrow and no menu | Skills |
-
-"Saved" is the page this file and the decisions call the Library: its title
-and its link say "Saved", its address stays `#/library`.
+| Browse | `#/` | the same |
+| Library | `#/library` | the same, with no number |
+| Combo builder | `#/builder`, on its Combo tab | "Builder" |
+| Skills | `#/skills` | behind More |
+| Characters | a button at the right end: the dialog Characters, over the page | behind More |
+| Stats | a button at the right end: the dialog Stats, over the page | behind More |
 
 | Detail | Rule |
 |---|---|
 | The app's name | opens Browse, with no filter, on the class shown last. Asked for by the owner on 2026-12-25 |
-| Number of saved items | on the link: "Saved (4)", and "Saved" when there are none. Not on "Library" |
-| Parameters | its address is `#/builder/parameters`, the Parameters tab of the combo builder. The tab and the navbar's link open the same address; changing tab keeps the combo and Undo |
-| Opening a menu | with a mouse, by pointing at the name; with the keyboard, when the focus reaches the name. On a phone, and with a finger on any screen, a tap on the name opens the menu and does not leave the page; a second tap closes it |
-| Closing a menu | the pointer or the focus leaves it, Escape, a press outside, or choosing a page. One menu is open at a time. When the focus was in the menu, Escape and choosing a page put it on the name |
-| A mouse in a window as narrow as a phone | a click on the name opens the menu, as a tap does; pointing at it does not. Agent, 2026-12-24, from the build |
-| Way back from a saved item | "Back to Saved". "Save to Library" and the other texts keep "Library": Saved is in it |
-| Current section, combo pages | a ready-made combo or layout: Library, with Browse marked in the menu. A saved one: Library, with Saved marked |
-| Current section, "Other sources" | Skills. The page opens from the button on Skills, not from the navbar |
-| Generator | its address is `#/builder/generator`, the Generator tab of the combo builder, as Parameters |
-| Combo, Parameters and Generator | also tabs inside the combo builder |
+| Number of saved items | on the link: "Library (4)", and "Library" when there are none |
+| Characters and Stats | are never marked: the page under them stays the current one. Another page, such as with the browser's Back, closes them |
+| More | a button on a phone. A press opens it; Escape, a press outside or a choice closes it. Escape, and closing a dialog opened from it, put the focus on More |
+| Way back from a saved item | "Back to Library" |
+| Current page, combo pages | a ready-made combo or layout: Browse. A saved one: Library |
+| Current page, both tabs of the combo builder | Combo builder. `#/builder/generator` is its Generator tab |
+| Current page, "Other sources" | Skills. The page opens from the button on Skills, not from the navbar |
+| `#/builder/parameters` | the address of a tab the builder had until 2026-12-31: it opens `#/builder`, with its combo |
 
 ## Spacing and the grid
 
@@ -243,7 +243,7 @@ can still change.
 | Edit opens the Save dialog filled in, titled "Edit combo" or "Edit layout", with the button "Save changes". Owner, 2026-12-19 | Library, page of a saved item |
 | Remove asks first: "Remove <name>?", with what stays ("Its layouts stay in the Library"), Cancel and Remove. Owner, 2026-12-19 | Library |
 | A saved item opens from its picture or its name, at `#/saved/<record id>`: the combo and layout page with the saved content. An unknown id goes to the Library. Owner, 2026-12-19 | Library, combo page |
-| The page of a saved item has Edit in place of Save, and "Back to Saved", with the filters it had, in place of "Back to Browse". Owner, 2026-12-19 | page of a saved item |
+| The page of a saved item has Edit in place of Save, and "Back to Library", with the filters it had, in place of "Back to Browse". Owner, 2026-12-19 | page of a saved item |
 | The Library shows the item changed last first. Its cards show no DPS or duration, as mock 4. Owner, 2026-12-19 | Library |
 | A layout with no combo cannot be played; its Combo tab offers to choose a combo | combo page |
 | "New layout" also sits where a combo needs a layout. It asks the same as Save, then opens an empty layout unlocked | a combo without a layout, Change layout |
@@ -505,14 +505,14 @@ settings. How they are searched, the styles and the ends are in
 [0066](decisions/0066-skills-that-cannot-be-learned-together.md). Mocks 147 to
 151, 153 to 158 and 163 to 165, approved by the owner on 2026-12-26, and 169 to
 174 for loops, approved on 2026-12-27, and 179 to 182 for learned skills that change others, approved on 2026-12-28. Built; the mocks stay
-until the owner accepts the build. Parameters, buffs and "Allow waits" are those of the
-other tabs and are not asked again.
+until the owner accepts the build. The stats are those of the Stats dialog, buffs and "Allow waits" those of
+the Combo tab: they are not asked again.
 
 | Part | Detail |
 |---|---|
 | Settings | one bar: Style (the same value as on the Combo tab; some classes have [an exception in one style](class-mechanics.md#exceptions-that-hold-in-one-style-only)), Start from, End the combo with its value beside it, and "Choose skills" with "2 excluded, 1 of 3 picked" under it |
 | Start from | "Nothing", or "Combo in the builder", whose steps stay as they are. It can be a loop too, whatever its own Loop switch says: a combo that ends begins without its wait back to the start. The second cannot be chosen while the combo is empty ("It is empty") or has grey skills ("It has grey skills") |
-| End the combo | "After a time" (30 s at most), "At a total damage" or "When a monster dies". The last two need the AP ("Set your AP in Parameters"). The monsters are those of the zone chosen in Parameters with a measured HP ([`monster-hp.json`](research-data-files.md)). Those that always come together are one choice, "Whole pack", the first of the list; bosses and others are apart, after it ([decision 0077](decisions/0077-whole-pack-in-the-generator.md); mock 149 is from before it). The combo ends once its damage reaches that HP, the toughest monster's or the average of a pack, plus 10%, and the help says so: "Nymphamare Castle. HP of the toughest plus 10%: about 2.64 million. From videos." With no measured HP, or in a zone whose blessing the app does not count, the choice says why it is not there |
+| End the combo | "After a time" (30 s at most), "At a total damage" or "When a monster dies". The last two need the AP ("Set your AP in Stats"). The monsters are those of the zone chosen in Stats with a measured HP ([`monster-hp.json`](research-data-files.md)). Those that always come together are one choice, "Whole pack", the first of the list; bosses and others are apart, after it ([decision 0077](decisions/0077-whole-pack-in-the-generator.md); mock 149 is from before it). The combo ends once its damage reaches that HP, the toughest monster's or the average of a pack, plus 10%, and the help says so: "Nymphamare Castle. HP of the toughest plus 10%: about 2.64 million. From videos." With no measured HP, or in a zone whose blessing the app does not count, the choice says why it is not there |
 | A choice that cannot be used now | the first choice is used in its place, and the user's own is kept for when it can be (agent, 2026-12-26) |
 | Loop | a switch under the settings, off at first: loops are made. "The last skill leads back into the first." It is the generator's own, not the Loop switch of the Combo tab. While it is on, "End the combo" is "After a time", the other two say "A loop has no end", and the value is the longest pass, 40 s at most and 40 s at first: "The longest pass, waits included: at most 40 s." It is kept apart from the time of a combo, and the user's own end comes back when Loop is turned off |
 | A result that is a loop | is called a loop ("3 loops", "Loop 1"). Its figures are those the builder shows with Loop on: DPS of the repeating pass, then of the first pass, duration of the repeating pass, damage of one pass, skills a second, attack speed. The line under its icons also says how it waits: "Starts again without a wait.", "Waits 0.48 s before it starts again." or "Waits 0.60 s in all, 0.48 s of it before it starts again." |
@@ -616,7 +616,7 @@ effects, with no "OK" or "Problem":
 
 | Row | When | Words |
 |---|---|---|
-| "Estimated times" | once a skill of the combo has a time | "Times are estimates from the game's files, at attack speed +44%." The speed is that of the figures shown: "Used" of Parameters, here 27% from the level and the default ticks, Hashashin's 7% and the add-on that is always on ([dps-method.md](dps-method.md)) |
+| "Estimated times" | once a skill of the combo has a time | "Times are estimates from the game's files, at attack speed +44%." The speed is that of the figures shown: "Used" of Stats, here 27% from the level and the default ticks, Hashashin's 7% and the add-on that is always on ([dps-method.md](dps-method.md)) |
 | "Not counted" | a skill of the combo does something we know of but cannot count: `left_out` of [`class-mechanics.json`](research-data-files.md#class-mechanicsjson) | "Storm clouds. It is not known how many hits of a storm cloud land on one enemy, so none is counted." |
 | "Pairs not sure" | a counted skill leaves into the next one by a way with `unsure` | "1 pair is not sure." or "3 pairs are not sure." |
 
@@ -663,7 +663,7 @@ until the owner accepts the build. Every time and figure is the DPS method's
 | Changing the hits of a skill | its bar is dragged to the left or right (owner, 2026-12-26; [decision 0073](decisions/0073-dragging-a-skill-in-the-timeline.md)). It stops only where the next skill can cut it short after another number of hits, 0 included, and at the end it has with all of them: never shorter or longer than the game allows, and not where the next skill is still on cooldown. While it is dragged the timeline shows the combo with that length, on the same scale, with a mark at each place it can end and "4 of 8 hits, 0.53 s" at the end it has. The rest of the page follows when it is let go: one change, which one Undo takes back; Escape gives the length back. Two lines at the right end of a bar mark a skill that can be dragged. With the focus on it, the left and right arrow keys do the same, one length at a time. On a touch screen only the selected skill is dragged; a swipe over another one scrolls. Not for the last skill, one before a wait, a grey one, or one whose file does not say when its hits land: they have one length |
 | Attack speed | with the buffs that are up |
 | Buffs | the effects of Checks, with the same longest gap; "Drops: longest gap 12.1 s" when it lasts less than that, "Never applied". Then the skill add-ons and passives that skills of the combo set off, with how long they last. An add-on is drawn from the first hit of its skill, not from the start of the skill, and the line over the lanes then says so ([decision 0070](decisions/0070-what-a-buff-counts-for.md)). A buff of down or air attack damage has no lane while the share of such hits is 0%, as it has no row in Checks and "Already up". What is always on has no lane; when it changes damage, the box says "Buffs that are always on" |
-| Built up | only for a class and spec that builds something up or has forms ([decision 0081](decisions/0081-what-a-class-builds-up.md)), between Buffs and Cooldowns: one lane for each state, under a line that says how long it lasts. A line with the icon of the skill that gives it, a bar while it is up, a ring where a skill uses it up; "Up for 5.7 s, used twice". Something there can be more of has a bar as high as the count, with its number: "12 of 18 at the end" when a fight starts with it, "Used up 2 times" when not. The form has a bar at all times with its name and the skill that led into it, "Dragonblood, by Legacy"; "Changes 2 times". The row is called "Form", for Deadeye "Ammo". The class buff has no lane: Parameters has it |
+| Built up | only for a class and spec that builds something up or has forms ([decision 0081](decisions/0081-what-a-class-builds-up.md)), between Buffs and Cooldowns: one lane for each state, under a line that says how long it lasts. A line with the icon of the skill that gives it, a bar while it is up, a ring where a skill uses it up; "Up for 5.7 s, used twice". Something there can be more of has a bar as high as the count, with its number: "12 of 18 at the end" when a fight starts with it, "Used up 2 times" when not. The form has a bar at all times with its name and the skill that led into it, "Dragonblood, by Legacy"; "Changes 2 times". The row is called "Form", for Deadeye "Ammo". The class buff has no lane: Stats has it |
 | What is built up | a row of the box, over "What its buffs add", for the same classes. "When the skill starts": the form and since when; "This use", what the skill does with what is up and what it would do otherwise ("Normal attack", "Tooltip 13,472%. A release, with all three up, does 29,020%"), or what it gives; then each state, "Up", "29.2 s left", or "Not up" with the skills that give it. There is room for every place of it, so nothing moves from step to step |
 | Used on cooldown | a hollow line in Cooldowns, for a use while the skill is on cooldown. It does not start the cooldown again and is not in "Closest"; with no other second use that says "No skill is used twice off cooldown." The list "How to read it" names this line and the ring only when the combo has one |
 | Cooldowns | one lane for each skill, a part of a skill in the lane of its skill; a dotted line while it is ready and not used. Its bar starts and ends as in [dps-method.md](dps-method.md): that of Stub Arrow starts at the last arrow, and one that another skill takes seconds off ends sooner, also by the skills of the next pass of a loop. "Ready at" in the box and "Closest" count the same (owner, 2026-12-31). "Only skills used more than once" leaves the others out. "Closest: Shuriken Malice is ready 0.02 s before step 20." is the use with the least time to spare; in a loop the next pass counts too |
@@ -674,9 +674,13 @@ until the owner accepts the build. Every time and figure is the DPS method's
 | Zoom | 100% to 600% in steps of 100; 100% fits the combo. The names of the lanes stay while the rest scrolls sideways. A selected skill out of view is brought into it |
 | Phone | the same, starting at 300% (mock 136) |
 
-### Parameters
+### Stats
 
-Mocks 98 to 103, and 112 for the states of the figures, approved by the owner on
+One set for every combo, in a dialog that the navbar opens over any page
+([decision 0094](decisions/0094-one-set-of-stats-and-a-flat-navbar.md); mocks 191,
+194, 195 and 200 to 202, approved by the owner on 2026-12-31). The code and the
+decisions before it call them the parameters. What the dialog asks is in mocks
+98 to 103, and 112 for the states of the figures, approved by the owner on
 2026-12-24. Built; the mocks stay until the owner accepts the build. What the
 build chose where they are silent is
 [decision 0061](decisions/0061-what-the-build-of-parameters-chose.md)
@@ -690,9 +694,13 @@ screens 183 to 185 and [decision 0084](decisions/0084-gear-as-ticks.md), built o
 
 | Part | Detail |
 |---|---|
-| Place | a second tab of the combo builder, after Combo. The panel with the figures is above both tabs, and stays in view on a wide window while the parameters change |
-| Figures | "DPS (%/s)"; "Damage per second" and "Damage of one pass" only when AP and monster are given; "Duration"; "Attack speed needed". Under them only the zone and the AP used: "Hermesia Castle, 2,213 AP"; with a custom DP, "Monster with 1,900 DP, 2,213 AP" |
-| Attack speed does not fit | "Too fast for this combo.", with the user's attack speed, the skill and step that is not ready, and the attack speed the figures are for; "Too slow for this combo.", with the buff that runs out and the step. On a card, a warning icon beside the attack speed opens the details: "Too fast for this combo. You have 50%. It works up to 43%. The figures are for 43%." or "Too slow for this combo. You have 35%. It needs 42%. A buff runs out, so it does less damage." (mocks 137 to 139) |
+| Place | a dialog as high as the window, the whole screen on a phone, titled "Stats": "Every combo uses these stats. Changes are saved as you make them." It opens from the navbar and from the line under a combo's figures. The page behind follows each change |
+| Class | that of the page: its Class field, or that of the combo or layout. On "Other sources", the class shown last. It gives the class buff, the passives and the skills with add-ons |
+| Over a combo's page, a layout's page that plays one, or the builder | "DPS (%/s)", "Duration" and, not on a phone, "Attack speed needed" stay in view over what is asked, with "Community combo, with these stats"; a combo with no name yet is "Your combo". Each tick and add-on says what it adds |
+| Over a page with no combo, or a combo with no DPS | no figures, and nothing at the end of a row. The skills with add-ons are one list, and none says "Not in this combo" |
+| Whose stats | the line under a combo's figures: "With typical stats: Hermesia Castle, 2,220 AP" with the button "Set yours", or "With your stats: ..." with "Change". They are typical while the stats that count for the combo's class are those of a first visit; add-ons of another class do not count for it |
+| Figures | "DPS (%/s)"; "Damage per second" and "Damage of one pass" only when AP and monster are given; "Duration"; "Attack speed needed". Under them whose stats they are, the zone and the AP used: "With your stats: Hermesia Castle, 2,213 AP"; with a custom DP, "Monster with 1,900 DP, 2,213 AP" |
+| Attack speed does not fit | nothing says so while the stats are typical: the user never set that speed (0094, point 12). Once they are the user's, a message in a row of its own, as wide as the page or the panel: "Too fast for this combo.", with the user's attack speed, the skill and step that is not ready, and the attack speed the figures are for; "Too slow for this combo.", with the buff that runs out and the step. On a card, a warning icon beside the attack speed opens the details: "Too fast for this combo. You have 50%. It works up to 43%. The figures are for 43%." or "Too slow for this combo. You have 35%. It needs 42%. A buff runs out, so it does less damage." (mocks 137 to 139) |
 | Attack speed on a card | written short, so that nothing wraps: "≤43%", "42–72%" or "Any", with the label "Atk speed". Screen readers hear "Attack speed needed". Owner, 2026-12-25 |
 | Loop | the repeating pass first, then "DPS (%/s), first pass" |
 | Other places | cards, the order by DPS, the damage chart and the steps table show `%/s`, never damage. A combo's own page shows damage as the builder does |
@@ -701,7 +709,7 @@ screens 183 to 185 and [decision 0084](decisions/0084-gear-as-ticks.md), built o
 | Monster, no match | "None has that name. Type a number to use it as the monster's DP." |
 | Monster, line under the field | how much AP gets through, AP over the AP Cap, "Too weak for this monster.", or "Check your AP.", as mock 102 |
 | Your stats | the warning about total AP; attack speed level and critical hit rate level, 0 to 5; then one row for each stat with "Yours", "Added" and "Used". The fields are those of the game's stats window: total AP, critical hit rate, critical hit extra damage, attack speed; then back, down and air attack extra damage, and the share of hits of each, in groups of their own. All special attack damage has no field. An empty field shows in grey what the class passives and the ticked gear give; a typed one replaces both |
-| Class passives | under the stat rows, in no mock: the heading "Class passives", "They cannot be turned off. A stat you type already has them.", and a table of the passives of the combo's class and spec that change a skill's percent ([decision 0060](decisions/0060-class-passives-in-a-combo.md), point 5): name, what it gives, and "Always" or how long and after what. One that is not counted is listed with the reason. An always-on one whose stats are all typed says "In the number you typed". Every class has at least Unyielding Might |
+| Class passives | under the stat rows, in no mock: the heading "Class passives", "They cannot be turned off. A stat you type already has them.", and a table of the passives of the class and spec that change a skill's percent ([decision 0060](decisions/0060-class-passives-in-a-combo.md), point 5): name, what it gives, and "Always" or how long and after what. One that is not counted is listed with the reason. An always-on one whose stats are all typed says "In the number you typed". Every class has at least Unyielding Might |
 | Skill add-ons | six rows: the skill's icon, the skill with its tier, two add-ons with their seconds, and what they add to the damage per second. All skill fields have one width. The list has two groups, "In this combo" and "Not in this combo"; a skill picked in another row is "not available". A skill outside the combo says "Not in this combo" in place of the figure. Under the rows, "Always on" has one tick for each add-on |
 | Equipment and buffs | ticks in groups, each with what it gives and what it adds to the damage per second. Where a group says "One at a time" or "One pair at a time", a tick takes the other away. "Weapons and rings" and "Reforge stones" are groups of their own. A tick of gear, stones, crystals or lightstones says "In yours" in place of its figure once every stat it gives is typed; with one of them empty it still shows what that one adds. On a first visit 17 are on |
 | Black Spirit's Rage and class buff | the first group of ticks, off at the start: "Counted all the time. The class buff is up 30 s of every 180 s". The class buff has the name of its skill |
@@ -891,7 +899,7 @@ decisions [0032](decisions/0032-saved-items-in-the-browser-and-a-folder.md),
 
 | Detail | Where |
 |---|---|
-| Characters and Backups are buttons in the Library's header, left of Create new, not pages of the navbar | Library |
+| Characters is a button of the navbar and opens over any page. Backups is a button in the Library's header, left of Create new | Navbar, Library |
 | One bar above the filters always shows the state of the folder, with at most one button: Connect folder, Allow access, Try again, Export everything, or none when connected. Its texts are in mock 42 | Library |
 | Connect folder first opens a dialog that explains it. Its Choose folder button opens the browser's folder window | Library, Characters, Backups |
 | A wrong folder opens a dialog that says which folder was chosen and why it is wrong, with a path to copy and Choose again | Connect folder |
@@ -1183,7 +1191,7 @@ that builds each one also rewrites the sections it names.
 
 | Decision | Mocks | Sections |
 |---|---|---|
-| [0094](decisions/0094-one-set-of-stats-and-a-flat-navbar.md): Stats and Characters as dialogs from the navbar, no menus, a combo keeps the stats it was made with | 191 to 202 | "Navbar", "Parameters", "The game's folder, characters and backups" |
+| [0094](decisions/0094-one-set-of-stats-and-a-flat-navbar.md), points 6 to 11: a combo keeps the stats it was made with, and its page can show it with them. The rest of 0094 is built | 192 to 194, 199 | "Stats" |
 | [0093](decisions/0093-sharing-with-links-and-images.md): Share. Until then its button is not available | 186 to 190 | "Details that come from the approved mocks" |
 
 ## Open questions

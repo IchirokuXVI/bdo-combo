@@ -179,13 +179,13 @@ export const SITE_ROWS: readonly SiteRow[] = [
   {
     what: 'Monster DP and AP Cap',
     detail: `${PARAMETERS.zones.length} zones`,
-    usedIn: 'Parameters, and the damage of every combo',
+    usedIn: 'Stats, and the damage of every combo',
     sources: [page('Garmoth, AP caps', 'https://garmoth.com/character/default/pve/caps', '2026-12-24')],
   },
   {
     what: 'Equipment and buffs',
     detail: `${PARAMETERS.items.length} items and ${PARAMETERS.lightstone_sets.length} lightstone sets`,
-    usedIn: 'Parameters',
+    usedIn: 'Stats',
     sources: [
       page('Garmoth, consumables', 'https://garmoth.com/consumable-planner/user', '2026-12-24'),
       page('Garmoth, crystals', 'https://garmoth.com/crystal-planner/user', '2026-12-24'),
@@ -195,37 +195,37 @@ export const SITE_ROWS: readonly SiteRow[] = [
   {
     what: 'Skill add-ons',
     detail: `What ${PARAMETERS.addons.length} add-ons give, and the skills that take them`,
-    usedIn: 'Parameters',
+    usedIn: 'Stats',
     sources: [page('Garmoth, add-ons', 'https://garmoth.com/skill-addon-planner/user', '2026-12-24')],
   },
   {
     what: 'Levels of attack speed and critical hit rate',
     detail: 'What each level gives, in percent',
-    usedIn: 'Parameters',
+    usedIn: 'Stats',
     sources: [page('grumpygreen.cricket', 'https://grumpygreen.cricket/ability-stats/', '2026-12-24')],
   },
   {
     what: 'Weapons and rings',
     detail: `What ${GEAR.length - STONES.length} pieces of gear give`,
-    usedIn: 'Parameters',
+    usedIn: 'Stats',
     sources: [{ text: 'Tooltips in the game', date: 'read 2026-12-28' }],
   },
   {
     what: 'Reforge stones',
     detail: `What ${STONES.length} kinds of stone give`,
-    usedIn: 'Parameters',
+    usedIn: 'Stats',
     sources: [page("Adventurer's Guide, Sovereign Weapons", 'https://www.naeu.playblackdesert.com/en-US/Wiki?wikiNo=415', '2026-12-28')],
   },
   {
     what: 'Total AP, until you enter yours',
     detail: `${TYPICAL.ap.toLocaleString('en-US')} AP: the total recommended for 405 AP, 2,220, less the ${ticksGive(DEFAULT_TICKS, 'edania').ap} AP of the consumables ticked at the start`,
-    usedIn: 'Parameters',
+    usedIn: 'Stats',
     sources: [page('Patch notes', 'https://www.naeu.playblackdesert.com/en-US/News/Detail?groupContentNo=10451&countryType=en-US', '2026-12-28')],
   },
   {
     what: 'Monster and back attacks, until you enter yours',
     detail: `${TYPICAL_ZONE} and ${TYPICAL.backShare}% of the hits from behind`,
-    usedIn: 'Parameters',
+    usedIn: 'Stats',
     sources: [{ text: 'Our own choice', date: '2026-12-24' }],
   },
   {
@@ -243,7 +243,7 @@ export const SITE_ROWS: readonly SiteRow[] = [
   {
     what: "Black Spirit's Rage and the class buffs",
     detail: 'The text of the game, read on another site',
-    usedIn: 'Parameters',
+    usedIn: 'Stats',
     sources: [
       page('Patch notes', 'https://www.naeu.playblackdesert.com/en-US/News/Detail?groupContentNo=7083&countryType=en-US', '2026-12-23'),
       page('BDO Codex', 'https://bdocodex.com/us/', '2026-12-23'),

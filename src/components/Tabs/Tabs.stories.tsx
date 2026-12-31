@@ -5,13 +5,13 @@ import { Button } from '../Button/Button.tsx'
 import { Tabs, type TabsProps } from './Tabs.tsx'
 
 // A page that keeps the tab itself and changes it only from its own link,
-// as the navbar's Parameters link does. A click on a tab is only reported.
+// such as from its address. A click on a tab is only reported.
 function PageWithItsOwnLink(props: TabsProps) {
   const [current, setCurrent] = useState(props.current)
   return (
     <>
-      <Button kind="minor" onClick={() => setCurrent('parameters')}>
-        Open Parameters
+      <Button kind="minor" onClick={() => setCurrent('generator')}>
+        Open Generator
       </Button>
       <Tabs {...props} current={current} />
     </>
@@ -87,23 +87,23 @@ export const SetByThePage = meta.story({
     label: 'Combo builder',
     tabs: [
       { id: 'combo', label: 'Combo', content: 'Skills of the combo' },
-      { id: 'parameters', label: 'Parameters', content: 'Select a grind zone or input a custom DP' },
+      { id: 'generator', label: 'Generator', content: 'Settings of the generator' },
     ],
     current: 'combo',
   },
   play: async ({ args, canvas, userEvent }) => {
     const combo = canvas.getByRole('tab', { name: 'Combo' })
-    const parameters = canvas.getByRole('tab', { name: 'Parameters' })
+    const generator = canvas.getByRole('tab', { name: 'Generator' })
     const panel = () => canvas.getByRole('tabpanel')
 
     // The page of this story does not follow the click: the tab stays.
-    await userEvent.click(parameters)
-    await expect(args.onChange).toHaveBeenLastCalledWith('parameters')
+    await userEvent.click(generator)
+    await expect(args.onChange).toHaveBeenLastCalledWith('generator')
     await expect(combo).toHaveAttribute('aria-selected', 'true')
     await expect(panel()).toHaveTextContent('Skills of the combo')
 
-    await userEvent.click(canvas.getByRole('button', { name: 'Open Parameters' }))
-    await expect(parameters).toHaveAttribute('aria-selected', 'true')
-    await expect(panel()).toHaveTextContent('Select a grind zone or input a custom DP')
+    await userEvent.click(canvas.getByRole('button', { name: 'Open Generator' }))
+    await expect(generator).toHaveAttribute('aria-selected', 'true')
+    await expect(panel()).toHaveTextContent('Settings of the generator')
   },
 })

@@ -34,10 +34,17 @@
     }
   }
 
-  .close > &:first-child {
+  .close > &:first-child,
+  .brief > &:first-child {
     @include phone {
       flex-basis: auto;
     }
+  }
+}
+
+.notOnPhone {
+  @include phone {
+    display: none;
   }
 }
 
@@ -61,13 +68,24 @@
   line-height: 1.1;
 }
 
-.line,
-.speed {
-  margin: var(--space-12) 0 0;
-}
-
 .line {
+  // Whole pixels, so the builder can keep this room for a combo with no figures yet.
+  --height-line: calc(var(--space-12) + var(--space-8));
+
+  margin: var(--space-12) 0 0;
   color: var(--color-quiet-text);
   font-size: var(--text-14);
-  line-height: 1.35;
+  line-height: var(--height-line);
+}
+
+// The button can be pressed over its full height, and takes only the line's.
+.change {
+  display: inline-flex;
+  margin-left: var(--space-4);
+  vertical-align: top;
+
+  > button {
+    margin-block: calc((var(--height-line) - var(--height-pressable)) / 2);
+    font-size: inherit;
+  }
 }

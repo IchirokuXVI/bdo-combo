@@ -32,7 +32,7 @@
 .panel {
   // The main number, its label and the line under them.
   --height-figures: calc(
-    var(--text-40) + var(--text-16) * 1.5 + var(--space-12) + var(--text-14) * 1.35
+    var(--text-40) + var(--text-16) * 1.5 + var(--space-12) * 2 + var(--space-8)
   );
 
   display: flex;
@@ -89,6 +89,12 @@
     justify-content: flex-start;
     margin-top: 0;
   }
+}
+
+// The message about the attack speed: a row of its own, as wide as the panel.
+.speed {
+  flex: 1 0 100%;
+  min-width: 0;
 }
 
 // What the tabs show scrolls under the panel, its open lists too.

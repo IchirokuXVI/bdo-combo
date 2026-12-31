@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest'
-import { apAndMonster, defaultParameters, statRows, statsOf, type Parameters } from './parameters.ts'
+import { apAndMonster, defaultParameters, hasSetStats, statRows, statsOf, type Parameters } from './parameters.ts'
 
 const NINJA = 'ninja-succession'
 
@@ -70,4 +70,14 @@ test('a draught against one type of monster adds its AP in zones of that type an
   expect(apAndMonster(draught({ zone: 'Hermesia Castle' })).ap).toBe(2013)
   expect(apAndMonster(draught({ zone: 'Ash Forest' })).ap).toBe(2030)
   expect(apAndMonster(draught({ dp: 1900 })).ap).toBe(2030)
+})
+
+// Decision 0094, point 8: the add-ons of a class count for its own combos only.
+test('the stats of a class are typical while only another class has add-ons', () => {
+  const parameters: Parameters = {
+    ...defaultParameters(),
+    addOns: { 'witch-succession': [{ skill: 1, addOns: ['crit_damage'] }] },
+  }
+  expect(hasSetStats(parameters, NINJA)).toBe(false)
+  expect(hasSetStats(parameters, 'witch-succession')).toBe(true)
 })

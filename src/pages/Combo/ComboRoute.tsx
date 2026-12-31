@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useContext, useEffect, useRef, useState } from 'react'
 import {
   Navigate,
   useBlocker,
@@ -49,9 +49,11 @@ import {
 import { chooseScreenshot, useScreenshot } from '../../data/screenshot.ts'
 import type { SavedRecord } from '../../data/savedRecords.ts'
 import { useSaved } from '../../data/savedStore.ts'
-import { useParameters } from '../../data/useParameters.ts'
+import { useParametersLater } from '../../data/useParameters.ts'
 import { useKeyboard } from '../../data/userKeyboard.ts'
 import type { NotSavedReason } from '../../components/NotSavedMessage/NotSavedMessage.tsx'
+import { ConnectedStats } from '../../components/StatsDialog/ConnectedStats.tsx'
+import { OpenDialogContext } from '../../components/StatsDialog/openDialog.ts'
 import { useOpenBuilder } from '../Builder/useOpenBuilder.ts'
 import { keepSpacing } from '../../data/lastSpacing.ts'
 import { ComboPage, type ComboPageProps, type ComboPageTab } from './ComboPage.tsx'
@@ -76,7 +78,15 @@ function automaticText(): string | undefined {
 function PageWithTab(
   props: Omit<
     ComboPageProps,
-    'apply' | 'back' | 'tab' | 'onTabChange' | 'screenshot' | 'keyboard' | 'keyCharacters' | 'builder'
+    | 'apply'
+    | 'back'
+    | 'tab'
+    | 'onTabChange'
+    | 'screenshot'
+    | 'keyboard'
+    | 'keyCharacters'
+    | 'builder'
+    | 'onStats'
   > & {
     from: 'browse' | 'library'
     /** The records with the changes of the page that are not saved yet. Default: the saved ones. */
@@ -93,6 +103,7 @@ function PageWithTab(
   const { records } = useSaved()
   const known = useCharacters(records)
   const builder = useOpenBuilder(records)
+  const { show } = useContext(OpenDialogContext)
   const [params, setParams] = useSearchParams()
   const tab: ComboPageTab = params.get('tab') === 'layout' ? 'layout' : 'combo'
   const comboId = page.combo?.id
@@ -100,68 +111,76 @@ function PageWithTab(
   const applied =
     page.layout &&
     layoutById(page.layout.id, everyFile(shownRecords ?? records).layoutsFile.layouts)
+  const { combo } = page
   return (
-    <ComboPage
-      {...page}
-      onSpacingChange={keepSpacing}
-      apply={
-        applied
-          ? {
-              facts: applyFacts(applied),
-              cannot: cannotApply(applied) !== undefined,
-              characterIds,
-              characters: known,
-              folder: folder.kind,
-              ...applyingOf(applied, known),
-            }
-          : undefined
-      }
-      builder={{
-        unsaved: builder.unsaved,
-        onOpen: () => {
-          const opening = comboId && comboOpening(comboId, records)
-          if (opening) builder.open(opening)
-        },
-      }}
-      keyboard={keyboard}
-      keyCharacters={{
-        ...keyCharacter,
-        folder: folder.kind,
-        onChooseFolder: chooseFolder,
-        onConnectAgain: () => void (folder.kind === 'ask' ? allowFolder() : retryFolder()),
-        readCharacters: gameCharacters,
-        readKeys: gameKeys,
-        readSlotKeys: gameSlotKeys,
-        readFileKeys: async (file) => fileKeys(await file.text()),
-        readFace: gameFace,
-        known,
-      }}
-      back={
-        from === 'browse'
-          ? { href: `${base}#/${lastSearch('browse')}`, label: 'Back to Browse' }
-          : { href: `${base}#/library${lastSearch('library')}`, label: 'Back to Saved' }
-      }
-      screenshot={{
-        current: choice,
-        screenshots: screenshotOptions,
-        automatic: automaticText(),
-        resolution,
-        onUse: chooseScreenshot,
-        onRemove: picture && (() => void chooseScreenshot('none')),
-      }}
-      tab={tab}
-      // The tab replaces the address rather than adding a step to Back.
-      onTabChange={(next) =>
-        setParams(
-          (now) => {
-            if (next === 'layout') now.set('tab', 'layout')
-            else now.delete('tab')
-            return now
+    <>
+      <ComboPage
+        {...page}
+        onStats={() => show('stats')}
+        onSpacingChange={keepSpacing}
+        apply={
+          applied
+            ? {
+                facts: applyFacts(applied),
+                cannot: cannotApply(applied) !== undefined,
+                characterIds,
+                characters: known,
+                folder: folder.kind,
+                ...applyingOf(applied, known),
+              }
+            : undefined
+        }
+        builder={{
+          unsaved: builder.unsaved,
+          onOpen: () => {
+            const opening = comboId && comboOpening(comboId, records)
+            if (opening) builder.open(opening)
           },
-          { replace: true },
-        )
-      }
-    />
+        }}
+        keyboard={keyboard}
+        keyCharacters={{
+          ...keyCharacter,
+          folder: folder.kind,
+          onChooseFolder: chooseFolder,
+          onConnectAgain: () => void (folder.kind === 'ask' ? allowFolder() : retryFolder()),
+          readCharacters: gameCharacters,
+          readKeys: gameKeys,
+          readSlotKeys: gameSlotKeys,
+          readFileKeys: async (file) => fileKeys(await file.text()),
+          readFace: gameFace,
+          known,
+        }}
+        back={
+          from === 'browse'
+            ? { href: `${base}#/${lastSearch('browse')}`, label: 'Back to Browse' }
+            : { href: `${base}#/library${lastSearch('library')}`, label: 'Back to Library' }
+        }
+        screenshot={{
+          current: choice,
+          screenshots: screenshotOptions,
+          automatic: automaticText(),
+          resolution,
+          onUse: chooseScreenshot,
+          onRemove: picture && (() => void chooseScreenshot('none')),
+        }}
+        tab={tab}
+        // The tab replaces the address rather than adding a step to Back.
+        onTabChange={(next) =>
+          setParams(
+            (now) => {
+              if (next === 'layout') now.set('tab', 'layout')
+              else now.delete('tab')
+              return now
+            },
+            { replace: true },
+          )
+        }
+      />
+      <ConnectedStats
+        of={{ class: page.class, spec: page.spec }}
+        combo={combo?.scored && { ...combo.scored, name: combo.name, figures: combo.figures }}
+      />
+    </>
   )
 }
 
@@ -178,7 +197,7 @@ export function ComboRoute({ kind }: { kind: 'combo' | 'layout' }) {
   const navigate = useNavigate()
   const [params] = useSearchParams()
   // The user's parameters: every figure of the page follows them (decision 0058, point 10).
-  const [parameters] = useParameters()
+  const parameters = useParametersLater()
   // The names, icons and inputs of the skills of the ready-made items.
   useSkillInfo(READY_MADE_CLASSES)
   const { sources, layoutsFile } = everyFile(records)
@@ -254,7 +273,7 @@ export function SavedRoute() {
 
 function SavedPage({ id }: { id: string }) {
   const { records } = useSaved()
-  const [parameters] = useParameters()
+  const parameters = useParametersLater()
   const known = useCharacters(records)
   const navigate = useNavigate()
   const { pathname, search, state } = useLocation()
@@ -288,6 +307,12 @@ function SavedPage({ id }: { id: string }) {
       (currentLocation.pathname !== nextLocation.pathname ||
         layoutIn(currentLocation) !== layoutIn(nextLocation)),
   )
+  // One dialog at a time: the question takes the place of Stats or Characters.
+  const { close } = useContext(OpenDialogContext)
+  const asksToLeave = blocker.state === 'blocked'
+  useEffect(() => {
+    if (asksToLeave) close()
+  }, [asksToLeave, close])
   // What to do once the changes are discarded.
   const [next, setNext] = useState<ChangeStep & { refused?: NotSavedReason }>()
   const onPage =

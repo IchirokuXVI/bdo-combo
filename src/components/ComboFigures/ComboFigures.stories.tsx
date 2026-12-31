@@ -1,3 +1,4 @@
+import { fn } from 'storybook/test'
 import preview from '../../../.storybook/preview'
 import '../../data/ninjaLoaded.ts'
 import { fromSeq, scoreBuilding } from '../../data/comboBuilder.ts'
@@ -7,6 +8,9 @@ import { ComboFigures } from './ComboFigures.tsx'
 
 // The real figures, worked out by the app (dps-method.md).
 const figures = (id: string) => comboPageData('ninja-succession', id)!.combo!.figures
+
+/** The line of mock 194, with the user's stats. */
+const yours = (line: string) => ({ whose: 'yours' as const, line, onOpen: fn() })
 
 const meta = preview.meta({ component: ComboFigures })
 
@@ -66,7 +70,7 @@ const c1WithParameters = {
 /** Mock 112: AP or monster not set, so skill percent only. */
 export const NoDamage = meta.story({
   name: 'No damage',
-  args: { figures: c1WithParameters, line: 'Hermesia Castle, 2,220 AP' },
+  args: { figures: c1WithParameters, stats: yours('Hermesia Castle, 2,220 AP') },
 })
 
 /** Mock 98: AP and monster given, so damage shows beside the skill percent. */
@@ -82,7 +86,7 @@ export const WithDamage = meta.story({
       skills: 10,
       attackSpeed: 'Any',
     },
-    line: 'Hermesia Castle, 2,213 AP',
+    stats: yours('Hermesia Castle, 2,213 AP'),
   },
 })
 
@@ -99,35 +103,21 @@ export const CustomMonsterDp = meta.story({
       skills: 10,
       attackSpeed: 'Any',
     },
-    line: 'Monster with 1,900 DP, 2,213 AP',
+    stats: yours('Monster with 1,900 DP, 2,213 AP'),
   },
 })
 
-const tooFast = {
-  what: 'Too fast for this combo.',
-  detail:
-    'At your 75% attack speed, Shuriken Malice in step 12 is not ready yet. The figures are for 50%.',
-}
-
-/** Mock 112: the figures are those of the highest attack speed that works. */
-export const TooFast = meta.story({
-  name: 'Too fast',
-  args: { ...NoDamage.input.args, speed: tooFast },
-})
-
-/** Mock 112. Story data: no combo of ours loses a buff when slower, so the figures are the mock's. */
-export const TooSlow = meta.story({
-  name: 'Too slow',
+/** Mock 194: while the user has set no stats. */
+export const TypicalStats = meta.story({
+  name: 'Typical stats',
   args: {
-    figures: { dps: 88400, duration: 11.2, timed: true, skills: 21, attackSpeed: '42% to 72%' },
-    line: 'Hermesia Castle, 2,220 AP',
-    speed: {
-      what: 'Too slow for this combo.',
-      detail:
-        'At your 35% attack speed, Monster DP -20 runs out before step 14. The combo still works, with less damage.',
-    },
+    figures: c1WithParameters,
+    stats: { ...yours('Hermesia Castle, 2,220 AP'), whose: 'typical' },
   },
 })
+
+/** Mocks 191 and 200: as the Stats dialog shows them. */
+export const Brief = meta.story({ args: { figures: c1WithParameters, brief: true } })
 
 /** Mock 112: the repeating pass first, then the first pass. */
 export const LoopWithFirstPass = meta.story({
@@ -141,20 +131,7 @@ export const LoopWithFirstPass = meta.story({
       skills: 20,
       attackSpeed: 'Up to 50%',
     },
-    line: 'Hermesia Castle, 2,220 AP',
-  },
-})
-
-/** The message of mock 112 with the longest skill name of the class. */
-export const LongestMessage = meta.story({
-  name: 'Longest message',
-  args: {
-    ...NoDamage.input.args,
-    speed: {
-      what: 'Too fast for this combo.',
-      detail:
-        'At your 75% attack speed, Evasive Shuriken Malice in step 12 is not ready yet. The figures are for 50%.',
-    },
+    stats: yours('Hermesia Castle, 2,220 AP'),
   },
 })
 
@@ -165,20 +142,24 @@ export const WithDamageOnAPhone = meta.story({
   args: WithDamage.input.args,
 })
 
-export const TooFastOnAPhone = meta.story({
-  name: 'Too fast, on a phone',
-  globals: { viewport: { value: 'phone' } },
-  args: TooFast.input.args,
-})
-
 export const LoopOnAPhone = meta.story({
   name: 'Loop, on a phone',
   globals: { viewport: { value: 'phone' } },
   args: LoopWithFirstPass.input.args,
 })
 
-export const LongestMessageOnAPhone = meta.story({
-  name: 'Longest message, on a phone',
+/** The longest zone: the line breaks before its button, and nothing passes the edge. */
+export const LongZoneOnAPhone = meta.story({
+  name: 'Long zone, on a phone',
   globals: { viewport: { value: 'phone' } },
-  args: LongestMessage.input.args,
+  args: {
+    figures: c1WithParameters,
+    stats: yours('[Dehkia] Gyfin Rhasia Temple (Upper), 2,220 AP'),
+  },
+})
+
+export const BriefOnAPhone = meta.story({
+  name: 'Brief, on a phone',
+  globals: { viewport: { value: 'phone' } },
+  args: Brief.input.args,
 })

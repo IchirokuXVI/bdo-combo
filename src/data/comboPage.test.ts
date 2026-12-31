@@ -1,8 +1,10 @@
 // The worked examples of app-screens.md, "Details that come from the
 // approved mocks". Expected values are the spec's hand calculations.
 import { describe, expect, test } from 'vitest'
+import { browseItems } from './browse.ts'
 import { comboPageData, comboSteps, findCombo, playAt } from './comboPage.ts'
 import { loadGameSkills } from './gameSkills.ts'
+import { defaultParameters, type Parameters } from './parameters.ts'
 import { COMBO_SOURCES, LAYOUTS, sourceFor } from './researchData.ts'
 
 // The times of Succession Ninja are in the game's files.
@@ -106,4 +108,22 @@ describe('the text of a skill', () => {
     expect(inList!.skill!.input).toBe('After Fox Claw')
     expect(combo!.steps.find(({ skill }) => skill === '4704')!.press).toBe('LMB')
   })
+})
+
+// Decision 0094, point 12. C1 works up to 46% attack speed (dps-method.md, "Succession Ninja"),
+// and the stats of a first visit have 50%. The combo builder has a story for it.
+test('nothing warns about the attack speed on a card or a page until the user sets stats', () => {
+  const start = defaultParameters()
+  const warnings = (parameters: Parameters) => [
+    browseItems(COMBO_SOURCES, LAYOUTS, parameters)
+      .find(({ id }) => id === 'ninja-succession/C1')!
+      .numbers.flatMap(({ warning }) => warning?.title ?? []),
+    comboPageData('ninja-succession', 'C1', undefined, undefined, undefined, parameters)!.combo!.speed
+      ?.what,
+  ]
+  expect(warnings(start)).toEqual([[], undefined])
+  expect(warnings({ ...start, typed: { ...start.typed, ap: '2117' } })).toEqual([
+    ['Too fast for this combo.'],
+    'Too fast for this combo.',
+  ])
 })

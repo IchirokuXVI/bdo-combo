@@ -32,7 +32,7 @@ export type BuffTicksProps = {
   /** A line under the groups, such as why a consumable's levels change nothing. */
   note?: string
   /**
-   * The page's heading, such as an `h2` "Equipment and buffs (17 on)".
+   * The page's heading, such as an `h3` "Equipment and buffs (17 on)".
    * "Untick all" is at the end of its line. With none the button is alone
    * on its line.
    */
@@ -95,7 +95,7 @@ export function BuffTickRow({ label, gives, ticked, adds, onTick }: BuffTickRowP
 }
 
 /**
- * The tick groups of "Equipment and buffs" in the Parameters tab (mocks 183
+ * The tick groups of "Equipment and buffs" in the Stats dialog (mocks 183
  * to 185): each group with its title and rule, each tick with what it gives
  * and what it adds to the damage per second, then "Untick all" and a note.
  * It only reports a tick: taking the other tick of a "One at a time" group

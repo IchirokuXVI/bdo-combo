@@ -49,7 +49,7 @@ const meta = preview.meta({
     placeholder: 'Hermesia Castle, monster DP 1,975',
     line: { what: '238 AP gets through.', detail: 'The next 37 AP count in full, then 5%.' },
   },
-  // The Monster panel of the Parameters view, with room for the open list.
+  // The Monster panel of the Stats dialog, with room for the open list.
   decorators: [
     (Story) => (
       <div style={{ minHeight: 'calc(var(--height-pressable) * 11)' }}>

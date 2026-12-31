@@ -1,34 +1,37 @@
+import { SlidersHorizontalIcon, UsersIcon } from '@phosphor-icons/react'
 import { expect, fn } from 'storybook/test'
 import preview from '../../../.storybook/preview'
 import { Navbar } from './Navbar.tsx'
 
+const openCharacters = fn()
+const openStats = fn()
+
 const meta = preview.meta({
   component: Navbar,
   parameters: { layout: 'fullscreen' },
-  // Room for an open menu.
+  // Room for More.
   decorators: [(Story) => <div style={{ minHeight: '200px' }}><Story /></div>],
   args: {
     home: { id: 'browse', href: '#/' },
-    sections: [
+    links: [
+      { id: 'browse', label: 'Browse', href: '#/' },
+      { id: 'saved', label: 'Library (4)', phoneLabel: 'Library', href: '#/library' },
+      { id: 'combo', label: 'Combo builder', phoneLabel: 'Builder', href: '#/builder' },
+      { id: 'skills', label: 'Skills', href: '#/skills', inMore: true },
+    ],
+    buttons: [
       {
-        id: 'browse',
-        label: 'Library',
-        href: '#/',
-        pages: [
-          { id: 'browse', label: 'Browse', href: '#/' },
-          { id: 'saved', label: 'Saved (4)', href: '#/library' },
-        ],
+        id: 'characters',
+        label: 'Characters',
+        icon: <UsersIcon weight="bold" aria-hidden />,
+        onPress: openCharacters,
       },
       {
-        id: 'combo',
-        label: 'Combo builder',
-        href: '#/builder',
-        pages: [
-          { id: 'combo', label: 'Combo', href: '#/builder' },
-          { id: 'parameters', label: 'Parameters', href: '#/builder/parameters' },
-        ],
+        id: 'stats',
+        label: 'Stats',
+        icon: <SlidersHorizontalIcon weight="bold" aria-hidden />,
+        onPress: openStats,
       },
-      { id: 'skills', label: 'Skills', href: '#/skills' },
     ],
     current: 'browse',
     onNavigate: fn(),
@@ -37,12 +40,10 @@ const meta = preview.meta({
 
 export const OnBrowse = meta.story({ name: 'On Browse' })
 
-export const OnParameters = meta.story({
-  name: 'On Parameters',
-  args: { current: 'parameters' },
-})
+export const OnLibrary = meta.story({ name: 'On Library', args: { current: 'saved' } })
 
-/** A section with no pages of its own: no arrow and no menu. */
+export const OnComboBuilder = meta.story({ name: 'On Combo builder', args: { current: 'combo' } })
+
 export const OnSkills = meta.story({ name: 'On Skills', args: { current: 'skills' } })
 
 export const NameOpensBrowse = meta.story({
@@ -54,39 +55,59 @@ export const NameOpensBrowse = meta.story({
   },
 })
 
-export const MenuWithTheMouse = meta.story({
-  name: 'Menu with the mouse',
+/** A link goes to its page; the buttons open a dialog and go nowhere. */
+export const LinksAndButtons = meta.story({
+  name: 'Links and buttons',
   play: async ({ args, canvas, userEvent }) => {
-    await userEvent.hover(canvas.getByRole('link', { name: 'Library' }))
-    await userEvent.click(canvas.getByRole('link', { name: 'Saved (4)' }))
+    await userEvent.click(canvas.getByRole('button', { name: 'Characters' }))
+    await expect(openCharacters).toHaveBeenCalledOnce()
+    await userEvent.click(canvas.getByRole('button', { name: 'Stats' }))
+    await expect(openStats).toHaveBeenCalledOnce()
+    await expect(args.onNavigate).not.toHaveBeenCalled()
+    await userEvent.click(canvas.getByRole('link', { name: 'Library (4)' }))
     await expect(args.onNavigate).toHaveBeenCalledWith('saved')
-    await expect(canvas.getByText('Saved (4)')).not.toBeVisible()
   },
 })
 
-export const MenuWithTheKeyboard = meta.story({
-  name: 'Menu with the keyboard',
-  play: async ({ canvas, userEvent }) => {
-    // The app's name, Library, then the menu it opens.
-    await userEvent.tab()
-    await userEvent.tab()
-    await userEvent.tab()
-    await expect(canvas.getByRole('link', { name: 'Browse' })).toHaveFocus()
-    await userEvent.keyboard('{Escape}')
-    await expect(canvas.getByText('Browse')).not.toBeVisible()
-    await expect(canvas.getByRole('link', { name: 'Library' })).toHaveFocus()
-  },
-})
-
-/** A tap on a name opens its menu and stays on the page. */
 export const Phone = meta.story({
   globals: { viewport: { value: 'phone' } },
+  args: { current: 'saved' },
+})
+
+/** More holds Skills, Characters and Stats, and has the mark on Skills. */
+export const PhoneMore = meta.story({
+  name: 'Phone, More',
+  globals: { viewport: { value: 'phone' } },
+  args: { current: 'skills' },
   play: async ({ args, canvas, userEvent }) => {
-    const name = canvas.getByRole('link', { name: 'Combo builder' })
-    await userEvent.pointer({ keys: '[TouchA]', target: name })
-    await expect(canvas.getByRole('link', { name: 'Parameters' })).toBeVisible()
-    await expect(args.onNavigate).not.toHaveBeenCalled()
-    await userEvent.pointer({ keys: '[TouchA]', target: name })
-    await expect(canvas.getByText('Parameters')).not.toBeVisible()
+    const more = canvas.getByRole('button', { name: 'More' })
+    await userEvent.click(more)
+    await userEvent.click(canvas.getByRole('button', { name: 'Stats' }))
+    await expect(openStats).toHaveBeenCalledOnce()
+    await expect(canvas.queryByRole('button', { name: 'Stats' })).toBeNull()
+    await expect(more).toHaveFocus()
+
+    await userEvent.click(more)
+    await userEvent.tab()
+    await expect(canvas.getByRole('link', { name: 'Skills' })).toHaveFocus()
+    await userEvent.keyboard('{Escape}')
+    await expect(canvas.queryByRole('link', { name: 'Skills' })).toBeNull()
+    await expect(more).toHaveFocus()
+
+    await userEvent.click(more)
+    await userEvent.click(canvas.getByRole('link', { name: 'Skills' }))
+    await expect(args.onNavigate).toHaveBeenCalledWith('skills')
+    await expect(canvas.queryByRole('link', { name: 'Skills' })).toBeNull()
+  },
+})
+
+/** More is left open, to look at it. */
+export const PhoneMoreOpen = meta.story({
+  name: 'Phone, More open',
+  globals: { viewport: { value: 'phone' } },
+  args: { current: 'skills' },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'More' }))
+    await expect(canvas.getByRole('link', { name: 'Skills' })).toBeVisible()
   },
 })
