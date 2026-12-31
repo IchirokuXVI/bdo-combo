@@ -1176,6 +1176,16 @@ works it all out.
 | A source | `user, <date>` reads "Tested in-game by Ichiroku, <date>". A link is named by what it is, with who made it and its date: "Video by Kslpx, 2026-09-09", "Class sheet by Netherax, read <date>", "Patch notes, read <date>" |
 | Not shown | `form` and `summons`: no mock draws them |
 
+## Accepted, not built yet
+
+This file describes the app as it is. These two change it, and the change
+that builds each one also rewrites the sections it names.
+
+| Decision | Mocks | Sections |
+|---|---|---|
+| [0094](decisions/0094-one-set-of-stats-and-a-flat-navbar.md): Stats and Characters as dialogs from the navbar, no menus, a combo keeps the stats it was made with | 191 to 202 | "Navbar", "Parameters", "The game's folder, characters and backups" |
+| [0093](decisions/0093-sharing-with-links-and-images.md): Share. Until then its button is not available | 186 to 190 | "Details that come from the approved mocks" |
+
 ## Open questions
 
 - A ready-made combo opened in the builder and saved: are its layouts
@@ -1253,7 +1263,5 @@ works it all out.
   `%USERPROFILE%\Documents\Black Desert` in mock 40. That the browser's
   folder window accepts it is `unverified`, and it is wrong when OneDrive has
   moved Documents.
-- How sharing works while everything is local. The mocks show a disabled
-  button.
 - Combos with the same figure, such as several with none: which comes
   first. For now they keep the order of the data file.

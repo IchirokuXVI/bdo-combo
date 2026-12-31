@@ -8,7 +8,7 @@ Where the design and a spec disagree, the spec wins.
 ## Reading it
 
 - **To look at it:** open a page in a browser. Make the window 1440 px wide,
-  390 for the phone pages (15, 16, 25, 50, 51, 52, 59, 68, 72, 75, 95, 96, 97, 103, 136, 139, 143, 152, 153, 156, 157, 158, 162, 165, 168, 173, 178, 181, 182), 820 for 174, 844 x 390 for page 26,
+  390 for the phone pages (15, 16, 25, 50, 51, 52, 59, 68, 72, 75, 95, 96, 97, 103, 136, 139, 143, 152, 153, 156, 157, 158, 162, 165, 168, 173, 178, 181, 182, 188, 199, 200, 202), 820 for 174, 844 x 390 for page 26,
   or 1920 for pages 78 to 82.
 - **To build from it:** read the page's HTML. Spacing and layout are in the
   styles; shared values are in
@@ -215,6 +215,28 @@ replaces the one in every other screen. There is no 129: it is the navbar on
 Parameters, and 125 shows the navbar's state. The link to
 Parameters does nothing in these pages.
 
+Screens 186 to 190 are Share
+([decision 0093](../../specs/decisions/0093-sharing-with-links-and-images.md)) and
+191 to 202 are Stats and the navbar
+([decision 0094](../../specs/decisions/0094-one-set-of-stats-and-a-flat-navbar.md)).
+The owner approved them on 2026-12-31. They are not built yet. The same day the owner asked for
+"Share with my stats" and for no warning about attack speed before stats are set:
+186 to 189, 191, 194 and 201 were drawn again, and the owner approved those too.
+
+- 187, 190, 194 and 198 are not pages of the app: they collect states, and 190
+  the images that Share makes.
+- The navbar of 198 replaces the one in every other screen, 125 to 132
+  among them. The title "Library" replaces "Saved" of 126 to 132.
+- 191 and 200 are Stats opened on a combo's page or in the builder, 201 and 202 the
+  same from any other page: no figures of a combo, and nothing at the end of a
+  row. They replace the place of the form in 98 to 103, 112 and 183 to 185, not what is in it.
+- 195 is the target for the builder's tabs, its line under the figures and
+  its messages; 196 for Characters over another page (the cards stay those of 58
+  and 59); 197 for the Library's header, with no Characters button.
+- 192, 193 and 199 are the target for the line and the messages of a combo's page, 189 for one
+  opened from a link with stats. Without stats it has no message, and the line of 194.
+  The rest of the page is a copy of the page as built.
+
 The combos, layouts and numbers shown are examples. Some of them (Easy loop,
 Cancel loop and others) are no longer in the data. Real content comes from
 `combos.json` and `layouts.json`
@@ -245,7 +267,7 @@ Every screen also needs [app-screens.md](../../specs/app-screens.md),
 | Library | 4, 14, 32, 34, 35, 159 | 0012, 0020, 0069 |
 | Saving and unlocking | 6, 18 | 0012, 0015 |
 | Copying to the game's folder | 38, 39, 40, 41, 42 | 0032, 0033 |
-| Characters | 43, 44, 45, 52, 58, 59 | 0033, 0034, 0038 |
+| Characters | 43, 44, 45, 52, 58, 59, 196 | 0033, 0034, 0038, 0094 |
 | Backups | 46, 47, 48, 49, 51 | 0032 |
 | Layouts from the game | 78, 79, 80, 81, 82, 83, 84, 86, 87 | 0012, 0033, 0054 |
 | Library, phone | 50 | 0012, 0034 |
@@ -258,6 +280,8 @@ Every screen also needs [app-screens.md](../../specs/app-screens.md),
 | Combo builder, suggestions | 144, 145, 146, 152 | 0003, 0039, 0058, 0062 |
 | Combo builder, generator | 147 to 151, 153 to 158, 163 to 165, 169 to 174, 179 to 182 | 0003, 0039, 0058, 0062, 0063, 0064, 0066, 0067, 0074 |
 | Class list | 76, 77 | 0005, 0069 |
-| Navbar | 125 to 128, 130 to 132 | 0019, 0029 |
+| Navbar | 125 to 128, 130 to 132, 197, 198 | 0019, 0029, 0094 |
+| Stats | 191 to 195, 199 to 202 | 0058, 0061, 0084, 0094 |
+| Share | 186 to 190 | 0093, 0094 |
 | Skills | 88 to 97, 140 to 143 | 0047, 0048, 0049, 0056 |
 | Design standard | 27 | 0019 |
