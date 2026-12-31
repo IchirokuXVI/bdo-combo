@@ -17,6 +17,7 @@ written (marked **added**). Links are many-to-many:
 |---|---|
 | [`../docs/research/ninja-succession/combos.json`](../docs/research/ninja-succession/combos.json) | Succession Ninja skill codes, strings, openers, combos, loops, community combos |
 | [`../docs/research/guardian-succession/combos.json`](../docs/research/guardian-succession/combos.json) | Succession Guardian: a loop and a player's combo, in skill numbers |
+| [`../docs/research/drakania-succession/combos.json`](../docs/research/drakania-succession/combos.json) | Succession Drakania: a loop and a player's combo, in skill numbers |
 | [`../docs/research/ninja-succession/skills.json`](../docs/research/ninja-succession/skills.json) | Succession Ninja skill data: hits, crit bonus, cooldowns, inputs, frames, link pairs, effects |
 | [`../docs/research/damage/buffs.json`](../docs/research/damage/buffs.json) | Black Spirit's Rage and the class buff of each class and spec: what each gives |
 | [`../docs/research/damage/class-passives.json`](../docs/research/damage/class-passives.json) | The passives of each class and spec that change a skill's percent: critical hits, special attack damage, attack and casting speed |
@@ -71,7 +72,7 @@ A figure a source published goes in `published`, with its source id.
 
 An object: skill code → entry. Every code used in a sequence or a layout
 of that class and spec must be here. `{}` in a file with no codes, such as
-Succession Guardian's: its combos, and the layouts of its class and spec, hold
+Succession Guardian's and Succession Drakania's: its combos, and the layouts of its class and spec, hold
 skill numbers, as text, which must be numbers of the class's
 `skill-tooltips.json` files.
 

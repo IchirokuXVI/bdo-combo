@@ -3,7 +3,8 @@
 Checked: 2026-12-27. Region: NA/EU. Patch: 2026-12-24 (client 3561).
 Tooltips: S04 and the installed client, by [`game_files_tables.py`](../../../scripts/research/game_files_tables.py).
 Numbers of ours are `computed` by [`combo_compare.mjs`](../../../scripts/research/combo_compare.mjs) with the app's code.
-How to read this page: [class-mechanics.md](../class-mechanics.md). The combos are for comparing, not for the app.
+How to read this page: [class-mechanics.md](../class-mechanics.md). The combos are for comparing, not for the app,
+except B, which the app has as `C1` of [`combos.json`](combos.json) since 2026-12-31 (the owner's choice).
 
 ## Mechanics
 
