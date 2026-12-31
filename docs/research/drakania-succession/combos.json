@@ -1,0 +1,10 @@
+{
+ "checked": "2026-12-31",
+ "region": "NA/EU",
+ "patch": "client 3561",
+ "skills": {},
+ "combos": [
+  {"id": "L1", "kind": "loop", "name": "Twelve-skill loop", "seq": "6911 6900 6826 6917 6980 6983 7046 6904 6918 6908 6981 6923", "source": "computed: scripts/research/combo_compare.mjs", "note": "Made by the agent in the order players use, and added at the user's request, 2026-12-31. The generator's best loop does about 4% more. The app counts Flow: Brimbolt Wave (6826) with no critical bonus, the class sheet (S71) with 100%: unverified"},
+  {"id": "C1", "kind": "combo", "name": "Menzies' combo", "seq": "6921 6911 6900 6826 6917 6980 6983 7046 6921 6904 6908 6919 6923", "source": "computed: scripts/research/combo_compare.mjs", "note": "Combo B of mechanics.md: Arbitrary DPS Priority Combo v2 by Menzies, from the class sheet (S71), tab PvE Combo DPS GL 13/11/26, with our times and 6826 for 6978. Added at the user's request, 2026-12-31"}
+ ]
+}
