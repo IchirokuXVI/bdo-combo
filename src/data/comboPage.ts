@@ -196,13 +196,15 @@ export type PlayedCombo = {
     texts: { unseen: string; seen: string }
     /** The user has set no stats: the way back is to the typical ones. */
     typical: boolean
+    /** They came with a shared link (0094, point 11). */
+    shared?: boolean
   }
 }
 
 type SpeedText = { what: string; detail: string }
 
-/** The stats a saved combo was made with, and whether its page shows it with them. */
-export type MadeWith = { stats: Parameters; seen: boolean }
+/** The stats a saved combo was made with, or a shared one came with, and whether its page shows it with them. */
+export type MadeWith = { stats: Parameters; seen: boolean; shared?: boolean }
 
 /**
  * A combo's steps and figures as its page shows them, played on `layout`
@@ -236,6 +238,7 @@ export function comboSteps(
           seen: other.seen,
           texts: madeWithTexts(other.stats, other.scored),
           typical,
+          ...(other.shared && { shared: true }),
         }
       : undefined
   const seen = madeWith?.seen === true
@@ -297,7 +300,7 @@ export function comboSteps(
     },
     ...(scored?.result.dps !== undefined && {
       stats: {
-        whose: seen ? 'combo' : typical ? 'typical' : 'yours',
+        whose: seen ? (other!.shared ? 'shared' : 'combo') : typical ? 'typical' : 'yours',
         line: monsterLine(shown),
       },
       scored: { input: entry, data: scored.data, skills: source.file.skills },

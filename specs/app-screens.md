@@ -297,7 +297,7 @@ can still change.
 | View grid changes only what is shown. Snap to grid starts on and is "not available" while the layout is locked; Remove the screenshot is "not available" while there is none. Owner, 2026-12-18 | layout options |
 | Zoom and move have two buttons and no other control ([decision 0030](decisions/0030-layout-page-shows-every-slot.md), [decision 0046](decisions/0046-whole-screen-view-and-texts-at-every-zoom.md)). Dragging the background moves the view; the scroll wheel over the layout zooms; on a phone, the usual two-finger gesture zooms. While the layout is unlocked, a press very near a slot drags the slot instead of the view: 8 px, to prevent misclicks when moving slots. Two buttons, in the bar under the layout and on the full screen: "Show the whole screen" shows the whole screenshot, centred (with no screenshot, the user's screen), and "Show every slot" the smallest view with every slot. The page opens showing every slot. The full screen opens on the whole screen on a computer, and showing every slot on a phone, also held sideways; a layout from the game opens showing every slot ("Layouts from the game"); it has its own view, set each time it opens, so zooming there does not change the page's view. Owner, 2026-12-18 and 2026-12-22 | layout view, full screen |
 | Full screen is a view over the whole window inside the app, closed with Close or Escape, not the browser's full screen mode. The layout takes all the room above the bar, whatever its shape, with no scroll ([decision 0051](decisions/0051-full-screen-fills-the-window-and-short-inputs.md), point 1). Owner, 2026-12-18 and 2026-12-23 | full screen |
-| Share is "not available" until it is built. Owner, 2026-12-18. "Open in combo builder" shows where the page has a combo, on a combo's page and on a layout's: a layout with no combo has no such button, as mock 36 | combo page |
+| "Open in combo builder" shows where the page has a combo, on a combo's page and on a layout's: a layout with no combo has no such button, as mock 36 | combo page |
 | A combo with a time for some of its skills says so under its figures: "2 skills have no timings. They add no time and no damage." ([dps-method.md](dps-method.md), "What is shown when data is missing") | Combo tab |
 | A combo or a layout shows each skill by its name in `skill-classes.json`, which is loaded only when it is needed ("Skills in a layout of a class with no research", "When the table is read"). Until it is loaded, and for a number it does not have, the number shows ([decision 0027](decisions/0027-combos-and-layouts-without-skill-data.md)). The rest is in "Skills in a layout of a class with no research" | page of a saved item |
 | A loop saved from the combo builder is scored as any loop of our own ([dps-method.md](dps-method.md), "Window"), so its page, and its card in Change combo, show its DPS and duration. B3 and B4 keep their timings off | combo page, Change combo |
@@ -699,7 +699,7 @@ screens 183 to 185 and [decision 0084](decisions/0084-gear-as-ticks.md), built o
 | Over a combo's page, a layout's page that plays one, or the builder | "DPS (%/s)", "Duration" and, not on a phone, "Attack speed needed" stay in view over what is asked, with "Community combo, with these stats"; a combo with no name yet is "Your combo". Each tick and add-on says what it adds |
 | Over a page with no combo, or a combo with no DPS | no figures, and nothing at the end of a row. The skills with add-ons are one list, and none says "Not in this combo" |
 | Whose stats | the line under a combo's figures: "With typical stats: Hermesia Castle, 2,220 AP" with the button "Set yours", or "With your stats: ..." with "Change". They are typical while the stats that count for the combo's class are those of a first visit; add-ons of another class do not count for it |
-| A combo made with other stats | only the page of a saved combo says so, and only when the stats kept with it count differently from the user's (mocks 192 to 194 and 199). A message under the figures, after the one about attack speed: "This combo was made with other stats", "Hermesia Castle, 2,413 AP and 40% attack speed.", with the button "See it with those stats". It says the same when only other stats, such as crystals or buffs, differ (owner, 2026-12-31) |
+| A combo made with other stats | only the page of a saved combo, or of a shared link ("Opening a shared link"), says so, and only when the stats kept with it count differently from the user's (mocks 192 to 194 and 199). A message under the figures, after the one about attack speed: "This combo was made with other stats", "Hermesia Castle, 2,413 AP and 40% attack speed.", with the button "See it with those stats". It says the same when only other stats, such as crystals or buffs, differ (owner, 2026-12-31) |
 | Seen with those stats | figures, chart, steps and player are for them, and the player starts again. The line is "With this combo's stats: ...", with no button; the message has an amber outline, "You are seeing this combo's stats" and "Back to my stats", or "See typical stats" while the user has set none. The box and its button keep their size and place. Leaving or reloading the page, or opening Stats, goes back to the user's |
 | Attack speed, seen with those stats | the warning stays about the user's own: "Too fast for this combo with your stats.", without the sentence on the figures. When the combo's own speed is too fast as well, its message ends with "The figures are for 46%." |
 | Figures | "DPS (%/s)"; "Damage per second" and "Damage of one pass" only when AP and monster are given; "Duration"; "Attack speed needed". Under them whose stats they are, the zone and the AP used: "With your stats: Hermesia Castle, 2,213 AP"; with a custom DP, "Monster with 1,900 DP, 2,213 AP" |
@@ -1187,6 +1187,41 @@ works it all out.
 | A source | `user, <date>` reads "Tested in-game by Ichiroku, <date>". A link is named by what it is, with who made it and its date: "Video by Kslpx, 2026-09-09", "Class sheet by Netherax, read <date>", "Patch notes, read <date>" |
 | Not shown | `form` and `summons`: no mock draws them |
 
+## Share
+
+Decision [0093](decisions/0093-sharing-with-links-and-images.md); mocks 186 to
+190. The button is on the page of every combo and layout, also on a phone. What
+it shares is what the page shows, with changes that are not saved yet.
+
+| Part | Does |
+|---|---|
+| Title | "Share combo" or "Share layout", with the name of the item under it, and Close |
+| Link | the address, only to read, with Copy link. Under it "Opens this combo with its layout.", "Opens this combo.", "Opens this layout with its combo." or "Opens this layout." |
+| Which link | ready-made items without stats: the address of their page, with `?layout=` or `?combo=` when it shows another one than it starts with. Anything saved, or with stats: `#/shared/<version>.<data>` ([saved-data.md](saved-data.md), "The data in a link") |
+| Share with my stats | on a combo's page only, and off each time the window opens. Off: "Everyone sees the damage with their own stats." On: "Opens with your AP, gear and buffs instead of theirs.", and link and image change with it. "You have set no stats yet." and not available while the stats are those of a first visit |
+| Image | a PNG 1600 px wide: the layout with every slot in view, then the name, class and spec, DPS (%/s) and duration, then the skills in order, 22 in a row. With no layout: no picture, and larger skills, 11 in a row. With no combo, or no DPS: no figures. The figures are those on the page, or those with the user's stats while the link has them. "Making the image" is as high as the image |
+| Screenshot | the app's own, whatever the user chose for their pages; on a phone the one of 1920 x 1080. Someone who uses their own gets "Use my screenshot", and "Use the app's screenshot" to go back. It is not remembered. With it: "Your screenshot may show the chat or other players' names. Look at the image before you share it." |
+| Copied | the button that was pressed says "Copied" for 2 s |
+| The browser refuses | "The image was not copied", with Download image; "The link was not copied", to select it by hand |
+
+### Opening a shared link
+
+`#/shared/<version>.<data>` is the combo page, or the layout page when the link
+has no combo. Its items are in memory only: the details end with "Shared with
+you, not saved", and the back link is "Go to Browse". No page of the navbar is
+marked.
+
+| Part | Does |
+|---|---|
+| Save | saves the combo, the layout and their link together, with new ids, and opens the saved page in place of this one |
+| Unlock | asks to save first, then opens the saved page unlocked |
+| Open in combo builder | takes only the steps: the builder has a new combo, and the user's stats |
+| Change combo, Change layout, New layout | as on a ready-made item's page: nothing is assigned to a shared item. Another item's page opens without the shared ones |
+| Link with stats | the page starts with them, also after a reload: "With the shared stats: ...", "You are seeing the shared stats" and "Back to my stats", or "See typical stats" for someone who has set none; then "This combo was shared with other stats" and "See it with those stats". Opening Stats goes to the user's. The user's own stats never change. Shared stats that count the same as the user's: no message. Saved, they are the stats the combo was made with |
+| Link without stats | the user's stats, or the typical ones, and no message |
+| Damaged link | "This link is not complete", "Part of it was lost when it was copied. Ask for it again." |
+| Link of a newer version | "This link needs a newer version of the app", "Reload the page, then open the link again." |
+
 ## Accepted, not built yet
 
 This file describes the app as it is. These two change it, and the change
@@ -1194,7 +1229,7 @@ that builds each one also rewrites the sections it names.
 
 | Decision | Mocks | Sections |
 |---|---|---|
-| [0093](decisions/0093-sharing-with-links-and-images.md): Share. Until then its button is not available | 186 to 190 | "Details that come from the approved mocks" |
+| [0093](decisions/0093-sharing-with-links-and-images.md), points 3 and 7: previews of ready-made items in a chat, and their address `<site>/combo/<folder>/<id>/`. Until then Share copies the address of the app's own page for them | none | "Share" |
 | [0095](decisions/0095-several-slots-and-any-slot.md): select and move several slots, move a skill to another slot number, a skill in a slot that is not on the layout | 211 to 220 | "Telling slots apart while editing", "Skills in a layout of a class with no research", "Details that come from the approved mocks", "Quick slot keys", "Import my keybinds", "Applying a layout" |
 
 ## Open questions

@@ -1,0 +1,66 @@
+.part {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.link {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-8);
+
+  > :first-child {
+    flex: 1;
+  }
+}
+
+.label {
+  font-size: var(--text-14);
+  font-weight: var(--weight-500);
+}
+
+.help {
+  margin: 0;
+  color: var(--color-quiet-text);
+  font-size: var(--text-14);
+}
+
+.stats {
+  margin-top: var(--space-8);
+}
+
+.image,
+.making {
+  display: block;
+  width: 100%;
+  border-radius: var(--corner-control);
+}
+
+// As high as the image that takes its place.
+.making {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-raised);
+  color: var(--color-quiet-text);
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  margin-top: var(--space-8);
+}
+
+.copyImage {
+  margin-left: auto;
+}
+
+.readerOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

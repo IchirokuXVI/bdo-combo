@@ -24,6 +24,7 @@ import {
 } from '../../data/savedRecords.ts'
 import { changeItems } from '../../data/changeLists.ts'
 import { loadSkillTable, type SkillTable } from '../../data/skillVersions.ts'
+import { pageShareImage, shareTarget } from '../../data/pageShare.ts'
 import { comboPageData, layoutPageData } from '../../data/comboPage.ts'
 import { sampleFace } from '../../components/CharacterCard/sampleFace.ts'
 import {
@@ -123,6 +124,16 @@ const meta = preview.meta({
     },
     apply,
     builder: { unsaved: () => false, onOpen: fn() },
+    share: {
+      kind: 'combo',
+      name: c1.title,
+      withOther: true,
+      stats: 'unset',
+      hasOwnScreenshot: false,
+      link: () => shareTarget({ ...c1, kind: 'combo' }, []),
+      image: () => pageShareImage({ ...c1, kind: 'combo' }, [], undefined),
+      onDownload: fn(),
+    },
     change: {
       combo: { items: () => changeItems([], 'combo', onPage, parameters), onUse: saves() },
       layout: { items: () => changeItems([], 'layout', onPage, parameters), onUse: saves() },
@@ -343,9 +354,13 @@ const madeCombo = saveBuilt(
 )
 
 /** The page of that combo, which keeps whether it is seen with its own stats, as its route does. */
-function MadeWithOtherStats({ user, ...props }: ComboPageProps & { user: Parameters }) {
-  const [itsOwn, setItsOwn] = useState(false)
-  const data = savedPageData([madeCombo], madeCombo.id, undefined, undefined, user, itsOwn)!
+function MadeWithOtherStats({
+  user,
+  shared = false,
+  ...props
+}: ComboPageProps & { user: Parameters; shared?: boolean }) {
+  const [itsOwn, setItsOwn] = useState(shared)
+  const data = savedPageData([madeCombo], madeCombo.id, undefined, undefined, user, itsOwn, shared)!
   return <ComboPage {...props} {...built('')} {...data} onSeeStats={setItsOwn} />
 }
 
@@ -396,6 +411,12 @@ export const MadeWithOthersPhone = meta.story({
 export const MadeWithOthersTypical = meta.story({
   name: 'Made with other stats, no stats set',
   render: (args) => <MadeWithOtherStats {...args} user={parameters} />,
+})
+
+/** Mock 194: a shared link with stats starts with them. Its details are those the route gives. */
+export const SharedWithStats = meta.story({
+  name: 'From a shared link with stats',
+  render: (args) => <MadeWithOtherStats {...args} user={withApAndMonster} shared />,
 })
 
 /** Moving the position to a step lights its slot and marks its row. */

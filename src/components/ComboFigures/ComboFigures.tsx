@@ -42,8 +42,11 @@ export type ComboFiguresProps = {
 
 /** Whose stats the figures are for. */
 export type FiguresStats = {
-  /** `typical` while the user has set none; `combo`: those it was made with, which have no button (decision 0094). */
-  whose: 'typical' | 'yours' | 'combo'
+  /**
+   * `typical` while the user has set none; `combo`: those it was made with;
+   * `shared`: those of a shared link. The last two have no button (decision 0094).
+   */
+  whose: 'typical' | 'yours' | 'combo' | 'shared'
   /** "Hermesia Castle, 2,213 AP" or "Monster with 1,900 DP, 2,213 AP". */
   line: string
 }
@@ -52,6 +55,7 @@ const WHOSE: Record<FiguresStats['whose'], { words: string; button?: string }> =
   typical: { words: 'With typical stats', button: 'Set yours' },
   yours: { words: 'With your stats', button: 'Change' },
   combo: { words: "With this combo's stats" },
+  shared: { words: 'With the shared stats' },
 }
 
 type Shown = { value: string; label: string; notOnPhone?: boolean }

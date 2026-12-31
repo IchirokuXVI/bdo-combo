@@ -529,6 +529,37 @@ export function newLayout(
   )
 }
 
+/**
+ * Saves what a shared link holds: its combo, its layout and the link between
+ * them, with new ids, so nothing of the user is replaced. The name is that of
+ * `named`, the item the user is asked about; the other keeps its own. The
+ * shared stats stay as those the combo was made with (decision 0093, point 8).
+ */
+export function saveShared(
+  shared: readonly LiveRecord<'combo' | 'layout' | 'link'>[],
+  named: 'combo' | 'layout',
+  { name, characters }: Choices,
+  make: Making,
+): { write: SavedRecord[]; ids: { combo?: string; layout?: string } } {
+  const newIds = new Map(shared.map(({ id }) => [id, make.newId()]))
+  const end = (one: LinkEnd): LinkEnd => ('saved' in one ? { saved: newIds.get(one.saved)! } : one)
+  const ids: { combo?: string; layout?: string } = {}
+  const write = shared.map((record) => {
+    const changed = { ...record, id: newIds.get(record.id)!, updatedAt: make.now.toISOString() }
+    if (record.kind === 'link') {
+      const { data } = record
+      return { ...changed, data: { ...data, combo: end(data.combo), layout: end(data.layout) } } as SavedRecord
+    }
+    ids[record.kind] = changed.id
+    const { data } = record
+    return {
+      ...changed,
+      data: { ...data, characters, ...(record.kind === named && { name }) },
+    } as SavedRecord
+  })
+  return { write, ids }
+}
+
 /** A saved item with another name or other characters. */
 export function changeItem(item: SavedItem, { name, characters }: Choices, now: Date): SavedItem {
   return {

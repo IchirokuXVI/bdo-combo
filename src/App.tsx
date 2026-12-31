@@ -7,6 +7,7 @@ import { OpenDialogContext, type AppDialog } from './components/StatsDialog/open
 import { BrowseRoute } from './pages/Browse/BrowseRoute.tsx'
 import { BuilderRoute } from './pages/Builder/BuilderRoute.tsx'
 import { ComboRoute, SavedRoute } from './pages/Combo/ComboRoute.tsx'
+import { SharedRoute } from './pages/Combo/SharedRoute.tsx'
 import { LibraryRoute } from './pages/Library/LibraryRoute.tsx'
 import { OtherSourcesRoute, SkillsRoute } from './pages/Skills/SkillsRoute.tsx'
 import { ScreenshotContext } from './components/Screenshot/screenshotContext.ts'
@@ -54,8 +55,12 @@ function navbarLinks(saved: number): NavbarLink[] {
   ]
 }
 
-/** The page the navbar marks. The page of a ready-made combo or layout is part of Browse. */
-function currentPage(pathname: string): PageId {
+/**
+ * The page the navbar marks. The page of a ready-made combo or layout is part
+ * of Browse; that of a shared link is part of none.
+ */
+function currentPage(pathname: string): PageId | undefined {
+  if (pathname.startsWith('/shared/')) return undefined
   if (pathname.startsWith('/saved/')) return 'saved'
   if (pathname.startsWith('/builder/')) return 'combo'
   if (pathname.startsWith('/skills/')) return 'skills'
@@ -155,6 +160,7 @@ export default function App() {
           <Route path="/layout/:id" element={<ComboRoute kind="layout" />} />
           <Route path="/library" element={<LibraryRoute />} />
           <Route path="/saved/:id" element={<SavedRoute />} />
+          <Route path="/shared/*" element={<SharedRoute />} />
           {/* One route for both tabs: the builder keeps its combo and Undo between them. */}
           <Route path="/builder" element={<BuilderRoute />}>
             <Route path="generator" element={null} />

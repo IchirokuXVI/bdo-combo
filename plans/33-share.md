@@ -96,6 +96,9 @@ After A, its own branch: `feat: show the layout in the preview of a ready-made l
 4. Workflows: in `deploy.yml`, `npx playwright install --with-deps chromium` and `npm run build:previews` between the build and the upload. In `checks.yml`, the
    script after its Chromium step, so a broken one is found before a release. Do not rename the jobs.
 
+5. Share copies the new address for ready-made items: `linkAddress` in `src/data/shareLink.ts`. Until then it copies `#/combo/<folder>/<id>`, since the pages of
+   this part do not exist and a release between A and B would leave dead links in chats. Update "Share" in `app-screens.md` with it.
+
 No test: the script checks its own output, and `checks` runs it.
 
 ## How to tell it is done

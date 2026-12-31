@@ -43,11 +43,20 @@ const pictureOf = ({ url, smallUrl }: AppScreenshot, size: ScreenSize): Screensh
   ...size,
 })
 
-/** The app's best screenshot for the user's screen, scaled to it; none while the app has none. */
-function automaticPicture(): ScreenshotPicture | undefined {
-  const screen = userScreen()
+/** The app's best screenshot for a screen, scaled to it; none while the app has none. */
+function automaticPicture(screen = userScreen()): ScreenshotPicture | undefined {
   const best = bestScreenshot(APP_SCREENSHOTS, screen)
   return best && pictureOf(best, fittedSize(best, screen))
+}
+
+/**
+ * The app's screenshot in the image Share copies: the automatic one, whatever
+ * the user chose. A phone's screen is no game screen: it takes that of 1920 x 1080.
+ */
+export function sharePicture(): ScreenshotPicture | undefined {
+  const screen = userScreen()
+  const isGame = screen.width > screen.height && screen.height >= 720
+  return automaticPicture(isGame ? screen : { width: 1920, height: 1080 })
 }
 
 let state: ScreenshotState = { choice: 'automatic' }

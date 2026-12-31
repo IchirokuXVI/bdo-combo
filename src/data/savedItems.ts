@@ -225,6 +225,7 @@ export function libraryItems(
  * have the names of their tooltips, or show their numbers. The figures are
  * those with `parameters` (decision 0058, point 10), or on a combo's page
  * with `withItsStats` those with the stats it was made with (0094, point 4).
+ * `shared`: the item is that of a shared link, and so are its stats.
  */
 export function savedPageData(
   records: readonly SavedRecord[],
@@ -233,13 +234,14 @@ export function savedPageData(
   table?: SkillTable,
   parameters: Parameters = FIRST_PARAMETERS,
   withItsStats = false,
+  shared = false,
 ) {
   const item = savedItems(records).find((one) => one.id === id)
   if (!item) return undefined
   const { sources, layoutsFile } = everyFile(records, table)
   if (item.kind === 'combo') {
     const { stats } = item.data as ComboData
-    const made = stats && { stats, seen: withItsStats }
+    const made = stats && { stats, seen: withItsStats, shared }
     return comboPageData(SAVED_FOLDER, id, sources, layoutsFile, shown, parameters, made)
   }
   return layoutPageData(layoutId({ saved: id }), sources, layoutsFile, shown, parameters)

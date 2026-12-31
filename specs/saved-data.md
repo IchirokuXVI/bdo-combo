@@ -1,7 +1,7 @@
 # Saved data
 
 Status: draft
-Last updated: 2026-12-29
+Last updated: 2026-12-31
 
 The shape of everything the user saves, and the rules for reading, changing
 and comparing it. From decisions
@@ -225,10 +225,45 @@ Every record, wherever it comes from, goes through one check.
 
 The Library says how many could not be read, in the browser and in the folder.
 
+## The data in a link
+
+What Share writes after `#/shared/`, as `<version>.<data>` (decision
+[0093](decisions/0093-sharing-with-links-and-images.md);
+`src/data/shareLink.ts`). `<version>` is that of a record. `<data>` is JSON,
+compressed (`deflate-raw`), in base64url with no `=`:
+
+| Field | Required | Meaning |
+|---|---|---|
+| `combo` | this or `layout` | `name`, `class`, `spec`, and `entry` with `kind`, `seq`, `source` and `about` |
+| `layout` | this or `combo` | `name`, `class`, `spec`, and `entry` with `inputs`, `keys`, `spacing`, `cd` and `qs` |
+| `link` | no | `inputs` and `steps` of the link between the two |
+| `stats` | no | with a combo only: the user's stats, with the add-ons of its class and spec, as a list |
+
+`stats` is a list with no field names, so that a long link still fits in a chat
+message. Its order never changes; a new value goes at the end:
+
+1. the ten typed texts: `ap`, `critRate`, `critDamage`, `attackSpeed`,
+   `backDamage`, `downDamage`, `airDamage`, `backShare`, `downShare`, `airShare`;
+2. `attackSpeedLevel`; 3. `critRateLevel`;
+4. the name of the zone, or a number: the custom DP, or `null`;
+5. `ticks`; 6. `alwaysOn`;
+7. the add-on rows, each `[skill or null, ...add-ons]`.
+
+- Never in a link: characters, `from`, record ids, and the stats a saved combo
+  was made with.
+- Reading puts each part in a record with a new id, and passes it through the
+  check of "Reading": a tick or zone that is gone drops alone. More than 100 kB
+  of JSON is not read. A higher `<version>` is "newer"; anything else that
+  cannot be read is "damaged".
+- There is no checksum. A link cut short is always noticed. One with a changed
+  letter is noticed 95 times in 100 (1,732 of 1,829 changes to one link,
+  `computed` 2026-12-31 with a one-off script); else it opens as other valid data.
+
 ## Changing
 
 | Action | Writes |
 |---|---|
+| Save a shared combo or layout | everything in the link, with new ids: the combo with the shared stats as its `stats`, the layout, and the link between them. No `from`. The name is that of the item the page is of; the other keeps its own |
 | Save a ready-made combo | a copy of it, and of each of its links; of several, the first gets `card`. A link points at the saved copy of its layout when there is one, else at the ready-made layout |
 | Save a ready-made layout | a copy of it. Links of saved combos to the ready-made layout point at the copy from then on. The layout's own links to ready-made combos are not copied |
 | New layout | a layout with empty `cd` and `qs`, and no `from`. On the page of a combo, also a link from that combo |
@@ -316,6 +351,9 @@ file with a newer `version`, its own or a record's, is refused whole. Damaged
 records in it are left out and counted.
 
 ## Old formats
+
+Shared links count as files of users: they stay in chats, so the rules below
+are for them too.
 
 **Not started yet** (2026-12-19). Nobody uses the app, so the shape may change
 with no new version, converter or test, also when it is on `production`. The
