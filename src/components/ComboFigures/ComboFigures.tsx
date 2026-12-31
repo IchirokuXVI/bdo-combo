@@ -42,15 +42,16 @@ export type ComboFiguresProps = {
 
 /** Whose stats the figures are for. */
 export type FiguresStats = {
-  /** `typical` while the user has set none (decision 0094). */
-  whose: 'typical' | 'yours'
+  /** `typical` while the user has set none; `combo`: those it was made with, which have no button (decision 0094). */
+  whose: 'typical' | 'yours' | 'combo'
   /** "Hermesia Castle, 2,213 AP" or "Monster with 1,900 DP, 2,213 AP". */
   line: string
 }
 
-const WHOSE = {
+const WHOSE: Record<FiguresStats['whose'], { words: string; button?: string }> = {
   typical: { words: 'With typical stats', button: 'Set yours' },
   yours: { words: 'With your stats', button: 'Change' },
+  combo: { words: "With this combo's stats" },
 }
 
 type Shown = { value: string; label: string; notOnPhone?: boolean }
@@ -182,11 +183,13 @@ export function ComboFigures({ figures, stats, brief = false }: ComboFiguresProp
       {row}
       <p className={styles.line}>
         {words}: {stats.line}{' '}
-        <span className={styles.change}>
-          <Button kind="minor" aria-haspopup="dialog" onClick={stats.onOpen}>
-            {button}
-          </Button>
-        </span>
+        {button && (
+          <span className={styles.change}>
+            <Button kind="minor" aria-haspopup="dialog" onClick={stats.onOpen}>
+              {button}
+            </Button>
+          </span>
+        )}
       </p>
     </div>
   )

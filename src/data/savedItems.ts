@@ -24,6 +24,7 @@ import { nameOrClass, type Character } from './knownCharacters.ts'
 import { classSkills, skillNames, slotSeq, type SkillTable } from './skillVersions.ts'
 import {
   isLive,
+  type ComboData,
   type LinkEnd,
   type SavedItem,
   type SavedRecord,
@@ -222,7 +223,8 @@ export function libraryItems(
  * `shown` is the id of the layout or the combo shown with it, when it is not
  * the one it starts with. `table` names the skills; before it is loaded they
  * have the names of their tooltips, or show their numbers. The figures are
- * those with `parameters` (decision 0058, point 10).
+ * those with `parameters` (decision 0058, point 10), or on a combo's page
+ * with `withItsStats` those with the stats it was made with (0094, point 4).
  */
 export function savedPageData(
   records: readonly SavedRecord[],
@@ -230,13 +232,17 @@ export function savedPageData(
   shown?: string,
   table?: SkillTable,
   parameters: Parameters = FIRST_PARAMETERS,
+  withItsStats = false,
 ) {
   const item = savedItems(records).find((one) => one.id === id)
   if (!item) return undefined
   const { sources, layoutsFile } = everyFile(records, table)
-  return item.kind === 'combo'
-    ? comboPageData(SAVED_FOLDER, id, sources, layoutsFile, shown, parameters)
-    : layoutPageData(layoutId({ saved: id }), sources, layoutsFile, shown, parameters)
+  if (item.kind === 'combo') {
+    const { stats } = item.data as ComboData
+    const made = stats && { stats, seen: withItsStats }
+    return comboPageData(SAVED_FOLDER, id, sources, layoutsFile, shown, parameters, made)
+  }
+  return layoutPageData(layoutId({ saved: id }), sources, layoutsFile, shown, parameters)
 }
 
 /**

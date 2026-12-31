@@ -90,7 +90,9 @@ export type PageCombo = {
   /** What was scored, for the Stats dialog. The page does not use it. */
   scored?: PlayedCombo['scored']
   /** The user's attack speed does not fit the combo (mock 112): the words in bold, then the sentence. */
-  speed?: { what: string; detail: string }
+  speed?: PlayedCombo['speed']
+  /** It was made with other stats than the user's, and can be seen with them (mocks 192 and 193). */
+  madeWith?: PlayedCombo['madeWith']
 }
 
 /** The layout shown on the page. */
@@ -229,6 +231,8 @@ export type ComboPageProps = ComboPageData & {
   keyCharacters: PageKeyCharacters
   /** Opens the Stats dialog, from the line under the figures. */
   onStats: () => void
+  /** Shows the combo with the stats it was made with, or with the user's again. With `combo.madeWith`. */
+  onSeeStats?: (itsOwn: boolean) => void
   /** The user is leaving the layout with unsaved changes: asks first. */
   leaving?: {
     onStay: () => void
@@ -263,6 +267,54 @@ function chartSteps(steps: readonly ComboStep[]): ChartStep[] | undefined {
     : undefined
 }
 
+/** The user's attack speed does not fit. It keeps the room of what it says in the other view. */
+function SpeedMessage({ what, detail, also }: NonNullable<PageCombo['speed']>) {
+  const both = (one: string, other = one) => (
+    <StableLabel text options={one === other ? [one] : [one, other]} value={one} />
+  )
+  return (
+    <Message kind="information" title={both(what, also?.what)}>
+      {both(detail, also?.detail)}
+    </Message>
+  )
+}
+
+const MADE_WITH = ['This combo was made with other stats', "You are seeing this combo's stats"] as const
+
+/**
+ * The combo was made with other stats: shows it with those, and back. Its
+ * box and its button keep their size and place in both.
+ */
+function MadeWithMessage({
+  seen,
+  texts,
+  typical,
+  onSee,
+}: NonNullable<PageCombo['madeWith']> & { onSee: (itsOwn: boolean) => void }) {
+  const see = 'See it with those stats'
+  const back = typical ? 'See typical stats' : 'Back to my stats'
+  return (
+    <Message
+      kind="information"
+      outline={seen ? 'marked' : 'quiet'}
+      title={<StableLabel text options={MADE_WITH} value={MADE_WITH[seen ? 1 : 0]} />}
+      action={
+        <span className={styles.see}>
+          <Button kind="other" onClick={() => onSee(!seen)}>
+            <StableLabel options={[see, back]} value={seen ? back : see} />
+          </Button>
+        </span>
+      }
+    >
+      <StableLabel
+        text
+        options={[...new Set([texts.unseen, texts.seen])]}
+        value={seen ? texts.seen : texts.unseen}
+      />
+    </Message>
+  )
+}
+
 /**
  * The combo and layout page (decision 0013; mocks 2, 3, 13, 16, 25 and 36),
  * the layout with every slot and its bar of controls, then the Combo and
@@ -291,6 +343,7 @@ export function ComboPage({
   keyboard,
   keyCharacters,
   onStats,
+  onSeeStats,
   leaving,
   tab,
   onTabChange,
@@ -335,10 +388,12 @@ export function ComboPage({
   const [justSaved, setJustSaved] = useState(false)
   const [notSaved, setNotSaved] = useState<NotSavedReason>()
 
-  // Another combo starts from its beginning, stopped.
-  const [clockOf, setClockOf] = useState(combo?.id)
-  if (combo?.id !== clockOf) {
-    setClockOf(combo?.id)
+  // Another combo starts from its beginning, stopped; so does the same one
+  // seen with other stats, which has other times.
+  const played = combo && `${combo.id}${combo.madeWith?.seen ? ', its stats' : ''}`
+  const [clockOf, setClockOf] = useState(played)
+  if (played !== clockOf) {
+    setClockOf(played)
     clock.pause()
     clock.seek(0)
   }
@@ -543,14 +598,17 @@ export function ComboPage({
           figures={combo.figures}
           stats={combo.stats && { ...combo.stats, onOpen: onStats }}
         />
-        <Button kind="other" onClick={() => setAsking('combo')}>
-          <StableLabel options={CHANGE_LABELS} value="Change combo" />
-        </Button>
-        {combo.speed && (
-          <div className={styles.speed}>
-            <Message kind="information" title={combo.speed.what}>
-              {combo.speed.detail}
-            </Message>
+        <div className={styles.changeCombo}>
+          <Button kind="other" onClick={() => setAsking('combo')}>
+            <StableLabel options={CHANGE_LABELS} value="Change combo" />
+          </Button>
+        </div>
+        {(combo.speed || combo.madeWith) && (
+          <div className={styles.messages}>
+            {combo.speed && <SpeedMessage {...combo.speed} />}
+            {combo.madeWith && onSeeStats && (
+              <MadeWithMessage {...combo.madeWith} onSee={onSeeStats} />
+            )}
           </div>
         )}
       </div>

@@ -12,7 +12,13 @@ import type { ComboStep } from '../components/StepTable/StepTable.tsx'
 import type { ComboPageData, PageLayout } from '../pages/Combo/ComboPage.tsx'
 import { comboScore, FIRST_PARAMETERS, speedNote } from './browse.ts'
 import { classLine } from './classLine.ts'
-import { monsterLine, speedsText, type ScoredClass } from './comboFigures.ts'
+import {
+  countTheSame,
+  madeWithTexts,
+  monsterLine,
+  speedsText,
+  type ScoredClass,
+} from './comboFigures.ts'
 import type { ComboInput, MethodData } from './dpsMethod.ts'
 import { noTimings } from './format.ts'
 import { methodDataOf } from './gameMethod.ts'
@@ -178,8 +184,25 @@ export type PlayedCombo = {
   /** What was scored, for the Stats dialog to say what each tick adds. With a DPS only. */
   scored?: { input: ComboInput; data: MethodData; skills: ScoredClass['skills'] }
   /** The user's attack speed does not fit (0058, point 15): the words in bold, then the sentence. */
-  speed?: { what: string; detail: string }
+  speed?: SpeedText & {
+    /** What it says in the other view of `madeWith`, so the page keeps room for both. */
+    also?: SpeedText
+  }
+  /** The combo was made with stats that are not the user's (0094, point 4). */
+  madeWith?: {
+    /** The figures, the chart and the steps are for those stats. */
+    seen: boolean
+    /** "Hermesia Castle, 2,413 AP and 40% attack speed.", in each view. */
+    texts: { unseen: string; seen: string }
+    /** The user has set no stats: the way back is to the typical ones. */
+    typical: boolean
+  }
 }
+
+type SpeedText = { what: string; detail: string }
+
+/** The stats a saved combo was made with, and whether its page shows it with them. */
+export type MadeWith = { stats: Parameters; seen: boolean }
 
 /**
  * A combo's steps and figures as its page shows them, played on `layout`
@@ -187,21 +210,43 @@ export type PlayedCombo = {
  * too fast for the user, they are those at the highest attack speed that
  * works. The steps and the chart show `%/s`; damage in hit points is in the
  * figures alone, when the user gave both AP and monster (0058, point 17).
+ * With `made` seen, all of it is for those stats, and only the message about
+ * the attack speed is still the user's (0094, points 4 and 6).
  */
 export function comboSteps(
   combo: FoundCombo,
   layout?: Layout,
   link?: Link,
   parameters: Parameters = FIRST_PARAMETERS,
+  made?: MadeWith,
 ): PlayedCombo {
   const { source, entry } = combo
   const context: Context = { source, layout, link }
-  const scored = comboScore(source, entry, parameters)
+  const folder = specFolder(source)
+  const user = comboScore(source, entry, parameters)
+  const typical = !hasSetStats(parameters, folder)
+  const other =
+    made && !countTheSame(made.stats, parameters, { folder, skills: source.file.skills })
+      ? { ...made, scored: comboScore(source, entry, made.stats) }
+      : undefined
+  // Only a DPS counts stats: a combo with none, as before its times are loaded, has no other view.
+  const madeWith =
+    user && other?.scored && (user.result.dps ?? other.scored.result.dps) !== undefined
+      ? {
+          seen: other.seen,
+          texts: madeWithTexts(other.stats, other.scored),
+          typical,
+        }
+      : undefined
+  const seen = madeWith?.seen === true
+  const shown = seen ? other!.stats : parameters
+  const scored = seen ? other!.scored : user
   const score = scored?.result
-  const note = scored && speedNote(source, entry, scored, parameters)
+  const note = user && speedNote(source, entry, user, parameters, seen)
+  const also = madeWith && user && speedNote(source, entry, user, parameters, !seen)
   const attackSpeed = speedsText(scored?.speeds)
   const codes = skillsOfSeq(entry.seq)
-  const method = methodDataOf({ ...source, folder: specFolder(source) })?.source
+  const method = methodDataOf({ ...source, folder })?.source
 
   const wholeOf = (code: string) => method?.whole(code) ?? code
   const held = layout ? namedSlots(layout) : []
@@ -252,12 +297,19 @@ export function comboSteps(
     },
     ...(scored?.result.dps !== undefined && {
       stats: {
-        whose: hasSetStats(parameters, specFolder(source)) ? 'yours' : 'typical',
-        line: monsterLine(parameters),
+        whose: seen ? 'combo' : typical ? 'typical' : 'yours',
+        line: monsterLine(shown),
       },
       scored: { input: entry, data: scored.data, skills: source.file.skills },
     }),
-    ...(note && { speed: { what: note.what, detail: note.detail } }),
+    ...(note && {
+      speed: {
+        what: note.what,
+        detail: note.detail,
+        ...(also && { also: { what: also.what, detail: also.detail } }),
+      },
+    }),
+    ...(madeWith && { madeWith }),
     // Some steps have a time and some have none: the page says how many are left out.
     untimed:
       score && score.untimed > 0 && score.untimed < codes.length
@@ -368,7 +420,8 @@ function emblemSkills(steps: readonly ComboStep[]): [string, string, string] | u
 /**
  * The page of a combo: its steps and figures, played on the layout its card
  * shows (app-screens.md), or on none. `shown` is the id of another layout to
- * play it on, assigned or not; one that does not fit is ignored.
+ * play it on, assigned or not; one that does not fit is ignored. `made` are
+ * the stats a saved combo was made with.
  */
 export function comboPageData(
   folder: string,
@@ -377,6 +430,7 @@ export function comboPageData(
   layoutsFile: LayoutsFile = LAYOUTS,
   shown?: string,
   parameters: Parameters = FIRST_PARAMETERS,
+  made?: MadeWith,
 ): ComboPageData | undefined {
   const found = findCombo(folder, id, sources)
   if (!found) return undefined
@@ -389,7 +443,7 @@ export function comboPageData(
     ? linkBetween(layoutsFile.links, comboId, chosen.id)
     : cardLink(ownLinks(layoutsFile.links, 'combo', comboId))
   const layout = chosen ?? layoutsFile.layouts.find((one) => one.id === link?.layout)
-  const played = comboSteps(found, layout, link, parameters)
+  const played = comboSteps(found, layout, link, parameters, made)
   const skills = emblemSkills(played.steps)
   return {
     title: entry.name,

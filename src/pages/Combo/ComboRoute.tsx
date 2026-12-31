@@ -291,7 +291,12 @@ function SavedPage({ id }: { id: string }) {
   useSkillInfo(numberClasses(records, id))
   // The times of its combo, from the game's files.
   useGameSkills(numberSpecs(records, id))
-  const page = useSavedPage(records, id, parameters, saveSlots, partner, table)
+  // Seen with the stats the combo was made with: only until the page is left
+  // (decision 0094, point 5), or Stats opens, whose figures are the user's.
+  const { open: openDialog, close } = useContext(OpenDialogContext)
+  const [withItsStats, setWithItsStats] = useState(false)
+  if (withItsStats && openDialog === 'stats') setWithItsStats(false)
+  const page = useSavedPage(records, id, parameters, saveSlots, partner, table, withItsStats)
   const changed = page?.slots?.changed ?? false
   // The user said Discard, and the page still has to show it.
   const discarded = useRef(false)
@@ -308,7 +313,6 @@ function SavedPage({ id }: { id: string }) {
         layoutIn(currentLocation) !== layoutIn(nextLocation)),
   )
   // One dialog at a time: the question takes the place of Stats or Characters.
-  const { close } = useContext(OpenDialogContext)
   const asksToLeave = blocker.state === 'blocked'
   useEffect(() => {
     if (asksToLeave) close()
@@ -348,6 +352,7 @@ function SavedPage({ id }: { id: string }) {
       from="library"
       shownRecords={page.records}
       characterIds={characters}
+      onSeeStats={setWithItsStats}
       saving={{
         task: { kind: 'edit', item: item.kind, name, class: item.data.class, characters },
         characters: pickable(known),

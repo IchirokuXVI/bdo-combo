@@ -2,6 +2,7 @@
 // tables, never from the code's output.
 import { describe, expect, test } from 'vitest'
 import type { SlotKeys } from './quickSlotKeys.ts'
+import { defaultParameters } from './parameters.ts'
 import { COMBO_SOURCES, LAYOUTS } from './researchData.ts'
 import {
   assign,
@@ -280,6 +281,22 @@ describe('reading a record', () => {
     }
     expect(read('2157:1 2128 ~2157')).toBe('2157:1 2128 ~2157')
     expect(read('FC:1 ~FC')).toBe('4720:1 ~4720')
+  })
+
+  test('a combo made with stats whose zone is gone is still read, with its other stats', () => {
+    const start = defaultParameters()
+    const stats = {
+      ...start,
+      typed: { ...start.typed, ap: '2,310' },
+      monster: { zone: 'A zone the game removed' },
+    }
+    const making = { class: 'Kunoichi', spec: 'Awakening', loop: false, seq: '2142', stats }
+    const record = saveBuilt(making, choices, at(morning))
+    const { monster: _gone, ...rest } = stats
+    expect(readRecord(JSON.stringify(record))).toEqual({
+      ok: true,
+      record: { ...record, data: { ...record.data, stats: rest } },
+    })
   })
 
   test('tells one from a newer version of the app from a damaged one', () => {

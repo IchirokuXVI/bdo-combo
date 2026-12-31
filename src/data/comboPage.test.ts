@@ -127,3 +127,38 @@ test('nothing warns about the attack speed on a card or a page until the user se
     'Too fast for this combo.',
   ])
 })
+
+describe('a combo made with other stats', () => {
+  // Decision 0094, points 4 and 6. C1 works up to 46% attack speed (dps-method.md, "Succession Ninja").
+  const start = defaultParameters()
+  const typed = (stats: Partial<Parameters['typed']>): Parameters => ({
+    ...start,
+    typed: { ...start.typed, ...stats },
+  })
+  const page = (user: Parameters, stats?: Parameters, seen = false) =>
+    comboPageData('ninja-succession', 'C1', undefined, undefined, undefined, user, stats && { stats, seen })!
+      .combo!
+
+  test('is seen with those, and the warning stays about the speed of the user', () => {
+    // The level and the buffs of a first visit add 35%: an empty field is 50%, a typed 5% is 40%.
+    const user = typed({ ap: '2117' })
+    const made = typed({ ap: '2310', attackSpeed: '5' })
+    const seen = page(user, made, true)
+    expect(seen.figures).toEqual(page(made).figures)
+    expect(seen.stats).toEqual({ whose: 'combo', line: 'Hermesia Castle, 2,413 AP' })
+    expect(seen.speed!.what).toBe('Too fast for this combo with your stats.')
+    expect(seen.speed!.detail).toContain('At your 50% attack speed')
+    expect(seen.speed!.detail).not.toContain('The figures are for')
+    expect(page(made, user).speed).toBeUndefined()
+  })
+
+  test('says nothing when they count the same as those of the user', () => {
+    const [first, second, ...others] = start.ticks
+    const user = { ...typed({ ap: '2,220' }), ticks: [first, second, ...others] }
+    const made = { ...typed({ ap: '2220' }), ticks: [...others, second, first] }
+    expect(page(user, made).madeWith).toBeUndefined()
+    // A first visit is scored against this zone.
+    expect(page(start, { ...start, monster: { zone: 'Hermesia Castle' } }).madeWith).toBeUndefined()
+    expect(page(user, typed({ ap: '2221' })).madeWith).toBeDefined()
+  })
+})

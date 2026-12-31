@@ -8,6 +8,14 @@
   border-radius: var(--corner-control);
 }
 
+.quiet {
+  border-color: var(--color-border);
+}
+
+.marked {
+  border-color: var(--color-accent);
+}
+
 .icon {
   flex: none;
   width: var(--icon-control);
