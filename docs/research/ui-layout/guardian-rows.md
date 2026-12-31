@@ -26,9 +26,14 @@ use.
 - **Cooldown slots first.** The game shows an input text only under a
   cooldown slot, so all 20 hold skills. Three skills that did not fit are in
   quick slots, with no text: Omua's Flame (Shift + Z), Frigid Wind (W + C) and
-  Sturdy Smite (LMB after Sturdy Step).
-- **Spacing 50% both ways**, so that a text such as `SFT+RMB` does not reach
-  the next one.
+  the class buff, Omua's Aura (Shift + E). The class buff always goes in a quick
+  slot (the user, 2026-12-31). Sturdy Smite's text is `LMB`: it is pressed
+  after Sturdy Step or during Juggernaut.
+- **Spacing 30% both ways** (the user, 2026-12-31; 50% before). Checked in the
+  app: no input text reaches the next one, the nearest two are `SFT+LMB` and
+  `SFT+RMB`, about 7 px apart.
+- **Room for the character** (the user, 2026-12-31): the inner columns were
+  moved about 72 px outwards, one and a half grid slots with the spacing taken out.
 - **One of each pair that cannot be learned together**: Merciless Smash (not
   Pulverization), Omua's Flame (not Omua's Circle), Sturdy Smite (not
   Mountain's Echo).
