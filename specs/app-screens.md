@@ -1197,12 +1197,25 @@ it shares is what the page shows, with changes that are not saved yet.
 |---|---|
 | Title | "Share combo" or "Share layout", with the name of the item under it, and Close |
 | Link | the address, only to read, with Copy link. Under it "Opens this combo with its layout.", "Opens this combo.", "Opens this layout with its combo." or "Opens this layout." |
-| Which link | ready-made items without stats: the address of their page, with `?layout=` or `?combo=` when it shows another one than it starts with. Anything saved, or with stats: `#/shared/<version>.<data>` ([saved-data.md](saved-data.md), "The data in a link") |
+| Which link | ready-made items without stats: `<site>/combo/<folder>/<id>/` or `<site>/layout/<folder>/<name>/`, with `?layout=` or `?combo=` when it shows another one than it starts with. Anything saved, or with stats: `#/shared/<version>.<data>` ([saved-data.md](saved-data.md), "The data in a link") |
 | Share with my stats | on a combo's page only, and off each time the window opens. Off: "Everyone sees the damage with their own stats." On: "Opens with your AP, gear and buffs instead of theirs.", and link and image change with it. "You have set no stats yet." and not available while the stats are those of a first visit |
 | Image | a PNG 1600 px wide: the layout with every slot in view, then the name, class and spec, DPS (%/s) and duration, then the skills in order, 22 in a row. With no layout: no picture, and larger skills, 11 in a row. With no combo, or no DPS: no figures. The figures are those on the page, or those with the user's stats while the link has them. "Making the image" is as high as the image |
 | Screenshot | the app's own, whatever the user chose for their pages; on a phone the one of 1920 x 1080. Someone who uses their own gets "Use my screenshot", and "Use the app's screenshot" to go back. It is not remembered. With it: "Your screenshot may show the chat or other players' names. Look at the image before you share it." |
 | Copied | the button that was pressed says "Copied" for 2 s |
 | The browser refuses | "The image was not copied", with Download image; "The link was not copied", to select it by hand |
+
+### Previews in a chat
+
+The build makes them (`npm run build:previews`, `scripts/build/previews.mjs`),
+so they change only with a deploy.
+
+| Link | Preview |
+|---|---|
+| a ready-made combo or layout | its name, "Ninja, Succession. Combo with 21 skills and its layout." or "Ninja, Succession. Layout with 18 cooldown slots and 13 quick slots.", and the image of Share, with typical stats and the screenshot of 1920 x 1080, as a JPEG. With `?layout=` or `?combo=` it is still that of the item as its page starts |
+| any other, such as a shared link | "BDO Combo", "Skill combos and UI layouts for Black Desert Online." and an image with that and the skills of C1, no layout |
+
+The address of a ready-made item is a small page that sends a person on to the
+app, with what follows the `?`. With no JavaScript it shows a link.
 
 ### Opening a shared link
 
@@ -1224,12 +1237,11 @@ marked.
 
 ## Accepted, not built yet
 
-This file describes the app as it is. These two change it, and the change
-that builds each one also rewrites the sections it names.
+This file describes the app as it is. This one changes it, and the change
+that builds it also rewrites the sections it names.
 
 | Decision | Mocks | Sections |
 |---|---|---|
-| [0093](decisions/0093-sharing-with-links-and-images.md), points 3 and 7: previews of ready-made items in a chat, and their address `<site>/combo/<folder>/<id>/`. Until then Share copies the address of the app's own page for them | none | "Share" |
 | [0095](decisions/0095-several-slots-and-any-slot.md): select and move several slots, move a skill to another slot number, a skill in a slot that is not on the layout | 211 to 220 | "Telling slots apart while editing", "Skills in a layout of a class with no research", "Details that come from the approved mocks", "Quick slot keys", "Import my keybinds", "Applying a layout" |
 
 ## Open questions

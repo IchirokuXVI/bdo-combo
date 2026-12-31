@@ -33,6 +33,8 @@ jobs:
       - run: npm run lint
       - run: npm run build
       - run: npx playwright install --with-deps chromium
+      # Here too, so a preview that cannot be made is found before a release.
+      - run: npm run build:previews
       - run: npm test
       - run: npm run build-storybook
       - run: python3 scripts/research/research_data.py

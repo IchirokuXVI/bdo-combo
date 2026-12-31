@@ -1,7 +1,6 @@
 // The data in the link that Share copies (decision 0093; saved-data.md, "The
 // data in a link"): a combo, a layout, what joins them and, only when the user
 // says so, their stats. No component and no storage.
-import { itemHref } from './browse.ts'
 import { specFolder } from './gameSkills.ts'
 import type { AddOnKind, AddOnSlot, Parameters, TypedStats } from './parameters.ts'
 import type { ComboEntry, Layout, LayoutSlot, Link } from './researchData.ts'
@@ -259,6 +258,14 @@ export type LinkTarget =
     }
   | { shared: Shared }
 
+/**
+ * The end of a ready-made item's own address, `combo/ninja-succession/C1/`: a
+ * small page that `scripts/build/previews.mjs` makes, with a preview for
+ * chats, which sends a person on to the app (decision 0093, point 3).
+ */
+export const readyMadePath = (kind: 'combo' | 'layout', id: string) =>
+  `${kind}/${id.replace(':', '/')}/`
+
 /** The whole address to copy. */
 export async function linkAddress(target: LinkTarget): Promise<string> {
   const site = window.location.origin
@@ -267,5 +274,5 @@ export async function linkAddress(target: LinkTarget): Promise<string> {
   }
   const { kind, id, shown } = target
   const other = shown ? `?${new URLSearchParams({ [kind === 'combo' ? 'layout' : 'combo']: shown })}` : ''
-  return `${site}${itemHref(kind, id)}${other}`
+  return `${site}${import.meta.env.BASE_URL}${readyMadePath(kind, id)}${other}`
 }
