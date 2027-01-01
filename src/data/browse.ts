@@ -15,7 +15,7 @@ import { methodDataOf } from './gameMethod.ts'
 import { specFolder, specKey } from './gameSkills.ts'
 import { parseSeq, skillsOfSeq } from './seq.ts'
 import { loadedSkillInfo } from './skillInfo.ts'
-import { slotName } from './layoutEditing.ts'
+import { placedSlots, slotName } from './layoutEditing.ts'
 import { asDrawn } from './layoutSpacing.ts'
 import { cardLink, isSavedId, ownLinks } from './links.ts'
 import { picture } from './miniatureView.ts'
@@ -35,12 +35,13 @@ import {
 
 /**
  * The slots of a layout that hold a skill, as the miniature draws them. One
- * with no skill is hidden in game, so a card leaves it out.
+ * with no skill, or not shown on the layout, is hidden in game, so a card
+ * leaves it out.
  */
 function usedSlots(layout: Layout): MiniatureSlot[] {
   const known = loadedSkillInfo(layout.class, layout.spec)
   return (['cd', 'qs'] as const).flatMap((kind) =>
-    layout[kind].flatMap(({ slot, skill, dx, dy }) =>
+    placedSlots(layout[kind]).flatMap(({ slot, skill, dx, dy }) =>
       skill === null
         ? []
         : [{ name: slotName(kind, slot), skill, icon: known?.[skill]?.iconUrl, dx, dy }],
@@ -239,7 +240,7 @@ export function browseItems(
       })
   })
 
-  const used = (slots: readonly LayoutSlot[]) => slots.filter(({ skill }) => skill !== null).length
+  const used = (slots: readonly LayoutSlot[]) => placedSlots(slots).filter(({ skill }) => skill !== null).length
   const layoutItems = layouts.map(
     (layout): BrowseItem => ({
       key: `layout:${layout.id}`,

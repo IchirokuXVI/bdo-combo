@@ -85,7 +85,15 @@ const noFolder: PageKeyCharacters = {
 // The game's folder as Apply layout reads it. Made up, as in the Library's stories.
 const apply: PageApply = {
   // C1's layout: 18 cooldown slots and 13 quick slots.
-  facts: { shown: 31, cooldownSlots: 18, quickSlots: 13, keys: 0, texts: 0, unsureTexts: [] },
+  facts: {
+    shown: 31,
+    notShown: { cooldown: 0, quick: 0 },
+    cooldownSlots: 18,
+    quickSlots: 13,
+    keys: 0,
+    texts: 0,
+    unsureTexts: [],
+  },
   cannot: false,
   characterIds: [],
   characters: [],
@@ -618,6 +626,48 @@ const twice = [
   ...changeSlots(copy, copy[0].id, setSkill(shipped, 'C1', '4724'), make.now),
   ...copy.slice(1),
 ]
+
+// Story data: Red Rain in Q14 and Fox Claw in Q15, which are not on the layout.
+const notShown = [
+  ...changeSlots(copy, copy[0].id, setSkill(setSkill(shipped, 'Q14', '4724'), 'Q15', '4720'), make.now),
+  ...copy.slice(1),
+]
+
+/** Screen 218: two slots have a skill and are not on the layout. */
+export const SlotsNotShown = meta.story({
+  name: 'Slots not shown on the layout',
+  args: onLayoutTab,
+  render: (args) => <SavedLayout {...args} records={notShown} />,
+})
+
+/** Screen 220. */
+export const SlotsNotShownPhone = meta.story({
+  name: 'Slots not shown on the layout, phone',
+  globals: { viewport: { value: 'phone' } },
+  args: onLayoutTab,
+  render: (args) => <SavedLayout {...args} records={notShown} />,
+})
+
+/** Gives Q14, which is not on the layout, a skill, then shows it there. */
+export const SkillInASlotNotShown = meta.story({
+  name: 'A skill in a slot not shown, then shown',
+  args: onLayoutTab,
+  render: (args) => <SavedLayout {...args} records={copy} />,
+  play: async ({ canvas, userEvent }) => {
+    const press = (name: string | RegExp) => userEvent.click(canvas.getByRole('button', { name }))
+    const warning = '1 more slot has a skill but is not shown on the layout'
+    await press('Q14 Not used Hidden in game')
+    await press(/^Prime: Red Rain/)
+    await expect(canvas.getByText(warning)).toBeVisible()
+    await expect(canvas.queryByRole('button', { name: /^Q14, / })).toBeNull()
+
+    await press(/^Q14 Prime: Red Rain Not shown on the layout/)
+    await press('Show on the layout')
+    await expect(canvas.queryByText(warning)).toBeNull()
+    await expect(canvas.getByRole('button', { name: /^Q14, Prime: Red Rain/ })).toBeVisible()
+    await expect(canvas.getByRole('group', { name: 'Slot Q14' })).toBeVisible()
+  },
+})
 
 /** Mock 31: Red Rain is in two cooldown slots. */
 export const DuplicateSkill = meta.story({

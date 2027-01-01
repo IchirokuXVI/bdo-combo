@@ -5,6 +5,7 @@ import {
   changeSlotNumber,
   drawnAt,
   duplicates,
+  freePlace,
   movedTogether,
   removeSlot,
   savedAt,
@@ -92,6 +93,18 @@ describe('the key of a quick slot', () => {
 })
 
 // Decision 0095, rows 9 to 12.
+describe('the place a slot is shown at', () => {
+  test('is the nearest to the middle of the view that overlaps no slot', () => {
+    // An icon in the middle of this view is at -25, -25. That and the places
+    // over, left and right of it are taken, so the one under it is left. With
+    // 20% it is drawn 60 px lower: -25 + 50 saved.
+    const taken = [[-25, -25], [-25, -75], [-75, -25], [25, -25]].map(([dx, dy]) => ({ dx, dy }))
+    const view = { x: -480, y: -270, width: 960, height: 540 }
+    expect(freePlace(taken, view, { rows: 0, columns: 0 })).toEqual({ dx: -25, dy: 25 })
+    expect(freePlace(taken, view, { rows: 20, columns: 20 })).toEqual({ dx: -25, dy: 25 })
+  })
+})
+
 describe('another number for a slot', () => {
   const keys = { 6: { keyCode: 112 }, 8: { keyCode: 114 } }
 

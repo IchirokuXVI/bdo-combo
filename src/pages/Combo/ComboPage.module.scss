@@ -147,6 +147,11 @@
   color: var(--color-quiet-text);
 }
 
+.notShown {
+  min-height: 1lh;
+  margin: var(--space-4) 0 0;
+}
+
 .panelMessage {
   display: flex;
   flex-direction: column;

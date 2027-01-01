@@ -136,8 +136,9 @@ function isSlot(first: number, last: number) {
     (value.slot as number) >= first &&
     (value.slot as number) <= last &&
     (value.skill === null || isFilled(value.skill)) &&
-    Number.isFinite(value.dx) &&
-    Number.isFinite(value.dy)
+    // With no place it is not shown on the layout, and then it has a skill.
+    ((Number.isFinite(value.dx) && Number.isFinite(value.dy)) ||
+      (value.dx === undefined && value.dy === undefined && value.skill !== null))
 }
 
 const isKey = (value: unknown) =>

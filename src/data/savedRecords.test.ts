@@ -1,9 +1,10 @@
 // The rules of specs/saved-data.md. Expected results are read from its
 // tables, never from the code's output.
 import { describe, expect, test } from 'vitest'
+import { withSpacing } from './layoutSpacing.ts'
 import type { SlotKeys } from './quickSlotKeys.ts'
 import { defaultParameters } from './parameters.ts'
-import { COMBO_SOURCES, LAYOUTS } from './researchData.ts'
+import { COMBO_SOURCES, LAYOUTS, type LayoutSlot } from './researchData.ts'
 import {
   assign,
   changeItem,
@@ -242,6 +243,28 @@ describe('reading a record', () => {
     const [wrong] = changeSlots([item], item.id, slots(''), new Date(noon))
     expect(readRecord(JSON.stringify(empty)).ok).toBe(true)
     expect(readRecord(JSON.stringify(wrong)).ok).toBe(false)
+  })
+
+  test('accepts a slot with a skill and no place, and refuses half a place or no skill', () => {
+    const item = layout(morning)
+    const reads = (slot: object) => {
+      const slots = { cd: [slot as LayoutSlot], qs: [] }
+      const [changed] = changeSlots([item], item.id, slots, new Date(noon))
+      return readRecord(JSON.stringify(changed)).ok
+    }
+    expect(reads({ slot: 3, skill: '4720' })).toBe(true)
+    expect(reads({ slot: 3, skill: '4720', dx: 0 })).toBe(false)
+    expect(reads({ slot: 3, skill: null })).toBe(false)
+  })
+
+  test('reads a layout with a slot with no place again, once its spacing was worked out', () => {
+    const item = layout(morning)
+    const slots = withSpacing({
+      cd: [{ slot: 0, skill: '4724', dx: 0, dy: 0 }, { slot: 3, skill: '4720' }],
+      qs: [],
+    })
+    const [changed] = changeSlots([item], item.id, slots, new Date(noon))
+    expect(readRecord(JSON.stringify(changed)).ok).toBe(true)
   })
 
   test('accepts keys of quick slots, and refuses one the game does not offer or used twice', () => {

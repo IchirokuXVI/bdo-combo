@@ -194,6 +194,25 @@ A ready-made item is saved once
 | a combo saved from the combo builder: its `entry.source` starts with `user,` | never. It is the user's own combo, and the ready-made one can still be saved, with its layouts |
 | a saved copy changed in the combo builder with Save changes | no longer: its `source` is then `user, <date>` |
 
+## Slots with no place
+
+A slot of a layout can have a skill and not be shown on the layout
+([decision 0095](decisions/0095-several-slots-and-any-slot.md), rows 14 and
+17). It is saved in `cd` or `qs` with no `dx` and no `dy`:
+
+```json
+"qs": [{"slot": 7, "skill": "TC", "dx": 250, "dy": -225}, {"slot": 14, "skill": "1701"}]
+```
+
+| Slot | Read |
+|---|---|
+| `dx` and `dy` | on the layout, with a skill or with `null` |
+| neither, with a skill | not shown on the layout |
+| neither, with `null` | damaged: a slot with no skill and no place is not saved |
+| only one of the two | damaged |
+
+A version of the app from before 2027-01-01 cannot read such a layout.
+
 ## The keys of quick slots
 
 `keys` of a layout's `entry`: quick slot number, 1 to 20 → its key

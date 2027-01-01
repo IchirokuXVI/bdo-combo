@@ -101,7 +101,7 @@ function fromList(list: readonly unknown[], folder: string) {
 // ---------------------------------------------------------------- writing
 
 const slotsOf = (slots: readonly LayoutSlot[]) =>
-  slots.map(({ slot, skill, dx, dy }) => ({ slot, skill, dx, dy }))
+  slots.map(({ slot, skill, dx, dy }) => ({ slot, skill, dx, dy }) as LayoutSlot)
 
 /**
  * Only the fields a link may have, each by its name: characters, `from`, ids

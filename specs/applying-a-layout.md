@@ -144,7 +144,8 @@ When a write refuses, it gives no text, so nothing of that file is written.
 
 | Slot | Written |
 |---|---|
-| has a skill in the layout | `IsShow="true"`, `PendingType`, `PosX`, `PosY`, `RelativePosX`, `RelativePosY` |
+| has a skill and a place in the layout | `IsShow="true"`, `PendingType`, `PosX`, `PosY`, `RelativePosX`, `RelativePosY` |
+| has a skill and no place ([saved-data.md](saved-data.md), "Slots with no place") | `IsShow="false"` only. Its skill is written into the character's file like the others, when the choice of its kind is on |
 | has no skill yet, or is not in the layout | `IsShow="false"` only; its place stays as it was (decision 0014, point 1) |
 
 ### Where a slot is

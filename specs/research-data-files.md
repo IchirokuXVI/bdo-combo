@@ -481,7 +481,9 @@ UI scale 1.00 and touching spacing (`docs/research/ui-file/format.md`).
 A quickslot's box sits 15 px higher than its icon. Slots not listed are
 hidden. A listed slot that holds a skill is shown when the layout is
 written to the game, even if the game had it hidden
-([product.md](product.md)). A slot holds only these four fields.
+([product.md](product.md)). A slot holds only these four fields, all of them;
+a saved layout can leave out `dx` and `dy` ([saved-data.md](saved-data.md),
+"Slots with no place").
 
 ### `links`
 
