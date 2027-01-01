@@ -1,4 +1,4 @@
-import { expect, fn, mocked } from 'storybook/test'
+import { expect, fn, mocked, within } from 'storybook/test'
 import preview from '../../../.storybook/preview'
 import { applyFacts } from '../../data/applyLayout.ts'
 import type { Applied } from '../../data/gameFolder.ts'
@@ -8,13 +8,19 @@ import { ApplyDialog, type ApplyWay } from './ApplyDialog.tsx'
 
 // The real C1 layout and its skills; the characters, accounts, files and folders are made up.
 const layout = LAYOUTS.layouts.find((one) => one.id === 'ninja-succession:c1')!
-const facts = applyFacts({
-  layout: {
-    ...layout,
-    keys: { 1: { keyCode: 49 }, 2: { keyCode: 50 }, 3: { keyCode: 56, alt: true } },
-  },
-  skills: knownNotes(layout),
-})
+const facts = {
+  ...applyFacts({
+    layout: {
+      ...layout,
+      keys: { 1: { keyCode: 49 }, 2: { keyCode: 50 }, 3: { keyCode: 56, alt: true } },
+    },
+    skills: knownNotes(layout),
+  }),
+  // The inputs come from the tooltips, which a story does not load.
+  texts: 17,
+  unsureTexts: [],
+  noInputs: undefined,
+}
 // Only A has, for sure, the class and spec of the layout: B's spec is not known.
 const ninjas = ['A', 'B'].map((letter) => ({
   id: letter,
@@ -98,6 +104,7 @@ export const NotAvailableUntilTheGameIsClosed = meta.story({
       spacing: { rows: 0, columns: 0 },
       screen: { width: 3440, height: 1440, uiScale: 1 },
       cooldown: false,
+      inputs: false,
       quick: false,
       character: undefined,
       account: '1000001',
@@ -127,6 +134,116 @@ export const SummarySaysWhatIsWritten = meta.story({
         `${facts.quickSlots} quick slots, and sets the key of 3 quick slots. ` +
         `It empties the other ${20 - facts.cooldownSlots} cooldown slots, and deletes the notes it can find for them. ` +
         'Every other quick slot and key of the character stays as it is.',
+    )
+  },
+})
+
+/** The skill inputs go under the cooldown slots, so they can be chosen only with those. */
+export const SkillInputs = meta.story({
+  name: 'Skill inputs in the game',
+  play: async ({ args, canvas, userEvent }) => {
+    const inputs = () => canvas.getByRole('switch', { name: 'Show skill inputs in-game' })
+    const cooldown = canvas.getByRole('switch', { name: 'Update the cooldown slots on my character' })
+    await expect(inputs()).toBeDisabled()
+    await userEvent.click(cooldown)
+    await userEvent.click(inputs())
+    await expect(canvas.getByText(/^This writes the places/)).toHaveTextContent(
+      'It shows the input of 17 skills under their cooldown slots, in place of any note there.',
+    )
+    await userEvent.click(cooldown)
+    await expect(inputs()).toBeDisabled()
+    await expect(inputs()).not.toBeChecked()
+    await userEvent.click(cooldown)
+    await userEvent.click(canvas.getByRole('checkbox', closed))
+    await userEvent.click(canvas.getByRole('button', apply))
+    await expect((args.way as Folder).onApply).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({ cooldown: true, inputs: true, quick: false }),
+    )
+  },
+})
+
+/** The user's own notes have characters the game does not know: a warning, and the layout is applied anyway. */
+export const SkillInputsNotShownProperly = meta.story({
+  name: 'Skill inputs the game may not show properly',
+  args: {
+    startSpacing: { rows: 25, columns: 0 },
+    facts: {
+      ...facts,
+      unsureTexts: [
+        { name: 'Fox Claw', text: '⇧ + E' },
+        { name: 'Ghost Step', text: '↖ twice' },
+      ],
+    },
+  },
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('switch', { name: /cooldown slots/ }))
+    await userEvent.click(canvas.getByRole('switch', { name: 'Show skill inputs in-game' }))
+    await expect(canvas.queryByText('Fox Claw: ⇧ + E')).toBeNull()
+    await userEvent.click(canvas.getByRole('button', { name: 'Show texts' }))
+    await expect(canvas.getByText('Fox Claw: ⇧ + E')).toBeVisible()
+    await userEvent.click(canvas.getByRole('checkbox', closed))
+    await userEvent.click(canvas.getByRole('button', apply))
+    await expect((args.way as Folder).onApply).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({ cooldown: true, inputs: true }),
+    )
+  },
+})
+
+/** No skill of the cooldown slots has an input: there is nothing to show. */
+export const SkillInputsNotAvailable = meta.story({
+  name: 'No skill inputs to show',
+  args: {
+    facts: {
+      ...facts,
+      texts: 0,
+      noInputs: 'The app knows no input of the skills in the cooldown slots.',
+    },
+  },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('switch', { name: /cooldown slots/ }))
+    await expect(canvas.getByRole('switch', { name: 'Show skill inputs in-game' })).toBeDisabled()
+  },
+})
+
+/** The inputs raise Rows to 25% while they are on, and say so. */
+export const SkillInputsRaiseRows = meta.story({
+  name: 'Skill inputs adjust the row spacing',
+  args: { startSpacing: { rows: 10, columns: 5 } },
+  play: async ({ args, canvas, userEvent }) => {
+    const rows = within(canvas.getByRole('group', { name: 'Rows' }))
+    const inputs = canvas.getByRole('switch', { name: 'Show skill inputs in-game' })
+    await userEvent.click(canvas.getByRole('switch', { name: /cooldown slots/ }))
+    await userEvent.click(inputs)
+    await expect(rows.getByRole('status')).toHaveTextContent('25%')
+    await userEvent.click(inputs)
+    await expect(rows.getByRole('status')).toHaveTextContent('10%')
+    await userEvent.click(inputs)
+    await expect(canvas.getByText(/^Your row spacing was adjusted to 25%/)).toBeVisible()
+    await userEvent.click(canvas.getByRole('checkbox', closed))
+    await userEvent.click(canvas.getByRole('button', apply))
+    await expect((args.way as Folder).onApply).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({ inputs: true, spacing: { rows: 25, columns: 5 } }),
+    )
+  },
+})
+
+/** "Leave it at 10%" puts Rows back, and it is not raised again. */
+export const SkillInputsLeaveRows = meta.story({
+  name: 'Skill inputs, row spacing left as it was',
+  args: { startSpacing: { rows: 10, columns: 5 } },
+  play: async ({ args, canvas, userEvent }) => {
+    const inputs = canvas.getByRole('switch', { name: 'Show skill inputs in-game' })
+    await userEvent.click(canvas.getByRole('switch', { name: /cooldown slots/ }))
+    await userEvent.click(inputs)
+    await userEvent.click(canvas.getByRole('button', { name: 'Leave it at 10%' }))
+    await expect(canvas.queryByText(/^Your row spacing was adjusted/)).toBeNull()
+    await expect(inputs).toHaveFocus()
+    await userEvent.click(inputs)
+    await userEvent.click(inputs)
+    await userEvent.click(canvas.getByRole('checkbox', closed))
+    await userEvent.click(canvas.getByRole('button', apply))
+    await expect((args.way as Folder).onApply).toHaveBeenCalledExactlyOnceWith(
+      expect.objectContaining({ inputs: true, spacing: { rows: 10, columns: 5 } }),
     )
   },
 })
@@ -230,8 +347,8 @@ export const PlacesAlreadyThere = meta.story({
     await expect(args.onApplied).toHaveBeenCalledExactlyOnceWith({
       title: 'Nothing was written: what you chose to apply is already in General of account 1000001.',
       text:
-        'Not compared: the cooldown slots and their input guide, and the quick slots and their keys. ' +
-        'To apply them too, turn on their "Overwrite" choice.',
+        'Not compared: the cooldown slots and their skill inputs, and the quick slots and their keys. ' +
+        'To apply them too, turn on their choice.',
     })
   },
 })

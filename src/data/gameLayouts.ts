@@ -4,7 +4,7 @@
 // specs/app-screens.md, "Layouts from the game"; decision 0054.
 import type { ViewSlot } from '../components/LayoutView/LayoutView.tsx'
 import type { GamePlace } from './accountFile.ts'
-import type { CharacterSlots } from './characterFile.ts'
+import { gameNote, type CharacterSlots } from './characterFile.ts'
 import type { ClassSpec } from './classes.ts'
 import { drawnInputs } from './comboPage.ts'
 import { drawnAt, savedAt, slotName, type LayoutSlots, type Spacing } from './layoutEditing.ts'
@@ -308,7 +308,7 @@ export function readyMadeCopy(
   if (!slots) return { ...layout, cd, qs, spacing }
   const drawn = drawnInputs(layout)
   const notes = Object.entries(notesFor(cd, slots, layout, data)).filter(
-    ([skill, note]) => note !== drawn?.[skill],
+    ([skill, note]) => note !== gameNote(drawn[skill] ?? ''),
   )
   const inputs = { ...layout.inputs, ...Object.fromEntries(notes) }
   return {

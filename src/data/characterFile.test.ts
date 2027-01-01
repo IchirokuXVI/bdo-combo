@@ -146,10 +146,11 @@ test('a text is written for a character with no note yet', () => {
   expect(notesOf(result)).toEqual([NOTES[0], note(222, '1'), NOTES[3]])
 })
 
-test('a text the game cannot show is refused', () => {
-  expect(applyCooldownSlots(characterFile(), withText('\u21e7+E'), SKILLS)).toEqual({
-    refused: 'The text of Made-up skill has a character the app cannot write into the game: \u21e7',
-  })
+test('a character the game does not know is written as a question mark', () => {
+  // Decision 0097, point 10: a quote would end the note early and break the file.
+  const notes = [NOTES[0], note(222, 'old'), NOTES[3]]
+  const result = applyCooldownSlots(characterFile(KEYS, notes), withText('\u21e7+E "x"'), SKILLS)
+  expect(notesOf(result)).toEqual([NOTES[0], note(222, '?+E ?x?'), NOTES[3]])
 })
 
 test('only the key line of a slot of the layout changes', () => {

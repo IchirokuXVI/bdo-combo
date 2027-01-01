@@ -40,7 +40,7 @@ export const OneChosen = meta.story({ name: 'One chosen' })
 export const QuestionShownSideBySide = meta.story({
   name: 'Question shown, side by side',
   args: {
-    label: 'Which game layout should it overwrite?',
+    label: 'Which game layout should it update?',
     shown: true,
     beside: true,
     options: [
