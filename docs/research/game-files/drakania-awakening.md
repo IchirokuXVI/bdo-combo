@@ -1,6 +1,6 @@
 # Drakania Awakening from the game's files
 
-Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` by
+Checked: 2027-01-01. Client 3569, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`drakania-awakening.json`](drakania-awakening.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -17,7 +17,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | hits not explained | 0 |
 | with ways into other skills | 51 |
 | starts | 148 |
-| pairs "start of A into B" with a way in | 3612 |
+| pairs "start of A into B" with a way in | 3488 |
 | of them only with a condition that could not be judged | 405 |
 
 ## Checks

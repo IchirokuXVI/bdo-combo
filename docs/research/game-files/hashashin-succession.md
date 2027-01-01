@@ -1,6 +1,6 @@
 # Hashashin Succession from the game's files
 
-Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` by
+Checked: 2027-01-01. Client 3569, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`hashashin-succession.json`](hashashin-succession.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -25,11 +25,11 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | check | result |
 |---|---|
 | skills and ranks in the class's windows, against [`skill-classes.json`](../skill-classes.json) | 220 the same class, 0 another class, 45 not in ours |
-| names, against [`skill-tooltips.json`](../hashashin-succession/skill-tooltips.json) (S04, 2026-12-22) | 77 of 77 |
-| cooldowns | 77 of 77 |
-| tooltip lines | 563 the same; 0 only in the game, 0 only in ours |
-| key lines | 149 the same; 0 only in the game, 0 only in ours |
-| skills with damage | 26 in both; 1 only here, 29 only in ours |
+| names, against [`skill-tooltips.json`](../hashashin-succession/skill-tooltips.json) (S04, 2026-12-22) | 74 of 74 |
+| cooldowns | 74 of 74 |
+| tooltip lines | 550 the same; 0 only in the game, 0 only in ours |
+| key lines | 141 the same; 0 only in the game, 0 only in ours |
+| skills with damage | 26 in both; 2 only here, 29 only in ours |
 | hits against the tooltip | 24 same; 3 same, with a key held or pressed; 1 same, with every max used; 1 within the tooltip's max, by its summon |
 | the time rule against the lengths stored in the class's file | 4207 of 4211 directly, 4 more when counted in steps of 1/100 s; 44 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 9867 of 107219: kind 71 5080, word 317 2923, word 75 1068, word 316 979, word 216 885 |
@@ -68,6 +68,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | 7151 | Succession: Hourglass of Defiance | damage only in ours | | replaced here by 5611 Hourglass of Defiance III |
 | 7152 | Succession: Hourglass of Death | damage only in ours | | replaced here by 5493 Absolute: Hourglass of Death |
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
+| 5604 | Arid Assault | damage only here | | ours has the tooltip of its Succession version, 5702 |
 
 Conditions that could not be judged, by the pairs that need them: `not learned(5487)` 49; `blocked and guard gauge(4,100,0)` 1.
 

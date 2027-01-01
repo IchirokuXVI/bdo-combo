@@ -1,6 +1,6 @@
 # Lahn Awakening from the game's files
 
-Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` by
+Checked: 2027-01-01. Client 3569, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`lahn-awakening.json`](lahn-awakening.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -17,7 +17,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | hits not explained | 0 |
 | with ways into other skills | 51 |
 | starts | 85 |
-| pairs "start of A into B" with a way in | 2169 |
+| pairs "start of A into B" with a way in | 2121 |
 | of them only with a condition that could not be judged | 52 |
 
 ## Checks
@@ -42,7 +42,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | 2958 | Coax | damage only in ours | | replaced here by 3310 Absolute: Coax |
 | 2959 | Salp'uri Purge | damage only in ours | | replaced here by 3311 Absolute: Salp'uri Purge |
 | 2976 | Pendulum Kick III | damage only in ours | | replaced here by 3301 Absolute: Pendulum Kick |
-| 2977 | Flow: Pendulum Kick II | damage only in ours | | no way in the class's file starts it; 4 attacks of other skills' pieces have its number |
+| 2977 | Flow: Pendulum Kick II | damage only in ours | | replaced by 3302 Absolute: Pendulum Kick II |
 | 2981 | Crescent Barrage V | damage only in ours | | replaced here by 3303 Absolute: Crescent Barrage |
 | 2986 | Blooming Nether Flower VI | damage only in ours | | replaced here by 3305 Absolute: Blooming Nether Flower |
 | 2989 | Berated Ghost IV | damage only in ours | | replaced here by 3306 Absolute: Berated Ghost |
@@ -58,7 +58,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | 3019 | Dismemberment IV | damage only in ours | | replaced here by 3317 Absolute: Dismemberment |
 | 3021 | Catasetum III | damage only in ours | | replaced here by 3318 Absolute: Catasetum |
 | 3024 | Wind Orchid IV | damage only in ours | | replaced here by 3319 Absolute: Wind Orchid |
-| 3026 | Flow: Sacred Dance III | damage only in ours | | no way in the class's file starts it; 16 attacks of other skills' pieces have its number |
+| 3026 | Flow: Sacred Dance III | damage only in ours | | replaced by 3320 Absolute: Sacred Dance |
 | 3149 | Spring Breeze III | damage only in ours | | replaced here by 3321 Absolute: Spring Breeze |
 | 3152 | Ethereal Dance | damage only in ours | | replaced here by 3322 Absolute: Ethereal Dance |
 | 3224 | Moon Slash IV | damage only in ours | | replaced here by 3300 Absolute: Moon Slash |

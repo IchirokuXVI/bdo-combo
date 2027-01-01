@@ -1,6 +1,6 @@
 # Ranger Awakening from the game's files
 
-Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` by
+Checked: 2027-01-01. Client 3569, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`ranger-awakening.json`](ranger-awakening.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -17,7 +17,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | hits not explained | 0 |
 | with ways into other skills | 46 |
 | starts | 85 |
-| pairs "start of A into B" with a way in | 1661 |
+| pairs "start of A into B" with a way in | 1627 |
 | of them only with a condition that could not be judged | 166 |
 
 ## Checks
@@ -46,10 +46,10 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | 1093 | Charging Wind IV | damage only in ours | | replaced here by 2855 Absolute: Charging Wind |
 | 1098 | Will of the Wind V | damage only in ours | | replaced here by 2857 Absolute: Will of the Wind |
 | 1100 | Tearing Arrow III | damage only in ours | | replaced here by 2858 Absolute: Tearing Arrow |
-| 1101 | Ultimate: Tearing Arrow | damage only in ours | | no way in the class's file starts it; 8 attacks of other skills' pieces have its number |
-| 1102 | Extreme: Charging Wind | damage only in ours | | no way in the class's file starts it; 94 attacks of other skills' pieces have its number |
+| 1101 | Ultimate: Tearing Arrow | damage only in ours | | replaced by 2858 Absolute: Tearing Arrow |
+| 1102 | Extreme: Charging Wind | damage only in ours | | replaced by 2856 Absolute: Extreme Charging Wind |
 | 1105 | Penetrating Wind IV | damage only in ours | | replaced here by 2859 Absolute: Penetrating Wind |
-| 1112 | Ultimate: Razor Wind | damage only in ours | | no way in the class's file starts it; 6 attacks of other skills' pieces have its number |
+| 1112 | Ultimate: Razor Wind | damage only in ours | | replaced by 2862 Absolute: Razor Wind |
 | 1126 | Blasting Gust III | damage only in ours | | replaced here by 2865 Absolute: Blasting Gust |
 | 1251 | Round Kick IV | damage only in ours | | replaced here by 2864 Absolute: Round Kick |
 | 1253 | Evasive Shot III | damage only in ours | | replaced here by 2860 Absolute: Evasive Shot |

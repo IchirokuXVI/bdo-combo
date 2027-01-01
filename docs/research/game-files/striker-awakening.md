@@ -1,6 +1,6 @@
 # Striker Awakening from the game's files
 
-Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` by
+Checked: 2027-01-01. Client 3569, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`striker-awakening.json`](striker-awakening.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -17,7 +17,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | hits not explained | 0 |
 | with ways into other skills | 61 |
 | starts | 152 |
-| pairs "start of A into B" with a way in | 4070 |
+| pairs "start of A into B" with a way in | 3983 |
 | of them only with a condition that could not be judged | 239 |
 
 ## Checks
@@ -25,9 +25,9 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | check | result |
 |---|---|
 | skills and ranks in the class's windows, against [`skill-classes.json`](../skill-classes.json) | 249 the same class, 0 another class, 45 not in ours |
-| names, against [`skill-tooltips.json`](../striker-awakening/skill-tooltips.json) (S04, 2026-12-22) | 106 of 106 |
+| names, against [`skill-tooltips.json`](../striker-awakening/skill-tooltips.json) (S04, 2027-01-01) | 106 of 106 |
 | cooldowns | 106 of 106 |
-| tooltip lines | 801 the same; 0 only in the game, 0 only in ours |
+| tooltip lines | 802 the same; 0 only in the game, 0 only in ours |
 | key lines | 256 the same; 0 only in the game, 0 only in ours |
 | skills with damage | 49 in both; 1 only here, 24 only in ours |
 | hits against the tooltip | 36 same; 11 same, line by line; 8 same, with a key held or pressed; 2 same, line by line, over all its pieces; 1 other hits than the tooltip's; 1 same, with every max used; 1 same, line by line, by its summon; 1 each tooltip line alone |
@@ -98,22 +98,22 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 2553 | Flow: Deathstrike | 3 | 954% x2 | same | 212, 191 |
 | 2554 | Flow: Bombardment | 3 | 1431% x2 | same | 274, 320, 274 |
 | 2557 | Rising Blast Combo | 0 | 2048% x4 | same | 232, 299 |
-| 2560 | Endless Fight | 4 | 3975% x2 | same | 380, 311 |
+| 2560 | Endless Fight | 4 | 4457% x2 | same | 380, 311 |
 | 2561 | Hell Break | 25 | 2182% x1, 775% x5 | same, line by line | 142, 142, 180, 142, 142, 142 |
-| 2565 | Ultimate Crush IV | 6 | 3827% x1, 3827% x2, 3827% x2, 1132% x1, 1132% x2 | same, line by line | 235, 302 |
-| 2569 | Infernal Destruction IV | 6 | 5496% x4, 3664% x1, 943% x3 | same, line by line | 374, 288, 374, 8, 288 |
-| 2573 | Skull Crusher IV | 7 | 5524% x2, 7164% x2, 1132% x3 | same, line by line | 280, 8, 332, 8 |
-| 2576 | Spiral Cannon III | 6 | 3382% x3, 2900% x2 | same, line by line, over all its pieces | 348, 8 |
-| 2579 | Endless Explosion III | 5 | 3199% x2, 3199% x2, 1132% x4 | same, with every max used | 271, 263, 241 |
-| 2582 | Rampaging Predator III | 8 | 6712% x2, 1226% x5 | same, line by line | 305, 314, 321, 305, 310 |
+| 2565 | Ultimate Crush IV | 6 | 4060% x1, 4060% x2, 4060% x2, 1132% x1, 1132% x2 | same, line by line | 235, 302 |
+| 2569 | Infernal Destruction IV | 6 | 5757% x4, 3838% x1, 943% x3 | same, line by line | 374, 288, 374, 8, 288 |
+| 2573 | Skull Crusher IV | 7 | 5975% x2, 7749% x2, 1132% x3 | same, line by line | 280, 8, 332, 8 |
+| 2576 | Spiral Cannon III | 6 | 3727% x3, 3196% x2 | same, line by line, over all its pieces | 348, 8 |
+| 2579 | Endless Explosion III | 5 | 3349% x2, 3349% x2, 1132% x4 | same, with every max used | 271, 263, 241 |
+| 2582 | Rampaging Predator III | 8 | 7099% x2, 1226% x5 | same, line by line | 305, 314, 321, 305, 310 |
 | 2642 | Gardbrace Training V | 0 | 1170% x1, 1170% x1, 1170% x1, 1170% x1, 1170% x1 | same, with a key held or pressed | 265 |
-| 2643 | Fallout | 5 | 6624% x2 | same | 258, 277 |
+| 2643 | Fallout | 5 | 7180% x2 | same | 258, 277 |
 | 2644 | Flow: Crosswind | 10 | 4800% x2 | same | 390 |
 | 2645 | Ferocious Assault | 6 | 1559% x2 | same | 90, 91, 345 |
-| 2647 | Battle Cry | 10 | 5879% x4, 6738% x1 | same | 350, 350 |
-| 2648 | Echo Spirit | 12 | 2423% x8 | same, line by line, by its summon | 157, 204 |
-| 2649 | Savage Somersault | 7 | 5200% x2 | same | 339 |
-| 2650 | Flow: Bite Off | 10 | 7895% x2, 2846% x3 | same, line by line | 336, 327 |
+| 2647 | Battle Cry | 10 | 7550% x4, 8654% x1 | same | 350, 350 |
+| 2648 | Echo Spirit | 11 | 3070% x8 | same, line by line, by its summon | 157, 204 |
+| 2649 | Savage Somersault | 7 | 5483% x2 | same | 339 |
+| 2650 | Flow: Bite Off | 10 | 8156% x2, 2846% x3 | same, line by line | 336, 327 |
 | 2759 | Rising Wolf Fang | 10 | 2881% x2, 2881% x2 | same | 314 |
 | 2910 | Perfect Blow | 15 | 2502% x2 | same | 185 |
 | 2911 | Iron Fist Fury | 15 | 3134% x2 | same | 499 |
@@ -146,4 +146,4 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 4043 | Explosive Jolt | 7 | 2606% x1, 5241% x2 | same | 406, 404 |
 | 5372 | Heart and Soul | 8 | 6856% x2, 6528% x3 | same, line by line | 253, 172, 253, 172 |
 | 6126 | Elvia: Predatory Instincts | 15 | 7486% x3 | same | 373 |
-| 6458 | Autumn Blaze | 7 | 4637% x1, 4637% x2, 943% x2 | same, line by line | 309, 321, 317, 329 |
+| 6458 | Autumn Blaze | 7 | 5059% x1, 5059% x2, 943% x2 | same, line by line | 309, 321, 317, 329 |

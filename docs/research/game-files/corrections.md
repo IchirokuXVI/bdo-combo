@@ -13,7 +13,7 @@ game's value; nothing in them is changed by hand. Whoever builds the app's own v
 | Nova Succession | 5968 Succession: Face the Darkness | 986% x4, `removed` in [`nova-succession.json`](nova-succession.json) | ignore it; use 5758 Absolute: Face the Darkness (3550% x2) | confirmed by a test in the game; no patch note found that says so |
 | Ranger Awakening | 2866 Absolute: Descending Current | tooltip 2360% x2 and x1, so 3 hits; 19 or more attacks in the files | **5 hits on one enemy** | measured by the owner: always 5 |
 | Striker, both | 4043 Explosive Jolt | tooltip 2606% x1 and 5241% x2, 13088%; its 3 attacks are all of the first line | **3 hits of 2606%**, 7818%: the tooltip is wrong | measured by the owner: 3 equal hits, in two uses |
-| Striker Awakening | 2579 Endless Explosion III | "Attacks 1, 2, and 3 damage 3199% x2" was read as 2 hits in all | **8 hits of 3199%**, 2 for each of its 4 attacks: 30120% with the 4 hits of the Echo Spirit Effect, 17324% before | measured by the owner; the 8 attacks are in the files |
+| Striker Awakening | 2579 Endless Explosion III | "Attacks 1, 2, and 3 damage 3349% x2" is read as 2 hits in all | **8 hits of 3349%**, 2 for each of its 4 attacks: 31320% with the 4 hits of the Echo Spirit Effect, 17924% as read | measured by the owner; the 8 attacks are in the files |
 | Awakening, Ascension and Talent of every class with an Elvia skill, 27 specs (Succession does not have it, [decision 0088](../../../specs/decisions/0088-succession-has-no-awakening-skills.md)) | the 27 skills named "Elvia: ..." | damage, cooldown 12 or 15 s | **ignore them completely**: they need a buff that only Elvia gives, and that is not always up there | the owner, 2026-12-28 ([decision 0083](../../../specs/decisions/0083-elvia-skills-are-left-out.md)) |
 | Striker Awakening | 3050 Absolute: Wolf's Hunger | 5 attacks, each at "an enemy to go to"; the files do not say if it goes back to the same one | **5 hits on one enemy**, 7860% | the owner, 2026-12-28 |
 | Mystic, both | 2732 Wolf's Frenzy | the same; the tooltip says 1653% x1, "max 5 hits" | **5 hits on one enemy**, 8265% | the owner, 2026-12-28 |
@@ -77,7 +77,7 @@ to test it again unless a patch changes the skill.
 
 The owner, 2026-12-28, Marni's Combat Analyzer on a scarecrow: 4 attacks of 2 hits, each
 with its own animation, and the damage drops after the 4th, when the skill starts again on
-cooldown. A picture shows 6 of the hits off cooldown: 468.3 four times, critical, and
+cooldown. That was client 3561, with 3199%; client 3569 has 3349% and the same attacks. A picture shows 6 of the hits off cooldown: 468.3 four times, critical, and
 191.9 twice, normal, which is 3199% for each. On cooldown: 280.9, critical, 60% of it.
 Shift + RMB once does only the first attack; holding goes on.
 

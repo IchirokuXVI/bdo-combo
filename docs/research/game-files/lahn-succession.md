@@ -1,6 +1,6 @@
 # Lahn Succession from the game's files
 
-Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` by
+Checked: 2027-01-01. Client 3569, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`lahn-succession.json`](lahn-succession.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -25,11 +25,11 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | check | result |
 |---|---|
 | skills and ranks in the class's windows, against [`skill-classes.json`](../skill-classes.json) | 241 the same class, 0 another class, 45 not in ours |
-| names, against [`skill-tooltips.json`](../lahn-succession/skill-tooltips.json) (S04, 2026-12-22) | 89 of 89 |
-| cooldowns | 89 of 89 |
-| tooltip lines | 645 the same; 0 only in the game, 0 only in ours |
-| key lines | 217 the same; 0 only in the game, 0 only in ours |
-| skills with damage | 34 in both; 1 only here, 33 only in ours |
+| names, against [`skill-tooltips.json`](../lahn-succession/skill-tooltips.json) (S04, 2026-12-22) | 86 of 86 |
+| cooldowns | 86 of 86 |
+| tooltip lines | 630 the same; 0 only in the game, 0 only in ours |
+| key lines | 211 the same; 0 only in the game, 0 only in ours |
+| skills with damage | 33 in both; 2 only here, 33 only in ours |
 | hits against the tooltip | 22 same; 8 same, with a key held or pressed; 3 each tooltip line alone; 2 same, with every max used; 1 within the tooltip's max |
 | the time rule against the lengths stored in the class's file | 4371 of 4376 directly, 4 more when counted in steps of 1/100 s; 63 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 327 of 170944: word 216 314, word 75 13 |
@@ -71,6 +71,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | 3316 | Absolute: Pendulum Cleaver | damage only in ours | | replaced here by 4895 Prime: Pendulum Cleaver III |
 | 3321 | Absolute: Spring Breeze | damage only in ours | | replaced here by 4901 Prime: Spring Breeze III |
 | 4928 | Succession: Flow: Pendulum Kick | damage only in ours | | in no skill window of the game, and no key starts it; no attack in the class's file has its number |
+| 3302 | Absolute: Pendulum Kick II | damage only here | | ours has the tooltip of its Succession version, 4928 |
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
 | | 1 pieces | time rule | largest: 0.8 of 30 per second | of the party skill or a film: no skill with damage uses them |
 

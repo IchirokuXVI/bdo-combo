@@ -1,6 +1,6 @@
 # Shai Talent from the game's files
 
-Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` by
+Checked: 2027-01-01. Client 3569, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`shai-talent.json`](shai-talent.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -16,8 +16,8 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | hits explained | 21 |
 | hits not explained | 0 |
 | with ways into other skills | 21 |
-| starts | 38 |
-| pairs "start of A into B" with a way in | 555 |
+| starts | 42 |
+| pairs "start of A into B" with a way in | 633 |
 | of them only with a condition that could not be judged | 0 |
 
 ## Checks
@@ -32,7 +32,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | skills with damage | 19 in both; 1 only here, 0 only in ours |
 | hits against the tooltip | 14 same; 5 same, with every max used; 1 within the tooltip's max, over all its pieces; 1 same, line by line, by its summon |
 | the time rule against the lengths stored in the class's file | 3900 of 3904 directly, 4 more when counted in steps of 1/100 s; 25 with slow motion left out |
-| ways into a skill, on foot, with a condition that has no name | 10622 of 50038: kind 21 10147, word 216 475 |
+| ways into a skill, on foot, with a condition that has no name | 475 of 50038: word 216 475 |
 
 ## Differences
 
@@ -60,10 +60,10 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 3850 | Swing Swing X | 0 | 3326% x1 | same | 263 |
 | 3854 | Twirl IV | 0 | 1989% x1, 2678% x1 | same, with every max used | 266, 254, 250, 254 |
 | 3858 | Sprinkle-Sparkle IV | 0 | 4220% x1 | same | 169, 187, 169 |
-| 3866 | One-Two-Three V | 5 | 3082% x1, 2232% x1, 6595% x1 | within the tooltip's max, over all its pieces | 344, 314, 345, 326 |
-| 3869 | Hop-Three III | 3 | 3637% x1 | same, with every max used | 268, 276 |
-| 3874 | Kwik-Two V | 4 | 3822% x1 | same, with every max used | 209, 211 |
-| 3878 | Twirl-Three IV | 3 | 2672% x3, 4453% x1 | same, with every max used | 322, 309 |
+| 3866 | One-Two-Three V | 5 | 3082% x1, 2232% x1, 6595% x1 | within the tooltip's max, over all its pieces | 344, 314, 345, 317, 326 |
+| 3869 | Hop-Three III | 3 | 3637% x1 | same, with every max used | 268, 252, 276 |
+| 3874 | Kwik-Two V | 4 | 3822% x1 | same, with every max used | 209, 211, 195 |
+| 3878 | Twirl-Three IV | 3 | 2672% x3, 4453% x1 | same, with every max used | 322, 309, 294 |
 | 3884 | Eat This! VI | 5 | 7550% x2 | same | 244, 215, 229 |
 | 3889 | Go Away III | 6 | 2659% x2 | same | 103 |
 | 4100 | Earth's Tremble | 15 | 10114% x2 | same | 191, 120 |

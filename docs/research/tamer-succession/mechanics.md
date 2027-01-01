@@ -17,7 +17,7 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | what it changes | attacks with some skills: 1219% for each hit; 5 hits with Prime: Trample, 3 with Bolt Wave, 7 with Roaring, 3 and a last of x2 with Allround Spinner |
 | used up or runs out | ends by himself |
 | when it does not work | she is in water, or he is far |
-| what the app does today | not counted: 7 hits of 4076% are all that Prime: Allround Spinner has in the app |
+| what the app does today | not counted: 7 hits of 4647% are all that Prime: Allround Spinner has in the app |
 | source of each value | tooltips of 4486, 4490, 4500 and 4779; the 1219% is from 4477 |
 
 ## Combos
@@ -60,7 +60,7 @@ For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game
 | In Succession Heuklang comes from 4477 Prime: Summon Heuklang and does 1219% a hit, not the 933% of 1347 that the page had | files | text of 4477: `SUMMONHAETAE_0(1219)` |
 | Heuklang is called once an hour and needs no orders in PvE | player | S216, 2025-07-22 |
 | Bolt Wave is used three times a pass, also on cooldown: it is the second best damage for its time and keeps its add-ons on | player | S216, 2025-07-22; 4486 has no cooldown by its tooltip |
-| Upward Claw is worth it only when its first attack is skipped | player | S216, 2025-07-22: 4494 is 3050% x2, then 6710% x2 |
+| Upward Claw is worth it only when its first attack is skipped | player | S216, 2025-07-22: 4494 was 3050% x2, then 6710% x2; since client 3569, 3538% x2, then 7784% x2 |
 | Dark Gaoler is the best damage for its time when its end is cut | player | S216, 2025-07-22 |
 | Prime: Trample (AP), Fearful Trembling and Allround Spinner are filler: too slow for their damage | player | S216, 2025-07-22 |
 | Jolt Stab leads into another skill of the two choices with S+LMB after its second hit | player | S216, 2025-07-22; the transcript says 'burst spike', 4040 Breath Spike by its sound, unverified |

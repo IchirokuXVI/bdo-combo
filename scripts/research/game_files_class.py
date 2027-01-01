@@ -1144,7 +1144,7 @@ CHOICES = json.loads((RESEARCH / "choices.json").read_text(encoding="utf-8"))["c
 if game_files_lib.ALWAYS_UP:
     VERSION_OF_LINE.update({(h["skill"], h["line"]): m for p in on_foot for h in hits(p) if is_attack(h) and (m := asks_version(h))})
     first_piece.cache_clear()
-result = {"client": 3561, "checked": "2026-12-26", "file": file_name, "class": tables["text"][21, CLASS, 0, 0, 0], "called": {}, "specs": {}}
+result = {"client": 3569, "checked": "2027-01-01", "file": file_name, "class": tables["text"][21, CLASS, 0, 0, 0], "called": {}, "specs": {}}
 for spec, numbers in specs.items():
     if ONLY and spec != ONLY:
         continue

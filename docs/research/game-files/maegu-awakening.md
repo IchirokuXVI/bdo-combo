@@ -1,6 +1,6 @@
 # Maegu Awakening from the game's files
 
-Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` by
+Checked: 2027-01-01. Client 3569, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`maegu-awakening.json`](maegu-awakening.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -17,8 +17,8 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | hits not explained | 0 |
 | with ways into other skills | 44 |
 | starts | 138 |
-| pairs "start of A into B" with a way in | 3050 |
-| of them only with a condition that could not be judged | 340 |
+| pairs "start of A into B" with a way in | 3010 |
+| of them only with a condition that could not be judged | 45 |
 
 ## Checks
 
@@ -32,7 +32,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | skills with damage | 41 in both; 1 only here, 17 only in ours |
 | hits against the tooltip | 24 same; 9 same, with a key held or pressed; 8 same, with every max used; 3 same, line by line |
 | the time rule against the lengths stored in the class's file | 4542 of 4546 directly, 4 more when counted in steps of 1/100 s; 45 with slow motion left out |
-| ways into a skill, on foot, with a condition that has no name | 38405 of 136772: kind 21 37765, word 216 569, word 75 71 |
+| ways into a skill, on foot, with a condition that has no name | 640 of 136772: word 216 569, word 75 71 |
 
 ## Differences
 
@@ -57,7 +57,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | 7242 | Ghost Bomb IV | damage only in ours | | replaced here by 7243 Absolute: Ghost Bomb |
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
 
-Conditions that could not be judged, by the pairs that need them: `kind21?(1,0,0)` 295; `not learned(7388)` 45.
+Conditions that could not be judged, by the pairs that need them: `not learned(7388)` 45.
 
 ## Left out
 

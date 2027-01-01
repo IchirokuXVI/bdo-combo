@@ -1,6 +1,6 @@
 # Dosa Awakening from the game's files
 
-Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` by
+Checked: 2027-01-01. Client 3569, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`dosa-awakening.json`](dosa-awakening.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -17,8 +17,8 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | hits not explained | 1 |
 | with ways into other skills | 52 |
 | starts | 107 |
-| pairs "start of A into B" with a way in | 2903 |
-| of them only with a condition that could not be judged | 610 |
+| pairs "start of A into B" with a way in | 2765 |
+| of them only with a condition that could not be judged | 76 |
 
 ## Checks
 
@@ -32,7 +32,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | skills with damage | 39 in both; 2 only here, 19 only in ours |
 | hits against the tooltip | 28 same; 11 same, with every max used; 7 same, with a key held or pressed; 3 same, line by line; 1 not explained; 1 same, line by line, by its summon; 1 within the tooltip's max |
 | the time rule against the lengths stored in the class's file | 3987 of 3991 directly, 4 more when counted in steps of 1/100 s; 27 with slow motion left out |
-| ways into a skill, on foot, with a condition that has no name | 21673 of 78214: kind 21 21294, word 216 379 |
+| ways into a skill, on foot, with a condition that has no name | 402 of 78237: word 216 402 |
 
 ## Differences
 
@@ -61,7 +61,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | 8830 |  | damage only here | | in the awakening window, but without a name in the game; our list leaves it out |
 | 8647 | Absolute: Winter Squall | hits | tooltip 2310% x4, 7722% x2, 1336% x2; found 2310%: 4; 7722%: 2; 1336%: 1, 3, 7 | **unexplained** |
 
-Conditions that could not be judged, by the pairs that need them: `kind21?(1,0,0)` 534; `not learned(8631)` 65; `kind21?(1,0,0) and not learned(8777)` 11.
+Conditions that could not be judged, by the pairs that need them: `not learned(8631)` 65; `not learned(8777)` 11.
 
 ## Left out
 

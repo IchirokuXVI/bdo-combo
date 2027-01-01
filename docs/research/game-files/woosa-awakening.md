@@ -1,6 +1,6 @@
 # Woosa Awakening from the game's files
 
-Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` by
+Checked: 2027-01-01. Client 3569, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`woosa-awakening.json`](woosa-awakening.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -16,8 +16,8 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | hits explained | 48 |
 | hits not explained | 0 |
 | with ways into other skills | 48 |
-| starts | 131 |
-| pairs "start of A into B" with a way in | 3274 |
+| starts | 132 |
+| pairs "start of A into B" with a way in | 3124 |
 | of them only with a condition that could not be judged | 133 |
 
 ## Checks
@@ -32,7 +32,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | skills with damage | 41 in both; 1 only here, 18 only in ours |
 | hits against the tooltip | 19 same; 12 same, with every max used; 8 same, with a key held or pressed; 3 same, line by line; 3 within the tooltip's max; 2 each tooltip line alone; 1 same, line by line, by its summon |
 | the time rule against the lengths stored in the class's file | 4412 of 4416 directly, 4 more when counted in steps of 1/100 s; 34 with slow motion left out |
-| ways into a skill, on foot, with a condition that has no name | 23455 of 134283: kind 21 22924, word 216 499, word 75 32 |
+| ways into a skill, on foot, with a condition that has no name | 531 of 134283: word 216 499, word 75 32 |
 
 ## Differences
 
@@ -111,7 +111,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 7687 | Perilous Waltz | 10 | 2768% x1, 3114% x2 | same | 302, 182 |
 | 7688 | Soul Cleanse | 5 | 1587% x2, 1587% x1, 1587% x2, 2381% x2, 1827% x3 | within the tooltip's max | 178, 217, 217 |
 | 7689 | Flow: Seocheon Field | 7 | 1681% x2, 1681% x2, 1537% x4 | same, line by line | 251, 234 |
-| 7690 | Bloom Deluge | 7 | 4477% x2, 1827% x6 | within the tooltip's max | 311, 245, 234, 299, 306 |
+| 7690 | Bloom Deluge | 7 | 4477% x2, 1827% x6 | within the tooltip's max | 311, 245, 234, 299, 306, 319 |
 | 7691 | Moonlit Blast | 9 | 4049% x1, 4049% x1, 5062% x2 | same, with every max used | 354, 346 |
 | 7692 | Flow: Bloom | 0 | 1537% x4 | same, line by line, by its summon | 158, 280, 158, 185 |
 | 7696 | Blooming Death IV | 10 | 4785% x1, 4785% x1, 4785% x2 | same, with every max used | 364, 334, 334, 308, 364 |

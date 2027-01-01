@@ -1,6 +1,6 @@
 # Corsair Awakening from the game's files
 
-Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` by
+Checked: 2027-01-01. Client 3569, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`corsair-awakening.json`](corsair-awakening.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -17,7 +17,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | hits not explained | 0 |
 | with ways into other skills | 51 |
 | starts | 107 |
-| pairs "start of A into B" with a way in | 3106 |
+| pairs "start of A into B" with a way in | 3050 |
 | of them only with a condition that could not be judged | 71 |
 
 ## Checks
@@ -25,7 +25,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | check | result |
 |---|---|
 | skills and ranks in the class's windows, against [`skill-classes.json`](../skill-classes.json) | 237 the same class, 0 another class, 45 not in ours |
-| names, against [`skill-tooltips.json`](../corsair-awakening/skill-tooltips.json) (S04, 2026-12-22) | 93 of 93 |
+| names, against [`skill-tooltips.json`](../corsair-awakening/skill-tooltips.json) (S04, 2027-01-01) | 93 of 93 |
 | cooldowns | 93 of 93 |
 | tooltip lines | 705 the same; 0 only in the game, 0 only in ours |
 | key lines | 225 the same; 0 only in the game, 0 only in ours |
@@ -45,7 +45,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | 6511 | Storming Gale IV | damage only in ours | | replaced here by 6512 Absolute: Storming Gale |
 | 6517 | Crashing Wave V | damage only in ours | | replaced here by 6518 Absolute: Crashing Wave |
 | 6523 | Storm Surge V | damage only in ours | | replaced here by 6524 Absolute: Storm Surge |
-| 6534 | Flow: Squall III | damage only in ours | | no way in the class's file starts it; 8 attacks of other skills' pieces have its number |
+| 6534 | Flow: Squall III | damage only in ours | | replaced by 6535 Absolute: Squall |
 | 6544 | Tidal Slash IV | damage only in ours | | replaced here by 6545 Absolute: Tidal Slash |
 | 6553 | Sea Prowler IV | damage only in ours | | replaced here by 6554 Absolute: Sea Prowler |
 | 6558 | Ocean Melancholy IV | damage only in ours | | replaced here by 6559 Absolute: Ocean Melancholy |
@@ -57,7 +57,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | 6585 | Wipe Out IV | damage only in ours | | replaced here by 6586 Absolute: Wipe Out |
 | 6590 | Ocean's Pearl IV | damage only in ours | | replaced here by 6591 Absolute: Ocean's Pearl |
 | 6660 | Whirling Slash III | damage only in ours | | replaced here by 6661 Absolute: Whirling Slash |
-| 6664 | Flow: Tide's Kiss III | damage only in ours | | no way in the class's file starts it; 10 attacks of other skills' pieces have its number |
+| 6664 | Flow: Tide's Kiss III | damage only in ours | | replaced by 6665 Absolute: Tide's Kiss |
 | 6667 | Overflow III | damage only in ours | | replaced here by 6668 Absolute: Overflow |
 | 6715 | Code of the Scallywags | damage only in ours | | in no skill window of the game, and no key starts it; no attack in the class's file has its number |
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
@@ -92,7 +92,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 6518 | Absolute: Crashing Wave | 8 | 4883% x1, 3807% x2, 7614% x1 | same | 238, 195, 232 |
 | 6524 | Absolute: Storm Surge | 9 | 2111% x1, 2111% x2 | same, with every max used | 264 |
 | 6525 | Mareca Swing | 4 | 2133% x1 | same | 230, 202, 202, 220 |
-| 6535 | Absolute: Squall | 5 | 5866% x2 | same | 115 |
+| 6535 | Absolute: Squall | 5 | 6922% x2 | same | 115 |
 | 6545 | Absolute: Tidal Slash | 5 | 2481% x2 | same | 163, 147 |
 | 6548 | Flow: Raging Torrent III | 6 | 2481% x4 | same | 125, 98 |
 | 6554 | Absolute: Sea Prowler | 5 | 3408% x1 | same | 150, 172 |
@@ -129,7 +129,7 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 6719 | Rising Whirlpool | 7 | 6899% x2 | same | 156 |
 | 6720 | Wave Blast | 7 | 8631% x2 | same | 158 |
 | 6721 | Pearl Blast | 10 | 1409% x1, 2817% x2 | same, with every max used | 145 |
-| 6722 | Mareca: Spiral of Dreams | 10 | 3598% x1, 9354% x2 | same, with every max used | 251, 142 |
+| 6722 | Mareca: Spiral of Dreams | 10 | 4677% x1, 12160% x2 | same, with every max used | 251, 142 |
 | 6723 | Mareca: Sea of Dreams | 45 | 2476% x2, 2476% x2 | same | 320 |
 | 6724 | Elvia: Dark Mists | 15 | 11790% x1, 11790% x1 | same | 181 |
 | 6736 | Vigor Rush | 9 | 6283% x1, 7853% x2 | same | 225, 220, 180 |
