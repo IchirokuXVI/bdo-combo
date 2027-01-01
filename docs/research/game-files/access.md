@@ -82,6 +82,36 @@ skill tables and both class files).
 The program prints a warning that it cannot delete `paz_browser_icons.cache`
 in the game folder. It looks for an old file of its own there; harmless.
 
+## What a patch changed
+
+[`game_files_diff.py`](../../../scripts/research/game_files_diff.py) saves each
+version of the game and compares two saved versions. A patch overwrites the old
+files, so **save the new version after each patch, before the next one**, with
+the game closed. It only reads the game folder. It runs without the container:
+it needs Python with numpy, and the program's `PAZ-Parser` folder.
+
+```sh
+python scripts/research/game_files_diff.py <PAZ-Parser> <store> save C:/Pearlabyss/BlackDesert
+python scripts/research/game_files_diff.py <PAZ-Parser> <store> compare 3561 3569
+```
+
+`<store>` is a folder outside the repository; the owner's is
+`D:/Projects/bdo-game-versions`. The report goes to
+`<store>/<old>-<new>/report.md`, with every file in `files.tsv` beside it.
+
+| Question | Answer |
+|---|---|
+| How is a changed file found? | by a fingerprint of its bytes, kept for every file of every saved version |
+| Why not by the sizes in the index? | from client 3554 to 3561, 97 of 198 changed files kept their size (a one-off check of the 860 files we had from both) |
+| What is compared inside a file? | the rows of the skill, skill type and buff tables, and the English texts. Action files only as changed or not |
+| How long, how large? | the first save reads 93 GB in about a minute, a later one only the archives that changed; about 250 MB for each version |
+| `unknown` in a report? | only when the older version was made with `adopt`, from files saved before this script: it has no fingerprints |
+
+**Client 3569 has no `.dbss` files.** The tables are `.bss` now, with the same
+rows, and their offset files are gone. `game_files_tables.py` and
+`game_files_check.py` still ask for the old names, so they read clients up to
+3561 only. What changed in that patch: [`client-3569.md`](client-3569.md).
+
 ## The rest of the setup
 
 `game_files_read.py` reads the shared action file and the class files once
