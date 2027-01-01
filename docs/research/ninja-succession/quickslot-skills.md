@@ -55,9 +55,9 @@ itself with Concealment, so Concealment goes in the quickslot (user,
 
 The game's files name a skill by a number, `SkillNo`
 ([`format.md`](../ui-file/format.md)). The number of each skill is `no` in
-[`combos.json`](combos.json). They were taken on 2026-12-22 from the tables
+[`footage-combos.json`](footage-combos.json). They were taken on 2026-12-22 from the tables
 `COOLDOWN` and `QUICK` of `scripts/research/ui_write_slots.py`, which now
-reads them from `combos.json`. Each is the BDO Codex id of the skill's highest
+reads them from `footage-combos.json`. Each is the BDO Codex id of the skill's highest
 rank (`skills.md`, Table 1; `skill-list.md`), and the same number the Ninja's
 own slots held. The two tables gave the same number for every skill in both.
 
@@ -75,7 +75,7 @@ Two research sources disagree on one skill:
 |---|---|---|---|---|
 | Crescent Slash (`CS`) | 3113, Absolute: Crescent Slash | 5321, Succession: Crescent Slash | 3113 | The Succession version runs by itself after the Absolute skill and does not work in a cooldown slot (user, 2026-12-18). The Python table was changed that day; the page was not |
 
-Skills of `combos.json` with no `no`:
+Skills of `footage-combos.json` with no `no`:
 
 | code | skill | BDO Codex id in the research | why it has no `no` |
 |---|---|---|---|

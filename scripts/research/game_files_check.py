@@ -58,7 +58,7 @@ def cooldowns():
         skills = json.loads((research / spec / "skill-tooltips.json").read_text("utf-8"))["skills"]
         compare(spec, [(int(no), entry.get("cooldown")) for no, entry in skills.items()])
     ninja = research / "ninja-succession"
-    numbers = json.loads((ninja / "combos.json").read_text("utf-8"))["skills"]
+    numbers = json.loads((ninja / "footage-combos.json").read_text("utf-8"))["skills"]
     skills = json.loads((ninja / "skills.json").read_text("utf-8"))["skills"]
     compare("ninja-succession", [(numbers[c]["no"], e.get("cooldown")) for c, e in skills.items() if numbers[c].get("no")])
 

@@ -17,7 +17,7 @@ least --min seconds and apply every buff in the first 3.5 s; loops must last at 
 buff renewed within --buffcap seconds, waits allowed up to --maxwait frames.
 
 Combo C1 (the default start), and any id given to --rate or --start,
-are read from docs/research/ninja-succession/combos.json.
+are read from docs/research/ninja-succession/footage-combos.json.
 
 Usage:
   python ninja_easy_search.py --rate "BH1 M FB ..."            # key changes of a sequence

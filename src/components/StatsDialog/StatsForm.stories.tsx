@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { expect, fn, waitFor } from 'storybook/test'
 import preview from '../../../.storybook/preview'
-import combosFile from '../../../docs/research/ninja-succession/combos.json'
+import combosFile from '../../../docs/research/ninja-succession/footage-combos.json'
 import { SkillIcon } from '../SkillIcon/SkillIcon.tsx'
 import type { ClassSpec } from '../../data/classes.ts'
 import { ADD_ON_SKILLS, type ScoredClass } from '../../data/comboFigures.ts'

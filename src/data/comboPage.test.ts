@@ -87,7 +87,7 @@ describe('the change in DPS after a step', () => {
 describe('the slot a step lights', () => {
   test('with no steps in a link, is the first slot of the skill it is a part of', () => {
     // C1 played on the freestyle layout, which no link joins to it:
-    // step 1, BH1 in combos.json, is in the slot of BH, C16 (SlotNo 15).
+    // step 1, Beheading, is in its slot, C16 (SlotNo 15).
     const freestyle = LAYOUTS.layouts.find((one) => one.id === 'ninja-succession:freestyle')!
     const { steps } = comboSteps(findCombo('ninja-succession', 'C1')!, freestyle)
     expect(steps[0].slot).toBe('C16')

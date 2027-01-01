@@ -1,7 +1,7 @@
-# Research data files: combos.json, skills.json, buffs.json, class-passives.json, class-mechanics.json, sheet-figures.json, zones.json, parameters.json, monster-hp.json, addon-skills.json, layouts.json, skill-classes.json, skill-versions.json and skill-tooltips.json
+# Research data files: combos.json, footage-combos.json, skill-texts.json, skills.json, buffs.json, class-passives.json, class-mechanics.json, sheet-figures.json, zones.json, parameters.json, monster-hp.json, addon-skills.json, layouts.json, skill-classes.json, skill-versions.json and skill-tooltips.json
 
 Status: accepted
-Last updated: 2026-12-29
+Last updated: 2027-01-01
 
 The shape of the data files that hold every string, combo, loop, layout
 and combo–layout link, as
@@ -15,7 +15,9 @@ written (marked **added**). Links are many-to-many:
 
 | File | Holds |
 |---|---|
-| [`../docs/research/ninja-succession/combos.json`](../docs/research/ninja-succession/combos.json) | Succession Ninja skill codes, strings, openers, combos, loops, community combos |
+| [`../docs/research/ninja-succession/combos.json`](../docs/research/ninja-succession/combos.json) | Succession Ninja: strings, openers, combos, loops, community combos, in skill numbers |
+| [`../docs/research/ninja-succession/footage-combos.json`](../docs/research/ninja-succession/footage-combos.json) | The same in skill codes, with the codes and the times of a video. For the scripts and the tests of the method; the app never reads it |
+| [`../docs/research/ninja-succession/skill-texts.json`](../docs/research/ninja-succession/skill-texts.json) | Of some skills of Succession Ninja: our input, and the number the game keeps the input guide text under |
 | [`../docs/research/guardian-succession/combos.json`](../docs/research/guardian-succession/combos.json) | Succession Guardian: a loop and a player's combo, in skill numbers |
 | [`../docs/research/drakania-succession/combos.json`](../docs/research/drakania-succession/combos.json) | Succession Drakania: a loop and a player's combo, in skill numbers |
 | [`../docs/research/ninja-succession/skills.json`](../docs/research/ninja-succession/skills.json) | Succession Ninja skill data: hits, crit bonus, cooldowns, inputs, frames, link pairs, effects |
@@ -68,13 +70,32 @@ A figure a source published goes in `published`, with its source id.
 
 ## combos.json
 
+The app knows every skill by its number, and so do its files: every skill of a
+`combos.json` is a number of the class's `skill-tooltips.json` files, as text
+([decision 0098](decisions/0098-version-2-of-saved-items.md), point 3). The
+app reads the file as it is.
+
+Succession Ninja has a second file, `footage-combos.json`, with the same
+combos in skill codes (`BH`, `FC`), as its footage was written down. The
+research scripts and the tests of the method read it.
+
+| | `combos.json` | `footage-combos.json` |
+|---|---|---|
+| read by | the app | the scripts (`combos_file` of `research_data.py`) and tests |
+| `skills` | `{}` | the codes, below |
+| a skill in `seq` and `exit` | its number: `4719` | its code: `BH`, or `BH1` for a part of it |
+| `times` | never | one combo, B1 |
+| everything else of a combo | the same in both | the same in both |
+
+A Ninja combo of the footage is changed in both files. `research_data.py` turns
+the codes into numbers and checks that each combo of `footage-combos.json` is
+the one of `combos.json`; a combo may be in `combos.json` only.
+
 ### `skills`
 
-An object: skill code → entry. Every code used in a sequence or a layout
-of that class and spec must be here. `{}` in a file with no codes, such as
-Succession Guardian's and Succession Drakania's: its combos, and the layouts of its class and spec, hold
-skill numbers, as text, which must be numbers of the class's
-`skill-tooltips.json` files.
+Of `footage-combos.json`. An object: skill code → entry. Every code used in a
+sequence must be here, and every skill of a layout of that class and spec has
+one with its number: the scripts turn the numbers of `layouts.json` back into codes.
 
 | field | required | values |
 |---|---|---|
@@ -83,19 +104,13 @@ skill numbers, as text, which must be numbers of the class's
 | `row` | yes | row id in `docs/research/<class-spec>/skills.md` Table 2 (`T18`), or `null` when the skill has no row |
 | `of` | no, **added** | code of the skill this is a part of (`BH1`, Beheading's first hit, is `of` `BH`): it uses that skill's slot and cooldown |
 | `quickslot` | yes, except for a part of a skill, **added** | `true` or `false`: whether the skill can be used from a quickslot. The app lists only `true` ones for a quickslot |
-| `no` | no, never on a part of a skill, **added**, from [decision 0041](decisions/0041-applying-a-layout-and-importing-keys.md), row 1 | the number the game's files know the skill by (`SkillNo`), a whole number above 0: what is written in a cooldown slot or a quickslot that holds the skill. Left out when no number was ever written into a slot: the app then cannot put the skill in a slot. Every skill a layout of `layouts.json` holds has one. Sources: [quickslot-skills.md](../docs/research/ninja-succession/quickslot-skills.md), "The number written into a slot" |
+| `no` | no, never on a part of a skill, **added**, from [decision 0041](decisions/0041-applying-a-layout-and-importing-keys.md), row 1 | the number the game's files know the skill by (`SkillNo`), a whole number above 0: what is written in a cooldown slot or a quickslot that holds the skill. Every skill that is not a part of another has one. Sources: [quickslot-skills.md](../docs/research/ninja-succession/quickslot-skills.md), "The number written into a slot" |
 | `quick_no` | no, **added**, from the same decision | the number written in a quickslot, only when it is not `no`, and only on a skill with `quickslot: true`. No skill has one today |
-| `note_no` | no, **added**, from [decision 0050](decisions/0050-apply-writes-the-input-guide.md) | the base number the game keeps the skill's input guide text under (`SkillCoolTimeMemo`), only when it is known and is not `no`. Sources: [edit-experiments.md](../docs/research/ui-file/edit-experiments.md), 2026-12-15 17:16 and 2026-12-23. Not known for Blade Spin |
-| `input` | no, **added**, only with `no` | how the skill is pressed, written over the first line of its tooltip where that is a sentence or leaves a part out ([decision 0071](decisions/0071-ninja-from-the-game-files.md), `proposed`). The same text as `input` in `skills.json`. Six skills: Evasive Shuriken Malice, Heart Aiming, Fatal Blow, Shuriken Flight, Smokescreen, Shadow Slash |
 
 Damage, frames, cooldowns, link pairs and usual inputs are skill data and
 are in `skills.json` (below). The research combo builder page keeps its own
 copy of the times until the app's combo builder replaces it (decision 0031,
 Consequences).
-
-The app knows every skill by its number: `src/data/skillCodes.ts` turns the
-codes of the combos, the layouts and their links into `no` as it reads them, a
-part of a skill into the number of its skill.
 
 ### `combos`
 
@@ -106,20 +121,33 @@ A list, in this order: strings, combos, loops, community combos.
 | `id` | yes | unique in the file. An opener is a string whose id starts with `OP` |
 | `kind` | yes | `string`, `combo`, `loop` |
 | `name` | yes | short label for people |
-| `seq` | yes | skill codes separated by spaces; a `string` has at least 2 (owner, 2026-12-22; `research_data.py` checks it); `~X` = a wait before X (may be 0 frames), on the first skill = the wait back to the start (in a combo the user saves, when the first skill has no time: on the first skill that has one, [dps-method.md](dps-method.md), "Window"). In `combos.json`, waits only in loops. `X:8` is X left after 8 of its hits ([decision 0067](decisions/0067-leaving-a-skill-after-some-of-its-hits.md)). In a combo the user saves ([saved-data.md](saved-data.md)), a wait may stand before any step, and a step may be a skill number of `skill-classes.json`, written as text, for a class with no `combos.json` ([decision 0039](decisions/0039-how-the-combo-builder-checks-a-combo.md)); codes and numbers are not mixed in one combo |
+| `seq` | yes | skills separated by spaces; a `string` has at least 2 (owner, 2026-12-22; `research_data.py` checks it); `~X` = a wait before X (may be 0 frames), on the first skill = the wait back to the start (in a combo the user saves, when the first skill has no time: on the first skill that has one, [dps-method.md](dps-method.md), "Window"). In `combos.json`, waits only in loops. `X:8` is X left after 8 of its hits ([decision 0067](decisions/0067-leaving-a-skill-after-some-of-its-hits.md)). In a combo the user saves ([saved-data.md](saved-data.md)), a wait may stand before any step, and a step may be a skill number of `skill-classes.json`, written as text, ([decision 0039](decisions/0039-how-the-combo-builder-checks-a-combo.md)) |
 | `strings` | no | string ids in order, display only. A combo may name only some of its strings; skills between them are single skills. When a string shares its first skill with the one before (ST06 + ST07 share Cut Throat), the skill is played once |
-| `exit` | no, **added**, strings only | the follower the last skill's time is given for: a skill code, or text starting with `any` (`any`, `any but a flow`) for the skill's full time |
+| `exit` | no, **added**, strings only | the follower the last skill's time is given for: a skill, or text starting with `any` (`any`, `any but a flow`) for the skill's full time |
 | `source` | yes | source ids from `docs/research/sources.md`, comma-separated (`S06, S12`); `computed: <script>`; `user, <date>`; or **added** `agent, <date>` for a choice the agent made that the user has not confirmed |
-| `times` | no | `{frames: [one per step], source, note}`: frame counts as played that replace the usual ones (B1) |
+| `times` | no, in `footage-combos.json` only | `{frames: [one per step], source, note}`: frame counts as played that replace the usual ones (B1) |
 | `published` | no | figures a source published, each with its source id |
 | `adopted` | no, **added** | `false` for a result that was found and recorded but not taken up; default `true`. Pages do not offer it as a ready combo |
 | `note` | no | free text, no results |
 | `about` | no | text, not empty: the paragraph shown under the figures on the combo's page, written by the owner; no paragraph when it is missing. Owner, 2026-12-18 |
 
+## skill-texts.json
+
+Two things typed in for some skills of Succession Ninja, beside its
+`combos.json`. `skills` is skill number, as text → an entry with one or both:
+
+| field | values |
+|---|---|
+| `note_no` | from [decision 0050](decisions/0050-apply-writes-the-input-guide.md): the base number the game keeps the skill's input guide text under (`SkillCoolTimeMemo`), only when it is known and is not the skill's number. Sources: [edit-experiments.md](../docs/research/ui-file/edit-experiments.md), 2026-12-15 17:16 and 2026-12-23. Not known for Blade Spin |
+| `input` | how the skill is pressed, written over the first line of its tooltip where that is a sentence or leaves a part out ([decision 0071](decisions/0071-ninja-from-the-game-files.md), `proposed`). The same text as `input` in `skills.json`. Six skills: Evasive Shuriken Malice, Heart Aiming, Fatal Blow, Shuriken Flight, Smokescreen, Shadow Slash |
+
+`research_data.py` checks that each number is a skill of `footage-combos.json`
+and that each `input` is the one of `skills.json`.
+
 ## skills.json
 
 What footage and tooltips gave for Succession Ninja, beside its
-`combos.json`. The research scripts and the tests of the method read it; the
+`footage-combos.json`. The research scripts and the tests of the method read it; the
 app does not ([decision 0071](decisions/0071-ninja-from-the-game-files.md),
 `proposed`): it scores every class from `game-skills.json`.
 Inputs only: skill damage, times and every combo result are worked
@@ -128,7 +156,7 @@ at 60 per second, at the attack speed of `dps-method.md`. Field list of decision
 
 | field | required | values |
 |---|---|---|
-| `skills` | yes | skill code (a code of `combos.json`) → its entry, below. A skill with no entry has no damage and no time |
+| `skills` | yes | skill code (a code of `footage-combos.json`) → its entry, below. A skill with no entry has no damage and no time |
 | `times` | yes | `{skill, next, frames}`: best frames of `skill` before the follower `next` |
 | `pairs` | yes | links seen in footage: `strong` and `weak`, each a list of `"FIRST SECOND"` (`"FC BM"`); `any_after`, the skills any skill may follow (Smokescreen) |
 | `effects` | yes | `{code, name, by, seconds, gives}`: a buff or debuff that skills apply: its code (`AS`; saved builders use it), the skills that apply it, how long it is up, and what it gives (below, "What a buff gives") |
@@ -140,7 +168,7 @@ An entry of `skills`:
 | `hits` | yes | `[percent, count]` for each hit the method counts, PvE; their sum is `base_pct_total` of the skill's row in `skills.md` Table 2 (Fox Claw: attack 2 only; Shadow Slash: 1 hit; Ghost Claw: all three attacks) |
 | `crit_bonus` | yes | the skill's own Critical Hit Rate bonus, 0 to 1. Crescent Slash's bonus is on its extra attacks only; the file counts it on every hit, as the sheet's row T33 does, so its damage matches Table 2 |
 | `type` | yes, **added**, from [decision 0053](decisions/0053-turning-buffs-into-damage.md) | `melee`, `ranged` or `magic`: which AP buff counts for it, besides All AP. `melee` for every skill of Ninja, a melee class (S61); for the single skills `unverified` |
-| `cooldown` | yes, except for a part of a skill | seconds, or `null` when unverified (Ankle Cutter, Crescent Slash). A part (`of` in `combos.json`, such as `BH1`) has none and uses its skill's |
+| `cooldown` | yes, except for a part of a skill | seconds, or `null` when unverified (Ankle Cutter, Crescent Slash). A part (`of` in `footage-combos.json`, such as `BH1`) has none and uses its skill's |
 | `input` | yes | the usual input, as specs print it |
 | `frames` | yes | best frames before "anything else", or `null` when the skill has no such time |
 | `whole` | no | best frames of the skill played in full, when measured |
@@ -149,7 +177,7 @@ An entry of `skills`:
 | `after` | no | the skills it may directly follow; left out when any. `[]`: it only starts a combo (`BH1`) |
 | `after_wait` | no, **added** | `true` when the skill may start after a wait though it has `after`: its `after` lists the skills it may follow, not one it needs just before it (Fox Claw). Left out: a skill with `after` does not start after a wait ([decision 0003](decisions/0003-combo-build-rules.md), point 6) |
 
-`research_data.py` checks that every code is a code of `combos.json`, that
+`research_data.py` checks that every code is a code of `footage-combos.json`, that
 every skill named in `times`, `pairs`, `after` and `effects` has an entry,
 that `after_wait` is `true` and only beside `after`,
 that `type` is one of the three and `gives` has only the fields below,
@@ -392,8 +420,8 @@ An average of everything in a zone, elites or towers too, is not a pack.
 The skills that take add-ons, for each class and spec
 ([decision 0059](decisions/0059-how-skill-add-ons-count.md), point 2). Written by
 [`../scripts/research/addon_skills.py`](../scripts/research/addon_skills.py),
-never by hand, from `addon_tiers` of `parameters.json`, `skill-classes.json` and
-each `combos.json`; its header has the rule. `computed`.
+never by hand, from `addon_tiers` of `parameters.json`, `skill-classes.json`,
+and the `footage-combos.json` and `skill-texts.json` of Succession Ninja; its header has the rule. `computed`.
 
 | field | values |
 |---|---|
@@ -406,20 +434,20 @@ An entry of `classes`:
 | field | values |
 |---|---|
 | `no` | the planner's skill number, the one in `addon_tiers`; once for a class and spec |
-| `skills` | the app's skill numbers it stands for, ascending: `no` of `combos.json` or of `skill-classes.json` |
-| `name` | with a `combos.json`, the name there; otherwise the whole name in `skill-classes.json` of the version the spec uses |
+| `skills` | the app's skill numbers it stands for, ascending: `no` of `footage-combos.json` or of `skill-classes.json` |
+| `name` | with a `footage-combos.json`, the name there; otherwise the whole name in `skill-classes.json` of the version the spec uses |
 | `tier` | 1, 2 or 3, as `addon_tiers` gives `no` |
 
 A skill's planner number is the first of these that is in `addon_tiers`: its own
 number; a lower rank (`top`); the skills in its `base` and their lower ranks; its
-`note_no`; for the Witch, the Wizard's number of a Prime they share (`twins` of
+`note_no` in `skill-texts.json`; for the Witch, the Wizard's number of a Prime they share (`twins` of
 `skill-versions.json`). A step that finds two tiers settles nothing: the skill is left out, and
 the script prints it, unless the script's `SETTLED` names its planner number from a
 reading in the game. Savage Decree III (7031) of Drakania Awakening is 6997,
 tier 1: the planner (S56) has two skills named "Savage Decree I", of tier 1 and
 tier 2, and in the game its add-ons last 7 s and 5 s, the lengths of tier 1
 (owner, 2026-12-24, NA/EU). A part of a skill (`of`) is not listed: it has the add-ons
-of its skill. Every skill of `combos.json` has a `no`.
+of its skill.
 
 `research_data.py` checks its shape, that each `no` has the tier `addon_tiers`
 gives it, and that it is what the script would write today.
@@ -434,28 +462,19 @@ gives it, and that it is what the script would write today.
 | `name` | yes | label shown in the layout manager |
 | `class`, `spec` | yes | `Ninja`, `Succession` |
 | `note` | no, **added** | free text, usually where the reasoning is written |
-| `inputs` | no, **added** | skill code → the text the layout shows for that skill: an input other than the usual one (Black Moonlight after Fox Claw is `LMB`), or any note. It is shown before a link's `inputs` and the usual input ([app-screens.md](app-screens.md)) |
+| `inputs` | no, **added** | skill number → the text the layout shows for that skill: an input other than the usual one (Black Moonlight after Fox Claw is `LMB`), or any note. It is shown before a link's `inputs` and the usual input ([app-screens.md](app-screens.md)) |
 | `spacing` | no | `{rows, columns}`, the spacing the layout is drawn with, as in a saved one ([saved-data.md](saved-data.md)): `guardian-succession:rows` |
-| `cd` | yes | cooldown slots: `{slot, skill, dx, dy}`, `slot` = `SlotNo` 0 to 19, `skill` = a skill code of the class's `combos.json`, or a skill number when it has none |
+| `cd` | yes | cooldown slots: `{slot, skill, dx, dy}`, `slot` = `SlotNo` 0 to 19, `skill` = a skill number, as text (`"7036"`) |
 | `qs` | yes | quickslots: `{slot, skill, dx, dy}`, `slot` = in-game quickslot 1 to 20 (QS1 …), not a key ([decision 0014](decisions/0014-user-can-change-quickslot-keybinds.md)). These layouts have no keys; a saved one can ([saved-data.md](saved-data.md), "The keys of quick slots") |
 
-A class with no `combos.json`, or one whose `skills` is `{}`, has no codes: its layouts hold skill numbers, as
-text (`"7036"`), in `skill` and in `inputs`. They must be numbers of the
-class's `skill-tooltips.json` files, lower ranks included, which also say what
-a quickslot takes. A layout taken from the game keeps its places in whole px,
-off the grid. Example: `drakania-awakening:rows`.
-
-In these files every slot has a skill with a `no`, and a quickslot only one with
-`quickslot: true`; `research_data.py` checks all three. A saved layout may have a slot
-with none, and the `skill` of its slots may be a skill number of
-`skill-classes.json`, written as text, for a class with no `combos.json`
-([saved-data.md](saved-data.md)); codes and numbers are not mixed in one
-layout.
-
-A new `combos.json` for a class that had none must not break the combos and
-layouts users saved with skill numbers. Before it ships, such items are
-converted to its codes or still open as they are (owner, 2026-12-22;
-[saved-data.md](saved-data.md), "Old formats"). Not built yet.
+The skill numbers, in `skill` and in `inputs`, must be numbers of the class's
+`skill-tooltips.json` files, lower ranks included, which also say what a
+quickslot takes; for Succession Ninja `quickslot` of `footage-combos.json` says
+it (Concealment goes in one, though its tooltip does not say so). In these files every
+slot has a skill, and a quickslot only one that fits it; `research_data.py`
+checks both. A saved layout may have a slot with none
+([saved-data.md](saved-data.md)). A layout taken from the game keeps its places
+in whole px, off the grid. Example: `drakania-awakening:rows`.
 
 `dx`, `dy`: the slot icon's top-left corner from the screen centre, px at
 UI scale 1.00 and touching spacing (`docs/research/ui-file/format.md`).
@@ -472,8 +491,8 @@ One entry per combo and layout pair.
 |---|---|---|
 | `combo` | yes | `<class-spec folder>/<combo id>`, for example `ninja-succession/C1` |
 | `layout` | yes | a layout id in the same file |
-| `inputs` | no | skill code → the input shown on its slot in this combo, when it differs from the usual one |
-| `steps` | no | `cd<n>` or `qs<n>` → step numbers of the combo used at that slot; the step's skill must be the slot's skill (or a part `of` it) |
+| `inputs` | no | skill number → the input shown on its slot in this combo, when it differs from the usual one |
+| `steps` | no | `cd<n>` or `qs<n>` → step numbers of the combo used at that slot; the step's skill must be the slot's skill |
 | `note` | no, **added** | free text |
 
 The layout manager shows each layout with its first link. A combo's card
@@ -639,7 +658,7 @@ addresses only when a page shows a skill of the class: the combo builder,
 Browse, the page of a combo or layout, and the Library.
 A fetch that failed is tried again by the next page that needs the class;
 until then the skills show what they show with no tooltip data, and no
-message says so. For Succession Ninja the six `input` of `combos.json` are put over
+message says so. For Succession Ninja the six `input` of `skill-texts.json` are put over
 the tooltip's (`src/data/skillCodes.ts`).
 
 ## game-skills.json

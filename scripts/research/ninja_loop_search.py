@@ -47,11 +47,11 @@ Usage:
   python ninja_loop_search.py --anneal "..." --front 1  # also reward a strong first ~10 s
   python ninja_loop_search.py --anneal C1 --lead "FB SS M EM" --fullpen 300  # keep an opener first, prefer cancels
   python ninja_loop_search.py --check "M EM ~BS ..."  # check one loop; ~X = wait for X
-  python ninja_loop_search.py --check C1             # a combo or loop by its id in combos.json
+  python ninja_loop_search.py --check C1             # a combo or loop by its id in footage-combos.json
   python ninja_loop_search.py --check "..." --rotate  # loop and opening DPS for every start point
 
 --check and --anneal take a sequence or the id of a combo in
-docs/research/ninja-succession/combos.json (C1, OP6 ...).
+docs/research/ninja-succession/footage-combos.json (C1, OP6 ...).
 """
 import argparse
 import ninja_combo_search as base
@@ -394,7 +394,7 @@ def anneal(start, iters, tmax, maxwait, maxwaits, maxlen, seed=0, temp0=20000.0,
 
 
 def resolve(arg):
-    """A sequence typed on the command line, or a combo id from combos.json."""
+    """A sequence typed on the command line, or a combo id from footage-combos.json."""
     q = arg.split()
     if len(q) == 1 and q[0] in {c['id'] for c in D.combos()}:
         return D.combo(q[0])['seq']

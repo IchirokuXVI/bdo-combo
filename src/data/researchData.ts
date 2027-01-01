@@ -9,7 +9,7 @@ import layoutsFile from '../../docs/research/ui-layout/layouts.json'
 import { loadedGameSkills, type GameSkillsFile } from './gameSkills.ts'
 import type { Spacing } from './layoutEditing.ts'
 import type { SlotKeys } from './quickSlotKeys.ts'
-import { keysInNumbers, seqInNumbers, slotsInNumbers, withOwnInputs } from './skillCodes.ts'
+import { withOwnInputs } from './skillCodes.ts'
 import { loadedSkillInfo, type ClassInfo } from './skillInfo.ts'
 
 export type ComboKind = 'string' | 'combo' | 'loop'
@@ -18,7 +18,7 @@ export type ComboEntry = {
   id: string
   kind: ComboKind
   name: string
-  /** Skill numbers separated by spaces, codes in combos.json; `~X` is a wait before X. */
+  /** Skill numbers separated by spaces, codes in footage-combos.json; `~X` is a wait before X. */
   seq: string
   /** Source ids, `computed: <script>`, `user, <date>` or `agent, <date>`. */
   source: string
@@ -44,12 +44,10 @@ export type SkillCode = {
   quick_no?: number
   /** The number the game keeps the skill's input guide text under, when it is known and not `no`. */
   note_no?: number
-  /** The usual input, only where it is written over the tooltip's (decision 0071). */
-  input?: string
 }
 
 export type CombosFile = {
-  /** Code → skill, as combos.json has them. None in the app: it knows a skill by its number (decision 0071). */
+  /** Code → skill, in footage-combos.json. None in the app: it knows a skill by its number (decision 0071). */
   skills: Readonly<Record<string, SkillCode>>
   combos: readonly ComboEntry[]
 }
@@ -69,7 +67,7 @@ export type Layout = {
   name: string
   class: string
   spec: string
-  /** Skill code → the input shown on its slot, for a layout shown with no link. */
+  /** Skill number → the input shown on its slot, for a layout shown with no link. */
   inputs?: Readonly<Record<string, string>>
   /** Quick slot number → its key. Only a saved layout has them. */
   keys?: SlotKeys
@@ -83,7 +81,7 @@ export type Link = {
   /** `<class-spec folder>/<combo id>`, such as `ninja-succession/C1`. */
   combo: string
   layout: string
-  /** Skill code → the input shown on its slot in this combo, when not the usual one. */
+  /** Skill number → the input shown on its slot in this combo, when not the usual one. */
   inputs?: Readonly<Record<string, string>>
   /** `cd<n>` or `qs<n>` → the combo's step numbers (from 1) used at that slot. */
   steps?: Readonly<Record<string, readonly number[]>>
@@ -99,7 +97,7 @@ export type LayoutsFile = {
 /**
  * One combos.json and the class and spec it holds. A combo's class and
  * spec come from the folder of its file, which is also the first part of
- * its id in `links`; they are never guessed from a skill code.
+ * its id in `links`; they are never guessed from a skill.
  */
 export type ComboSource = {
   folder: string
@@ -145,27 +143,21 @@ export function skillName(
 /** The classes and specs with ready-made combos and strings. */
 export const COMBO_SOURCES: readonly ComboSource[] = [
   {
-    // docs/research/ninja-succession/combos.json
+    // docs/research/ninja-succession/combos.json. Its codes are in footage-combos.json, which the app never reads.
     folder: 'ninja-succession',
     class: 'Ninja',
     spec: 'Succession',
-    file: {
-      skills: {},
-      combos: (ninjaSuccessionFile as CombosFile).combos.map((entry) => ({
-        ...entry,
-        seq: seqInNumbers(entry.seq),
-      })),
-    },
+    file: ninjaSuccessionFile as CombosFile,
   },
   {
-    // docs/research/guardian-succession/combos.json: skill numbers, no codes.
+    // docs/research/guardian-succession/combos.json
     folder: 'guardian-succession',
     class: 'Guardian',
     spec: 'Succession',
     file: guardianSuccessionFile as CombosFile,
   },
   {
-    // docs/research/drakania-succession/combos.json: skill numbers, no codes.
+    // docs/research/drakania-succession/combos.json
     folder: 'drakania-succession',
     class: 'Drakania',
     spec: 'Succession',
@@ -173,20 +165,9 @@ export const COMBO_SOURCES: readonly ComboSource[] = [
   },
 ]
 
-const inNumbers = <T extends { inputs?: Readonly<Record<string, string>> }>(one: T): T =>
-  one.inputs ? { ...one, inputs: keysInNumbers(one.inputs) } : one
-
 // docs/research/ui-layout/layouts.json. Over `unknown`: TypeScript gives each `inputs` the skills of the others too, as
 // `undefined`. research_data.py checks the file.
-const { layouts, links } = layoutsFile as unknown as LayoutsFile
-export const LAYOUTS: LayoutsFile = {
-  layouts: layouts.map((layout) => ({
-    ...inNumbers(layout),
-    cd: slotsInNumbers(layout.cd),
-    qs: slotsInNumbers(layout.qs),
-  })),
-  links: links.map(inNumbers),
-}
+export const LAYOUTS = layoutsFile as unknown as LayoutsFile
 
 /** The folder name saved combos go by, where a ready-made one has its file's. */
 export const SAVED_FOLDER = 'saved'

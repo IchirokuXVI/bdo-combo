@@ -3,7 +3,7 @@
 // ("Combo builder") and dps-method.md ("Where a combo breaks").
 import { describe, expect, test } from 'vitest'
 import kunoichiFile from '../../docs/research/kunoichi-awakening/game-skills.json'
-import combosFile from '../../docs/research/ninja-succession/combos.json'
+import combosFile from '../../docs/research/ninja-succession/footage-combos.json'
 import { fromSeq, keepHits, pickRow, placeWaits, scoreBuilding, toSeq } from './comboBuilder.ts'
 import { methodData, sourceData } from './dpsMethod.ts'
 import { gameSource } from './gameMethod.ts'

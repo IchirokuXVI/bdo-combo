@@ -1,9 +1,9 @@
 import styles from './SkillIcon.module.scss'
 
 export type SkillIconProps = {
-  /** The skill's code, such as `BH`. Shown when there is no icon. */
+  /** The skill's number, such as `4719`. Shown when there is no icon. */
   code: string
-  /** The icon's address. Without it the code is shown in a box of the same size. */
+  /** The icon's address. Without it the number is shown in a box of the same size. */
   src?: string
   /**
    * `list`: 32 px, `strip`: 44 px, the design standard's sizes. `fill`: as
@@ -13,7 +13,7 @@ export type SkillIconProps = {
 }
 
 /**
- * A skill's icon, or its code in a box of the same size when the app has no
+ * A skill's icon, or its number in a box of the same size when the app has no
  * icon for it (decision 0027). It is decoration: the text beside it, or the
  * picture it is part of, names the skill.
  */

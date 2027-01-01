@@ -3,7 +3,7 @@
 import { describe, expect, test } from 'vitest'
 import lahnFile from '../../docs/research/lahn-succession/game-skills.json'
 import witchFile from '../../docs/research/witch-awakening/game-skills.json'
-import combosFile from '../../docs/research/ninja-succession/combos.json'
+import combosFile from '../../docs/research/ninja-succession/footage-combos.json'
 import wizardFile from '../../docs/research/wizard-succession/game-skills.json'
 import wukongFile from '../../docs/research/wukong-ascension/game-skills.json'
 import { fromSeq, scoreBuilding, skillPicks, stringPicks } from './comboBuilder.ts'

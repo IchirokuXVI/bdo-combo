@@ -318,10 +318,10 @@ function built(seq: string, loop = false): Partial<ComboPageProps> {
  */
 export const SavedComboWithUntimedSkills = meta.story({
   name: 'Saved combo, skills with no timings',
-  args: built('SS FB RR SF NS FC BH BM GC SS M TC'),
+  args: built('4701 4721 4724 4715 1684 4720 4719 4704 4038 4701 4711 1670'),
 })
 
-const loop = '~M FB SS HA EM BS FC BM GC SF M ST CT DC MD SM FB RR M EM'
+const loop = '~4711 4721 4701 6796 4723 4707 4720 4704 4038 4715 4711 3111 2078 2811 2756 4722 4721 4724 4711 4723'
 
 /**
  * A loop saved from the builder is scored: the repeating pass first, with
