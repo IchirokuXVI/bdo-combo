@@ -12,7 +12,6 @@ import { loadedGameSkills, loadGameSkills } from '../../data/gameSkills.ts'
 import { sourceFor } from '../../data/researchData.ts'
 import { DEFAULT_SETTINGS } from '../../data/generatorKept.ts'
 import type { Generate } from '../../data/searchWorkers.ts'
-import { seqInNumbers } from '../../data/skillCodes.ts'
 import { methodOptions } from '../../data/comboFigures.ts'
 import { defaultParameters, type Parameters } from '../../data/parameters.ts'
 import { RAGE_TICK, setTick } from '../../data/parameterTicks.ts'
@@ -26,14 +25,14 @@ const data = methodDataOf(sourceFor(NINJA_SPEC.class, NINJA_SPEC.spec))!
 const NINJA = { folder: 'ninja-succession', skills: {} }
 
 /** Mock 5 and the first worked example of plan 13: Melee AP +20 up for 6 s. */
-const MOCK_5 = 'SS FB RR SF FC BH BM GC SS M'
+const MOCK_5 = '4701 4721 4724 4715 4720 4719 4704 4038 4701 4711'
 /** The code of Melee AP +20 for 10 s (`effectCode` of gameMethod.ts). */
 const MELEE_AP = 'melee_ap:20:10'
 const AP_UP = { [MELEE_AP]: { up: true, seconds: '6' } }
 /** The community combo: it works up to 46% attack speed (dps-method.md, "Succession Ninja"). */
-const C1_SEQ = 'BH1 M FB SS HA EM BS FC BM GC SF M ST CT DC MD SM FB RR M EM'
+const C1_SEQ = '4719 4711 4721 4701 6796 4723 4707 4720 4704 4038 4715 4711 3111 2078 2811 2756 4722 4721 4724 4711 4723'
 /** The loop of dps-method.md, "Succession Ninja". */
-const LOOP = '~M FB SS HA EM BS FC BM GC SF M ST CT DC MD SM FB RR M EM'
+const LOOP = '~4711 4721 4701 6796 4723 4707 4720 4704 4038 4715 4711 3111 2078 2811 2756 4722 4721 4724 4711 4723'
 
 /** The parameters of a first visit, with Black Spirit's Rage ticked: 75% attack speed for Succession Ninja. */
 const withRage = (parameters = defaultParameters()): Parameters => ({
@@ -43,11 +42,10 @@ const withRage = (parameters = defaultParameters()): Parameters => ({
 
 /**
  * A kept Ninja combo, with its waits written as the builder writes them at
- * the parameters of a first visit. `seq` has the codes of combos.json, which
- * a reader knows the skills by; the combo has their numbers.
+ * the parameters of a first visit.
  */
 function ninja(seq: string, { loop = false, waits = false, up = true } = {}): KeptBuilder {
-  let steps = fromSeq(seqInNumbers(seq))
+  let steps = fromSeq(seq)
   if (waits) {
     const extra = loop || !up ? {} : { effectsUp: { [MELEE_AP]: 6 } }
     steps = placeWaits(steps, loop, data, methodOptions(defaultParameters(), NINJA, extra))
@@ -305,7 +303,7 @@ export const LoopWithAWait = meta.story({
  */
 export const LoopStartingUntimed = meta.story({
   name: 'Loop that starts with a skill with no timings',
-  args: { initial: { ...ninja(`NS ${MOCK_5}`, { loop: true }), waits: true } },
+  args: { initial: { ...ninja(`1684 ${MOCK_5}`, { loop: true }), waits: true } },
   play: async ({ canvas, userEvent }) => {
     // Any change writes the waits: Ninja Step moved later and back.
     await userEvent.click(canvas.getByRole('button', { name: /^1\. Ninja Step III/ }))
@@ -323,7 +321,7 @@ export const LoopStartingUntimed = meta.story({
 /** Mock 62: a loop that cannot start again; no skill turns grey, and it cannot be saved. */
 export const LoopThatCannotRestart = meta.story({
   name: 'Loop that cannot restart',
-  args: { initial: ninja('BM GC SS FB RR SF FC BH M', { loop: true }) },
+  args: { initial: ninja('4704 4038 4701 4721 4724 4715 4720 4719 4711', { loop: true }) },
   play: async ({ canvas }) => {
     const save = canvas.getByRole('button', { name: 'Save combo' })
     await expect(save).toBeDisabled()
@@ -334,7 +332,7 @@ export const LoopThatCannotRestart = meta.story({
 /** Mock 63: waits on, a wait before step 4. */
 export const WaitsOn = meta.story({
   name: 'Waits on',
-  args: { initial: ninja('SS FB RR SS SF FC BH BM GC M', { waits: true }) },
+  args: { initial: ninja('4701 4721 4724 4701 4715 4720 4719 4704 4038 4711', { waits: true }) },
 })
 
 /** Mock 64: forty skills wrap in columns. */
@@ -342,7 +340,7 @@ export const FortySkills = meta.story({
   name: '40 skills',
   args: {
     initial: ninja(
-      'BH1 M FB SS HA EM BS FC BM GC SF M ST CT DC MD SM FB RR M EM SS FB RR SF FC BH BM GC SS M FB SS M EM BS SF GC CT SM',
+      '4719 4711 4721 4701 6796 4723 4707 4720 4704 4038 4715 4711 3111 2078 2811 2756 4722 4721 4724 4711 4723 4701 4721 4724 4715 4720 4719 4704 4038 4701 4711 4721 4701 4711 4723 4707 4715 4038 2078 4722',
       { waits: true },
     ),
   },
@@ -351,7 +349,7 @@ export const FortySkills = meta.story({
 /** Mock 65: Ninja Step and Target Chase have no timings and change no figure. */
 export const SkillsWithNoTimings = meta.story({
   name: 'Skills with no timings',
-  args: { initial: ninja('SS FB RR SF NS FC BH BM GC SS M TC') },
+  args: { initial: ninja('4701 4721 4724 4715 1684 4720 4719 4704 4038 4701 4711 1670') },
 })
 
 /**
@@ -361,7 +359,7 @@ export const SkillsWithNoTimings = meta.story({
  */
 export const OnlySkillsWithNoTimings = meta.story({
   name: 'Only skills with no timings',
-  args: { initial: ninja('NS TC', { up: false }) },
+  args: { initial: ninja('1684 1670', { up: false }) },
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('heading', { name: 'Buffs' })).toBeVisible()
     await expect(canvas.getByRole('switch', { name: 'Allow waits' })).toBeVisible()
@@ -619,7 +617,7 @@ export const SaveANewCombo = meta.story({
     const dialog = within(canvas.getByRole('dialog', { name: 'Save combo' }))
     await userEvent.click(dialog.getByRole('button', { name: 'Save to Library' }))
     await expect(args.saving.onSave).toHaveBeenCalledWith(
-      expect.objectContaining({ steps: fromSeq(seqInNumbers(MOCK_5)), loop: false }),
+      expect.objectContaining({ steps: fromSeq(MOCK_5), loop: false }),
       { name: 'New combo', characters: [], of: undefined },
     )
     await expect(canvas.queryByRole('dialog')).toBeNull()
@@ -651,7 +649,7 @@ export const SaveChangesOfASavedCombo = meta.story({
     await userEvent.click(canvas.getByRole('button', { name: 'Remove' }))
     await userEvent.click(canvas.getByRole('button', { name: 'Save changes' }))
     await expect(args.saving.onSave).toHaveBeenCalledWith(
-      expect.objectContaining({ from: SAVED, steps: fromSeq(seqInNumbers(MOCK_5)).slice(0, 9) }),
+      expect.objectContaining({ from: SAVED, steps: fromSeq(MOCK_5).slice(0, 9) }),
       undefined,
     )
     await expect(canvas.queryByRole('dialog')).toBeNull()
@@ -695,7 +693,7 @@ export const OpenedFromAReadyMadeCombo = meta.story({
 /** A combo with grey skills cannot be saved; with its waits written it can. */
 export const NotSavedWhileSkillsAreGrey = meta.story({
   name: 'Save is not available while skills are grey',
-  args: { initial: ninja('SS FB RR SS SF FC BH BM GC M') },
+  args: { initial: ninja('4701 4721 4724 4701 4715 4720 4719 4704 4038 4711') },
   play: async ({ canvas, userEvent }) => {
     const save = canvas.getByRole('button', { name: 'Save combo' })
     await expect(save).toBeDisabled()
@@ -928,7 +926,7 @@ export const DamageShownOnAPhone = meta.story({
 })
 
 /** The combo of mock 144. */
-const MOCK_144 = 'BH1 M FB SS HA EM BS FC BM GC'
+const MOCK_144 = '4719 4711 4721 4701 6796 4723 4707 4720 4704 4038'
 /** Where a part is on the page, however far it is scrolled. */
 const topOf = (part: HTMLElement) => part.getBoundingClientRect().top + window.scrollY
 
@@ -1056,7 +1054,7 @@ function searchUntilTold(finds: readonly string[] = [C1_SEQ, MOCK_5]) {
       done({
         reached: true,
         combos: finds.map((seq) => {
-          const steps = [...input.steps, ...fromSeq(seqInNumbers(seq))]
+          const steps = [...input.steps, ...fromSeq(seq)]
           const result = scoreBuilding(steps, input.end.kind === 'loop', input.data, input.options)
           return { steps, result, skillsPerSecond: 2, flows: 4, givesUp: 0 }
         }),

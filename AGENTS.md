@@ -139,9 +139,9 @@ and not a to-do list.
 - Skill codes and the ids of ready-made combos and layouts are in users'
   saved files. Before renaming or removing one, read
   [`specs/saved-data.md`](specs/saved-data.md), "Old formats".
-- Saved items and the app know a skill by its number. A code of `combos.json`
-  is turned into its `no` as the file is read, so every skill there needs one
-  (the same section, "Skill numbers in place of codes").
+- Saved items, the app and the files it reads know a skill by its number. The
+  skill codes of Succession Ninja are in `footage-combos.json`, for the scripts
+  only ([`specs/research-data-files.md`](specs/research-data-files.md), "combos.json").
 - Do not state game numbers from model memory. BDO is patched often and
   memory is out of date. Fetch the source, or mark the value `unverified`.
 - Record the region and patch date a value applies to.

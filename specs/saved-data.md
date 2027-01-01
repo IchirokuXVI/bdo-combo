@@ -1,7 +1,7 @@
 # Saved data
 
 Status: draft
-Last updated: 2026-12-31
+Last updated: 2027-01-01
 
 The shape of everything the user saves, and the rules for reading, changing
 and comparing it. From decisions
@@ -31,10 +31,10 @@ browser's storage), `src/data/snapshots.ts` (files with many records),
 | IndexedDB `bdo-combo`, store `remembered` | `screenshot <image id>` | the user's image, its smaller copy and its size; not a record, so neither export nor the folder has it |
 | the same store | `folder`, `lastCopy` | the folder the user chose, and when the two sides were last the same; not records |
 | the same store | `characters` | the characters of the game's folder when it was read last, in the game's order, each with the class and spec the app found; see "What the app finds". Not records, so neither export nor the folder has them |
-| local storage | `bdo-combo:builder` | the combo being built: class and spec, the steps as a `seq` with its `~`, Loop, Allow waits, Buff damage bonus, the effects up with their seconds left as typed, and `from`: the id of the combo it was opened from (`ninja-succession/C1`, `saved/<record id>`), and after it is saved the id of its record. Not a record, so neither export nor the folder has it. An entry that cannot be read starts an empty combo; one that names a skill the files do not have keeps its class with no steps, unless it has a `from`: a combo opened from another keeps every step ([app-screens.md](app-screens.md), "Saving and opening"). Undo is not kept ([decision 0040](decisions/0040-undo-and-reset-in-the-combo-builder.md)) |
+| local storage | `bdo-combo:builder` | the combo being built: class and spec, the steps as a `seq` with its `~`, Loop, Allow waits, Buff damage bonus, the effects up with their seconds left as typed, and `from`: the id of the combo it was opened from (`ninja-succession/C1`, `saved/<record id>`), and after it is saved the id of its record. Not a record, so neither export nor the folder has it. An entry that cannot be read starts an empty combo; one with a step that is no number keeps its class with no steps and no `from`; one that names a number the files do not have keeps its class with no steps, unless it has a `from`: a combo opened from another keeps every step ([app-screens.md](app-screens.md), "Saving and opening"). Undo is not kept ([decision 0040](decisions/0040-undo-and-reset-in-the-combo-builder.md)) |
 | local storage | `bdo-combo:parameters-2` | the user's stats, from the Stats dialog, one set for every combo ([decision 0058](decisions/0058-parameters-typed-before-consumables.md), point 10): the stats as typed, the attack speed and critical hit rate levels, the monster (`{"zone": "Hermesia Castle"}`, `{"dp": 1900}`, or none), the ids of the ticks of "Equipment and buffs", the add-ons that are always on, and the six add-on rows of each class and spec folder, each with the planner's skill number and up to two add-ons. Not a record, so neither export nor the folder has it. Each part that cannot be read falls back alone to its default and the rest is kept: a zone the files no longer have leaves no monster, a tick or add-on that no longer exists is dropped, a level that is not 0 to 5 is 5. An entry that cannot be read at all starts with the defaults. The ids of the ticks are in `src/data/parameterTicks.ts` and are never renamed. With two tabs, the last change wins, and the other tab follows. Every page that shows a combo's figure reads it. The entry `bdo-combo:parameters`, from before [decision 0084](decisions/0084-gear-as-ticks.md), is not read and stays where it is: its stats were typed without passives and gear |
 | local storage | `bdo-combo:timeline` | `open` while the timeline of the combo builder is left open, no entry when it is closed ([app-screens.md](app-screens.md), "Timeline"). Not a record |
-| local storage | `bdo-combo:generator` | the settings of the suggestions and of the Generator tab of the combo builder ([decision 0064](decisions/0064-suggestions-and-the-combo-generator.md), point 3): `style` (`most-damage`, `flow` or `low-apm`), `suggestions` (`false` while the block is closed), and `excluded`, by class and spec folder: `byCooldown`, `seconds`, and `added` and `removed` with skill codes or numbers, and ids of strings in `added`; `start` (`nothing` or `builder`); `end`, with `kind` (`time`, `damage` or `monster`), `seconds`, `pass` (the longest pass of a loop) and `damage` as typed, and the name of the `monster`, as listed ("Whole pack" for a pack; a name the zone does not have, such as one from before [decision 0077](decisions/0077-whole-pack-in-the-generator.md), counts as the first of its list); `loop`, `true` while the generator makes loops ([decision 0074](decisions/0074-generated-loops.md)); `noHits`, `true` while "Cancels before the first hit" is on; `picks`, by class and spec folder, the numbers of the skills to learn ([decision 0066](decisions/0066-skills-that-cannot-be-learned-together.md), point 5). The combos it found are not kept. Not a record. Each part that cannot be read falls back alone to its default: Most damage, open, cooldowns of 60 s or more excluded, from nothing, 10 s, no loops, a pass of 40 s, no cancels before the first hit, no picks. With two tabs, the last change wins |
+| local storage | `bdo-combo:generator` | the settings of the suggestions and of the Generator tab of the combo builder ([decision 0064](decisions/0064-suggestions-and-the-combo-generator.md), point 3): `style` (`most-damage`, `flow` or `low-apm`), `suggestions` (`false` while the block is closed), and `excluded`, by class and spec folder: `byCooldown`, `seconds`, and `added` and `removed` with skill numbers, and ids of strings in `added`; `start` (`nothing` or `builder`); `end`, with `kind` (`time`, `damage` or `monster`), `seconds`, `pass` (the longest pass of a loop) and `damage` as typed, and the name of the `monster`, as listed ("Whole pack" for a pack; a name the zone does not have, such as one from before [decision 0077](decisions/0077-whole-pack-in-the-generator.md), counts as the first of its list); `loop`, `true` while the generator makes loops ([decision 0074](decisions/0074-generated-loops.md)); `noHits`, `true` while "Cancels before the first hit" is on; `picks`, by class and spec folder, the numbers of the skills to learn ([decision 0066](decisions/0066-skills-that-cannot-be-learned-together.md), point 5). The combos it found are not kept. Not a record. Each part that cannot be read falls back alone to its default: Most damage, open, cooldowns of 60 s or more excluded, from nothing, 10 s, no loops, a pass of 40 s, no cancels before the first hit, no picks. With two tabs, the last change wins |
 | session storage | `bdo-combo:search:browse`, `bdo-combo:search:library` | the last filters of the page, for the back link; not a record |
 | session storage | `bdo-combo:spacing` | the Rows and Columns spacing the layout view had last in this tab, as `{"rows": 20, "columns": 20}`; Apply layout starts on it, unless the layout has its own, saved (`spacing`, above) or worked out from its places. Not a record |
 
@@ -403,17 +403,18 @@ Skill numbers in place of codes (owner, 2026-12-22: "We will need to address
 the skill number to code when researching classes, so layouts don't break").
 Since [decision 0071](decisions/0071-ninja-from-the-game-files.md)
 (`proposed`) the app knows every skill of every class by its number, so a
-class that gets a `combos.json` changes nothing in saved items: its codes are
-turned into numbers as that file is read.
+class that gets a `combos.json` changes nothing in saved items: that file has
+numbers too ([decision 0098](decisions/0098-version-2-of-saved-items.md), point 3).
 
 Before it, the app saved the codes of Succession Ninja. They are converted
 each time a record is read (`inNumbers` in `savedRecords.ts`), the `updatedAt`
 kept: the `seq` of a combo, the `skill` of each slot and the keys of `inputs`
 of a layout and of a link. `BM` becomes `4704`; a part of a skill (`BH1`)
 becomes its skill, 4719. A code the app does not know stays as it is. The
-combo kept in the builder and the skills left out in the generator are
-converted the same way. A folder's file keeps the codes until its record is
-saved again.
+table of codes is in `skillCodes.ts`, and never changes. What the browser only
+remembers is not converted: a combo kept in the builder with a code starts
+empty, and a code among the skills left out in the generator does nothing. A
+folder's file keeps the codes until its record is saved again.
 
 Other numbers of a skill ([decision 0089](decisions/0089-one-number-for-a-succession-skill.md)). Until
 2026-12-29 the app listed some skills of Succession by a number the game does

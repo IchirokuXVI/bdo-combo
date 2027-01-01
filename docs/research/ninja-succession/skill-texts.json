@@ -1,0 +1,21 @@
+{
+ "checked": "2026-12-18",
+ "region": "NA/EU",
+ "patch": "live as of 2026-12-18",
+ "skills": {
+  "3111": {"note_no": 962},
+  "3113": {"note_no": 5321},
+  "3117": {"note_no": 991},
+  "3129": {"note_no": 1685},
+  "4701": {"input": "A/D + LMB", "note_no": 1662},
+  "4704": {"note_no": 1654},
+  "4711": {"note_no": 1675},
+  "4715": {"input": "S + Q, then LMB or RMB", "note_no": 1678},
+  "4719": {"note_no": 1698},
+  "4720": {"note_no": 958},
+  "4721": {"input": "W + LMB + RMB", "note_no": 949},
+  "4722": {"input": "Space", "note_no": 980},
+  "4723": {"input": "A/D + Q"},
+  "6796": {"input": "LMB + RMB", "note_no": 977}
+ }
+}

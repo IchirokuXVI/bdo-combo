@@ -193,7 +193,7 @@ mocks 30 and 33.
 |---|---|
 | Which skills the window lists | those the combo builder lists for the class and spec ("Which skills a class and spec has"): one row for each skill of `skill-classes.json`, in the builder's order |
 | A row | the skill's name, with its icon, and the slots it is already in: "In slot C16", "In slot Q14, not shown", "In slots C1 and Q14 (not shown)". A skill with no tooltip data ([research-data-files.md](research-data-files.md), "skill-tooltips.json") has its number where the icon would be. The search matches the name |
-| What the slot saves | the skill number, as text ([saved-data.md](saved-data.md)). A layout with the codes the app once had for Succession Ninja is converted as it is read |
+| What the slot saves | the skill number, as text ([saved-data.md](saved-data.md)). A saved layout with the codes the app once had for Succession Ninja is converted as it is read |
 | A cooldown slot | every skill of the class, also one with no cooldown. The game's own window does not list those, but written into the game's files some of them do show (the owner's tests; which ones is `unverified`), so none is left out (owner, 2026-12-28) |
 | A quick slot | only the skills whose tooltip says they can go in a quick slot, with "Only skills that work from a quick slot are listed." (`proposed` [decision 0044](decisions/0044-tooltip-data-for-every-class.md), point 10). A skill with no tooltip data is listed too, and the line then says "Choose the skill this slot shows. The app does not know which of these the game allows in a quick slot." So it is until the tooltips are read, and for a class with none |
 | A class with no skill in the table | "No skills for this class yet.", and no line about quick slots |

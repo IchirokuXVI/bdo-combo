@@ -5,8 +5,14 @@ strings, loops, layouts and combo-layout links from (decision 0008), and
 the skill data (damage, cooldowns, frames, link pairs, effects; decision
 0031):
   docs/research/<class-spec>/combos.json
+  docs/research/<class-spec>/footage-combos.json
+  docs/research/<class-spec>/skill-texts.json
   docs/research/<class-spec>/skills.json
   docs/research/ui-layout/layouts.json
+The app's files name a skill by its number. The scripts here know Succession
+Ninja by skill codes (BH, FC), as its footage was written down: they get the
+combos of footage-combos.json, and its layouts and links with the numbers
+turned back into codes.
 It also checks the tooltip data of every class, which the scripts here do
 not read (class_skill_data.py writes it):
   docs/research/<class-spec>/skill-tooltips.json
@@ -22,12 +28,13 @@ It checks our own values over the game's files, and what is written from them
   docs/research/<class-spec>/game-skills.json
 Shapes: specs/research-data-files.md.
 
-Run it on its own to check the files: every sequence uses known skill
-codes, every string has at least 2 skills, every link names a combo and a layout that exist, every step
+Run it on its own to check the files: every sequence uses known skills,
+every combo of a footage-combos.json is the one of combos.json once its codes
+are numbers, every string has at least 2 skills, every link names a combo and a layout that exist, every step
 number of a link is a step of its combo whose skill is the slot's skill,
 every skill says whether it fits a quickslot, quickslots hold only those that do,
 every skill a layout holds has the number the game's files know it by,
-and every skill of skills.json is a code of combos.json with numbers where
+and every skill of skills.json is a code of footage-combos.json with numbers where
 numbers belong. Of each skill-tooltips.json: its head, its folder's name,
 each field's kind, each icon's file being a picture, and each skill number being one that
 skill-classes.json gives to the class.
@@ -58,8 +65,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 RESEARCH = os.path.join(ROOT, 'docs', 'research')
 LAYOUTS = os.path.join(RESEARCH, 'ui-layout', 'layouts.json')
 DEFAULT_CLASS = 'ninja-succession'
+FOOTAGE_COMBOS = 'footage-combos.json'
+SKILL_TEXTS = 'skill-texts.json'
 
 _cache = {}
+_coded = {}
 
 
 def _load(path):
@@ -69,9 +79,35 @@ def _load(path):
     return _cache[path]
 
 
+def _path(cls, name):
+    return os.path.join(RESEARCH, cls, name)
+
+
+def app_combos_file(cls=DEFAULT_CLASS):
+    """The whole combos.json of a class and spec folder, as the app reads it: skill numbers."""
+    return _load(_path(cls, 'combos.json'))
+
+
+def has_codes(cls):
+    """Whether the scripts know the skills of a class and spec by codes."""
+    return os.path.isfile(_path(cls, FOOTAGE_COMBOS))
+
+
 def combos_file(cls=DEFAULT_CLASS):
-    """The whole combos.json of a class and spec folder."""
-    return _load(os.path.join(RESEARCH, cls, 'combos.json'))
+    """The combos of a class and spec folder as the scripts use them.
+
+    footage-combos.json where there is one, each skill with its note_no and
+    input of skill-texts.json; else combos.json.
+    """
+    if not has_codes(cls):
+        return app_combos_file(cls)
+    if cls not in _coded:
+        f = _load(_path(cls, FOOTAGE_COMBOS))
+        texts = _load(_path(cls, SKILL_TEXTS))['skills']
+        _coded[cls] = {**f, 'skills': {code: {**s, **{k: texts[str(s['no'])][k] for k in ('note_no', 'input')
+                                                     if k in texts.get(str(s.get('no')), {})}}
+                                       for code, s in f['skills'].items()}}
+    return _coded[cls]
 
 
 def skill_data(cls=DEFAULT_CLASS):
@@ -79,8 +115,30 @@ def skill_data(cls=DEFAULT_CLASS):
     return _load(os.path.join(RESEARCH, cls, 'skills.json'))
 
 
-def layouts_file():
+def app_layouts_file():
+    """The whole layouts.json, as the app reads it: skill numbers."""
     return _load(LAYOUTS)
+
+
+def layouts_file():
+    """layouts.json as the scripts use it: with codes for a class and spec that has them."""
+    if 'layouts' not in _coded:
+        f = app_layouts_file()
+
+        def coded(one, cls):
+            if not has_codes(cls):
+                return one
+            code_of = {str(s['no']): code for code, s in skills(cls).items() if 'no' in s}
+            out = dict(one)
+            for kind in ('cd', 'qs'):
+                if kind in one:
+                    out[kind] = [{**s, 'skill': code_of[s['skill']]} for s in one[kind]]
+            if 'inputs' in one:
+                out['inputs'] = {code_of[no]: text for no, text in one['inputs'].items()}
+            return out
+        _coded['layouts'] = {**f, 'layouts': [coded(lay, layout_class(lay['id'])) for lay in f['layouts']],
+                             'links': [coded(k, split_ref(k['combo'])[0]) for k in f['links']]}
+    return _coded['layouts']
 
 
 def split_ref(ref, cls=DEFAULT_CLASS):
@@ -94,7 +152,7 @@ def combo(ref, cls=DEFAULT_CLASS):
     for c in combos_file(cls)['combos']:
         if c['id'] == cid:
             return c
-    raise KeyError(f'no combo {cid!r} in {cls}/combos.json')
+    raise KeyError(f'no combo {cid!r} in the combos of {cls}')
 
 
 def combos(kind=None, cls=DEFAULT_CLASS):
@@ -174,20 +232,63 @@ def step_skill(step):
     return step.lstrip('~').split(':')[0]
 
 
+def in_numbers(seq, skills):
+    """A seq with its codes as numbers, a part of a skill as its skill: '~M BH1' -> '~4711 4719'."""
+    def number(code):
+        s = skills.get(code, {})
+        return str(s.get('no') or skills.get(s.get('of'), {}).get('no') or code)
+    return ' '.join(re.sub(r'^(~?)([^:]+)', lambda m: m[1] + number(m[2]), step) for step in seq.split())
+
+
+def footage_problems(cls):
+    """Problems of a footage-combos.json and skill-texts.json beside a combos.json."""
+    out = []
+    coded = combos_file(cls)['skills']
+    app = {c['id']: c for c in app_combos_file(cls)['combos']}
+    for c in combos_file(cls)['combos']:
+        # `times`, of one video, is in the footage file only.
+        want = {k: v for k, v in c.items() if k != 'times'}
+        for k in ('seq', 'exit'):
+            if k in want:
+                want[k] = in_numbers(want[k], coded)
+        if app.get(c['id']) != want:
+            have = app.get(c['id'], {})
+            fields = sorted(k for k in {*want, *have} if want.get(k) != have.get(k))
+            out.append(f"{cls}/{c['id']}: {FOOTAGE_COMBOS} and combos.json differ in {', '.join(fields)}")
+    numbers = {str(s['no']) for s in coded.values() if 'no' in s}
+    for no, s in _load(_path(cls, SKILL_TEXTS))['skills'].items():
+        if no not in numbers:
+            out.append(f'{cls}/{SKILL_TEXTS}: {no} is no skill of {FOOTAGE_COMBOS}')
+        if not s or not set(s) <= {'input', 'note_no'}:
+            out.append(f'{cls}/{SKILL_TEXTS}: {no} has fields {sorted(s)}, not input, note_no or both')
+    for code, s in _load(_path(cls, FOOTAGE_COMBOS))['skills'].items():
+        for k in ('input', 'note_no'):
+            if k in s:
+                out.append(f'{cls}/{FOOTAGE_COMBOS}: {code} has {k}, which belongs in {SKILL_TEXTS}')
+    # The scripts turn the numbers of these layouts back into codes.
+    for lay in app_layouts_file()['layouts']:
+        if layout_class(lay['id']) == cls:
+            held = [s['skill'] for kind in ('cd', 'qs') for s in lay.get(kind, [])] + list(lay.get('inputs', {}))
+            out += [f"layout {lay['id']}: {no} has no code in {FOOTAGE_COMBOS}" for no in held if no not in numbers]
+    return out
+
+
 def problems():
     """Every problem found in the files, as text lines."""
     out = []
     classes = sorted(d for d in os.listdir(RESEARCH)
                      if os.path.isfile(os.path.join(RESEARCH, d, 'combos.json')))
-    for f in [os.path.join(RESEARCH, c, 'combos.json') for c in classes] + [LAYOUTS]:
+    with_codes = [c for c in classes if has_codes(c)]
+    for f in ([_path(c, 'combos.json') for c in classes] + [LAYOUTS]
+              + [_path(c, name) for c in with_codes for name in (FOOTAGE_COMBOS, SKILL_TEXTS)]):
         d = _load(f)
         for k in ('checked', 'region', 'patch'):
             if k not in d:
                 out.append(f'{os.path.relpath(f, ROOT)}: no {k!r}')
-    for cls in classes:
-        f = combos_file(cls)
+    for cls, f in [(c, app_combos_file(c)) for c in classes] + [(c, combos_file(c)) for c in with_codes]:
         # With no codes of its own, a file holds skill numbers.
         known = f['skills'] or numbered_skills(class_name(cls))
+        strings = {c['id'] for c in f['combos'] if c.get('kind') == 'string'}
         for code, s in f['skills'].items():
             if 'of' in s:
                 if 'quickslot' in s:
@@ -226,7 +327,7 @@ def problems():
             if c.get('kind') == 'string' and len(codes) < 2:
                 out.append(f'{where}: a string needs at least 2 skills, seq has {len(codes)}')
             for s in c.get('strings', []):
-                if s not in ids or combo(s, cls)['kind'] != 'string':
+                if s not in strings:
                     out.append(f'{where}: strings lists {s}, which is not a string')
             ex = c.get('exit')
             if ex is not None and ex not in known and not ex.startswith('any'):
@@ -241,14 +342,18 @@ def problems():
     for cls in classes:
         if os.path.isfile(os.path.join(RESEARCH, cls, 'skills.json')):
             out += skill_problems(cls)
-    lf = layouts_file()
+    for cls in with_codes:
+        out += footage_problems(cls)
+    lf = app_layouts_file()
     lids = [x['id'] for x in lf['layouts']]
     for x in sorted({i for i in lids if lids.count(i) > 1}):
         out.append(f'layouts: id {x} used twice')
     for lay in lf['layouts']:
         cls = layout_class(lay['id'])
-        # A class with no codes in a combos.json: its layouts hold skill numbers.
-        known = (skills(cls) if cls in classes else {}) or numbered_skills(lay['class'])
+        known = numbered_skills(lay['class'])
+        if cls in with_codes:
+            # Its quickslot was settled by hand: Concealment has one though its tooltip does not say so.
+            known.update({str(s['no']): s for s in skills(cls).values() if 'no' in s})
         if cls != f"{lay['class']}-{lay['spec']}".lower().replace(' ', '-'):
             out.append(f"layout {lay['id']}: is of {lay['class']}, {lay['spec']}")
         for kind, lo, hi in (('cd', 0, 19), ('qs', 1, 20)):
@@ -261,11 +366,9 @@ def problems():
                 if not lo <= s['slot'] <= hi:
                     out.append(f"layout {lay['id']}: {kind} slot {s['slot']} outside {lo} to {hi}")
                 if s['skill'] not in known:
-                    out.append(f"layout {lay['id']}: unknown skill code {s['skill']}")
+                    out.append(f"layout {lay['id']}: unknown skill {s['skill']}")
                 elif kind == 'qs' and known[s['skill']].get('quickslot') is not True:
                     out.append(f"layout {lay['id']}: {s['skill']} in quickslot {s['slot']} does not fit one")
-                if s['skill'] in known and 'no' not in known[s['skill']]:
-                    out.append(f"layout {lay['id']}: {s['skill']} has no skill number (no)")
         held = {s['skill'] for kind in ('cd', 'qs') for s in lay.get(kind, [])}
         for x in lay.get('inputs', {}):
             if x not in held:
@@ -275,14 +378,13 @@ def problems():
         out.append(f'link {p[0]} - {p[1]}: listed twice')
     for k in lf['links']:
         where = f"link {k.get('combo')} - {k.get('layout')}"
-        try:
-            c = combo(k['combo'])
-        except (KeyError, FileNotFoundError):
+        cls, cid = split_ref(k['combo'])
+        c = next((c for c in app_combos_file(cls)['combos'] if c['id'] == cid), None) if cls in classes else None
+        if c is None:
             out.append(f'{where}: combo does not exist'); continue
         if k['layout'] not in lids:
             out.append(f'{where}: layout does not exist'); continue
-        lay = layout(k['layout'])
-        cls = split_ref(k['combo'])[0]
+        lay = next(x for x in lf['layouts'] if x['id'] == k['layout'])
         codes = [step_skill(x) for x in c['seq'].split()]
         slots = {f"{kind}{s['slot']}": s['skill'] for kind in ('cd', 'qs') for s in lay[kind]}
         for x in k.get('inputs', {}):
@@ -294,7 +396,7 @@ def problems():
             for n in steps:
                 if not 1 <= n <= len(codes):
                     out.append(f'{where}: step {n} of {slot} is not a step of the combo')
-                elif slot_skill(codes[n - 1], cls) != slots[slot]:
+                elif codes[n - 1] != slots[slot]:
                     out.append(f'{where}: step {n} is {codes[n - 1]}, slot {slot} holds {slots[slot]}')
     out += tooltip_problems() + damage_problems() + game_skill_problems()
     return out
@@ -777,7 +879,7 @@ def skill_problems(cls):
     for code, s in data.items():
         w = f'{where}: {code}'
         if code not in known:
-            out.append(f'{w}: not a skill code of combos.json')
+            out.append(f'{w}: not a skill code of footage-combos.json')
         hits = s.get('hits')
         if not isinstance(hits, list) or not hits or not all(
                 isinstance(h, list) and len(h) == 2 and _num(h[0]) and _num(h[1]) for h in hits):

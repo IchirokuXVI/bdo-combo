@@ -54,7 +54,7 @@ const ENDS: readonly unknown[] = ['time', 'damage', 'monster'] satisfies EndKind
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value)
 
-/** Ids of strings and skills; a skill kept by its code, as Succession Ninja's were, by its number. */
+/** Ids of strings and skills, a skill by the number it has now. */
 const readIds = (value: unknown): string[] =>
   Array.isArray(value) ? value.filter((id) => typeof id === 'string').map((id) => skillNumber(id)) : []
 

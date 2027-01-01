@@ -202,14 +202,14 @@ export const OptionNotAvailable = meta.story({
       {
         group: 'In this combo',
         options: [
-          { value: 'SS', label: 'Shadow Slash, tier 1' },
-          { value: 'FB', label: 'Fatal Blow, tier 2', unavailable: 'not available' },
-          { value: 'RR', label: 'Red Rain, tier 2' },
-          { value: 'FC', label: 'Fox Claw, tier 2' },
+          { value: '4701', label: 'Shadow Slash, tier 1' },
+          { value: '4721', label: 'Fatal Blow, tier 2', unavailable: 'not available' },
+          { value: '4724', label: 'Red Rain, tier 2' },
+          { value: '4720', label: 'Fox Claw, tier 2' },
         ],
       },
     ],
-    value: 'RR',
+    value: '4724',
   },
   play: async ({ args, canvas, userEvent }) => {
     const field = canvas.getByRole('combobox', { name: 'Skill 3' })
@@ -225,7 +225,7 @@ export const OptionNotAvailable = meta.story({
       canvas.getByRole('option', { name: 'Shadow Slash, tier 1' }).id,
     )
     await userEvent.keyboard('f{Enter}')
-    await expect(args.onChange).toHaveBeenCalledExactlyOnceWith('FC')
+    await expect(args.onChange).toHaveBeenCalledExactlyOnceWith('4720')
   },
 })
 

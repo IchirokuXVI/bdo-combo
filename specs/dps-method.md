@@ -1,7 +1,7 @@
 # DPS method
 
 Status: accepted
-Last updated: 2026-12-26
+Last updated: 2027-01-01
 
 The one formula and assumption set behind every DPS number in this project.
 Damage follows the convention of the community DPS sheets (Quiw's
@@ -95,7 +95,7 @@ in.
 | None of these gives a time | the use has no time; see What is shown when data is missing |
 
 A combo may carry frame counts measured from one video (`times` in
-`combos.json`, B1). They are a record of that video. The research combo
+`footage-combos.json`, B1). They are a record of that video. The research combo
 builder can play them as they are; nothing else uses them.
 
 ## Window

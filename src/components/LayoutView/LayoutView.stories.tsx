@@ -138,12 +138,12 @@ export const GridWith20PercentSpacing = meta.story({
   args: { grid: true, spacing: { rows: 20, columns: 20 } },
 })
 
-/** Story data: Boss Slaughter's icon taken away. A skill with no icon shows its code. */
+/** Story data: Boss Slaughter's icon taken away. A skill with no icon shows its number. */
 export const SlotWithNoIcon = meta.story({
   name: 'A slot with no icon',
   args: {
     slots: c1.layout!.slots.map((slot) =>
-      slot.skill === 'BO' ? { ...slot, icon: undefined } : slot,
+      slot.skill === '3129' ? { ...slot, icon: undefined } : slot,
     ),
   },
 })
@@ -248,9 +248,8 @@ export const Unlocked = meta.story({
 })
 
 /**
- * Story data: Boss Slaughter's icon taken away. Its code is drawn, and the
- * button's name says it after the slot's name: "C19, BO, Boss Slaughter". A
- * skill number is drawn the same way.
+ * Story data: Boss Slaughter's icon taken away. Its number is drawn, and
+ * the button's name says it after the slot's name: "C19, 3129, Boss Slaughter".
  */
 export const UnlockedSlotWithNoIcon = meta.story({
   ...unlocked,
@@ -258,7 +257,7 @@ export const UnlockedSlotWithNoIcon = meta.story({
   args: {
     ...unlocked.args,
     slots: c1.layout!.slots.map((slot) =>
-      slot.skill === 'BO' ? { ...slot, icon: undefined } : slot,
+      slot.skill === '3129' ? { ...slot, icon: undefined } : slot,
     ),
     editing,
   },

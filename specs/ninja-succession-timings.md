@@ -228,7 +228,7 @@ link rule, when it reads this data: they are left out of the times and the DPS
 point 7; `dps-method.md`, "What is shown when data is missing"). The rules
 below are not applied until then. The research combo builder
 (`scripts/research/`) still uses the placeholder times of 2026-12-15: Ghost
-Step 10 frames, the others 0. Their codes in `combos.json`: `GS` Ghost Step,
+Step 10 frames, the others 0. Their codes in `footage-combos.json`: `GS` Ghost Step,
 `AS` Alert Stance, `NS`, `BJ`, `CC`, `GG`, `BO`. Ghost Step and Alert Stance
 cannot go in a quickslot (user, 2026-12-21).
 

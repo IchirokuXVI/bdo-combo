@@ -3,7 +3,7 @@
 // stories do, for the rules the game's files have no data for (a skill that
 // cannot come first, last or after a wait) and for the worked examples of
 // specs/dps-method.md, which are of these times.
-import combosFile from '../../docs/research/ninja-succession/combos.json'
+import combosFile from '../../docs/research/ninja-succession/footage-combos.json'
 import type { BuilderSkills } from './builderView.ts'
 import { methodData, type MethodData } from './dpsMethod.ts'
 import { skillIcon } from './icons.ts'
@@ -25,7 +25,7 @@ export const FOOTAGE_DATA: MethodData = methodData(
   'ninja-succession',
 )
 
-/** The skills by their codes, named and drawn from combos.json. */
+/** The skills by their codes, named and drawn from footage-combos.json. */
 export const FOOTAGE_SKILLS: BuilderSkills = {
   source: FOOTAGE_SOURCE,
   data: FOOTAGE_DATA,

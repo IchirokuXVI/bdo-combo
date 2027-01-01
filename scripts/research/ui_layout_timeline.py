@@ -7,7 +7,7 @@ pressing; a skill with a lot is always ready. Feeds
 docs/research/ui-layout/ninja-c1.md and the timelines that
 build_layout_manager.py embeds in bdo-layout-manager.html.
 
-The combo is read by id from docs/research/ninja-succession/combos.json.
+The combo is read by id from docs/research/ninja-succession/footage-combos.json.
 Loops are timed as ninja_loop_search.check times them (a time is best
 frames / 60; at a '~' wait the skill before plays in full, then the loop
 waits until the next skill is ready). Combos (one pass) are timed as

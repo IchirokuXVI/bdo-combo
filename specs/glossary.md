@@ -1,7 +1,7 @@
 # Glossary
 
 Status: draft
-Last updated: 2026-12-26
+Last updated: 2027-01-01
 
 Terms as this project uses them. Game terms follow in-game tooltips; where a
 community term differs, both are given.
@@ -42,5 +42,5 @@ community term differs, both are given.
 | Effect | A buff on the player or a debuff on the target that a skill applies for a set time. What each gives, and what that is worth, is in [`dps-method.md`](dps-method.md) |
 | Class buff | The long buff of a class and spec, about 30 s every 3 minutes (Succession Ninja: Prime: Malicious Cut). The user turns it on for a whole combo |
 | Black Spirit's Rage (BSR) | A buff any class can use when its rage is full. Here always the 100% one; the user turns it on for a whole combo |
-| As played | Frame counts measured from one player's video (`times` in `combos.json`). A record only; the app does not use them |
+| As played | Frame counts measured from one player's video (`times` in `footage-combos.json`). A record only; the app does not use them |
 | Input notation | `W A S D` movement keys, `LMB` / `RMB` mouse buttons, `+` pressed together. Tooltips print arrows: ↑ ← ↓ → are W A S D |

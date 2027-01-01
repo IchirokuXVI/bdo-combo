@@ -15,14 +15,14 @@ from [skill-classes.json](skill-classes.json) and the kept pages.
 
 | Data | File | Shown |
 |---|---|---|
-| name | `ninja-succession/combos.json`, by skill code | everywhere a skill is shown |
+| name | `ninja-succession/footage-combos.json`, by skill code | everywhere a skill is shown |
 | icon | `ui-layout/icons/<code>.webp`, 29 of 33 codes | every skill picture; the code when there is none |
 | damage | `ninja-succession/skills.json`, `hits` and `crit_bonus`, 21 of 33 codes | only as the computed damage of a combo's step; no screen shows a skill's damage lines |
 | cooldown | `skills.json`, `cooldown`, 18 codes (2 `null`) | the slot list of a layout ("Shift + E, 10 s cooldown"), the sweep on icons, the builder's cooldown check |
 | input | `skills.json`, `input`, 21 codes | the Press column, the text on a slot, the line under a skill in the builder's list |
 | effects | `skills.json`, `effects`: only the three damage buffs | the builder's Buffs and Checks. No screen shows the effect lines of a tooltip |
 | protections | none; text only, in `ninja-succession/skills.md` Table 2 | nowhere |
-| quick slot | `combos.json`, `quickslot` | the skill picker of a quick slot |
+| quick slot | `footage-combos.json`, `quickslot` | the skill picker of a quick slot |
 | timings | `skills.json`: `frames`, `whole`, `end`, `after`, `times`, `pairs` | every time, the DPS, the checks of the builder |
 | strings, combos, loops | `combos.json`, `combos` | Browse, the builder's Strings list |
 | layouts and links | `ui-layout/layouts.json` | Browse, the combo and layout page |
