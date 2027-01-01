@@ -7,10 +7,13 @@ changed".
 
     python game_files_diff.py <PAZ-Parser folder> <store> save <game folder>
     python game_files_diff.py <PAZ-Parser folder> <store> compare <old client> <new client>
+    python game_files_diff.py <PAZ-Parser folder> <store> unpack <client> <empty folder>
     python game_files_diff.py <PAZ-Parser folder> <store> adopt <paz_browser.cache> <extracted files>
 
 save     Run it after a patch, with the game closed, before the next one. It only reads the game folder.
 compare  Writes <store>/<old>-<new>/report.md and files.tsv, the full list.
+unpack   Writes the kept files of a saved version into one folder, as the other game_files_*.py scripts need them. So the data
+         of a client can be read after the game has moved on.
 adopt    Makes a saved version out of what the program left from an older client. It has no fingerprints, so a file that
          kept its size in an archive that was written again can be "unknown".
 
@@ -43,6 +46,7 @@ from array import array
 from pathlib import Path
 
 from game_files_lib import CLASS_FILES
+from game_files_rows import rows
 
 KEEP = re.compile(r"gamecommondata/binary/.*\.d?bss|character/aiscript/.*\.ai|character/pcaiscript/.*\.cl"
                   r"|character/binaryactionchart/(pc|pc_summon)/.*\.paac|ads/languagedata_en\.loc")
@@ -237,85 +241,23 @@ def adopt(store, cache, extracted):
     write_version(store, client, {"index_time": data["meta_stamp"][1], "adopted": True}, files, [], kept)
 
 
-# --- The rows of the tables --------------------------------------------------
+# --- unpack ------------------------------------------------------------------
 
 
-class Reader:
-    def __init__(self, data):
-        self.data, self.at = data, 0
-
-    def take(self, form):
-        values = struct.unpack_from("<" + form, self.data, self.at)
-        self.at += struct.calcsize("<" + form)
-        return values if len(values) > 1 else values[0]
-
-    def raw(self, count):
-        if self.at + count > len(self.data):
-            raise ValueError("a row runs past the end of the table")
-        self.at += count
-        return self.data[self.at - count : self.at].hex()
-
-    def text(self, wide=True):
-        count = self.take("Q") * (2 if wide else 1)
-        return bytes.fromhex(self.raw(count)).decode("utf-16-le" if wide else "latin-1", "replace")
-
-    def list(self, count, item):
-        return [self.take(item) for _ in range(self.take(count))]
+def unpack_all(store, client, folder):
+    version = Version(store, client)
+    folder.mkdir(parents=True, exist_ok=True)
+    if any(folder.iterdir()):
+        sys.exit(f"{folder} is not empty: the files of two clients do not mix")
+    names = collections.Counter(p.rsplit("/", 1)[-1].lower() for p in version.kept)
+    twice = [p for p in version.kept if names[p.rsplit("/", 1)[-1].lower()] > 1]
+    for path in version.kept.keys() - twice:
+        (folder / path.rsplit("/", 1)[-1]).write_bytes(version.read(path))
+    print(f"{len(version.kept) - len(twice)} files of client {client} in {folder}; left out, as their name is there twice: {len(twice)}")
+    print("\n".join(sorted(twice)))
 
 
-# Each reader gives a row as {field: value}. Fields we do not know are kept as "other ...", so no change is lost. They read one
-# row after the other, without the offset files, which client 3569 no longer has. Layouts: skill.dbss 3, buff.dbss 3,
-# skilltype.dbss 5 of BDO PAZ Browser; see game_files_tables.py for what the fields mean.
-
-
-def skill_row(r):
-    row = {"key": r.take("I"), "other 1": r.raw(4), "is attack": r.take("B"), "action": r.text(False), "action hash": r.take("I")}
-    learn = r.take("BHIQIQHHHH")
-    row |= {"points": learn[1], "level": learn[2], "needs": [f"{learn[i + 1]} rank {learn[i]}" for i in (6, 8) if learn[i + 1]],
-            "other 2": (learn[0], *learn[3:6])}
-    other, row["HP cost"], row["MP cost"], row["other cost"], row["other cost type"], row["stamina cost"] = r.take("BfIIBI")
-    *more, row["cooldown group"], last, row["cooldown ms"] = r.take("IQBIHHI")
-    row |= {"other 3": (other, *more, last), "buffs": r.take("10I"), "Korean description": r.text(), "script": r.text(),
-            "usable in cooldown": r.take("B")}
-    values = r.take("BBHBBBI3f")
-    row |= {"in development": values[3], "fusion": values[4], "other 4": (*values[:3], values[5], *values[7:]), "preview": values[6]}
-    row["black skill"], row["adrenalin"], row["link tooltip"] = r.take("III")
-    row |= {"next": r.list("I", "I"), "other 5": r.take("I"), "linked cooldowns": r.list("I", "I"), "other 6": r.raw(7)}
-    return row
-
-
-def buff_row(r):
-    row = {"key": r.take("I"), "Korean name": r.text()}
-    block = r.take("133s")
-    row |= {"level": struct.unpack_from("<I", block)[0], "group": struct.unpack_from("<H", block, 4)[0], "effect type": block[8],
-            "values": struct.unpack_from("<10q", block, 0x13), "duration ms": struct.unpack_from("<I", block, 0x68)[0],
-            "tick ms": struct.unpack_from("<I", block, 0x6C)[0], "other 1": (block[6:8] + block[9:0x13] + block[0x63:0x68] + block[0x70:]).hex()}
-    row |= {"effect": r.text(), "icon": r.text(False), "is shown": r.take("B"), "apply rate": r.take("I"), "Korean description": r.text(),
-            "other 2": r.raw(15), "ui effect": r.text(False), "in development": r.take("B"), "stacking": r.take("B"), "other 3": r.raw(2)}
-    return row
-
-
-def skilltype_row(r):
-    row = {"key": r.take("I"), "Korean name": r.text(), "group name": r.text(), "kind": r.take("I"), "other 1": r.raw(2),
-           "next ranks": r.list("I", "I"), "classes": r.take("Q"), "other 2": r.raw(17), "max level": r.take("H"), "owner type": r.take("I"),
-           "first rank": r.take("I"), "icon": r.text(False), "other 3": r.text(), "Korean description": r.text(), "other 4": r.raw(5),
-           "stances": r.list("Q", "I"), "awakening type": r.take("B"), "other 5": r.raw(3), "content groups": r.list("I", "I"),
-           "exclusive skills": r.list("I", "H"), "other 6": r.raw(1), "key line": r.text(), "other 7": r.raw(10), "other 8": r.text()}
-    return row
-
-
-def rows(data, read, key_in_front):
-    r = Reader(data)
-    found = {}
-    for _ in range(r.take("I")):
-        front = r.take("I") if key_in_front else None
-        row = read(r)
-        if front not in (None, row["key"]):
-            raise ValueError(f"row {row['key']} has key {front} in front: the layout changed")
-        found[row["key"]] = row
-    if any(data[r.at :]):
-        raise ValueError(f"{len(data) - r.at} bytes after the last row: the layout changed")
-    return found
+# --- compare -----------------------------------------------------------------
 
 
 def changes(old, new):
@@ -328,9 +270,6 @@ def texts(version):
     from loc_handler import _parse_all_loc_records
 
     return {r[1:6]: r[6] for r in _parse_all_loc_records(version.read(TEXT)) if r[6] != "<null>"} if TEXT in version.kept else {}
-
-
-# --- compare -----------------------------------------------------------------
 
 
 def states(old, new):
@@ -430,9 +369,9 @@ def compare(store, old, new):
     # Only the classes that can be played: the game has spare ones, such as "Temp Maehwa", that share a skill list.
     classes = {n: words.get((21, n, 0, 0, 0), str(n)) for n in CLASS_FILES}
     tables = {}
-    for name, read, front in (("skilltype", skilltype_row, True), ("skill", skill_row, True), ("buff", buff_row, False)):
-        a, b = old.table(name), new.table(name)
-        tables[name] = (rows(a, read, front), rows(b, read, front)) if a and b else None
+    for name in ("skilltype", "skill", "buff"):
+        both = old.table(name), new.table(name)
+        tables[name] = [{key: row for key, _, _, row in rows(name, data)} for data in both] if all(both) else None
     types = {k >> 16: row for side in (tables["skilltype"] or ()) for k, row in side.items()}
 
     def skill_name(no):
@@ -494,18 +433,23 @@ if __name__ == "__main__":
     two = commands.add_parser("compare")
     two.add_argument("old", type=int)
     two.add_argument("new", type=int)
+    out = commands.add_parser("unpack")
+    out.add_argument("client", type=int)
+    out.add_argument("folder", type=Path)
     one = commands.add_parser("adopt")
     one.add_argument("cache", type=Path)
     one.add_argument("extracted", type=Path)
     given = parser.parse_args()
-    if given.store.resolve().is_relative_to(REPOSITORY):
-        sys.exit("the store holds game files: keep it out of the repository")
+    if any(p.resolve().is_relative_to(REPOSITORY) for p in (given.store, getattr(given, "folder", given.store))):
+        sys.exit("these are game files: keep them out of the repository")
     sys.path[:0] = [str(given.program), str(given.program / "handlers")]
     started = time.time()
     if given.command == "save":
         save(given.store, given.game)
     elif given.command == "adopt":
         adopt(given.store, given.cache, given.extracted)
+    elif given.command == "unpack":
+        unpack_all(given.store, given.client, given.folder)
     else:
         compare(given.store, given.old, given.new)
     print(f"{time.time() - started:.0f} s")

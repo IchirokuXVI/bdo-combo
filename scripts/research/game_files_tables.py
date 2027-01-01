@@ -8,12 +8,12 @@ run this in a container with no network: docs/research/game-files/access.md.
 
 The pickle holds game data: keep the cache folder out of the repository.
 
-skills    {(skill no, level): dict}, all fields of skill.dbss we use
+skills    {(skill no, level): dict}, all fields of the skill table we use
 buffs     {buff id: dict}, as the program names them
-types     {skill no: (kind, awakening type, icon path, Korean name, stances)} of skilltype.dbss. Stances: those the skill is
+types     {skill no: (kind, awakening type, icon path, Korean name, stances)} of the skill type table. Stances: those the skill is
           allowed in, 0 no weapon out, 1 main weapon, 2 awakening weapon; empty = any (docs/research/game-files/skilltype.md)
-commands  [dict] of skillcommand.dbss, with skill_no
-addons    [dict] of skillawakeningability.dbss
+commands  [dict] of the skillcommand table, with skill_no
+addons    [dict] of the skillawakeningability table
 windows   {(class number, "combat", "awakening" or "enhanced"): [(tab name, [skill no of each rank])]}
 passives  {class number: its Succession passive}: the skill most of its Prime skills need
 summons   {character number: (action file, AI script)} of everything a player's skill calls
@@ -40,9 +40,10 @@ from _dbss.buff.parser import parse_buff_records  # noqa: E402
 from _dbss.skillawakeningability.parser import parse_skillawakeningability_records  # noqa: E402
 from _dbss.skillcommand.parser import parse_skillcommand_records  # noqa: E402
 from _dbss.skilltype.parser import parse_skilltype_records  # noqa: E402
-from _common.pabr_offset import parse_pabr_u32_offset_rows as offset_rows  # noqa: E402
 from _common.string_hash import ascii_key_hash, key_hash  # noqa: E402
 from loc_handler import _parse_all_loc_records  # noqa: E402
+
+from game_files_rows import offset_file, read_table, rows  # noqa: E402
 
 read = lambda name: (files / name).read_bytes()  # noqa: E731
 
@@ -122,22 +123,25 @@ def stances(data, row):
     return allowed
 
 
-raw = read("skill.dbss")
+raw = read_table(files, "skill")
 out = {"skills": {}}
-for row in parse_pabr_u32_offset_rows(read("skilloffset.dbss")):
-    s = skill(raw, row.offset, row.size)
+for _, offset, size, _ in rows("skill", raw):
+    s = skill(raw, offset, size)
     out["skills"][s["no"], s["level"]] = s
-out["buffs"] = {b["buff_id"]: b for b in parse_buff_records(read("buff.dbss"), read("buffoffset.dbss"))}
-raw = read("skilltype.dbss")
-allowed_in = {row.entry_id >> 16: stances(raw, row) for row in parse_pabr_u32_offset_rows(read("skilltypeoffset.dbss"))}
-out["types"] = {t.skill_no: (t.kind, t.awakening_type, t.icon_path, t.name_kr, allowed_in[t.skill_no]) for t in parse_skilltype_records(raw, read("skilltypeoffset.dbss"))}
-out["commands"] = parse_skillcommand_records(read("skillcommand.dbss"))
-out["addons"] = parse_skillawakeningability_records(read("skillawakeningability.dbss"))
+raw = read_table(files, "buff")
+out["buffs"] = {b["buff_id"]: b for b in parse_buff_records(raw, offset_file(rows("buff", raw)))}
+raw = read_table(files, "skilltype")
+offsets = offset_file(rows("skilltype", raw))
+allowed_in = {row.entry_id >> 16: stances(raw, row) for row in parse_pabr_u32_offset_rows(offsets)}
+skill_types = parse_skilltype_records(raw, offsets)
+out["types"] = {t.skill_no: (t.kind, t.awakening_type, t.icon_path, t.name_kr, allowed_in[t.skill_no]) for t in skill_types}
+out["commands"] = parse_skillcommand_records(read_table(files, "skillcommand"))
+out["addons"] = parse_skillawakeningability_records(read_table(files, "skillawakeningability"))
 records = _parse_all_loc_records(read("languagedata_en.loc"))
 out["text"] = {r[1:6]: r[6] for r in records if r[1] in (5, 10, 13, 21)}
-# The key line of a skill: text type 55, by the hash of the name in skilltype.dbss.
+# The key line of a skill: text type 55, by the hash of the name in the skill type table.
 keys = {r[2]: r[6] for r in records if r[1] == 55 and r[5] == 0}
-out["keys"] = {r.skill_no: keys[key_hash(r.pattern_control)] for r in parse_skilltype_records(read("skilltype.dbss"), read("skilltypeoffset.dbss"))
+out["keys"] = {r.skill_no: keys[key_hash(r.pattern_control)] for r in skill_types
                if r.pattern_control and key_hash(r.pattern_control) in keys}
 # The tooltip line behind each function of a skill's script: text type 46, by
 # the hash of the function's name.
@@ -170,31 +174,9 @@ for number in {c for c, _ in out["windows"]}:
         out["passives"][number] = needed.most_common(1)[0][0]
 
 
-def summoned(data, row):
-    """(AI script, model path) of one record of characterstatic.dbss. The
-    program does not read client 3554's version (numbers are 4 bytes now), so
-    only these two texts are taken: 305 bytes after the two scripts in front
-    in client 3561 (289 in client 3554)."""
-    at = row.offset + 9
-    for width in (2, 2):
-        at += 8 + width * struct.unpack_from("<Q", data, at)[0]
-    at, texts = at + 305, []
-    for _ in range(2):
-        count = struct.unpack_from("<Q", data, at)[0]
-        if count > 300 or at + 8 + count > row.offset + row.size:
-            return None
-        texts.append(data[at + 8 : at + 8 + count].decode("ascii"))
-        at += 8 + count
-    return texts
-
-
-raw, out["summons"], unread = read("characterstatic.dbss"), {}, 0
-for row in offset_rows(read("characterstaticoffset.dbss")):
-    texts = summoned(raw, row)
-    unread += texts is None
-    if texts and texts[1].lower().startswith("pc_summon/"):
-        out["summons"][row.entry_id] = (texts[1].lower().split("/")[-1], texts[0].lower())
-print(f"{unread} characters not read, {len(out['summons'])} are called by players")
+out["summons"] = {key: (row["action file"].lower().split("/")[-1], row["AI script"].lower())
+                  for key, _, _, row in rows("characterstatic", read_table(files, "characterstatic")) if row["action file"].lower().startswith("pc_summon/")}
+print(f"{len(out['summons'])} characters are called by players")
 out["ai"] = {}
 for script in {ai for _, ai in out["summons"].values()}:
     if not (files / f"{script}.ai").exists():

@@ -22,6 +22,8 @@ from _dbss.skill.parser import parse_skill_records  # noqa: E402
 from _paac.parser import parse_chart, parse_shared_tables  # noqa: E402
 from _paac.records import chart_records  # noqa: E402
 
+from game_files_rows import offset_file, read_table, rows  # noqa: E402
+
 # Client 3554: the values of an "order" event take 4 bytes, not 2. The program
 # does not know this yet (commit in access.md), and fails without it.
 _read = events._skip_read
@@ -38,11 +40,12 @@ events._skip_read = _skip_read
 
 
 def cooldowns():
-    records = parse_skill_records((files / "skill.dbss").read_bytes(), (files / "skilloffset.dbss").read_bytes())
+    data = read_table(files, "skill")
+    records = parse_skill_records(data, offset_file(rows("skill", data)))
     by_no = {}
     for record in records:
         by_no.setdefault(record.skill_no, record)
-    print(f"skill.dbss: {len(records)} records")
+    print(f"skill table: {len(records)} records")
 
     def compare(label, pairs):
         missing = [no for no, _ in pairs if no not in by_no]

@@ -51,7 +51,30 @@ Absolute: Squall 5866% to 6922%, The Silent Acres 25.6% to 35.1% and Reap 44.2%
 to 48.88% against players, and the same 14 Striker skills. The official notes
 of 2026-12-31 were not read: the page gave no text.
 
+## Which data has to be read again
+
+Each spec of the five classes was built from client 3569 with
+[`game_files_class.py`](../../../scripts/research/game_files_class.py) and
+compared with the file in this folder, which is from client 3561. The files
+here are not replaced yet.
+
+| Spec | Skills with other damage or cooldown | Skills with other starts, cuts or held ways |
+|---|---|---|
+| Agent Awakening | 0, two tooltip lines about players | 0 |
+| Agent Succession | nothing changed | |
+| Archer Ascension | 6 | 8 |
+| Corsair Awakening | 2 | 0 |
+| Corsair Succession | 3 | 0 |
+| Striker Awakening | 13 | 0 |
+| Striker Succession | nothing changed | |
+| Tamer Awakening | 6 | 11 |
+| Tamer Succession | 8 | 10 |
+
+Warrior Awakening, built the same way as a check, is the same as its file. The
+other specs were not built: their action files changed too, so a way between
+two skills could have.
+
 ## Open questions
 
-- The app's data is still that of client 3561. The five classes above need to
-  be read again.
+- The app's data is still that of client 3561.
+- What changed in the starts of Archer's and Tamer's skills is not looked at.

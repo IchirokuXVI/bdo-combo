@@ -51,7 +51,14 @@ script, not in the program.
 | `characterstatic.dbss`, `*.ai` | which action file and AI script a summoned character has |
 | `ads/languagedata_en.loc`, a plain file of the install | English names and tooltips |
 
-An offset file (`skilloffset.dbss`) goes with each `.dbss`.
+**From client 3569 on, the tables end in `.bss`** (`skill.bss`), with the same
+rows. Up to client 3561 they ended in `.dbss`, and an offset file, such as
+`skilloffset.dbss`, said where each row starts. Our notes keep the old names.
+[`game_files_rows.py`](../../../scripts/research/game_files_rows.py) reads the
+skill, skill type, buff and character tables of both from the first row to the
+last, without the offset file. For client 3561 the offset files it works out
+are the real ones, byte for byte. Keep the files of each client in a folder of
+their own: a folder with both endings is an error.
 
 ## How to repeat it
 
@@ -66,13 +73,13 @@ echo "# window library, not needed here" > "$WORK/stub/webview.py"
 docker run --rm --network none -e HOME=/data -e PYTHONPATH=/stub \
   -v "$WORK/tool:/tool" -v "$WORK/data:/data" -v "$WORK/files:/files" -v "$WORK/stub:/stub:ro" \
   -v "C:/Pearlabyss/BlackDesert/Paz:/paz:ro" -w /tool/PAZ-Parser bdo-paz \
-  python bdo_app.py --paz-folder /paz --file "skill*.dbss" --output /files
+  python bdo_app.py --paz-folder /paz --file "skill*.bss" --output /files
 docker run --rm --network none -v "$WORK/tool:/tool:ro" -v "$WORK/files:/files:ro" \
   -v "<repository>:/repo:ro" bdo-paz \
   python /repo/scripts/research/game_files_check.py /tool/PAZ-Parser /files /repo
 ```
 
-The check needs `skill*.dbss`, `ninjawomenaction_noweaponmain_*.paac` and
+The check needs `skill*.bss`, `ninjawomenaction_noweaponmain_*.paac` and
 `pc_actionchartpackagepcraw.paac`: one `--file` each. The first run lists
 every archive, about a minute; the list is kept in `data/`. Keep the mount
 paths the same, or it is made again. After that all files take under a
@@ -107,10 +114,14 @@ python scripts/research/game_files_diff.py <PAZ-Parser> <store> compare 3561 356
 | How long, how large? | the first save reads 93 GB in about a minute, a later one only the archives that changed; about 250 MB for each version |
 | `unknown` in a report? | only when the older version was made with `adopt`, from files saved before this script: it has no fingerprints |
 
-**Client 3569 has no `.dbss` files.** The tables are `.bss` now, with the same
-rows, and their offset files are gone. `game_files_tables.py` and
-`game_files_check.py` still ask for the old names, so they read clients up to
-3561 only. What changed in that patch: [`client-3569.md`](client-3569.md).
+What changed in client 3569: [`client-3569.md`](client-3569.md).
+
+A saved version also gives the files that the other scripts read, without the
+container, and after the game has moved on:
+
+```sh
+python scripts/research/game_files_diff.py <PAZ-Parser> <store> unpack 3569 <empty folder>
+```
 
 ## The rest of the setup
 
