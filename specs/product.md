@@ -14,8 +14,8 @@ This repository is the frontend: one plain app in React, TypeScript and Vite
 ([decision 0023](decisions/0023-react-for-the-interface.md)). There is no
 backend for now
 ([decision 0024](decisions/0024-this-repository-is-the-frontend.md)). The
-app is called "BDO Combo": a temporary name, subject to change (owner,
-2026-12-22).
+app is called "BDO Combo" (owner, 2027-01-01). It may still be renamed or moved
+to a domain of its own, and breaking shared links then is fine.
 
 ## Scope now
 
