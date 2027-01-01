@@ -85,6 +85,9 @@ KEY = re.compile(r'(?<![A-Za-z])(SHIFT|SPACE|TAB|CTRL|ALT|LMB|RMB|[A-Z]|[\u2190-
 QUICK_SLOT = re.compile(r'^Can be (?:added to|used via) a Quick Slot')
 # The first command line of a version that starts by itself with its skill.
 BY_ITSELF = re.compile(r'^(?:After Succession, )?(?:Auto-activated|Automatically activates)\b')
+# "A + RMB or D + RMB", "A or D + RMB", and both with D first, at the start of an input.
+EITHER_SIDE = re.compile(r'^(?=A\b.* or D\b|D\b.* or A\b)[AD](?: \+ (\w+))? or [AD] \+ ((?(1)\1|\w+))\b')
+WEAPON_IN_HAND = re.compile(r'(?<=^RMB) (?:with your kunai equipped|after equipping a shuriken)$')
 COOLDOWN = re.compile(r'^(?:(\d+)m)? ?(?:(\d+(?:\.\d+)?)s)?$')
 CRIT = re.compile(r'^Critical Hit Rate \+(\d+(?:\.\d+)?)%(?: \(PvE only\))?$')
 PROTECTION_WORDS = (('Super Armor', 'super armor'), ('Forward Guard', 'forward guard'),
@@ -119,6 +122,12 @@ def convert_keys(line):
     return KEY.sub(lambda m: KEY_WORDS.get(m.group(1), m.group(1)), line)
 
 
+def short_form(line):
+    """The input as the specs write it: 'A + RMB or D + RMB' and 'D or A + RMB'
+    are 'A/D + RMB'; the words on having the kunai or a shuriken in hand go."""
+    return WEAPON_IN_HAND.sub('', EITHER_SIDE.sub(r'A/D + \2', line))
+
+
 def input_of(command):
     """The usual input: the first command line that names a key (not one
     that starts with "Can be"), in the
@@ -130,7 +139,7 @@ def input_of(command):
         if KEY.search(line):
             if line.endswith(' or') and i + 1 < len(command):  # "← + SPACE or" / "→ + SPACE"
                 line += ' ' + command[i + 1]
-            return convert_keys(line)
+            return short_form(convert_keys(line))
     if fits_quick_slot({'command': command}):
         return 'quick slot'
     return None

@@ -609,6 +609,14 @@ them: `SHIFT` → `Shift`, `SPACE` → `Space`, `TAB` → `Tab`, `CTRL` → `Ctr
 is kept ("Hold S + RMB during Beastly Wind Slash"). With no such line,
 `quick slot` when `command` has a quick slot line, else no `input`.
 
+Two things are then written shorter (owner, 2027-01-01). `command` keeps the
+tooltip's words.
+
+| The line | `input` |
+|---|---|
+| starts with the same key for A and for D, in either order: `A + RMB or D + RMB`, `D or A + RMB` | `A/D + RMB`, and what follows is kept ("A/D + LMB during Take Cover") |
+| `RMB with your kunai equipped`, `RMB after equipping a shuriken` (935, 939, 3103, 3104) | `RMB` |
+
 A skill shown with the tooltip of its "Succession: ..." version follows the
 rule on the `command` of its own page when that version starts by itself: its
 first command line starts with "Auto-activated" or "Automatically activates",
@@ -621,7 +629,7 @@ Worked examples (S04, read 2026-12-21):
 | Skill | `command` | `input` |
 |---|---|---|
 | 2810 Ninjutsu: Heart Snatch | `SHIFT + Z`, `Can be added to a Quick Slot` | `Shift + Z` |
-| 921 Flow: Sky Stepping (Ninja and Kunoichi) | `Can be used with your sah chakram`, `← + SPACE or`, `→ + SPACE`, … | `A + Space or D + Space` |
+| 921 Flow: Sky Stepping (Ninja and Kunoichi) | `Can be used with your sah chakram`, `← + SPACE or`, `→ + SPACE`, … | `A/D + Space` |
 | 984 Smokescreen V | `Can be added to a Quick Slot`, `Can be used with SPACE during other skills, but unavailable for certain skills`, … | `quick slot` |
 | 3113 Absolute: Crescent Slash, in Succession | of 5321: `Auto-activated when using Absolute: Crescent Slash for Ninja only`, `RMB to perform extra attacks`, …; its own page: `↓ + LMB`, `Can be added to a Quick Slot` | `S + LMB` |
 

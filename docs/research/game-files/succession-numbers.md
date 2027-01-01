@@ -288,11 +288,11 @@ page of the base ([rule](../../../specs/research-data-files.md#skill-tooltipsjso
 | Sorceress | 161 Dark Trade III | none | quick slot |
 | Sorceress | 2870 Absolute: Signs of Agony | none | S + E |
 | Tamer | 2919 Absolute: Tree Climb | none | W + F |
-| Tamer | 2926 Absolute: Scratch | quick slot | A + RMB or D + RMB |
+| Tamer | 2926 Absolute: Scratch | quick slot | A/D + RMB |
 | Valkyrie | 1483 Ultimate: Severing Light | Hold LMB to perform attack 2 | none: it starts by itself with Severing Light |
 | Kunoichi | 700 Ninjutsu: Block Jump | Shift + Q to activate combo during Ghost Step | Shift + Q |
 | Kunoichi | 920 Ghost Step III | none | Shift + A, the first of its lines |
-| Kunoichi | 3103 Absolute: Kunai Throw | none | RMB with your kunai equipped |
+| Kunoichi | 3103 Absolute: Kunai Throw | none | RMB |
 | Ninja | 1701 Ninjutsu: Concealment | W + Shift while concealed to sprint | Space after Smokescreen |
 | Ninja | 3112 Absolute: Ankle Cutter | RMB to perform extra attacks | Shift + LMB |
 | Ninja | 3113 Absolute: Crescent Slash | RMB to perform extra attacks | S + LMB |
