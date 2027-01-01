@@ -28,7 +28,10 @@ can be found.
 A skill with a "Succession: ..." version the game shows in its place (its
 `versions` in skill-versions.json) has, in a Succession file, the tooltip of
 that version under its own number and name (decision 0089). The version's
-number is among its `ranks` there.
+number is among its `ranks` there. Only `quickslot` is read from both pages:
+the skill's own number is the one written into a slot, and the version's page
+often leaves the line out because it starts by itself ("Auto-activated with
+Ninjutsu: Concealment").
 
 Run, from any folder (standard library only):
     python -B scripts/research/class_skill_data.py --only Ninja,Kunoichi
@@ -125,9 +128,13 @@ def input_of(command):
             if line.endswith(' or') and i + 1 < len(command):  # "← + SPACE or" / "→ + SPACE"
                 line += ' ' + command[i + 1]
             return convert_keys(line)
-    if any(QUICK_SLOT.match(line) for line in command):
+    if fits_quick_slot({'command': command}):
         return 'quick slot'
     return None
+
+
+def fits_quick_slot(tip):
+    return any(QUICK_SLOT.match(line) for line in tip.get('command', []))
 
 
 def protection(line):
@@ -157,7 +164,7 @@ def entry_of(tip, ranks, icon):
     usual = input_of(command)
     if usual:
         e['input'] = usual
-    e['quickslot'] = any(QUICK_SLOT.match(line) for line in command)
+    e['quickslot'] = fits_quick_slot(tip)
     damage = {d['text']: d for d in tip.get('damage', [])}
     pvp = set(tip.get('pvp', []))
     other = False
@@ -290,7 +297,10 @@ def build_class(cls, specs, table, tips, lists, date, partial):
             if stem and icons.setdefault(stem, source) != source:
                 sys.exit('two icons named %s' % stem)
             lower = [n for n in sorted(ranks.get(s['no'], [])) if spec == 'Succession' or n not in succession]
-            skills[str(s['no'])] = entry_of(dict(tip, name=tips[s['no']]['name']) if shown != s['no'] else tip, lower, stem)
+            own = tips[s['no']] if shown != s['no'] else tip
+            entry = entry_of(dict(tip, name=own['name']), lower, stem)
+            entry['quickslot'] = entry['quickslot'] or fits_quick_slot(own)
+            skills[str(s['no'])] = entry
             dates.append(date(shown))
         checked = max(dates) if dates else None
         data = {'checked': checked, 'region': REGION, 'patch': 'live as of %s' % checked,

@@ -1,7 +1,7 @@
 # Research data files: combos.json, skills.json, buffs.json, class-passives.json, class-mechanics.json, sheet-figures.json, zones.json, parameters.json, monster-hp.json, addon-skills.json, layouts.json, skill-classes.json, skill-versions.json and skill-tooltips.json
 
 Status: accepted
-Last updated: 2026-12-29
+Last updated: 2027-01-01
 
 The shape of the data files that hold every string, combo, loop, layout
 and combo–layout link, as
@@ -594,7 +594,7 @@ prints; a field the page does not give is left out.
 | `cooldown` | no | seconds (`1m 30s` → 90) |
 | `command` | no | the tooltip's key command, line by line, word for word |
 | `input` | no, only with `command` | the usual input, by the rule below |
-| `quickslot` | yes | `true` when a command line starts with "Can be added to a Quick Slot" or "Can be used via a Quick Slot" |
+| `quickslot` | yes | `true` when a command line starts with "Can be added to a Quick Slot" or "Can be used via a Quick Slot". For a skill shown with the tooltip of its "Succession: ..." version, the line may also be on the page of its own number, the one written into a slot: 1701 is `true` by its own page, though that of 2080 has no such line |
 | `damage` | no | one entry for each damage line that prints a percent: `text` (the line), `attack` (what the line calls it: `Attack`, `Last attack`, `Extra attack`), `percent`, `hits` (from `x3`; "x 2" with a space counts, skill 9800), `rest` (what follows the hits, such as `max 3 hits`), `block` (the heading the line stands under, when it has one; see below). "Damage" with a capital counts too ("Dash attack Damage 1514% x1", skill 1999). The name of the attack may start with a count ("0 and 1 times charged attack damage 456% 1, max 7 hits", skill 1100). A damage line with no percent stays in `effects` |
 | `crit_bonus` | no, only with `damage` | 0.5 for a line "Critical Hit Rate +50%", also with "(PvE only)". A conditional line ("… on jump attacks") gives none. The line stays in `effects` |
 | `effects` | no | every other line of the tooltip's effects, in order: buffs, debuffs, crowd control, target counts, resource recovery |
@@ -607,7 +607,7 @@ joined with the next one. The key words are written as the specs print
 them: `SHIFT` → `Shift`, `SPACE` → `Space`, `TAB` → `Tab`, `CTRL` → `Ctrl`,
 `ALT` → `Alt`, `↑` → `W`, `↓` → `S`, `←` → `A`, `→` → `D`; everything else
 is kept ("Hold S + RMB during Beastly Wind Slash"). With no such line,
-`quick slot` when `quickslot` is true, else no `input`. Worked examples
+`quick slot` when `command` has a quick slot line, else no `input`. Worked examples
 (S04, read 2026-12-21):
 
 | Skill | `command` | `input` |
