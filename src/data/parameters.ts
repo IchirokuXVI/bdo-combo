@@ -213,7 +213,8 @@ export const ZONES: readonly ParameterZone[] = (() => {
   for (const zone of PARAMETERS.zones) {
     if (zone.cap <= 1000) continue
     const name = zone.name.replace(/^\(.+\) (?=Dark Energy Floodlands$)/, '')
-    if (!zones.has(name)) zones.set(name, { ...zone, name })
+    const id = name === zone.name ? zone.id : 'dark-energy-floodlands'
+    if (!zones.has(name)) zones.set(name, { ...zone, id, name })
   }
   return [...zones.values()]
 })()

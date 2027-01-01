@@ -5,12 +5,13 @@ import { shareTarget, type SharedPage } from './pageShare.ts'
 import { defaultParameters, type Parameters } from './parameters.ts'
 import { savedPageData } from './savedItems.ts'
 import type { LiveRecord, SavedRecord } from './savedRecords.ts'
+import { statsInUse, toSavedStats } from './savedStats.ts'
 import { readLink, writeLink, type Shared } from './shareLink.ts'
 
 vi.mock('./skillIconUrls.ts', () => ({ SKILL_ICON_URLS: {} }))
 
 const updatedAt = '2026-12-31T10:00:00.000Z'
-const common = { format: 'bdo-combo', version: 1, updatedAt, class: 'Ninja', spec: 'Succession' }
+const common = { format: 'bdo-combo', version: 2, updatedAt, class: 'Ninja', spec: 'Succession' }
 const of = { class: 'Ninja', spec: 'Succession' }
 
 const stats: Parameters = {
@@ -51,8 +52,10 @@ const combo: LiveRecord<'combo'> = {
     name: 'Mine, 닌자',
     from: 'ninja-succession/C1',
     characters: ['character-7001'],
-    entry: { kind: 'loop', seq: '4724 ~4725 4724', source: 'user, 2026-12-31', about: 'For Hermesia.' },
-    stats,
+    entry: { kind: 'loop', seq: '4724 ~4725 4724', about: 'For Hermesia.' },
+    client: 3569,
+    built: true,
+    stats: toSavedStats(stats, of),
   },
 }
 const layout: LiveRecord<'layout'> = {
@@ -63,6 +66,7 @@ const layout: LiveRecord<'layout'> = {
     name: 'My places',
     from: 'ninja-succession:c1',
     characters: ['character-7001'],
+    client: 3501,
     entry: {
       inputs: { 4724: 'Shift + F' },
       keys: { 1: { keyCode: 49 }, 2: { keyCode: 50, alt: true } },
@@ -78,6 +82,7 @@ const link: LiveRecord<'link'> = {
   data: {
     combo: { saved: 'combo-record' },
     layout: { saved: 'layout-record' },
+    ...of,
     inputs: { 4724: 'LMB' },
     steps: { cd0: [1, 3] },
   },
@@ -137,15 +142,17 @@ test('the shared stats come back the same, with the add-ons of the class and spe
   const { combo: back } = await read(await writeLink(sharedOf(stats)))
   expect(back.data.stats).toEqual({
     ...stats,
-    addOns: { 'ninja-succession': stats.addOns['ninja-succession'] },
+    monster: { zone: 'hermesia-castle' },
+    addOns: stats.addOns['ninja-succession'],
   })
 })
 
-test('a tick the app no longer has drops alone', async () => {
+test('a tick the app no longer has drops alone where the stats are used', async () => {
   const older = { ...stats, ticks: ['gone-item', ...stats.ticks] }
   const { combo: back } = await read(await writeLink(sharedOf(older)))
-  expect(back.data.stats).toMatchObject({ typed: stats.typed, monster: stats.monster })
-  expect(back.data.stats!.ticks).toEqual(stats.ticks)
+  const used = statsInUse(back.data.stats!, of)
+  expect(used).toMatchObject({ typed: stats.typed, monster: stats.monster })
+  expect(used.ticks).toEqual(stats.ticks)
 })
 
 test('a link cut short anywhere, or empty, is damaged', async () => {

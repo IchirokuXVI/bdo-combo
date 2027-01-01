@@ -7,6 +7,7 @@ import { Button } from '../Button/Button.tsx'
 import { NotSavedMessage, type NotSavedReason } from '../NotSavedMessage/NotSavedMessage.tsx'
 import { ClassIcon } from '../ClassIcon/ClassIcon.tsx'
 import { SelectField } from '../SelectField/SelectField.tsx'
+import { LONGEST_NAME } from '../../data/savedRecords.ts'
 import { TextField } from '../TextField/TextField.tsx'
 import styles from './CharacterCard.module.scss'
 import { FacePicture, type ReadFace } from './FacePicture.tsx'
@@ -143,6 +144,7 @@ export function CharacterCard({
         <TextField
           label="Name (optional)"
           value={name}
+          maxLength={LONGEST_NAME}
           onChange={setName}
           onBlur={() => save(name, chosen)}
         />

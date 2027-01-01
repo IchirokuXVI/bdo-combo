@@ -5,6 +5,8 @@ import App from './App.tsx'
 import { defaultParameters } from './data/parameters.ts'
 import { keptParameters } from './data/parametersKept.ts'
 import { COMBO_SOURCES } from './data/researchData.ts'
+import { savedEntry } from './data/savedRecords.ts'
+import { toSavedStats } from './data/savedStats.ts'
 import { writeLink } from './data/shareLink.ts'
 
 const meta = preview.meta({
@@ -70,8 +72,8 @@ export const SharedLinkWithStats = meta.story({
   loaders: [
     async () => ({
       path: `/shared/${await writeLink({
-        combo: { name: 'Their combo', class: 'Ninja', spec: 'Succession', entry: c1 },
-        stats: sharedStats,
+        combo: { name: 'Their combo', class: 'Ninja', spec: 'Succession', entry: savedEntry(c1) },
+        stats: toSavedStats(sharedStats, { class: 'Ninja', spec: 'Succession' }),
       })}`,
     }),
   ],

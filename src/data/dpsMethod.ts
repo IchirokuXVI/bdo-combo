@@ -337,8 +337,10 @@ export type ComboInput = {
   /** Skill codes separated by spaces; `~X` is a wait before X, `X:1` is X left after 1 hit (seq.ts). */
   seq: string
   kind: ComboKind
-  /** `source` in combos.json: it decides whether timings are on. */
-  source: string
+  /** `source` in combos.json. With `built`, it decides whether timings are on. */
+  source?: string
+  /** The user's own steps, from the combo builder. */
+  built?: true
 }
 
 export type MethodOptions = {
@@ -601,11 +603,11 @@ export type ComboResult = {
 }
 
 /**
- * Timings are on only for a combo of our own: one whose source starts with
- * `computed` or `user` (dps-method.md, "What is shown when data is missing").
+ * Timings are on only for a combo of our own: one from the combo builder, or
+ * whose source starts with `computed` or `user` (dps-method.md, "What is shown when data is missing").
  */
-export function timingsByDefault(source: string): boolean {
-  return source.startsWith('computed') || source.startsWith('user')
+export function timingsByDefault({ built, source = '' }: Pick<ComboInput, 'built' | 'source'>): boolean {
+  return built === true || source.startsWith('computed') || source.startsWith('user')
 }
 
 /**
@@ -926,7 +928,7 @@ export function attackSpeeds(
   data: MethodData,
   options: MethodOptions = {},
 ): { highest: number; lowest?: number } | undefined {
-  if (!(options.timings ?? timingsByDefault(combo.source))) return undefined
+  if (!(options.timings ?? timingsByDefault(combo))) return undefined
   const at = (percent: number) => score(combo, data, { ...options, usedAttackSpeed: percent })
   let highest = 100
   let fast = at(highest)
@@ -1569,7 +1571,7 @@ function score(
   const effects = effectsOf(source, sequence.map(({ skill }) => skill), options)
   const rules = rulesOf(data, options, effects)
   const { states, begin, always, speedOf, toSeconds, plainOf, keyOf, cooldownOf, upAt, buffsAt } = rules
-  const timingsOn = options.timings ?? timingsByDefault(combo.source)
+  const timingsOn = options.timings ?? timingsByDefault(combo)
 
   if (!timingsOn) {
     // The plain sum of every step with damage, with no buff.

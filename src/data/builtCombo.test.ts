@@ -26,7 +26,7 @@ test('saving a changed combo drops a step from the slot whose skill it no longer
   // A layout lights C1 at step 1, C2 at step 2 and C3 at step 3.
   const link: LiveRecord<'link'> = {
     format: 'bdo-combo-item',
-    version: 1,
+    version: 2,
     id: 'link-1',
     kind: 'link',
     updatedAt: morning,
@@ -98,7 +98,7 @@ test('a saved combo keeps the stats it was made with, until its steps are saved 
     return result.write[0] as LiveRecord<'combo'>
   }
   const saved = save([], '2142 3110', '2,310')
-  expect(saved.data.stats).toEqual({ ...withAp('2,310'), addOns: own })
+  expect(saved.data.stats).toEqual({ ...withAp('2,310'), addOns: own['kunoichi-awakening'] })
 
   // "Edit" changes the name only; the builder's next save has the stats of that day.
   const renamed = changeItem(saved, { name: 'Another name', characters: [] }, new Date(noon))

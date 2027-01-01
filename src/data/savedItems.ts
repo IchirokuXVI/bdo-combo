@@ -15,13 +15,14 @@ import {
 } from './researchData.ts'
 import { applyFacts, cannotApply, type ApplyLayout } from './applyLayout.ts'
 import { specKey, withoutIgnored } from './gameSkills.ts'
-import { knownNotes } from './skillCodes.ts'
+import { knownNotes } from './ownSkillTexts.ts'
 import { duplicates } from './layoutEditing.ts'
 import { ownSpacing, withSpacing } from './layoutSpacing.ts'
 import type { Parameters } from './parameters.ts'
 import { cardLink, isSavedId, ownLinks } from './links.ts'
 import { nameOrClass, type Character } from './knownCharacters.ts'
 import { classSkills, skillNames, slotSeq, type SkillTable } from './skillVersions.ts'
+import { statsInUse } from './savedStats.ts'
 import {
   isLive,
   type ComboData,
@@ -58,7 +59,7 @@ function savedFiles(records: readonly SavedRecord[], table?: SkillTable) {
   for (const { id, data } of combos) {
     const key = `${data.class}, ${data.spec}`
     const source = bySpec.get(key)
-    const entry = { ...data.entry, id, name: data.name }
+    const entry = { ...data.entry, ...(data.built && { built: data.built }), id, name: data.name }
     const own = sourceFor(data.class, data.spec)
     bySpec.set(key, {
       ...own,
@@ -248,7 +249,7 @@ export function savedPageData(
   const { sources, layoutsFile } = everyFile(records, table)
   if (item.kind === 'combo') {
     const { stats } = item.data as ComboData
-    const made = stats && { stats, seen: withItsStats, shared }
+    const made = stats && { stats: statsInUse(stats, item.data), seen: withItsStats, shared }
     return comboPageData(SAVED_FOLDER, id, sources, layoutsFile, shown, parameters, made)
   }
   return layoutPageData(layoutId({ saved: id }), sources, layoutsFile, shown, parameters)

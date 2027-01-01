@@ -1,7 +1,7 @@
 // The settings of the suggestions and the combo generator, kept in this
 // browser (decision 0064, point 3; saved-data.md, "Where it is kept"). They
 // are not a record: neither export nor the folder has them. No component.
-import { skillNumber } from './skillCodes.ts'
+import { skillNumber } from './skillNumberNow.ts'
 import { DEFAULT_EXCLUSIONS, LONGEST_LOOP, STYLE_WORTH, type Exclusions, type Style } from './comboSearch.ts'
 
 /** Local storage. One entry: with two tabs, the last change wins. */

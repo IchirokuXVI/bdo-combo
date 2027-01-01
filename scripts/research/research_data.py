@@ -524,6 +524,9 @@ def parameters_problems():
     out = [f'{at}: no {k!r}' for k in ('checked', 'region', 'patch', 'source') if not f.get(k)]
     known = {z['name'].replace('Inner ', '').replace('é', 'e'): z
              for z in _load(os.path.join(RESEARCH, 'damage', 'zones.json'))['zones']}
+    ids = [z.get('id') for z in f['zones']]
+    out += [f"{at}: {z['name']}: needs an id of its own, such as 'hermesia-castle'" for z in f['zones']
+            if not re.fullmatch(r'[a-z0-9]+(-[a-z0-9]+)*', z.get('id') or '') or ids.count(z['id']) > 1]
     for z in f['zones']:
         if z.get('monster_type') not in ('edania', 'human', 'demihuman', 'kamasylvia', 'none'):
             out.append(f"{at}: {z['name']}: unknown monster_type")
@@ -1013,6 +1016,8 @@ def game_skill_problems():
     if out:
         return out  # the files below are written from it
     out = build.stale()
+    with open(os.path.join(ROOT, 'src', 'data', 'client.ts'), encoding='utf-8') as f:
+        app_client = int(re.search(r'CLIENT = (\d+)', f.read())[1])
     for folder in sorted(d for d in os.listdir(RESEARCH) if os.path.isfile(os.path.join(RESEARCH, d, GAME_SKILLS))):
         where = f'{folder}/{GAME_SKILLS}'
         f = _load(os.path.join(RESEARCH, folder, GAME_SKILLS))
@@ -1023,6 +1028,8 @@ def game_skill_problems():
             out.append(f"{where}: class {f['class']!r} and spec {f['spec']!r} are not the folder's")
         if type(f['client']) is not int:
             out.append(f'{where}: client must be a whole number')
+        elif f['client'] != app_client:
+            out.append(f"{where}: client {f['client']}, but src/data/client.ts has {app_client}")
         skills = f['skills']
         for no, g in f['ignored'].items():
             if no in skills:

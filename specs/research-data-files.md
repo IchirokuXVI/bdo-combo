@@ -378,7 +378,7 @@ combo is scored without the parameters: `dps_method.py` and the app's tests.
 
 | field | values |
 |---|---|
-| `zones` | `name`, `monster_type` (`edania`, `human`, `demihuman`, `kamasylvia`, `none`), `reduction`, `cap`, `over_cap`, as in `zones.json` |
+| `zones` | `id`, `name`, `monster_type` (`edania`, `human`, `demihuman`, `kamasylvia`, `none`), `reduction`, `cap`, `over_cap`, as in `zones.json`. Saved items name a zone by its `id`: `hermesia-castle`. It was made from the name once, and is never renamed or used for another zone, also when the name changes. It is not the `id` of `zones.json` |
 | `items` | `no` (the item's number), `name`, `group`, `gives` (as "What a buff gives", and `monster_ap`, `displayed_ap`), and when it has them `levels` (levels, not shares: `attack_speed`, `casting_speed`, `crit_rate`), `species_ap` (monster type → AP), `fixed_damage`, `pair` (what two of it give on top), `max` (how many at once), `seconds` |
 | `lightstone_sets` | `name`, `stones` (item numbers), `gives` (the set alone), `with_amplified` (the set and its amplified stones, without AP) |
 | `gear` | weapons, rings and reforge stones ([decision 0084](decisions/0084-gear-as-ticks.md)): `name`, `group` (`weapon`, `ring`, `reforge stone`), `count` (how many are worn), `gives` and `levels` of one piece, `source`. AP, accuracy and defence are left out |
@@ -678,7 +678,7 @@ Browse, the page of a combo or layout, and the Library.
 A fetch that failed is tried again by the next page that needs the class;
 until then the skills show what they show with no tooltip data, and no
 message says so. For Succession Ninja the six `input` of `skill-texts.json` are put over
-the tooltip's (`src/data/skillCodes.ts`).
+the tooltip's (`src/data/ownSkillTexts.ts`).
 
 ## game-skills.json
 
