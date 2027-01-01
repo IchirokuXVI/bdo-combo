@@ -359,6 +359,8 @@ are for them too.
 with no new version, converter or test, also when it is on `production`. The
 rules below start when the owner says so
 ([decision 0036](decisions/0036-converters-start-when-the-owner-says.md)).
+The owner said so on 2027-01-01: they start with the release that has version 2
+([decision 0098](decisions/0098-version-2-of-saved-items.md)), which is not built yet.
 
 From then on, every format is read for ever (decision 0032, point 10), and a
 change to the shape comes with, in the same change:
