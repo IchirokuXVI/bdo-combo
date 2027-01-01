@@ -138,6 +138,22 @@ export const SummarySaysWhatIsWritten = meta.story({
   },
 })
 
+/** Only the slots of a choice that is on are counted: one of the three here is a cooldown slot. */
+export const SummarySaysWhatStaysHidden = meta.story({
+  name: 'The summary says which slots stay hidden',
+  args: { facts: { ...facts, notShown: { cooldown: 1, quick: 2 } } },
+  play: async ({ canvas, userEvent }) => {
+    const summary = canvas.getByText(/^This writes the places/)
+    await expect(summary).not.toHaveTextContent('hidden')
+    await userEvent.click(canvas.getByRole('switch', { name: /quick slots/ }))
+    await expect(summary).toHaveTextContent(
+      '2 of these slots stay hidden: they are not on the layout.',
+    )
+    await userEvent.click(canvas.getByRole('switch', { name: /cooldown slots/ }))
+    await expect(summary).toHaveTextContent('3 of these slots stay hidden')
+  },
+})
+
 /** The skill inputs go under the cooldown slots, so they can be chosen only with those. */
 export const SkillInputs = meta.story({
   name: 'Skill inputs in the game',

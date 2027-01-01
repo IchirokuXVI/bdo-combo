@@ -17,7 +17,7 @@ import {
   layoutNotes,
 } from './characterFile.ts'
 import { fromBytes, toBytes } from './gameFileText.ts'
-import { duplicates, type Spacing } from './layoutEditing.ts'
+import { duplicates, placedSlots, type Spacing } from './layoutEditing.ts'
 import { skillName, type ComboSource, type Layout } from './researchData.ts'
 import { noNumberText, skillsWithNoNumber, type Skills } from './skillNumbers.ts'
 
@@ -79,8 +79,10 @@ export function newTexts(
 
 /** What the dialog says and offers for a layout, before any file is read. */
 export type ApplyFacts = {
-  /** Slots with a skill, which the positions show. */
+  /** Slots with a skill and a place, which the positions show. */
   shown: number
+  /** Slots with a skill that stay hidden: they are not shown on the layout. None: 0 of each. */
+  notShown: { cooldown: number; quick: number }
   cooldownSlots: number
   quickSlots: number
   /** Quick slots with a key in the layout. */
@@ -110,8 +112,11 @@ export function applyFacts(
   const cooldownSlots = used(layout.cd)
   const quickSlots = used(layout.qs)
   const texts = layoutNotes(layout)
+  const shownCooldown = used(placedSlots(layout.cd))
+  const shownQuick = used(placedSlots(layout.qs))
   return {
-    shown: cooldownSlots + quickSlots,
+    shown: shownCooldown + shownQuick,
+    notShown: { cooldown: cooldownSlots - shownCooldown, quick: quickSlots - shownQuick },
     cooldownSlots,
     quickSlots,
     keys: Object.keys(layout.keys ?? {}).length,

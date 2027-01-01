@@ -45,6 +45,29 @@ export const NoSkillYet = meta.story({
   },
 })
 
+// Story data: Oni Shadow in Q14, which is not on the layout.
+const withQ14 = quickSlots.map((slot) =>
+  slot.name === 'Q14' ? { ...slot, skill: { code: '1', name: 'Ninjutsu: Oni Shadow' } } : slot,
+)
+
+/** Its skill stays off the layout: only the number changes. */
+export const NotShown = meta.story({
+  name: 'A slot not shown on the layout',
+  args: { slot: 'Q14', quickSlots: withQ14 },
+})
+
+/** The other slot is not on the layout. */
+export const ToASlotNotShown = meta.story({
+  name: 'To a slot not shown on the layout',
+  args: { quickSlots: withQ14 },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: '1, Q14, Ninjutsu: Oni Shadow' }))
+    await expect(canvas.getByRole('status')).toHaveTextContent(
+      'Ninjutsu: Oni Shadow is still not shown on the layout.',
+    )
+  },
+})
+
 export const Phone = meta.story({ globals: { viewport: { value: 'phone' } } })
 
 /** A free slot, then one that is taken; the dialog keeps its size. C6 would bring Heart Aiming to a quick slot. */

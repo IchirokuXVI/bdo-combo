@@ -54,7 +54,8 @@ export type CombosFile = {
   combos: readonly ComboEntry[]
 }
 
-export type LayoutSlot = {
+/** A slot with its place on the layout. */
+export type PlacedSlot = {
   /** `SlotNo` 0 to 19 for a cooldown slot, quickslot 1 to 20 for a quickslot. */
   slot: number
   /** `null`: no skill yet, only in a saved layout. */
@@ -63,6 +64,12 @@ export type LayoutSlot = {
   dx: number
   dy: number
 }
+
+/**
+ * A slot of a layout. One with no place has a skill but is not shown on the
+ * layout, only in a saved one (decision 0095, row 17).
+ */
+export type LayoutSlot = PlacedSlot | { slot: number; skill: string; dx?: undefined; dy?: undefined }
 
 export type Layout = {
   id: string
