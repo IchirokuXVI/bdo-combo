@@ -45,7 +45,7 @@ export const QuickSlotsUnlocked = meta.story({
   args: {
     title: 'Quick slots',
     slots: quickSlots,
-    editing: { selected: 'Q8', onPress: fn(), onPressKey: fn() },
+    editing: { selected: ['Q8'], onPress: fn(), onPressKey: fn() },
   },
   play: async ({ args, canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'ALT + 8, change the key of Q8' }))
@@ -86,7 +86,7 @@ const changed = layoutPageData(c1.id, COMBO_SOURCES, {
 export const Unlocked = meta.story({
   args: {
     slots: changed.cooldownSlots,
-    editing: { selected: 'C2', onPress: fn(), onPressKey: fn() },
+    editing: { selected: ['C2'], onPress: fn(), onPressKey: fn() },
   },
   play: async ({ args, canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: /^C1 Prime: Red Rain Also in slot C/ }))

@@ -129,8 +129,8 @@ too far apart to know which slot is which. Drawn in mocks 30, 31, 33 and 37.
 |---|---|
 | Slot names | C1 to C20 for cooldown slots, Q1 to Q20 for quickslots, the same in the picture, the list and every message |
 | Numbers on the picture | every slot shows its name while the layout is unlocked, except a quick slot that shows its key; locked, no slot does |
-| Box beside a slot | opens when a slot is dropped, or when a slot is clicked without dragging it. Shows its name, its skill, the text of its skill or the key of a quick slot, with "Choose skill" and "Remove" |
-| Same slot marked twice | the selected slot is amber in the picture and in the list |
+| Box beside a slot | opens when a slot is dropped, or when a slot is clicked without dragging it, while exactly one slot is selected. Shows its name, its skill, the text of its skill or the key of a quick slot, with "Choose skill" and "Remove" |
+| Same slot marked twice | each selected slot is amber in the picture and in the list |
 | Map in the skill window | a small map of the layout with the slot marked, for when the window was opened from the list |
 
 The box opens on the side where it covers the fewest slots, whole inside the
@@ -141,12 +141,42 @@ Also from building it (agent, 2026-12-19):
 | Case | What happens |
 |---|---|
 | A press on a slot's icon or within 8 px of it, measured on the screen at any zoom | takes the slot, not the view. The pointer says so before the press: the move pointer there, the hand only where a drag moves the view. Where two slots' margins overlap, the nearest slot is taken. Owner, 2026-12-19 |
-| A press that moves less than 4 px | selects the slot, it does not move it |
-| A press beside every slot | takes the selection away |
-| Escape | puts back the slot being dragged, else takes the selection away |
+| A press that moves less than 4 px | selects, it does not move the slot |
+| Escape | puts back the slots being dragged, or drops the rectangle being drawn and keeps the selection of before it, else takes the selection away |
 | Arrow keys | act while the focus is on the layout or on nothing; on another control they do that control's work |
 | A skill in two or more cooldown slots | a tag on each of its icons says how many ("2x"), its rows in the list say "Also in slot C17", and a message above the list names the skill and the slots |
 | A slot is moved while unlocked | the view stays still; Show every slot fits it again |
+
+Several slots are selected and moved together since
+[decision 0095](decisions/0095-several-slots-and-any-slot.md), rows 1 to 7
+(screens 211 to 214). Two buttons in the bar, "Move the view" and "Select
+slots", choose what a drag over an empty part does. It starts on "Move the
+view", and Lock goes back to it and clears the selection. Cmd does the same as
+Ctrl and Shift.
+
+| Action | Alone | Holding Ctrl or Shift |
+|---|---|---|
+| Press a slot | selects only that slot | adds it, or takes it out if it is selected |
+| Drag over an empty part, "Move the view" on | moves the view | draws a rectangle and adds its slots |
+| Drag over an empty part, "Select slots" on | draws a rectangle and selects only its slots | draws a rectangle and adds its slots |
+| Drag a selected slot | moves every selected slot | the same |
+| Drag a slot that is not selected | moves only that slot, and selects it | adds it, then moves every selected slot |
+| Arrow keys | move every selected slot one grid step | the same |
+| Press an empty part, or Escape | clears the selection | Escape clears it, a press does nothing |
+| Mouse wheel, or drag with its button | zooms, or moves the view, with either button on | the same |
+| Enter or Space on a slot with the focus | selects only that slot | adds it or takes it out. Not Ctrl and Enter: the browser does not press a button with those |
+
+| Detail | Rule |
+|---|---|
+| What a rectangle takes | every slot whose 50 px square it overlaps, where it is drawn, with the spacing. They are marked while it is drawn, and selected when it is lifted |
+| The wheel while a rectangle is drawn | zooms; the rectangle stays on the same part of the layout |
+| A second finger | zooms, and drops the rectangle or puts the held slots back |
+| Where the slots go | the dragged one on the grid, with Snap to grid on. The others move by the same difference of saved places, so they keep their distances, also off the grid |
+| While several are dragged | a dashed outline shows where each was |
+
+Worked example: columns at 20%, C1 saved at `dx` -450 and C2 at -395, 5 px off
+a grid line. C1, drawn at -535, is dragged to -502 and saved at -425, two lines
+further. C2 is saved at -370, not at the nearest line, -375.
 
 ## Skills in a layout of a class with no research
 
@@ -262,7 +292,7 @@ can still change.
 | A layout page opens locked after a reload or Back. Agent, 2026-12-19, from the build | layout editing |
 | Discard is asked for links, the navbar and the browser's Back. On a reload or when the tab is closed the browser asks in its own words. An address typed by hand is not asked about. Agent, 2026-12-19, from the build | layout editing |
 | When the browser refuses to save the changes, a "Not saved" message shows above the layout and the changes stay. Agent, 2026-12-19, from the build | layout editing |
-| The arrow keys move the selected slot, one grid line for each press ([decision 0035](decisions/0035-arrow-keys-move-a-slot.md)) | layout editing |
+| The arrow keys move every selected slot, one grid line for each press ([decision 0035](decisions/0035-arrow-keys-move-a-slot.md), [decision 0095](decisions/0095-several-slots-and-any-slot.md)) | layout editing |
 | The layout options have a switch that shows a text on each skill of the picture: what to press for it, or the user's own note. Owner, 2026-12-19 | layout options, layout view |
 | While the layout is unlocked, the user can choose which input a skill shows, or write any note in its place; it does not have to be a keybind. The text is set for the skill, not the slot: a skill in two cooldown slots shows the same text in both. Owner, 2026-12-19 | layout editing |
 | The text of a skill in a cooldown slot, on the picture and in the list of slots, is the first of these that exists: what the layout sets (its `inputs`), how the skill is pressed in the combo shown (the link's `inputs`), its usual input (the tooltip's, or ours over it: `input` in [research-data-files.md](research-data-files.md), "combos.json"), as if no skill came before it. What the layout sets shows with every combo. An input is drawn short, "S+LMB" and "SFT+E", and saved long; the user's own note is drawn as written ([decision 0051](decisions/0051-full-screen-fills-the-window-and-short-inputs.md), points 2 and 3). Applying the layout with "Show skill inputs in-game" on writes them into the game as drawn (decisions [0052](decisions/0052-apply-writes-short-inputs.md) and [0097](decisions/0097-skill-inputs-are-a-choice.md)) | layout view, Layout tab |
@@ -1245,7 +1275,7 @@ that builds it also rewrites the sections it names.
 
 | Decision | Mocks | Sections |
 |---|---|---|
-| [0095](decisions/0095-several-slots-and-any-slot.md): select and move several slots, move a skill to another slot number, a skill in a slot that is not on the layout | 211 to 220 | "Telling slots apart while editing", "Skills in a layout of a class with no research", "Details that come from the approved mocks", "Quick slot keys", "Import my keybinds", "Applying a layout" |
+| [0095](decisions/0095-several-slots-and-any-slot.md), rows 8 to 20: move a skill to another slot number, a skill in a slot that is not on the layout | 215 to 220 | "Telling slots apart while editing", "Skills in a layout of a class with no research", "Details that come from the approved mocks", "Quick slot keys", "Import my keybinds", "Applying a layout" |
 
 ## Open questions
 
