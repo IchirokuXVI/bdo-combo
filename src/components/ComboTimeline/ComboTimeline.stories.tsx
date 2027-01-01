@@ -141,9 +141,9 @@ function Editable({ onHits, onTry, ...props }: ComboTimelineProps) {
   return (
     <Controlled
       {...props}
-      timeline={withHits(tried ? setHits(steps, tried.at, tried.end.keeps) : steps)}
+      timeline={withHits(tried ? setHits(steps, tried.at, tried.end.keeps, tried.end.way) : steps)}
       onHits={(at, end) => {
-        setSteps(setHits(steps, at, end.keeps))
+        setSteps(setHits(steps, at, end.keeps, end.way))
         onHits?.(at, end)
       }}
       onTry={(now) => {

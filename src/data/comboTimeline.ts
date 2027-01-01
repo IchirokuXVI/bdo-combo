@@ -18,6 +18,7 @@ import {
 } from './dpsMethod.ts'
 import { change, damagePercent, noTimings, share, wholeNumber } from './format.ts'
 import { builtAbout, builtFacts, builtPlaces, builtRows, type BuiltRow } from './builtUp.ts'
+import type { Way } from './seq.ts'
 import { buffName, restartStep, type BuilderSkills } from './builderView.ts'
 
 const EPSILON = 1e-9
@@ -33,6 +34,8 @@ export type StepEnd = {
   seconds: number
   /** What the step keeps (`SeqStep.hits`): none for the end it has when nobody chooses one. */
   keeps?: number
+  /** With `keeps`, which way the skill is played for it (`SeqStep.way`). */
+  way?: Way
 }
 
 export type TimelineStep = {
@@ -267,16 +270,21 @@ export function stepEnds(
   const soonest = Math.max(...ready) - step.start
   const ends = [undefined, ...source.leaves(step.code, from, next.code)]
     .flatMap((keeps): StepEnd[] => {
-      const use = source.before(step.code, from, next.code, keeps)
+      // The step's own number stays with the way it has.
+      const way =
+        keeps === undefined
+          ? undefined
+          : ((keeps === steps[at].hits ? steps[at].way : undefined) ?? source.wayOf(step.code, from, next.code, keeps))
+      const use = source.before(step.code, from, next.code, keeps, way)
       if (!use?.hits) return []
       const seconds = use.frames(attackSpeed) / FRAME_RATE
       if (seconds < soonest - EPSILON) return []
       // Only what the builder keeps: a loop's first pass starts from standing, and it must work there too.
-      if (keeps !== undefined && keepHits(setHits(steps, at, keeps), loop, data)[at].hits !== keeps) {
+      if (keeps !== undefined && keepHits(setHits(steps, at, keeps, way), loop, data)[at].hits !== keeps) {
         return []
       }
       const hits = use.hits.times(attackSpeed).length
-      return [{ hits, seconds, ...(keeps !== undefined && { keeps }) }]
+      return [{ hits, seconds, ...(keeps !== undefined && { keeps }), ...(way && { way }) }]
     })
     .sort((a, b) => a.hits - b.hits)
   return ends.length > 1 ? ends : undefined

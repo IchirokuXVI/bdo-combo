@@ -75,7 +75,7 @@ Only these fields, whatever else a `combos.json` has:
 | field | required | values |
 |---|---|---|
 | `kind` | yes | `combo` or `loop` |
-| `seq` | yes | 1 to 500 steps with one space between them: `~` (a wait before it) or nothing, a skill number, then `:` and the hits it lands before the next skill. `2157:1` is left after 1 hit, `~2157:1` the same after a wait ([decision 0067](decisions/0067-leaving-a-skill-after-some-of-its-hits.md)); with no number it lands all the hits it can. The hits may be followed by `h` or `t`, which nothing writes yet. A number can also ask for the other way of a skill, its key held or not ([decision 0057](decisions/0057-scoring-a-class-from-the-game-files.md), point 2). The number stays as saved, and counts only while the next skill allows it |
+| `seq` | yes | 1 to 500 steps with one space between them: `~` (a wait before it) or nothing, a skill number, then `:` and the hits it lands before the next skill. `2157:1` is left after 1 hit, `~2157:1` the same after a wait ([decision 0067](decisions/0067-leaving-a-skill-after-some-of-its-hits.md)); with no number it lands all the hits it can. On a skill with two ways the hits are followed by the way: `2157:3h` with its keys held or pressed on, `2157:3t` without ([dps-method.md](dps-method.md), "Both ways of a skill"). With no letter, as saved in version 1, the quicker way that lands the number is played. The number and the letter stay as saved, and count only while the next skill and the data allow them |
 | `source` | no | as in `combos.json`, at most 500 characters. Never with `built` |
 | `about` | no | as in `combos.json`, at most 2,000 characters |
 

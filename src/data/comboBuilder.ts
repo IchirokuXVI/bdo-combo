@@ -24,7 +24,7 @@ import {
 } from './dpsMethod.ts'
 import type { Parameters } from './parameters.ts'
 import type { CombosFile } from './researchData.ts'
-import { parseSeq, toSeq, type SeqStep } from './seq.ts'
+import { parseSeq, toSeq, withLeft, type Left, type SeqStep, type Way } from './seq.ts'
 
 export { toSeq }
 
@@ -200,8 +200,8 @@ export function addSkills(steps: readonly BuildStep[], skills: readonly string[]
 }
 
 /**
- * Add the steps of a suggestion or a part of one. `leaves`: the hits the
- * last step so far lands before them, when they cut it short early.
+ * Add the steps of a suggestion or a part of one. `leaves`: how the last
+ * step so far is left, when they cut it short early.
  */
 export function addSequence(
   steps: readonly BuildStep[],
@@ -209,16 +209,15 @@ export function addSequence(
 ): BuildStep[] {
   const last = steps.at(-1)
   if (!last || added.length === 0) return [...steps, ...added]
-  const { hits: _hits, ...whole } = last
-  return [...steps.slice(0, -1), leaves === undefined ? whole : { ...whole, hits: leaves }, ...added]
+  return [...steps.slice(0, -1), withLeft(last, leaves), ...added]
 }
 
-/** Steps to add to a combo, and the hits the step before them lands, when that is left early. */
-export type Sequence = { steps: readonly BuildStep[]; leaves?: number }
+/** Steps to add to a combo, and how the step before them is left, when that is early. */
+export type Sequence = { steps: readonly BuildStep[]; leaves?: Left }
 
 /**
  * Each step left early goes back to all its hits when the step after it does
- * not allow its number, or there is none (decision 0067, point 6). A step
+ * not allow its number, played the way it says, or there is none (decision 0067, point 6). A step
  * with no time is left out, as the method does.
  */
 export function keepHits(steps: readonly BuildStep[], loop: boolean, data: MethodData): BuildStep[] {
@@ -232,15 +231,16 @@ export function keepHits(steps: readonly BuildStep[], loop: boolean, data: Metho
   for (const [n, at] of timed.entries()) {
     const step = steps[at]
     const next = steps[timed[n + 1] ?? (loop ? timed[0] : -1)]
-    const { hits, ...whole } = step
+    const { hits, way } = step
     const allowed =
       hits !== undefined &&
       next !== undefined &&
       !next.wait &&
-      source.leaves(step.skill, from, next.skill).includes(hits)
-    if (hits !== undefined && !allowed) kept[at] = whole
+      source.leaves(step.skill, from, next.skill).includes(hits) &&
+      (way === undefined || source.allows(step.skill, from, next.skill, hits, way))
+    if (hits !== undefined && !allowed) kept[at] = withLeft(step, undefined)
     if (!next) break
-    const led = next.wait ? undefined : source.before(step.skill, from, next.skill, hits)
+    const led = next.wait ? undefined : source.before(step.skill, from, next.skill, hits, way)
     weapon = weaponAfter(led ?? source.inFull(step.skill, from), weapon)
     from = led?.into ?? (weapon && source.weapons?.start(next.skill, weapon))
   }
@@ -249,18 +249,16 @@ export function keepHits(steps: readonly BuildStep[], loop: boolean, data: Metho
 
 /**
  * Set the hits a step lands before the next skill cuts it short. None: all
- * it can land before that skill.
+ * it can land before that skill. `way`: as `SeqStep.way`.
  */
 export function setHits(
   steps: readonly BuildStep[],
   at: number,
   hits: number | undefined,
+  way?: Way,
 ): BuildStep[] {
-  return steps.map((step, i) => {
-    if (i !== at) return step
-    const { hits: _hits, ...whole } = step
-    return hits === undefined ? whole : { ...whole, hits }
-  })
+  const left = hits === undefined ? undefined : { hits, ...(way && { way }) }
+  return steps.map((step, i) => (i === at ? withLeft(step, left) : step))
 }
 
 /**

@@ -132,6 +132,8 @@ export type GameRoute = {
   cuts: Readonly<Record<string, GameCuts>>
   /** On a start: the other way of playing it, with the key held or without, with its own ways out (decision 0057, point 2). */
   also?: GameRoute
+  /** On a start: it is the way with the key held or pressed on, and `also` the start alone. */
+  held?: boolean
   /** The weapon it leaves in hand, in a class and spec with two. `back`: the one it was used with. */
   ends?: Weapon | 'back'
 }

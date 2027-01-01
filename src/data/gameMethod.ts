@@ -30,6 +30,7 @@ import type {
 import { landingHits, specFolder } from './gameSkills.ts'
 import { routeTime } from './gameTimes.ts'
 import type { ComboSource } from './researchData.ts'
+import type { Way } from './seq.ts'
 import { BUFFS, type Gives } from './skillData.ts'
 
 /**
@@ -90,6 +91,8 @@ type Played = {
    * them together do, whatever line each has in the files.
    */
   together?: number
+  /** Which of the two ways of the start it is; none when it has one. */
+  way?: Way
   /** How many attacks the other way of playing the start has. */
   other?: number
   /** How many attacks have landed after each group of them. */
@@ -348,7 +351,10 @@ export function gameSource(file: GameSkillsFile, learned: readonly string[] = []
       onHit: byTooltip(skill) ? new Set() : onHit,
       together,
       groups: groupsOf(route.pieces),
-      ...(also && { also: { ...also, other: hits.length } }),
+      ...(also && {
+        way: route.held ? 'held' : 'plain',
+        also: { ...also, other: hits.length, way: route.held ? 'plain' : 'held' },
+      }),
     }
   }
   /**
@@ -371,6 +377,26 @@ export function gameSource(file: GameSkillsFile, learned: readonly string[] = []
       return cut ? routeTime(one.route.pieces, attackSpeed, cut) : Infinity
     }
     return timeOf(also) < timeOf(line) ? also : line
+  }
+  /**
+   * The route of a use that lands `hits` before `next`, and that number when the route can land it.
+   * With `way` only that way will do: one the data no longer has, or that lands another number,
+   * plays as if nothing was asked.
+   */
+  const leaving = (
+    number: string,
+    from: string | undefined,
+    next: string,
+    hits?: number,
+    way?: Way,
+  ): { line?: Played; hits?: number } => {
+    if (hits === undefined || !way) return { line: routeInto(number, from, next, hits), hits }
+    const line = routeOf(number, from)
+    const asked = [line, line?.also].find((one) => one?.way === way)
+    const cuts = asked?.route.cuts[next]
+    return asked && cuts && !byTooltip(skills[number]) && waysOut(number, asked, cuts).some((one) => one[3] === hits)
+      ? { line: asked, hits }
+      : { line: routeInto(number, from, next) }
   }
 
   /** The effects a buff list gives, by the place of each buff. */
@@ -742,8 +768,8 @@ export function gameSource(file: GameSkillsFile, learned: readonly string[] = []
     mechanics,
     notCounted: (numbers) => leftOutOf(folder, numbers),
     leftOut: (number, style) => skills[number]?.not_in?.includes(style) ?? false,
-    before: (number, from, next, hits) => {
-      const line = routeInto(number, from, next, hits)
+    before: (number, from, next, asked, way) => {
+      const { line, hits } = leaving(number, from, next, asked, way)
       const cuts = line?.route.cuts[next]
       return cuts && wayOut(cuts) ? ending(number, line, cuts, hits, next) : undefined
     },
@@ -768,8 +794,10 @@ export function gameSource(file: GameSkillsFile, learned: readonly string[] = []
       return cuts && ending(number, line, cuts)?.frames(attackSpeed)
     },
     shorterBefore: () => undefined,
-    link: (number, from, next, hits) => {
-      const line = routeInto(number, from, next, hits)
+    wayOf: (number, from, next, hits) => routeInto(number, from, next, hits)?.way,
+    allows: (number, from, next, hits, way) => leaving(number, from, next, hits, way).hits !== undefined,
+    link: (number, from, next, asked, way) => {
+      const { line, hits } = leaving(number, from, next, asked, way)
       const cuts = line?.route.cuts[next]
       const early =
         line && cuts && hits !== undefined
