@@ -164,7 +164,8 @@ const meta = preview.meta({
     unreadable: 0,
     characters,
     classSpecs: CLASS_SPECS,
-    filters: { ...FIRST_CLASS, show: 'all', character: '' },
+    filters: { show: 'all', character: '' },
+    oneClass: FIRST_CLASS,
     onFiltersChange: fn(),
     onGoToBrowse: fn(),
     onEdit: saves(),
@@ -207,7 +208,7 @@ const meta = preview.meta({
   },
 })
 
-/** Mock 4: the item changed last first. */
+/** Mock 4: all classes, the item changed last first. */
 export const SavedItems = meta.story({ name: 'Saved items' })
 
 /** Mock 14. */
@@ -218,13 +219,13 @@ export const NothingSaved = meta.story({
 
 export const FiltersMatchNothing = meta.story({
   name: 'Filters match nothing',
-  args: { filters: { ...FIRST_CLASS, show: 'combos', character: 'character-3' } },
+  args: { filters: { of: FIRST_CLASS, show: 'combos', character: 'character-3' } },
 })
 
 /** Mock 159: the saved items are of other classes, and the page says which. */
 export const NothingForThisClass = meta.story({
   name: 'Nothing saved for this class',
-  args: { filters: { class: 'Kunoichi', spec: 'Awakening', show: 'all', character: '' } },
+  args: { filters: { of: { class: 'Kunoichi', spec: 'Awakening' }, show: 'all', character: '' } },
 })
 
 export const OneItemNotRead = meta.story({ name: 'One item not read', args: { unreadable: 1 } })
@@ -234,7 +235,7 @@ export const Phone = meta.story({
   globals: { viewport: { value: 'phone' } },
 })
 
-/** A character shows every item that has it; another class forgets the character and shows its own items. */
+/** A character shows every item that has it. Its own class keeps it; another class forgets it and shows its own items. */
 export const FilterByCharacter = meta.story({
   name: 'Filter by character',
   play: async ({ canvas, userEvent }) => {
@@ -245,6 +246,9 @@ export const FilterByCharacter = meta.story({
     await userEvent.click(canvas.getByRole('button', { name: 'Combos' }))
     await expect(names()).toBe(1)
     await userEvent.click(canvas.getByRole('button', { name: 'All' }))
+    await userEvent.click(canvas.getByRole('combobox', { name: 'Class' }))
+    await userEvent.click(canvas.getByRole('option', { name: 'Ninja, Succession' }))
+    await expect(names()).toBe(2)
     await userEvent.click(canvas.getByRole('combobox', { name: 'Class' }))
     await userEvent.click(canvas.getByRole('option', { name: 'Warrior, Awakening' }))
     await expect(names()).toBe(1)
@@ -370,10 +374,10 @@ export const ImportAndRestore = meta.story({
   },
 })
 
-/** New combo opens the builder with an empty combo of the class the Library shows. */
+/** With all classes shown, New combo opens the builder with an empty combo of the class shown last. */
 export const NewCombo = meta.story({
   name: 'New combo',
-  args: { filters: { class: 'Kunoichi', spec: 'Awakening', show: 'all', character: '' } },
+  args: { filters: { show: 'all', character: '' }, oneClass: { class: 'Kunoichi', spec: 'Awakening' } },
   play: async ({ args, canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Create new' }))
     await userEvent.click(canvas.getByRole('button', { name: 'New combo' }))

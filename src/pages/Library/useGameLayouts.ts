@@ -40,7 +40,7 @@ type ReadSlots = { number: string; slots: CharacterSlots | 'failed' }
  * The layouts of the game's folder for the Library, read while the folder is
  * connected and none otherwise (decision 0054). It only reads the game's
  * files; saving one writes a record. `ofPage` is the class and spec the
- * Library shows, and `onOpen` opens a page by the id of a layout.
+ * Library shows, or showed last, and `onOpen` opens a page by the id of a layout.
  */
 export function useGameLayouts(
   folder: FolderState['kind'],

@@ -22,7 +22,7 @@ import {
   type FolderState,
 } from '../../data/gameFolder.ts'
 import type { Character } from '../../data/knownCharacters.ts'
-import { keepClass, shownClass } from '../../data/lastClass.ts'
+import { addressClass, keepClass, shownClass } from '../../data/lastClass.ts'
 import { keepSearch } from '../../data/lastSearch.ts'
 import { lastSpacing } from '../../data/lastSpacing.ts'
 import {
@@ -53,23 +53,22 @@ import { LibraryPage, type LibraryFilters, type LibraryItem } from './LibraryPag
 /** Reads the filters from the address (`#/library?show=layouts&class=Ninja&spec=Succession&character=<id>`). */
 function readFilters(params: URLSearchParams, characters: readonly Character[]): LibraryFilters {
   const show = params.get('show')
-  const { class: name, spec } = shownClass(params)
+  const of = addressClass(params)
   const character = params.get('character') ?? ''
   return {
-    class: name,
-    spec,
+    of,
     show: show === 'combos' || show === 'layouts' ? show : 'all',
     character: characters.some(
-      (one) => one.saved && one.id === character && one.classes.includes(name),
+      (one) => one.saved && one.id === character && (!of || one.classes.includes(of.class)),
     )
       ? character
       : '',
   }
 }
 
-/** Writes the class, and of the filters only what differs from the default. */
+/** Writes only what differs from the default, which is all classes. */
 function writeFilters(filters: LibraryFilters): URLSearchParams {
-  const params = new URLSearchParams({ class: filters.class, spec: filters.spec })
+  const params = new URLSearchParams(filters.of)
   if (filters.show !== 'all') params.set('show', filters.show)
   if (filters.character !== '') params.set('character', filters.character)
   return params
@@ -108,19 +107,21 @@ export function LibraryRoute() {
     [records, characters, table, info, times],
   )
   const filters = readFilters(params, characters)
+  // What asks for one class, such as Stats, has the one shown last while all are shown.
+  const oneClass = shownClass(params)
   const builder = useOpenBuilder(records)
   const { game, readAgain } = useGameLayouts(
     folder.kind,
     records,
     characters,
-    filters,
+    oneClass,
     (id) => navigate(itemPath('layout', id)),
   )
   const applying = ({ recordId }: LibraryItem) =>
     applyingOf(layoutToApply(records, recordId), characters)
   const search = writeFilters(filters).toString()
   useEffect(() => keepSearch('library', search), [search])
-  const { class: name, spec } = filters
+  const { class: name, spec } = oneClass
   useEffect(() => keepClass({ class: name, spec }), [name, spec])
   return (
     <>
@@ -134,6 +135,7 @@ export function LibraryRoute() {
         characters={characters}
         classSpecs={CLASS_SPECS}
         filters={filters}
+        oneClass={oneClass}
         // A filter replaces the address rather than adding a step to Back.
         onFiltersChange={(next) => setParams(writeFilters(next), { replace: true })}
         folder={{
@@ -179,7 +181,7 @@ export function LibraryRoute() {
           return undefined
         }}
       />
-      <ConnectedStats of={filters} />
+      <ConnectedStats of={oneClass} />
     </>
   )
 }

@@ -72,8 +72,10 @@ export type LibraryItem = BrowseItem & {
 
 export type LibraryShow = 'all' | 'combos' | 'layouts'
 
-/** The class and spec shown, one at a time, and the filters of its items. */
-export type LibraryFilters = ClassSpec & {
+/** The filters of the saved items. */
+export type LibraryFilters = {
+  /** The class and spec shown. None for all classes. */
+  of?: ClassSpec
   show: LibraryShow
   /** A character's id, or `''` for all characters. */
   character: string
@@ -141,6 +143,8 @@ export type LibraryPageProps = {
   /** Every class with each of its specs, for a new layout. */
   classSpecs: readonly SaveClass[]
   filters: LibraryFilters
+  /** The class and spec shown, or shown last while all are: a new combo or layout starts on it. */
+  oneClass: ClassSpec
   onFiltersChange: (filters: LibraryFilters) => void
   onGoToBrowse: () => void
   /** Each returns why the change could not be saved. */
@@ -217,7 +221,7 @@ const connectLabels: Partial<Record<FolderBarState['kind'], string>> = {
 }
 
 /**
- * What the user saved for one class and spec, as cards in rows, filtered by
+ * What the user saved, as cards in rows, filtered by class and spec,
  * list and character (mocks 14, 32, 34 and 159), under the layouts of the game while its
  * folder is connected (mocks 78 to 81). Each can be opened, edited and removed,
  * its layout applied to the game, and an empty layout created. It takes its items and filters from outside and
@@ -231,6 +235,7 @@ export function LibraryPage({
   characters,
   classSpecs,
   filters,
+  oneClass,
   onFiltersChange,
   onGoToBrowse,
   onEdit,
@@ -281,8 +286,13 @@ export function LibraryPage({
     if (removed > 0) main.current?.focus()
   }, [removed])
 
-  const of: ClassSpec = { class: filters.class, spec: filters.spec }
-  const ofClass = items.filter((item) => item.class === of.class && item.spec === of.spec)
+  const { of } = filters
+  const ofClass = of
+    ? items.filter((item) => item.class === of.class && item.spec === of.spec)
+    : items
+  const ofPage = characters.filter(
+    (one) => one.saved && (!of || one.classes.includes(of.class)),
+  )
   const shown = ofClass.filter(
     (item) =>
       (filters.show === 'all' || (filters.show === 'layouts') === (item.kind === 'layout')) &&
@@ -296,15 +306,18 @@ export function LibraryPage({
         emblem={<Emblem symbol="library" />}
         fields={
           <ClassField
+            all
             value={of}
             // An item has only characters of its own class.
-            onChange={(next) =>
+            onChange={(next) => {
+              const kept = characters.find(({ id }) => id === filters.character)
+              const stays = !next || kept?.classes.includes(next.class)
               onFiltersChange({
                 ...filters,
-                ...next,
-                character: next.class === of.class ? filters.character : '',
+                of: next,
+                character: stays ? filters.character : '',
               })
-            }
+            }}
             note={
               <>
                 <span className={styles.notPhone}>
@@ -341,7 +354,7 @@ export function LibraryPage({
                   onSelect: () =>
                     newCombo.unsaved()
                       ? setOpen({ dialog: 'new combo' })
-                      : newCombo.onOpen(of),
+                      : newCombo.onOpen(oneClass),
                 },
               ]}
             />
@@ -404,9 +417,7 @@ export function LibraryPage({
             label="Character"
             options={[
               { value: '', label: 'All characters' },
-              ...characters
-                .filter((one) => one.saved && one.classes.includes(of.class))
-                .map((one) => ({ value: one.id, label: nameOrClass(one) })),
+              ...ofPage.map((one) => ({ value: one.id, label: nameOrClass(one) })),
             ]}
             value={filters.character}
             onChange={(value) => onFiltersChange({ ...filters, character: value })}
@@ -530,7 +541,7 @@ export function LibraryPage({
           </div>
         )}
 
-        {items.length > 0 && ofClass.length === 0 && (
+        {of && items.length > 0 && ofClass.length === 0 && (
           <div className={styles.empty}>
             <h2 className={styles.emptyTitle}>Nothing saved for {className(of)} yet</h2>
             <p className={styles.emptyText}>You have saved items for {classNames(items)}.</p>
@@ -545,7 +556,7 @@ export function LibraryPage({
             <h2 className={styles.emptyTitle}>No saved {nouns[filters.show]} match the filters</h2>
             <Button
               kind="other"
-              onClick={() => onFiltersChange({ ...of, show: 'all', character: '' })}
+              onClick={() => onFiltersChange({ of, show: 'all', character: '' })}
             >
               Clear filters
             </Button>
@@ -631,7 +642,7 @@ export function LibraryPage({
           task={{
             kind: 'new layout',
             classes: classSpecs,
-            start: of,
+            start: oneClass,
           }}
           characters={pickable(characters)}
           onSave={onCreateLayout}
@@ -645,7 +656,7 @@ export function LibraryPage({
           action="New combo"
           onAction={() => {
             close()
-            newCombo.onOpen(of)
+            newCombo.onOpen(oneClass)
           }}
           onClose={close}
         />

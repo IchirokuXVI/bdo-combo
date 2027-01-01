@@ -1,7 +1,7 @@
 # App screens
 
 Status: accepted
-Last updated: 2026-12-31
+Last updated: 2027-01-01
 
 What each screen holds. The rules come from decisions
 [0010](decisions/0010-local-app-with-shipped-content.md) to
@@ -23,7 +23,7 @@ screen needs. Where a mock and a decision disagree, the decision wins.
 | Browse (landing page) | Cards of the combos and layouts of one class; Class field in the header, loops-only filter, order by DPS or duration; save button; full screen of a layout | 0011, 0012, 0054, 0069 |
 | Combo and layout page | Layout or placeholder, showing every slot and able to zoom and move, its controls and menu; Combo tab and Layout tab; quickslot keys; building a layout; opening the combo in the builder | 0013, 0014, 0015, 0020, 0030, 0037 |
 | Layout on the full screen | The layout and the play controls; the only way to see it on a phone. Also opened from a layout's card, with no play controls | 0013, 0017, 0054 |
-| Library (saved items) | What the user saved for one class; Class field in the header, filter by character; apply layout; create a new layout or combo; the state of the copy in the game's folder; Backups; the layouts saved in the game | 0012, 0032, 0033, 0034, 0054, 0069 |
+| Library (saved items) | What the user saved, for all classes or one; Class field in the header, filter by character; apply layout; create a new layout or combo; the state of the copy in the game's folder; Backups; the layouts saved in the game | 0012, 0032, 0033, 0034, 0054, 0069, 0096 |
 | Combo builder | Build a combo or edit an existing one, for any class; Combo and Generator tabs; suggestions of what to add next; whole combos made from a few settings | 0013, 0016, 0039, 0040, 0053, 0058, 0059, 0060, 0064, 0066 |
 | Skills | Every skill of a class: damage, effects, frames, cancels, pieces and buffs, with the values we changed marked; and a page with every value that is not from the game's files. See "Skills" | 0047, 0048, 0049, 0056, 0078 |
 
@@ -61,7 +61,7 @@ look is in [design-standard.md](design-standard.md), "Page header".
 
 | Detail | Rule |
 |---|---|
-| The app's name | opens Browse, with no filter, on the class shown last. Asked for by the owner on 2026-12-25 |
+| The app's name | opens the Library, on all classes and with no filter ([decision 0096](decisions/0096-the-library-shows-all-classes.md)). Owner, 2027-01-01 |
 | Number of saved items | on the link: "Library (4)", and "Library" when there are none |
 | Characters and Stats | are never marked: the page under them stays the current one. Another page, such as with the browser's Back, closes them |
 | More | a button on a phone. A press opens it; Escape, a press outside or a choice closes it. Escape, and closing a dialog opened from it, put the focus on More |
@@ -281,11 +281,11 @@ can still change.
 | A combo with no DPS or no duration is ordered as if that figure were 0: last with the highest first, first when the order is turned round. Owner, 2026-12-18 | Browse |
 | A combo with times and no damage shows its duration and no DPS. A community combo (B1 to B4) has its timings off for now, so it counts as a combo with no times. A combo with damage and no times shows the number of skills on its card; its own page shows its total damage and the share of each skill ([dps-method.md](dps-method.md), "What is shown when data is missing"). Owner, 2026-12-18 | Browse, combo page |
 | The Class field is in the page header, under the title line, with what the page holds in quiet text at its right; on a phone both are in the panel of the header, the text under the field. It lists every class of the game with its specs ([classes.md](../docs/research/classes.md)), not only those with content. Owner, 2026-12-26 | Browse, Library |
-| The page shows the combos and layouts of that class and spec only. Browse and the Library share it: it is in the address (`class=Ninja&spec=Succession`), else it is the one either of them showed last in this browser, else "Ninja, Succession". An address with no spec opens the first spec of the class. Agent, 2026-12-26 | Browse, Library |
+| The page shows the combos and layouts of that class and spec only. It is in the address (`class=Ninja&spec=Succession`). With none there, the Library shows "All classes", the first choice of its field ([decision 0096](decisions/0096-the-library-shows-all-classes.md)); Browse shows the class either of them showed last in this browser, else "Ninja, Succession". An address with no spec opens the first spec of the class. Agent, 2026-12-26 | Browse, Library |
 | A class with nothing on Browse: "No combos for Warrior, Succession yet" (or "loops", "layouts"), then "So far there are only combos for Succession Ninja, Succession Guardian and Succession Drakania.". "Clear filters" shows only while Loops only is on, and keeps the class. Mock 12. Agent, 2026-12-26 | Browse |
 | A class with nothing saved, while others have something: "Nothing saved for Warrior, Succession yet", "You have saved items for Succession Ninja.", and Go to Browse (mock 159). With nothing saved at all: mock 14. Agent, 2026-12-26 | Library |
-| The Character field lists the characters of the class shown. Another class sets it back to "All characters"; another spec of the same class keeps it. "Clear filters" keeps the class. Agent, 2026-12-26 | Library |
-| Every Class field has the search field of the design standard's Field ("Search classes") and the class's icon before each name ([classes.md](../docs/research/classes.md), "Class icons"). No list has "All classes" ([decision 0069](decisions/0069-one-class-at-a-time.md)). Owner, 2026-12-22, mocks 76 and 77 | Browse, Library, Skills, Characters, New layout, combo builder |
+| The Character field lists the characters of the class shown, or of every class with "All classes". A class the character is not of sets it back to "All characters"; one it is of, and "All classes", keep it. "Clear filters" keeps the class. Agent, 2026-12-26 | Library |
+| Every Class field has the search field of the design standard's Field ("Search classes") and the class's icon before each name ([classes.md](../docs/research/classes.md), "Class icons"). Only the Library has "All classes" ([decision 0069](decisions/0069-one-class-at-a-time.md), [decision 0096](decisions/0096-the-library-shows-all-classes.md)). Owner, 2026-12-22, mocks 76 and 77 | Browse, Library, Skills, Characters, New layout, combo builder |
 | The Browse filters are kept in the address, so Back and a reload keep them ([decision 0029](decisions/0029-react-router-with-hash-addresses.md)) | Browse |
 | The page's addresses: `#/combo/ninja-succession/C1` for a combo, `#/layout/ninja-succession:c1` for a layout; `?tab=layout` keeps the tab, so Back and a reload keep it. An unknown combo or layout goes to Browse. Owner, 2026-12-18 | combo page |
 | A combo's page starts with the layout on its card, a layout's page with the combo of its first link ([saved-data.md](saved-data.md), "Which link comes first"; in `layouts.json`, the order of the file). Picking another is Change layout or Change combo. Owner, 2026-12-18 | combo page |
@@ -313,7 +313,7 @@ can still change.
 | The view buttons are icon buttons, "Show the whole screen" (arrows out) then "Show every slot" (arrows in), left of Unlock, and left of Close on the full screen. "+N outside" sits in the layout view's top right corner. A view is at most 7680 px and at least 240 px of the screen wide. Agent, 2026-12-18, from the build | layout view, full screen |
 | The damage chart shows only when every step has a time and damage. With damage and no DPS, the steps table shows each step's share instead of the DPS so far, and the total is labelled "Total damage, without buffs" ([dps-method.md](dps-method.md)). Agent, 2026-12-18, from the build | Combo tab |
 | Back to Browse opens Browse with the filters it had last in this browser tab; a combo's address does not carry them. Agent, 2026-12-18, from the build | combo page |
-| A class has the specs Succession and Awakening, except Archer, Scholar, Deadeye, Wukong and Seraph (Ascension) and Shai (Talent, which decision 0005 does not name), from [classes.md](../docs/research/classes.md). The Class field of New layout starts on the class and spec the Library shows. Agent, 2026-12-19, from the build | New layout |
+| A class has the specs Succession and Awakening, except Archer, Scholar, Deadeye, Wukong and Seraph (Ascension) and Shai (Talent, which decision 0005 does not name), from [classes.md](../docs/research/classes.md). The Class field of New layout starts on the class and spec the Library shows, or with all classes on the one shown last. Agent, 2026-12-19, from the build | New layout |
 | With no character of the item's class to pick, the Save, Edit and New layout dialogs leave the question about characters out. With no character that has a record, the Library's Character field offers "All characters" only ("Characters" below). Agent, 2026-12-19, from the build | Save, Library |
 | The Library's address is `#/library?class=Ninja&spec=Succession&show=combos&character=<id>`, with only the filters that differ from All. Agent, 2026-12-19, from the build | Library |
 | "Apply layout" opens the Apply layout dialog for the item's layout; for a combo, the layout on its card. A combo with no layout says "No layout to apply" at the same width, "not available". The rest is in "Applying a layout" below | Library |
@@ -695,7 +695,7 @@ screens 183 to 185 and [decision 0084](decisions/0084-gear-as-ticks.md), built o
 | Part | Detail |
 |---|---|
 | Place | a dialog as high as the window, the whole screen on a phone, titled "Stats": "Every combo uses these stats. Changes are saved as you make them." It opens from the navbar and from the line under a combo's figures. The page behind follows each change |
-| Class | that of the page: its Class field, or that of the combo or layout. On "Other sources", the class shown last. It gives the class buff, the passives and the skills with add-ons |
+| Class | that of the page: its Class field, or that of the combo or layout. On "Other sources", and in the Library with all classes, the class shown last. It gives the class buff, the passives and the skills with add-ons |
 | Over a combo's page, a layout's page that plays one, or the builder | "DPS (%/s)", "Duration" and, not on a phone, "Attack speed needed" stay in view over what is asked, with "Community combo, with these stats"; a combo with no name yet is "Your combo". Each tick and add-on says what it adds |
 | Over a page with no combo, or a combo with no DPS | no figures, and nothing at the end of a row. The skills with add-ons are one list, and none says "Not in this combo" |
 | Whose stats | the line under a combo's figures: "With typical stats: Hermesia Castle, 2,220 AP" with the button "Set yours", or "With your stats: ..." with "Change". They are typical while the stats that count for the combo's class are those of a first visit; add-ons of another class do not count for it |
@@ -735,7 +735,7 @@ What is written: [saved-data.md](saved-data.md), "Changing".
 | Changes that are not saved | the steps, with their waits, or Loop differ from the combo it was opened from. Opened from none, or from a combo that is no longer there: it has a step |
 | "Replace the combo you are building?" | asked before the combo is replaced, only when it has changes that are not saved: changing the class, "Open in combo builder", "New combo". Cancel keeps it. An empty combo never asks, also after Reset combo of an opened one |
 | "Open in combo builder", on a combo's page | opens the builder with that combo, ready-made or saved: its class, steps, waits and Loop. It is the only way to start from another combo. Saving one opened from a ready-made combo leaves the ready-made one as it was: it still offers Save ([saved-data.md](saved-data.md), "The saved copy of a ready-made item"). "Allow waits" is on when the combo has a wait; "Buff damage bonus" stays as it was; no effect is up at the start. One our times cannot follow, such as B2, opens with its grey part. The question says "The combo in the combo builder has changes that are not saved. Opening "Community combo" replaces it.", with Cancel and Replace |
-| "New combo", in the Library | opens the builder with an empty combo. Its class and spec are those the Library shows. The question says "A new combo replaces it." in place of the second sentence, with Cancel and New combo |
+| "New combo", in the Library | opens the builder with an empty combo. Its class and spec are those the Library shows, or with all classes those shown last. The question says "A new combo replaces it." in place of the second sentence, with Cancel and New combo |
 | A step the files do not know | a combo with such a step opens all the same. The step shows what is saved, its code or its number, counts as a skill with no timings, and can be moved or removed |
 | Phone | one column: the combo, then the lists, then Buffs and Checks. A skill is selected with a tap, then dragged. The bar of the selected skill has its text, then Hits, then Clone and Remove side by side |
 
@@ -964,7 +964,7 @@ and saved is worked out by `src/data/gameLayouts.ts` and `layoutSpacing.ts`.
 | When `GameOption.txt` has no size of the screen, the places cannot be worked out: "The layouts could not be read", "GameOption.txt does not say the size of the screen." Agent, 2026-12-24 | Library |
 | The view of the big preview grows down until the notes of the slots it shows fit. Agent, 2026-12-24 | Library |
 | A layout from the game opens on every slot, with its notes. A layout's card opens on the whole screen, on a phone on every slot, and has the switch "Show skill inputs", off at the start, which raises Rows to 25% as on the layout's page. Agent, 2026-12-24 | full screen |
-| "Only the places" shows a Class field under it, as in New layout (mock 87). It starts on the class and spec of the character chosen, else on the class and spec the Library shows. The characters listed follow it. Owner, 2026-12-23 | Save |
+| "Only the places" shows a Class field under it, as in New layout (mock 87). It starts on the class and spec of the character chosen, else on the class and spec the Library shows, or with all classes on the one shown last. The characters listed follow it. Owner, 2026-12-23 | Save |
 | The copy looks as the layout does in the game: the gaps between its slots are kept, also those of a spacing it was applied with, and the app remembers them as its spacing ("The spacing a saved layout remembers"). Owner, 2026-12-23 | Save |
 | An item in a quick slot shows as an empty tile named "Item" | Library, full screen |
 | A slot that shows and has no skill, or holds an item, is saved with no skill, so the copy keeps every place | Save |
