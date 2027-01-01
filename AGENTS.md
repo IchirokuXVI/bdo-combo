@@ -256,7 +256,7 @@ Research code in `scripts/research/` gets no test suite. Verify it with
 
 | Workflow | Runs on | Does |
 |---|---|---|
-| `.github/workflows/checks.yml` | pull requests into `main` or `production`, pushes to `main`, each deploy | job `checks`: install, lint, build, previews, story tests, Storybook build, `research_data.py` |
+| `.github/workflows/checks.yml` | pull requests into `main` or `production`, pushes to `main`, each deploy | jobs `build` (lint, build, previews, Storybook build, `research_data.py`) and `test` (`npm test` in three parts) at the same time, then job `checks`, which passes only when all of them did |
 | `.github/workflows/pr-title.yml` | pull requests into `main` or `production` | job `pr-title`: the title follows the form below |
 | `.github/workflows/deploy.yml` | pushes to `production`, or by hand | runs `checks`, then builds the app and its previews and publishes `dist/` to <https://ichirokuxvi.github.io/bdo-combo/> |
 
