@@ -10,7 +10,7 @@ import {
 import { applyFacts, cannotApply } from '../../data/applyLayout.ts'
 import { applyingOf } from '../../data/applying.ts'
 import { comboOpening } from '../../data/builtCombo.ts'
-import { comboPageData, layoutPageData } from '../../data/comboPage.ts'
+import { comboPageData, layoutPageData, linkBetween } from '../../data/comboPage.ts'
 import {
   allowFolder,
   chooseFolder,
@@ -26,6 +26,7 @@ import { fileKeys } from '../../data/importKeys.ts'
 import { useKeyCharacter } from '../../data/keyCharacter.ts'
 import { pickable } from '../../data/knownCharacters.ts'
 import { lastSearch } from '../../data/lastSearch.ts'
+import { sourceFor } from '../../data/researchData.ts'
 import { copyLayout, editSaved, saveShipped, saveSlots } from '../../data/savedActions.ts'
 import {
   everyFile,
@@ -115,9 +116,14 @@ export function PageWithTab(
   const tab: ComboPageTab = params.get('tab') === 'layout' ? 'layout' : 'combo'
   const comboId = page.combo?.id
   // What the page shows, with the changes that are not saved yet.
+  const { layouts, links } = everyFile(pageRecords).layoutsFile
   const applied =
     page.layout &&
-    layoutById(page.layout.id, everyFile(pageRecords).layoutsFile.layouts)
+    layoutById(
+      page.layout.id,
+      layouts,
+      comboId === undefined ? undefined : linkBetween(links, comboId, page.layout.id),
+    )
   const { combo } = page
   const shared = { ...page, kind }
   const ownScreenshot = choice === 'own' ? picture : undefined
@@ -130,7 +136,7 @@ export function PageWithTab(
         apply={
           applied
             ? {
-                facts: applyFacts(applied),
+                facts: applyFacts(applied, sourceFor(applied.layout.class, applied.layout.spec)),
                 cannot: cannotApply(applied) !== undefined,
                 characterIds,
                 characters: known,

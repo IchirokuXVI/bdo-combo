@@ -245,7 +245,7 @@ function withoutNotes(lines: string[], at: Block, numbers: ReadonlySet<number>):
   return lines.filter((_, i) => !gone.has(i))
 }
 
-/** The input guide texts the layout itself sets for the skills of its cooldown slots. */
+/** The input guide texts of `inputs` for the skills of the layout's cooldown slots. */
 export function layoutNotes({
   cd,
   inputs,
@@ -257,21 +257,13 @@ export function layoutNotes({
 }
 
 /**
- * Why a text of the layout cannot be written: only plain ASCII shows right
- * in the game (format.md), and `"`, `&`, `<` and `>` belong to the file's form.
+ * A text as the game's file holds it: "?" for each character the game does
+ * not know, as the game itself writes one the user types there (format.md,
+ * "Shift arrow"). Written as they are they show as garbled text, and `"`,
+ * `&`, `<` and `>` belong to the file's form.
  */
-export function noteProblem(
-  layout: Pick<Layout, 'cd' | 'inputs'>,
-  skills: Skills,
-): string | undefined {
-  for (const { skill, text } of layoutNotes(layout)) {
-    const wrong = [...text].find((one) => !/^[ -~]$/.test(one) || '"&<>'.includes(one))
-    if (wrong) {
-      return `The text of ${skills[skill]?.name ?? skill} has a character the app cannot write into the game: ${wrong}`
-    }
-  }
-  return undefined
-}
+export const gameNote = (text: string): string =>
+  [...text].map((one) => (/^[ -~]$/.test(one) && !'"&<>'.includes(one) ? one : '?')).join('')
 
 /** The lines with these notes, by skill number. Every other note stays; the block stays sorted. */
 function withNotes(
@@ -311,8 +303,8 @@ function withNotes(
  * positions hide such a slot (decision 0014, point 1), and the owner decided
  * on 2026-12-22 that it is emptied too. The note of a skill the layout still
  * has in a slot stays: the game keeps a note for the skill, not the slot.
- * The texts the layout sets are then written as notes, the game's input guide
- * (decision 0050); a skill with no text of its own keeps its note.
+ * The texts of `inputs` are then written as notes, the game's input guide
+ * (decisions 0050 and 0097); a skill with no text there keeps its note.
  */
 export function applyCooldownSlots(
   text: string,
@@ -324,8 +316,6 @@ export function applyCooldownSlots(
   }
   const wanted = numbers(layout.cd, 'cd', skills)
   if ('refused' in wanted) return wanted
-  const badText = noteProblem(layout, skills)
-  if (badText) return { refused: badText }
   const lines = splitLines(text)
   const [problem] = blockProblems(lines, {
     SkillCoolTimeSlot: VERSIONS.SkillCoolTimeSlot,
@@ -350,7 +340,7 @@ export function applyCooldownSlots(
   const notes = new Map<number, string>()
   for (const { skill, text: note } of layoutNotes(layout)) {
     const number = noteNumber(skill, skills)
-    if (number !== undefined) notes.set(number, note)
+    if (number !== undefined) notes.set(number, gameNote(note))
   }
   const kept = withoutNotes(lines, findBlocks(lines, 'SkillCoolTimeMemo')[0], emptied)
   const written = withNotes(kept, notes)

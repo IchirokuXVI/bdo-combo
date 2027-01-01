@@ -1,6 +1,7 @@
 // Decision 0052: Apply layout writes the texts of a layout as its picture draws them.
 // Decision 0058, point 10: a saved combo's figures are worked out with the parameters.
 import { expect, test, vi } from 'vitest'
+import { applyFacts } from './applyLayout.ts'
 import { findCombo } from './comboPage.ts'
 import { loadGameSkills } from './gameSkills.ts'
 import { defaultParameters } from './parameters.ts'
@@ -23,13 +24,47 @@ test('a layout is applied with its inputs short, and a note of the user as writt
     // "Shift + E" is the usual input of Beheading the Dead (4719); the text of
     // Fox Claw (4720) is no input the app knows.
     inputs: { 4719: 'Shift + E', 4720: 'Shift + RMB + wait' },
-    cd: [],
+    cd: ['4719', '4720'].map((skill, slot) => ({ slot, skill, dx: slot * 50, dy: 0 })),
     qs: [],
   }
   expect(layoutById('saved:x', [layout])?.layout.inputs).toEqual({
     4719: 'SFT+E',
     4720: 'Shift + RMB + wait',
   })
+})
+
+test('a layout is applied with the input of every skill, as the combo shown presses it', () => {
+  const layout = {
+    id: 'saved:x',
+    name: 'x',
+    class: 'Ninja',
+    spec: 'Succession',
+    // No text of its own: the usual input of 4719 is "Shift + E"; the link says how 4720 is pressed.
+    cd: ['4719', '4720'].map((skill, slot) => ({ slot, skill, dx: slot * 50, dy: 0 })),
+    qs: [],
+  }
+  const link = { combo: 'ninja-succession/C1', layout: 'saved:x', inputs: { 4720: 'S + RMB' } }
+  expect(layoutById('saved:x', [layout], link)?.layout.inputs).toEqual({
+    4719: 'SFT+E',
+    4720: 'S+RMB',
+  })
+})
+
+test('only a note the user wrote is a text the game may not show properly', () => {
+  // Decision 0097, point 8. The link's input of 4719 has the same arrow and is not the user's.
+  const layout = {
+    id: 'saved:x',
+    name: 'x',
+    class: 'Ninja',
+    spec: 'Succession',
+    inputs: { 4720: '\u21e7 twice' },
+    cd: ['4719', '4720'].map((skill, slot) => ({ slot, skill, dx: slot * 50, dy: 0 })),
+    qs: [],
+  }
+  const link = { combo: 'ninja-succession/C1', layout: 'saved:x', inputs: { 4719: '\u21e7 + E' } }
+  const facts = applyFacts(layoutById('saved:x', [layout], link)!)
+  expect(facts.texts).toBe(2)
+  expect(facts.unsureTexts.map(({ text }) => text)).toEqual(['\u21e7 twice'])
 })
 
 test('a saved combo has the figures of its class and spec, with the parameters', () => {

@@ -109,20 +109,28 @@ function drawnText({ set, default: usual, known }: SkillText): string | undefine
 }
 
 /**
- * The texts a layout sets, as the picture draws them: what Apply layout
- * writes into the game's input guide (decision 0052).
+ * The text of each skill in a cooldown slot, as the picture draws it with
+ * `link`: what Apply layout writes into the game's input guide (decisions
+ * 0052 and 0097).
  */
-export function drawnInputs(layout: Layout): Layout['inputs'] {
-  const context = { source: sourceFor(layout.class, layout.spec), layout }
-  return (
-    layout.inputs &&
-    Object.fromEntries(
-      Object.entries(layout.inputs).map(([code, text]) => [
-        code,
-        drawnText(slotText(context, code)) ?? text,
-      ]),
-    )
+export function drawnInputs(layout: Layout, link?: Link): Record<string, string> {
+  const context = { source: sourceFor(layout.class, layout.spec), layout, link }
+  return Object.fromEntries(
+    layout.cd.flatMap(({ skill }) => {
+      if (skill === null) return []
+      const drawn = drawnText(slotText(context, skill))
+      return drawn ? [[skill, drawn]] : []
+    }),
   )
+}
+
+/** The skills whose text in the layout is the user's own note, not an input the app knows. */
+export function ownNotes(layout: Layout): string[] {
+  const context = { source: sourceFor(layout.class, layout.spec), layout }
+  return Object.keys(layout.inputs ?? {}).filter((skill) => {
+    const { set, known } = slotText(context, skill)
+    return set !== undefined && !known.includes(set)
+  })
 }
 
 /** The key of a quick slot, "ALT + 8"; none when it has none. */
@@ -465,7 +473,7 @@ export function comboPageData(
 }
 
 /** The link that joins a combo and a layout, if any: its inputs and steps count. */
-const linkBetween = (links: readonly Link[], combo: string, layout: string) =>
+export const linkBetween = (links: readonly Link[], combo: string, layout: string) =>
   links.find((link) => link.combo === combo && link.layout === layout)
 
 /**

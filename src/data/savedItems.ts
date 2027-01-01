@@ -3,7 +3,7 @@
 // `comboPageData`, `layoutPageData`).
 import type { LibraryItem } from '../pages/Library/LibraryPage.tsx'
 import { browseItems, FIRST_PARAMETERS } from './browse.ts'
-import { comboPageData, drawnInputs, layoutPageData } from './comboPage.ts'
+import { comboPageData, drawnInputs, layoutPageData, ownNotes } from './comboPage.ts'
 import {
   COMBO_SOURCES,
   LAYOUTS,
@@ -140,24 +140,32 @@ function layoutOf(
   { id, kind }: SavedItem,
   { layouts, links }: LayoutsFile,
 ): ApplyLayout | undefined {
-  const layoutIs =
-    kind === 'layout'
-      ? layoutId({ saved: id })
-      : cardLink(ownLinks(links, 'combo', comboId({ saved: id })))?.layout
-  return layoutIs === undefined ? undefined : layoutById(layoutIs, layouts)
+  if (kind === 'layout') {
+    const own = layoutId({ saved: id })
+    // Its page plays the combo of its first link.
+    return layoutById(own, layouts, ownLinks(links, 'layout', own)[0])
+  }
+  const link = cardLink(ownLinks(links, 'combo', comboId({ saved: id })))
+  return link && layoutById(link.layout, layouts, link)
 }
 
 /**
  * A ready-made or saved layout as Apply layout needs it, such as the one a
- * page shows: its texts are those the picture draws (decision 0052), and its
- * places have no spacing in them: the user chooses it there.
+ * page shows: its texts are those the picture draws (decisions 0052 and
+ * 0097), with the combo of `link`, and its places have no spacing in them:
+ * the user chooses it there.
  */
-export function layoutById(id: string, layouts: LayoutsFile['layouts']): ApplyLayout | undefined {
+export function layoutById(
+  id: string,
+  layouts: LayoutsFile['layouts'],
+  link?: Link,
+): ApplyLayout | undefined {
   const layout = layouts.find((one) => one.id === id)
   return (
     layout && {
-      layout: { ...withSpacing(layout), inputs: drawnInputs(layout) },
+      layout: { ...withSpacing(layout), inputs: drawnInputs(layout, link) },
       skills: knownNotes(layout),
+      notes: ownNotes(layout),
     }
   )
 }
@@ -197,6 +205,8 @@ export function libraryItems(
     const key =
       kind === 'combo' ? `combo:${comboId({ saved: id })}` : `layout:${layoutId({ saved: id })}`
     const applied = layoutOf(item, layoutsFile)
+    const source =
+      applied && sourceFor(applied.layout.class, applied.layout.spec, savedSources)
     const own = applied && layoutsFile.layouts.find((one) => one.id === applied.layout.id)
     return {
       ...cards.get(key)!,
@@ -204,12 +214,9 @@ export function libraryItems(
       apply: applied && {
         layout: applied.layout.name,
         ...(kind === 'combo' && { from: data.name }),
-        facts: applyFacts(applied),
+        facts: applyFacts(applied, source),
         spacing: own && ownSpacing(own),
-        cannot: cannotApply(
-          applied,
-          sourceFor(applied.layout.class, applied.layout.spec, savedSources).names,
-        ),
+        cannot: cannotApply(applied, source?.names),
       },
       linkedSaved: linked.includes(id),
       characterIds: data.characters,
