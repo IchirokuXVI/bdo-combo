@@ -241,13 +241,9 @@ follows the rules and can still mislead:
   `quickslot` is false and its `input` is the key line "S + F". The same for
   Guardian 5107, and for Dark Knight 2377 ("Performed while standing when
   used via a Quick Slot"), in both specs of each class.
-- **`input` and `cooldown` of a skill shown as its Succession version**
-  (found 2027-01-01, [succession-numbers.md](game-files/succession-numbers.md)).
-  A version that starts by itself has a follow-up key or none as its `input`:
-  Ninja 3113 "RMB to perform extra attacks", where the page of 3113 has
-  "S + LMB". The same for Ninja 1701 and 3112, Sorceress 161 and 2870, Tamer
-  2919 and 2926, Kunoichi 700, 920 and 3103, Warrior 1019 and Valkyrie 785.
-  Its page may also leave out the cooldown the base's page has: Ninja 1701,
+- **`cooldown` of a skill shown as its Succession version** (found
+  2027-01-01, [succession-numbers.md](game-files/succession-numbers.md)). The
+  version's page may leave out the cooldown the base's page has: Ninja 1701,
   3112 and 3113, Sorceress 161, 163, 1500 and 2883, Tamer 2919 and 2926. The
   cooldown in `game-skills.json` is right for these nine.
 - **Several PvP lines or protections in one entry.** A skill with a PvP

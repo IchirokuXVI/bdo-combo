@@ -607,14 +607,23 @@ joined with the next one. The key words are written as the specs print
 them: `SHIFT` → `Shift`, `SPACE` → `Space`, `TAB` → `Tab`, `CTRL` → `Ctrl`,
 `ALT` → `Alt`, `↑` → `W`, `↓` → `S`, `←` → `A`, `→` → `D`; everything else
 is kept ("Hold S + RMB during Beastly Wind Slash"). With no such line,
-`quick slot` when `command` has a quick slot line, else no `input`. Worked examples
-(S04, read 2026-12-21):
+`quick slot` when `command` has a quick slot line, else no `input`.
+
+A skill shown with the tooltip of its "Succession: ..." version follows the
+rule on the `command` of its own page when that version starts by itself: its
+first command line starts with "Auto-activated" or "Automatically activates",
+also after "After Succession, ". When its own page starts so too, it has no
+`input` (785, 1483). `command` stays that of the version, so `input` may be
+in none of its lines.
+
+Worked examples (S04, read 2026-12-21):
 
 | Skill | `command` | `input` |
 |---|---|---|
 | 2810 Ninjutsu: Heart Snatch | `SHIFT + Z`, `Can be added to a Quick Slot` | `Shift + Z` |
 | 921 Flow: Sky Stepping (Ninja and Kunoichi) | `Can be used with your sah chakram`, `← + SPACE or`, `→ + SPACE`, … | `A + Space or D + Space` |
 | 984 Smokescreen V | `Can be added to a Quick Slot`, `Can be used with SPACE during other skills, but unavailable for certain skills`, … | `quick slot` |
+| 3113 Absolute: Crescent Slash, in Succession | of 5321: `Auto-activated when using Absolute: Crescent Slash for Ninja only`, `RMB to perform extra attacks`, …; its own page: `↓ + LMB`, `Can be added to a Quick Slot` | `S + LMB` |
 
 **Blocks.** A tooltip may print a heading in angle brackets before a part
 of its lines: "<Regular Ammo>" and "<Marni Rounds>" (Deadeye 8936),

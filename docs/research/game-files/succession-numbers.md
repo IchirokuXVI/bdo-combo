@@ -277,6 +277,26 @@ these ten, so their `quickslot` is `true` since then
 
 No skill with a Succession version has the line on the version's page only.
 
+## Inputs: the key is on the page of the base
+
+Added 2027-01-01, from the same kept pages. Where the version starts by itself, its page names a key for later or none, so `input` comes from the
+page of the base ([rule](../../../specs/research-data-files.md#skill-tooltipsjson)). What changed:
+
+| class | skill | before | now |
+|---|---|---|---|
+| Warrior | 1019 Guard | none | Q |
+| Sorceress | 161 Dark Trade III | none | quick slot |
+| Sorceress | 2870 Absolute: Signs of Agony | none | S + E |
+| Tamer | 2919 Absolute: Tree Climb | none | W + F |
+| Tamer | 2926 Absolute: Scratch | quick slot | A + RMB or D + RMB |
+| Valkyrie | 1483 Ultimate: Severing Light | Hold LMB to perform attack 2 | none: it starts by itself with Severing Light |
+| Kunoichi | 700 Ninjutsu: Block Jump | Shift + Q to activate combo during Ghost Step | Shift + Q |
+| Kunoichi | 920 Ghost Step III | none | Shift + A, the first of its lines |
+| Kunoichi | 3103 Absolute: Kunai Throw | none | RMB with your kunai equipped |
+| Ninja | 1701 Ninjutsu: Concealment | W + Shift while concealed to sprint | Space after Smokescreen |
+| Ninja | 3112 Absolute: Ankle Cutter | RMB to perform extra attacks | Shift + LMB |
+| Ninja | 3113 Absolute: Crescent Slash | RMB to perform extra attacks | S + LMB |
+
 ## Still open
 
 Looked into on 2026-12-29: [succession-numbers-review.md](succession-numbers-review.md). Two of its questions are decided since 2026-12-30 ([0091](../../../specs/decisions/0091-enforcement-is-one-skill.md), [0092](../../../specs/decisions/0092-replaced-skills-are-not-listed.md)). What is left:
