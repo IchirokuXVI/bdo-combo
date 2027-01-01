@@ -1,6 +1,6 @@
 # Tamer Succession from the game's files
 
-Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` by
+Checked: 2027-01-01. Client 3569, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`tamer-succession.json`](tamer-succession.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -25,14 +25,14 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | check | result |
 |---|---|
 | skills and ranks in the class's windows, against [`skill-classes.json`](../skill-classes.json) | 266 the same class, 0 another class, 45 not in ours |
-| names, against [`skill-tooltips.json`](../tamer-succession/skill-tooltips.json) (S04, 2026-12-22) | 98 of 98 |
-| cooldowns | 98 of 98 |
-| tooltip lines | 832 the same; 0 only in the game, 0 only in ours |
-| key lines | 202 the same; 0 only in the game, 0 only in ours |
-| skills with damage | 39 in both; 1 only here, 34 only in ours |
+| names, against [`skill-tooltips.json`](../tamer-succession/skill-tooltips.json) (S04, 2027-01-01) | 96 of 96 |
+| cooldowns | 96 of 96 |
+| tooltip lines | 831 the same; 0 only in the game, 0 only in ours |
+| key lines | 195 the same; 0 only in the game, 0 only in ours |
+| skills with damage | 38 in both; 2 only here, 34 only in ours |
 | hits against the tooltip | 22 same; 6 same, line by line, over all its versions; 6 same, with a key held or pressed; 2 within the tooltip's max, over all its versions; 2 same, with every max used; 1 not explained; 1 each tooltip line alone |
-| the time rule against the lengths stored in the class's file | 4483 of 4487 directly, 4 more when counted in steps of 1/100 s; 64 with slow motion left out |
-| ways into a skill, on foot, with a condition that has no name | 3732 of 144012: word 60 1731, word 246 1680, word 216 321 |
+| the time rule against the lengths stored in the class's file | 4481 of 4485 directly, 4 more when counted in steps of 1/100 s; 64 with slow motion left out |
+| ways into a skill, on foot, with a condition that has no name | 3732 of 143836: word 60 1731, word 246 1680, word 216 321 |
 
 ## Differences
 
@@ -72,6 +72,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | 2933 | Absolute: Fearful Trembling | damage only in ours | | replaced here by 4506 Prime: Fearful Trembling |
 | 4477 | Prime: Summon Heuklang | damage only in ours | | its tooltip line gives no number of hits; in the data as `damage_without_hits` |
 | 4842 | Succession: Scratch | damage only in ours | | replaced here by 2926 Absolute: Scratch |
+| 2926 | Absolute: Scratch | damage only here | | ours has the tooltip of its Succession version, 4842 |
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
 | 1238 | Heuklang: Lightning of Earth | hits | tooltip 1739% x2, 3618% x3; found 1739%: none; 3618%: 3 | **unexplained** |
 
@@ -122,8 +123,8 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 1303 | Heuklang: Trample | 12 | 2691% x2, 3722% x2 | same, line by line, over all its versions | 40, 23 |
 | 1305 | Heuklang: Upward Claw | 9 | 2656% x2, 2656% x2, 4903% x2, 4903% x2 | same, line by line, over all its versions | 88, 86 |
 | 1306 | Dark Gaoler | 12 | 7495% x2, 7495% x1 | same | 298, 191 |
-| 2741 | Horror Slam | 15 | 5679% x2 | same | 299 |
-| 2742 | Resonance | 13 | 6627% x2 | same | 209 |
+| 2741 | Horror Slam | 12 | 7695% x2 | same | 293 |
+| 2742 | Resonance | 12 | 6627% x2 | same | 209 |
 | 2829 | Jolt Stab | 7 | 3869% x2, 4638% x2 | same | 158 |
 | 2830 | Legendary Beast's Claw | 8 | 2048% x2, 2843% x1 | same, with every max used | 141 |
 | 2914 | Absolute: Leaf Slash | 0 | 1616% x1, 1616% x1, 1616% x1, 1616% x1, 1616% x1, 1616% x1, 1616% x1 | each tooltip line alone | 144, 131, 155 |
@@ -140,14 +141,14 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 4040 | Breath Spike | 8 | 2412% x2, 4807% x2 | same | 198, 164 |
 | 4041 | Lightning Burn | 16 | 3421% x2 | same | 104 |
 | 4486 | Prime: Bolt Wave IV | 0 | 3770% x2 | same | 229 |
-| 4490 | Prime: Roaring IV | 7 | 3929% x4, 3929% x2 | same | 74 |
-| 4494 | Prime: Upward Claw IV | 6 | 3050% x2, 6710% x2 | same, with a key held or pressed | 64, 50, 111 |
+| 4490 | Prime: Roaring IV | 7 | 4601% x4, 4601% x2 | same | 83 |
+| 4494 | Prime: Upward Claw IV | 6 | 3538% x2, 7784% x2 | same, with a key held or pressed | 64, 50, 111 |
 | 4497 | Prime: Void Lightning III | 13 | 3646% x1, 4274% x2 | same, with every max used | 207 |
 | 4500 | Prime: Trample III | 5 | 5904% x2 | same | 240, 236 |
-| 4503 | Prime: Surging Tide III | 8 | 7813% x2 | same | 130 |
-| 4504 | Prime: Throat-Burn | 7 | 5583% x2, 5583% x2 | same | 216 |
-| 4505 | Prime: Jolt Wave | 8 | 3635% x2, 3635% x2 | same, with a key held or pressed | 206 |
-| 4506 | Prime: Fearful Trembling | 10 | 5454% x1 | same, with a key held or pressed | 135 |
-| 4507 | Prime: Lightning of Earth | 8 | 7298% x2 | same | 116 |
+| 4503 | Prime: Surging Tide III | 8 | 7813% x2 | same | 177 |
+| 4504 | Prime: Throat-Burn | 7 | 7035% x2, 7035% x2 | same | 216 |
+| 4505 | Prime: Jolt Wave | 6 | 3853% x2, 3853% x2 | same, with a key held or pressed | 206 |
+| 4506 | Prime: Fearful Trembling | 10 | 6327% x1 | same, with a key held or pressed | 135 |
+| 4507 | Prime: Lightning of Earth | 8 | 7298% x2 | same | 122 |
 | 4778 | Prime: Moonlight Strike | 4 | 2429% x2 | same | 107 |
-| 4779 | Prime: Allround Spinner | 9 | 4076% x4, 4076% x3 | same | 201 |
+| 4779 | Prime: Allround Spinner | 9 | 4647% x4, 4647% x3 | same | 201 |

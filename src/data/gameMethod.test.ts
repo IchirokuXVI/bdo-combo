@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest'
+import archerFile from '../../docs/research/archer-ascension/game-skills.json'
 import darkKnightFile from '../../docs/research/dark-knight-succession/game-skills.json'
 import dosaFile from '../../docs/research/dosa-awakening/game-skills.json'
 import guardianFile from '../../docs/research/guardian-awakening/game-skills.json'
@@ -132,13 +133,13 @@ describe('a class from the game\'s files', () => {
   })
 
   it('counts only the hits landed when the next skill cuts a skill short', () => {
-    // Tamer Awakening: Horror Slam (2741) is "5679% x2", critical +100%. Its
-    // only way out into Absolute: Jolt Wave (2916) is [1, 25, "a", 1]: frame
-    // 25 of its second piece, where the attack of frame 24 has landed and
-    // that of frame 30 has not (decision 0048, point 5).
-    //   5679 x 1 x 2.795 = 15872.805, not 5679 x 2 x 2.795 = 31745.61
-    const result = scoreCombo(own('2741 2916'), data(tamerFile, 'tamer-awakening'))
-    expect(result.steps[0].damage).toBeCloseTo(15872.805, 3)
+    // Archer: Double Tap (3404) is "2345% x2, 7815% x2", critical +50%. Its
+    // only way out into Righteous Fire (3923) is [2, 70, "b", 2]: frame 70 of
+    // its third piece, where the two attacks of 2345% have landed and those
+    // of frame 71 have not (decision 0048, point 5).
+    //   2345 x 2 x 2.795 = 13108.55, not (2345 x 2 + 7815 x 2) x 2.795 = 56794.4
+    const result = scoreCombo(own('3404 3923'), data(archerFile, 'archer-ascension'))
+    expect(result.steps[0].damage).toBeCloseTo(13108.55, 3)
   })
 
   it('does not count attacks the files list after the end of their piece', () => {
@@ -152,13 +153,13 @@ describe('a class from the game\'s files', () => {
 
   it('counts a typed AP buff for the next skill of the class', () => {
     // Tamer Awakening: Moonlight Strike III (1932) gives "Magic AP +28 for
-    // 10 sec when using the skill". Horror Slam (2741), "5679% x2", critical
+    // 10 sec when using the skill". Horror Slam (2741), "7695% x2", critical
     // +100%, played to its end after it, with 2220 AP in Hermesia (reduction
-    // 1975): 5679 x 2 x 2.795 x (2220 + 28 - 1975) / (2220 - 1975)
-    //   = 31745.61 x 273 / 245 = 35373.68, not 31745.61 (effects.md, "Which
+    // 1975): 7695 x 2 x 2.795 x (2220 + 28 - 1975) / (2220 - 1975)
+    //   = 43015.05 x 273 / 245 = 47931.06, not 43015.05 (effects.md, "Which
     // skills a typed AP buff raises").
     const result = scoreCombo(own('1932 2741'), data(tamerFile, 'tamer-awakening'))
-    expect(result.steps[1].damage).toBeCloseTo(35373.68, 1)
+    expect(result.steps[1].damage).toBeCloseTo(47931.06, 1)
   })
 
   it('breaks where the files give no way out into the next skill', () => {

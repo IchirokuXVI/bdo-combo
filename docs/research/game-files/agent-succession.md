@@ -1,6 +1,6 @@
 # Agent Succession from the game's files
 
-Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` by
+Checked: 2027-01-01. Client 3569, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`agent-succession.json`](agent-succession.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -25,11 +25,11 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | check | result |
 |---|---|
 | skills and ranks in the class's windows, against [`skill-classes.json`](../skill-classes.json) | 193 the same class, 0 another class, 45 not in ours |
-| names, against [`skill-tooltips.json`](../agent-succession/skill-tooltips.json) (S04, 2026-12-22) | 70 of 70 |
-| cooldowns | 70 of 70 |
-| tooltip lines | 491 the same; 0 only in the game, 0 only in ours |
-| key lines | 114 the same; 0 only in the game, 0 only in ours |
-| skills with damage | 22 in both; 1 only here, 30 only in ours |
+| names, against [`skill-tooltips.json`](../agent-succession/skill-tooltips.json) (S04, 2026-12-22) | 69 of 69 |
+| cooldowns | 69 of 69 |
+| tooltip lines | 487 the same; 0 only in the game, 0 only in ours |
+| key lines | 113 the same; 0 only in the game, 0 only in ours |
+| skills with damage | 22 in both; 2 only here, 30 only in ours |
 | hits against the tooltip | 12 same; 8 same, with every max used; 2 same, with a key held or pressed; 1 same, line by line; 1 within the tooltip's max; 1 within the tooltip's max, by its summon |
 | the time rule against the lengths stored in the class's file | 3952 of 3958 directly, 6 more when counted in steps of 1/100 s; 21 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 394 of 101159: word 216 394 |
@@ -69,6 +69,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | 9942 | Absolute: Demolition Operation | damage only in ours | | replaced here by 7981 Prime: Demolition Operation III |
 | 9985 | Prime: Hexround Reaper | damage only in ours | | no key starts it: Prime: Reaper's Barrage III, Prime: Suppressive Shot, Prime: Run 'N Gun, Prime: Mozambique Drill, Prime: Reaper's Mercy, Flow: Bullet of Truth, Flow: Dash 'N Fire, Sin, Penance do; in the data under `called`, hits not explained |
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
+| 9936 | Flow: Dash 'N Fire | damage only here | | ours has the tooltip of its Succession version, 7992 |
 
 Leaps, taken to land on level ground: 7981 Prime: Demolition Operation III, 7989 Prime: Death Comes Spinnin', 9924 Absolute: Mayhem.
 

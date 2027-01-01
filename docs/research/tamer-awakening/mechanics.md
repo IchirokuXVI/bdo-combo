@@ -30,7 +30,7 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | what it changes | attacks with some skills: 933% for each hit, at the highest level, 2 to 8 hits |
 | used up or runs out | ends by himself |
 | when it does not work | she is in water, or he is far |
-| what the app does today | not counted: 6 hits of 5309% are all that Allround Spinner has in the app |
+| what the app does today | not counted: 6 hits of 6123% are all that Allround Spinner has in the app |
 | source of each value | tooltips of 1347, 1916 and 1921 |
 
 ## Combos

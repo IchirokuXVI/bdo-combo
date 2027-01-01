@@ -572,9 +572,9 @@ was read as its first ("Lines on cooldown between the others", above).
 | `crits`: a critical bonus on some of the hits only | those named in the file have their own bonus, the rest the skill's, each with its own `p`. Agent Awakening, 9167 Wraithfire: 7884% without a bonus and 29 344% with +100%. At `crit_rate` 0.63 and `crit_damage` 2.795: 7884 × 2.13085 + 29 344 × 2.795 = 98 816.1, not 104 052.3 |
 | Is the helper there? | always, from the first skill |
 
-Worked example, Tamer Awakening, 1921 Allround Spinner: 6 × 5309 = 31 854, and
-5 hits of Heuklang: 5 × 933 = 4665, so 36 519. Left after 3 of its hits:
-3 × 5309 + floor(5 × 3 / 6) × 933 = 15 927 + 1866 = 17 793.
+Worked example, Tamer Awakening, 1921 Allround Spinner: 6 × 6123 = 36 738, and
+5 hits of Heuklang: 5 × 933 = 4665, so 41 403. Left after 3 of its hits:
+3 × 6123 + floor(5 × 3 / 6) × 933 = 18 369 + 1866 = 20 235.
 
 ### What a class builds up
 
@@ -657,8 +657,8 @@ second use begins from a start that has no way out into itself, so a third one w
 2 × (2096 + 2 × 5242) = 25 160%, the second 16.4 frames after the first.
 
 A skill can also begin at a later attack, without its first hits. The skill before decides that, not the combo: each way out in the data names the
-start it leads to, and the app plays the one the files give (`computed`): 4494 Upward Claw after 4507 Lightning of Earth is 2 x 6710 = 13 420% and
-not 19 520%; 4596 Turn-back Slash after 2735 Shadow Ignition is 2 x 4510 = 9020%, what the class sheet counts for its "Last Hit faster".
+start it leads to, and the app plays the one the files give (`computed`): 4494 Upward Claw after 4507 Lightning of Earth is 2 x 7784 = 15 568% and
+not 22 644%; 4596 Turn-back Slash after 2735 Shadow Ignition is 2 x 4510 = 9020%, what the class sheet counts for its "Last Hit faster".
 
 ### What can start a combo
 

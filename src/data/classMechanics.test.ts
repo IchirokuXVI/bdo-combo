@@ -13,12 +13,12 @@ const source = (json: unknown) => gameSource(json as GameSkillsFile)
 
 describe('what a class\'s mechanic adds to a skill', () => {
   it('lands with the skill\'s own hits, a part of it when the skill is left early', () => {
-    // dps-method.md, "What a class adds". Tamer Awakening, 1921 Allround Spinner: 6 x 5309, and 5 hits
+    // dps-method.md, "What a class adds". Tamer Awakening, 1921 Allround Spinner: 6 x 6123, and 5 hits
     // of Heuklang, 933% each.
-    //   whole: 31854 + 4665 = 36519. 3 of its 6 hits before 1927: 3 x 5309 + floor(5 x 3 / 6) x 933 = 17793.
+    //   whole: 36738 + 4665 = 41403. 3 of its 6 hits before 1927: 3 x 6123 + floor(5 x 3 / 6) x 933 = 20235.
     const tamer = source(tamerFile)
-    expect(tamer.atEnd('1921', undefined)?.base).toBe(36519)
-    expect(tamer.before('1921', 'a', '1927', 3)?.base).toBe(17793)
+    expect(tamer.atEnd('1921', undefined)?.base).toBe(41403)
+    expect(tamer.before('1921', 'a', '1927', 3)?.base).toBe(20235)
   })
 
   it('counts the worked examples of class-mechanics.md', () => {

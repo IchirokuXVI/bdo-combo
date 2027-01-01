@@ -1,7 +1,7 @@
 {
- "checked": "2026-12-29",
+ "checked": "2027-01-01",
  "region": "NA/EU",
- "patch": "client 3561",
+ "patch": "client 3569",
  "specs": {
   "agent-awakening": [
    {"skill": 9962, "name": "Rules of Engagement XX", "ranks": 20, "gives": {"crit_rate": 0.1}, "always": true},

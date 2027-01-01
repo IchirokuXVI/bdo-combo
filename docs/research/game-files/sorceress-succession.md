@@ -1,6 +1,6 @@
 # Sorceress Succession from the game's files
 
-Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` by
+Checked: 2027-01-01. Client 3569, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`sorceress-succession.json`](sorceress-succession.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -25,11 +25,11 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | check | result |
 |---|---|
 | skills and ranks in the class's windows, against [`skill-classes.json`](../skill-classes.json) | 223 the same class, 0 another class, 45 not in ours |
-| names, against [`skill-tooltips.json`](../sorceress-succession/skill-tooltips.json) (S04, 2026-12-22) | 93 of 93 |
-| cooldowns | 93 of 93 |
-| tooltip lines | 638 the same; 4 only in the game, 4 only in ours |
-| key lines | 229 the same; 0 only in the game, 0 only in ours |
-| skills with damage | 33 in both; 1 only here, 31 only in ours |
+| names, against [`skill-tooltips.json`](../sorceress-succession/skill-tooltips.json) (S04, 2026-12-22) | 86 of 86 |
+| cooldowns | 86 of 86 |
+| tooltip lines | 600 the same; 4 only in the game, 4 only in ours |
+| key lines | 217 the same; 0 only in the game, 0 only in ours |
+| skills with damage | 29 in both; 6 only here, 31 only in ours |
 | hits against the tooltip | 26 same; 3 same, with a key held or pressed; 2 same, with every max used; 1 within the tooltip's max, by its summon; 1 same, line by line, over all its pieces; 1 same, line by line; 1 each tooltip line alone |
 | the time rule against the lengths stored in the class's file | 4419 of 4423 directly, 4 more when counted in steps of 1/100 s; 40 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 5483 of 141024: word 60 3661, word 82 1512, word 216 309, word 246 1 |
@@ -69,6 +69,11 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | 2887 | Absolute: Rushing Crow | damage only in ours | | replaced here by 4595 Prime: Rushing Crow |
 | 4603 | Succession: Beak Kick | damage only in ours | | replaced here by 2883 Absolute: Beak Kick |
 | 4862 | Succession: Signs of Agony | damage only in ours | | replaced here by 2870 Absolute: Signs of Agony |
+| 94 | Ultimate: Dark Flame | damage only here | | ours has the tooltip of its Succession version, 4840 |
+| 163 | Dark Backstep | damage only here | | ours has the tooltip of its Succession version, 4605 |
+| 1500 | Ultimate: Shadow Eruption | damage only here | | ours has the tooltip of its Succession version, 4604 |
+| 2870 | Absolute: Signs of Agony | damage only here | | ours has the tooltip of its Succession version, 4862 |
+| 2883 | Absolute: Beak Kick | damage only here | | ours has the tooltip of its Succession version, 4603 |
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
 
 Left out of the table: 4 lines that differ by an "x" the website dropped.

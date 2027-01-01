@@ -1180,9 +1180,9 @@ short, so that is far too much. Until a test says how many land, he is left out:
 
 **On cooldown**: 4505 Jolt Wave may be used for 55% of its damage, by the sheet (S71).
 
-**Needs**: N11. Upward Claw (4494) begins at its second attack after 4507 and 4779, as the files have it: 13 420%.
+**Needs**: N11. Upward Claw (4494) begins at its second attack after 4507 and 4779, as the files have it: 15 568%.
 
-**Check**: 4490: 6 x 3929 = 23 574%, and 7 x 1219 = 8533% from him.
+**Check**: 4490: 6 x 4601 = 27 606%, and 7 x 1219 = 8533% from him.
 
 ## Mystic Awakening
 

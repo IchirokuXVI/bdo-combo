@@ -1,6 +1,6 @@
 # Mystic Awakening from the game's files
 
-Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` by
+Checked: 2027-01-01. Client 3569, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`mystic-awakening.json`](mystic-awakening.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -17,7 +17,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | hits not explained | 1 |
 | with ways into other skills | 61 |
 | starts | 165 |
-| pairs "start of A into B" with a way in | 4900 |
+| pairs "start of A into B" with a way in | 4718 |
 | of them only with a condition that could not be judged | 246 |
 
 ## Checks
@@ -42,17 +42,17 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | 2625 | Fist of True Strength III | damage only in ours | | replaced here by 3054 Absolute: Fist of True Strength |
 | 2630 | Triple Flying Kick V | damage only in ours | | replaced here by 3055 Absolute: Triple Flying Kick |
 | 2639 | Adamantine III | damage only in ours | | replaced here by 3056 Absolute: Adamantine |
-| 2651 | Flow: Mass Destruction | damage only in ours | | no way in the class's file starts it; 45 attacks of other skills' pieces have its number |
+| 2651 | Flow: Mass Destruction | damage only in ours | | replaced by 3258 Absolute: Mass Destruction |
 | 2655 | Sweeping Kick IV | damage only in ours | | replaced here by 3057 Absolute: Sweeping Kick |
 | 2658 | Soul Basher III | damage only in ours | | replaced here by 3058 Absolute: Soul Basher |
 | 2661 | Ankle Hook III | damage only in ours | | replaced here by 3059 Absolute: Ankle Hook |
 | 2664 | Martial Deva III | damage only in ours | | replaced here by 3060 Absolute: Martial Deva |
 | 2669 | Hidden Claw IV | damage only in ours | | replaced here by 3061 Absolute: Hidden Claw |
 | 2677 | Thunder Pound IV | damage only in ours | | replaced here by 3062 Absolute: Thunder Pound |
-| 2688 | Flow: Death Clout II | damage only in ours | | no way in the class's file starts it; 20 attacks of other skills' pieces have its number |
+| 2688 | Flow: Death Clout II | damage only in ours | | replaced by 3063 Absolute: Death Clout |
 | 2693 | Elbow Edge III | damage only in ours | | replaced here by 3064 Absolute: Elbow Edge |
-| 2696 | Flow: Rib Crusher III | damage only in ours | | no way in the class's file starts it; 6 attacks of other skills' pieces have its number |
-| 2699 | Flow: Tornado Kick III | damage only in ours | | no way in the class's file starts it; 8 attacks of other skills' pieces have its number |
+| 2696 | Flow: Rib Crusher III | damage only in ours | | replaced by 3065 Absolute: Rib Crusher |
+| 2699 | Flow: Tornado Kick III | damage only in ours | | replaced by 3066 Absolute: Tornado Kick |
 | 2700 | Binding Knee Strike | damage only in ours | | replaced here by 3261 Absolute: Binding Knee Strike |
 | 2704 | Somersault IV | damage only in ours | | replaced here by 3067 Absolute: Somersault |
 | 2709 | Twisted Collision IV | damage only in ours | | replaced here by 3068 Absolute: Twisted Collision |

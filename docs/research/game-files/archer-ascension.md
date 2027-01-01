@@ -1,6 +1,6 @@
 # Archer Ascension from the game's files
 
-Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` by
+Checked: 2027-01-01. Client 3569, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`archer-ascension.json`](archer-ascension.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -25,7 +25,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | check | result |
 |---|---|
 | skills and ranks in the class's windows, against [`skill-classes.json`](../skill-classes.json) | 190 the same class, 0 another class, 45 not in ours |
-| names, against [`skill-tooltips.json`](../archer-ascension/skill-tooltips.json) (S04, 2026-12-22) | 87 of 87 |
+| names, against [`skill-tooltips.json`](../archer-ascension/skill-tooltips.json) (S04, 2027-01-01) | 87 of 87 |
 | cooldowns | 87 of 87 |
 | tooltip lines | 604 the same; 0 only in the game, 0 only in ours |
 | key lines | 206 the same; 0 only in the game, 0 only in ours |
@@ -99,20 +99,20 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 3440 | Absolute: Verdure Clout | 5 | 2575% x2, 5149% x2 | same, with a key held or pressed | 276 |
 | 3441 | Zephyr Leap | 6 | 112% x2 | same | 236 |
 | 3453 | Absolute: Storm of Light | 60 | 3878% x2 | same, line by line, over all its pieces | 284 |
-| 3457 | Absolute: Covering Fire | 5 | 7032% x2 | same, line by line, on one enemy | 231, 183 |
+| 3457 | Absolute: Covering Fire | 5 | 7735% x2 | same, line by line, on one enemy | 231, 183 |
 | 3559 | Godslayer: Force Palm | 120 | 16889% x1, 16889% x2 | same | 438 |
 | 3914 | Greatbow Training X | 0 | 884% x1, 884% x1, 1149% x1, 884% x2, 1149% x1, 884% x1 | same, with a key held or pressed | 112, 142, 172, 112, 140, 127, 108, 64, 96, 64 |
-| 3919 | Spear of Sylvia IV | 6 | 10568% x2 | same | 156, 117, 99 |
+| 3919 | Spear of Sylvia IV | 6 | 12470% x2 | same | 156, 117, 99 |
 | 3922 | Flow: Echoes of the Call | 0 | 7438% x8 | within the tooltip's max | 236 |
 | 3923 | Righteous Fire | 0 | 743% x1 | same | 52, 381, 207, 52, 196, 329, 202, 365, 111, 119, 502, 138, 72, 141, 205, 42, 427, 104, 104, 62, 44, 108, 113, 226, 328, 106, 119, 148, 96, 116, 64, 64 |
 | 3926 | Uproot III | 7 | 7134% x2, 4077% x2 | same, with a key held or pressed | 380 |
-| 3927 | Flow: Light's Trail | 8 | 10513% x2 | same | 366 |
+| 3927 | Flow: Light's Trail | 8 | 11564% x2 | same | 366 |
 | 3928 | Low Sweep | 3 | 4077% x2 | same | 346 |
 | 3932 | Luthraghon's Call IV | 7 | 6053% x2, 7438% x2 | within the tooltip's max | 199, 162, 131, 104 |
 | 3933 | Ultimate: Zephyr Leap | 6 | 3591% x2 | same | 407, 287 |
-| 3937 | Radiant Explosion IV | 6 | 10513% x2 | same | 146, 161 |
+| 3937 | Radiant Explosion IV | 6 | 11564% x2 | same | 146, 161 |
 | 3938 | Shadebound Beam | 90 | 2911% x2 | same, with a key held or pressed | 115 |
-| 3941 | Piercing Light III | 15 | 7972% x2, 11304% x2 | same, line by line | 142 |
+| 3941 | Piercing Light III | 15 | 8371% x2, 11869% x2 | same, line by line | 142 |
 | 3942 | Light's Path | 0 | 2652% x4 | within the tooltip's max | 124, 99, 99, 136 |
 | 3943 | Tactical Strike | 9 | 2214% x2 | same | 122, 112, 113 |
 | 3946 | Full Bloom III | 7 | 6802% x2, 1545% x1 | same, with every max used | 169 |
@@ -127,5 +127,5 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 4851 | Sunfall | 10 | 3205% x6 | within the tooltip's max, by its summon | 352, 390 |
 | 6129 | Elvia: Resenting Arrow | 15 | 1498% x2, 1498% x2, 5992% x2 | same, with a key held or pressed | 26 |
 | 6466 | Mountain Breeze | 8 | 4597% x2 | same | 177 |
-| 6762 | Marked Bloom | 6 | 10591% x2 | same | 136 |
+| 6762 | Marked Bloom | 6 | 11226% x2 | same | 136 |
 | 6763 | Flow: Grand Bloom | 0 | 1545% x1, 3813% x2 | same, with every max used | 169, 146 |

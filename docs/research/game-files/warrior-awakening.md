@@ -1,6 +1,6 @@
 # Warrior Awakening from the game's files
 
-Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` by
+Checked: 2027-01-01. Client 3569, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`warrior-awakening.json`](warrior-awakening.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -17,7 +17,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | hits not explained | 2 |
 | with ways into other skills | 54 |
 | starts | 91 |
-| pairs "start of A into B" with a way in | 2325 |
+| pairs "start of A into B" with a way in | 2211 |
 | of them only with a condition that could not be judged | 59 |
 
 ## Checks

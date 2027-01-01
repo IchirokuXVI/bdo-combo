@@ -1,6 +1,6 @@
 # Berserker Awakening from the game's files
 
-Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` by
+Checked: 2027-01-01. Client 3569, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`berserker-awakening.json`](berserker-awakening.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -17,7 +17,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | hits not explained | 0 |
 | with ways into other skills | 50 |
 | starts | 88 |
-| pairs "start of A into B" with a way in | 2288 |
+| pairs "start of A into B" with a way in | 2212 |
 | of them only with a condition that could not be judged | 41 |
 
 ## Checks
@@ -40,10 +40,10 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 |---|---|---|---|---|
 | 1391 | (Not in Use) Flow: Boulder Crash | only in ours | UNKNOWN | the skill is not in use, and its text in the game is the word UNKNOWN |
 | 107 | Elastic Force X | damage only in ours | | replaced here by 2899 Absolute: Elastic Force |
-| 243 | Ultimate: Elastic Force | damage only in ours | | no way in the class's file starts it; 131 attacks of other skills' pieces have its number |
+| 243 | Ultimate: Elastic Force | damage only in ours | | replaced by 2899 Absolute: Elastic Force |
 | 292 | Rock Smash III | damage only in ours | | replaced here by 2901 Absolute: Rock Smash |
-| 295 | Extreme: Beastly Wind Slash | damage only in ours | | no way in the class's file starts it; 11 attacks of other skills' pieces have its number |
-| 296 | Ultimate: Fierce Strike | damage only in ours | | no way in the class's file starts it; 39 attacks of other skills' pieces have its number |
+| 295 | Extreme: Beastly Wind Slash | damage only in ours | | replaced by 2904 Absolute: Beastly Wind Slash |
+| 296 | Ultimate: Fierce Strike | damage only in ours | | replaced by 2895 Absolute: Fierce Strike |
 | 300 | Weakling Hunt IV | damage only in ours | | replaced here by 2902 Absolute: Weakling Hunt |
 | 302 | Corpse Storm II | damage only in ours | | replaced here by 2903 Absolute: Corpse Storm |
 | 317 | Beastly Wind Slash IV | damage only in ours | | replaced here by 2904 Absolute: Beastly Wind Slash |

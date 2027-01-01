@@ -27,7 +27,7 @@ from pathlib import Path
 
 RESEARCH = Path(__file__).resolve().parents[2] / 'docs/research'
 OUT = RESEARCH / 'damage/class-passives.json'
-HEAD = {'checked': '2026-12-29', 'region': 'NA/EU', 'patch': 'client 3561'}
+HEAD = {'checked': '2027-01-01', 'region': 'NA/EU', 'patch': 'client 3569'}
 # Kinds of buff type 93 (docs/research/game-files/effects.md, "What a buff type gives").
 # Kinds of buff type 39 (AP) and the kind of 43 that lowers all damage reduction.
 AP = {0: 'melee_ap', 1: 'ranged_ap', 2: 'magic_ap', 3: 'all_ap'}

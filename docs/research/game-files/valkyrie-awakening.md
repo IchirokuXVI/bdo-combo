@@ -1,6 +1,6 @@
 # Valkyrie Awakening from the game's files
 
-Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` by
+Checked: 2027-01-01. Client 3569, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`valkyrie-awakening.json`](valkyrie-awakening.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -17,7 +17,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | hits not explained | 0 |
 | with ways into other skills | 54 |
 | starts | 99 |
-| pairs "start of A into B" with a way in | 2327 |
+| pairs "start of A into B" with a way in | 2274 |
 | of them only with a condition that could not be judged | 60 |
 
 ## Checks
@@ -41,12 +41,12 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | 722 | Just Counter III | damage only in ours | | replaced here by 3205 Absolute: Just Counter |
 | 725 | Flurry of Kicks III | damage only in ours | | replaced here by 3210 Absolute: Flurry of Kicks |
 | 728 | Flying Kick II | damage only in ours | | replaced here by 3211 Absolute: Flying Kick |
-| 729 | Flow: Double Flying Kick | damage only in ours | | no way in the class's file starts it; 3 attacks of other skills' pieces have its number |
+| 729 | Flow: Double Flying Kick | damage only in ours | | replaced by 3212 Absolute: Double Flying Kick |
 | 731 | Shining Dash | damage only in ours | | replaced here by 3219 Absolute: Shining Dash |
 | 735 | Sword of Judgment IV | damage only in ours | | replaced here by 3202 Absolute: Sword of Judgment |
 | 742 | Divine Power IV | damage only in ours | | replaced here by 3214 Absolute: Divine Power |
 | 749 | Charging Slash III | damage only in ours | | replaced here by 3198 Absolute: Charging Slash |
-| 752 | Righteous Charge III | damage only in ours | | no way in the class's file starts it; 1 attacks of other skills' pieces have its number |
+| 752 | Righteous Charge III | damage only in ours | | replaced by 3220 Absolute: Ultimate Righteous Charge |
 | 756 | Skyward Strike III | damage only in ours | | replaced here by 3206 Absolute: Skyward Strike |
 | 761 | Glaring Slash V | damage only in ours | | replaced here by 3217 Absolute: Glaring Slash |
 | 768 | Celestial Spear IV | damage only in ours | | replaced here by 3218 Absolute: Celestial Spear |

@@ -1,6 +1,6 @@
 # Agent Awakening from the game's files
 
-Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` by
+Checked: 2027-01-01. Client 3569, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`agent-awakening.json`](agent-awakening.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -25,7 +25,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | check | result |
 |---|---|
 | skills and ranks in the class's windows, against [`skill-classes.json`](../skill-classes.json) | 193 the same class, 0 another class, 45 not in ours |
-| names, against [`skill-tooltips.json`](../agent-awakening/skill-tooltips.json) (S04, 2026-12-22) | 79 of 79 |
+| names, against [`skill-tooltips.json`](../agent-awakening/skill-tooltips.json) (S04, 2027-01-01) | 79 of 79 |
 | cooldowns | 79 of 79 |
 | tooltip lines | 557 the same; 0 only in the game, 1 only in ours |
 | key lines | 133 the same; 0 only in the game, 0 only in ours |
