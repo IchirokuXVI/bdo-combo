@@ -1,8 +1,8 @@
 # 0099: A skill gains from its own buffs
 
-Status: proposed
+Status: accepted
 Date: 2027-01-01
-Decided by: the owner asked for it and gave points 1 to 3 (chat, 2027-01-01); the points marked "agent" are not reviewed
+Decided by: the owner asked for it and gave points 1 to 3 (chat, 2027-01-01), and accepted the record with the points marked "agent" the same day
 
 ## Context
 

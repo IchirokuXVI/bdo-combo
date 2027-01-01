@@ -317,7 +317,7 @@ combo apply, `docs/research/damage/buffs.json` for the two toggles
 | Off | No buff gives damage; the damage is then the plain sum of the skills. Attack speed still shortens them, since it is time and not damage. The buffs a combo must keep up are still checked |
 | Not modelled | Heart Aiming's evasion debuff, Blade Spin's down attack buff. Openers have no bonus of their own |
 
-**A skill's own buffs** ([decision 0099](decisions/0099-a-skill-gains-from-its-own-buffs.md), `proposed`).
+**A skill's own buffs** ([decision 0099](decisions/0099-a-skill-gains-from-its-own-buffs.md)).
 Each hit is scored with what was up when the use started and with what the use has
 given before that hit:
 

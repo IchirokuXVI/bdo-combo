@@ -6,7 +6,7 @@ Decided by: project owner (2026-12-24). Points 1 to 5 are the owner's; points 6
 to 10 were defaults the agent took, which the owner accepted the same day.
 Point 6 changed by [0084](0084-gear-as-ticks.md), 2026-12-28: a typed stat replaces the always-on passives
 Point 1 changed by [0087](0087-ap-and-monster-dp-of-passives.md), 2026-12-29: AP and monster DP of a passive for a time count
-Point 7 would be changed by [0099](0099-a-skill-gains-from-its-own-buffs.md) (`proposed`), 2027-01-01: the skill's own later hits gain too
+Point 7 changed by [0099](0099-a-skill-gains-from-its-own-buffs.md), 2027-01-01: the skill's own later hits gain too
 
 ## Context
 
