@@ -4,6 +4,7 @@ Status: accepted
 Date: 2026-12-26
 Decided by: the owner (chat, 2026-12-26), who gave points 1, 2, 4 and 5 and
 accepted the record with the points marked "agent"
+Point 1 would be changed by [0099](0099-a-skill-gains-from-its-own-buffs.md) (`proposed`), 2027-01-01: the skill's own later hits gain too
 
 ## Context
 

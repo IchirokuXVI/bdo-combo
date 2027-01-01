@@ -50,6 +50,8 @@ export const ATTACK_SPEED_OF_TIMES = 0.55
 export const FRAME_RATE = 60
 /** dps-method.md, Window: the most passes a loop is repeated for its steady state. */
 const PASSES = 50
+/** The buffs of a use whose attacks the data does not tell apart: none that it gains from itself. */
+const NO_OWN = { withUse: [] as string[], withFirst: [] as string[], withHits: new Set<string>() }
 /** Seconds compared as the research scripts compare them. */
 const EPSILON = 1e-9
 /**
@@ -74,6 +76,18 @@ export const exact = (share: number) => Math.round(share * 1e9) / 1e9
 /** A buff or debuff that skills apply, as the method needs it. */
 export type SourceEffect = Pick<Effect, 'code' | 'name' | 'seconds' | 'gives'>
 
+/** A moment of a use at which attacks land. */
+export type Blow = {
+  /** When, in 60ths of a second at an attack speed. */
+  at: (attackSpeed: number) => number
+  /** The part of the use's `base` that lands then. */
+  base: number
+  /** The same part of `under`, for a use that has it. */
+  under?: (up: ReadonlySet<string>) => readonly { base: number; crit: number }[]
+  /** The codes of the effects these attacks give. */
+  gives: readonly string[]
+}
+
 /** One use of a skill: how it ends, and what it has done by then. */
 export type Use = {
   /** Its time in 60ths of a second at an attack speed (0.4 is +40%). */
@@ -91,6 +105,15 @@ export type Use = {
   start?: string
   /** The codes of the effects it applies. */
   applies: readonly string[]
+  /** Those of them that start with the use, with no hit needed: every hit of it gains from them. */
+  fromStart?: ReadonlySet<string>
+  /**
+   * Those that its hits give, with when the first and the last of these hits land, in 60ths of a second at an
+   * attack speed. One that is in neither list is taken as given with the use, as the data does not say when.
+   */
+  given?: ReadonlyMap<string, { first: (attackSpeed: number) => number; last: (attackSpeed: number) => number }>
+  /** The moments its attacks land, in order. None: the data does not say what each of them does. */
+  blows?: () => readonly Blow[]
   /**
    * When its first hit lands, in 60ths of a second at an attack speed: its
    * add-ons start there (decision 0070, point 1). 0 where the data does not
@@ -432,8 +455,10 @@ export type StepBuff = {
   code: string
   /** Seconds it still lasts: from the start of the step, or from `after`. None: always on. */
   seconds?: number
-  /** An add-on the step applies: the seconds until the first hit, which starts it. */
+  /** A buff that a hit of the step gives: the seconds until the first such hit, which starts it. */
   after?: number
+  /** The seconds from that hit to the last one that gives it, from which `seconds` count again. */
+  renewed?: number
 }
 
 /** What the class has built up at a step (decision 0081). */
@@ -504,7 +529,9 @@ export type StepResult = {
   comboDps?: number
   /** The buffs that are up when it starts, which it gains from. Counted steps only. */
   up?: readonly StepBuff[]
-  /** The buffs it applies or renews: from its start, an add-on from its first hit. Counted steps only. */
+  /** The codes of the buffs it gives that were not up, and that hits of its own gain from. Counted steps only. */
+  own?: readonly string[]
+  /** The buffs it applies or renews: from its start, or from the hit that gives them. Counted steps only. */
   applies?: readonly StepBuff[]
 }
 
@@ -1119,20 +1146,24 @@ export function rulesOf(
   }
   const toSeconds = (use: Use, speed: number) => use.frames(speed) / FRAME_RATE
   /** The damage of a use with its critical hits: in parts, for a skill that a state changes. */
-  const withCrits = (skill: string, use: Use, up: ReadonlySet<string>, rate: number, damage: number) =>
+  const withCrits = (skill: string, use: Pick<Use, 'base' | 'under'>, up: ReadonlySet<string>, rate: number, damage: number) =>
     use.under
       ? use.under(up).reduce((sum, { base, crit }) => sum + critical(base, crit, rate, damage), 0)
       : criticalOf(use.base, source.crits(skill), rate, damage)
   /** `skill_damage` of one use with no buff. */
   const plainOf = (skill: string, use: Use, up: ReadonlySet<string>) =>
     withCrits(skill, use, up, critRate, critDamage)
-  /** `damage` of one use, with the buffs that are up when it starts. */
-  const damageOf = (skill: string, use: Use, up: ReadonlySet<string>) => {
-    if (!bonusOn) return plainOf(skill, use, up)
+  /** The damage of a use, or of a part of it, with these buffs up. `now`: what was up when the use started. */
+  const buffed = (
+    skill: string,
+    use: Pick<Use, 'base' | 'under'>,
+    now: ReadonlySet<string>,
+    up: ReadonlySet<string> = now,
+  ) => {
     const withCrit = withCrits(
       skill,
       use,
-      up,
+      now,
       critRate + given(up, 'crit_rate'),
       critDamage + given(up, 'crit_damage') + given(up, 'special_damage'),
     )
@@ -1149,6 +1180,101 @@ export function rulesOf(
     // denominators: they stay out of `%/s`.
     return withCrit * apGain * (special(up) / special())
   }
+  /** The codes of the buffs that change damage, and not only attack speed. */
+  const raising = new Set(
+    [...effects, ...levels, ...[...addOnGives].map(([code, gives]) => ({ code, gives }))].flatMap(({ code, gives }) =>
+      Object.keys(gives).some((key) => key !== 'attack_speed' && key !== 'casting_speed') ? [code] : [],
+    ),
+  )
+  /** Whether what a passive gives is a debuff on the enemy: that needs a hit, the others start with the use. */
+  const needsHit = (gives: Gives) => (gives.monster_dp ?? 0) < 0 || (gives.monster_magic_dp ?? 0) < 0
+  /** The level a use of the skill climbs to, from the highest one that is up; none when it does not set the passive off. */
+  const climbsTo = (
+    n: number,
+    skill: string,
+    use: Use,
+    taken: () => ReadonlySet<string> | undefined,
+    isUp: (level: { code: string; seconds: number }) => boolean,
+  ) => {
+    const passive = timedPassives[n]
+    const climbs = passive.by[skill] ?? passive.by[keyOf(skill)]
+    if (climbs === undefined || use.landed === false) return undefined
+    if (passive.spends !== undefined && !taken()?.has(passive.spends)) return undefined
+    const codes = passiveLevels[n]
+    return codes[Math.min(codes.length, codes.findLastIndex(isUp) + 1 + climbs) - 1]
+  }
+  /**
+   * The buffs a use gives that were not up when it started: with the use, by its hits (`Blow.gives`), or by the
+   * first hit that lands. Only those that change damage. `without`: as in `apply`.
+   */
+  const ownBuffs = (skill: string, use: Use, up: ReadonlySet<string>, without?: string) => {
+    const withUse: string[] = []
+    const withFirst: string[] = []
+    const withHits = new Set<string>()
+    const counts = (code: string) => code !== without && raising.has(code) && !up.has(code)
+    if (!up.has(ON_COOLDOWN)) {
+      for (const code of use.applies) {
+        if (!counts(code)) continue
+        if (use.fromStart?.has(code)) withUse.push(code)
+        else if (use.given?.has(code)) withHits.add(code)
+      }
+    }
+    for (const [n, passive] of timedPassives.entries()) {
+      if (without?.startsWith(`${passive.code}:`)) continue
+      const level = climbsTo(
+        n,
+        skill,
+        use,
+        () => {
+          const now = new Map([...up].filter(isState).map((code) => [code, 0]))
+          return states?.use(now, { skill, at: 0, up, landed: use.landed, hits: use.landings, start: use.start })
+        },
+        ({ code }) => up.has(code),
+      )
+      if (level && counts(level.code)) (needsHit(level.gives) ? withFirst : withUse).push(level.code)
+    }
+    for (const { kind, skills } of use.firstHit ? skillAddOns : []) {
+      if (counts(ADD_ON + kind) && (skills.includes(skill) || skills.includes(keyOf(skill)))) withFirst.push(ADD_ON + kind)
+    }
+    return { withUse, withFirst, withHits }
+  }
+  /**
+   * The damage of a use whose own buffs count for the hits that land after them: a hit does not gain from what it
+   * gives itself. What is up when the use starts holds for all of it. `gained`: the codes of its own buffs that
+   * a hit gained from.
+   */
+  const damageWithOwn = (skill: string, use: Use, up: ReadonlySet<string>, without?: string) => {
+    const gained = new Set<string>()
+    if (!bonusOn) return { damage: plainOf(skill, use, up), gained }
+    const { withUse, withFirst, withHits } = use.blows ? ownBuffs(skill, use, up, without) : NO_OWN
+    if (withUse.length + withFirst.length + withHits.size === 0) return { damage: buffed(skill, use, up), gained }
+    const speed = speedOf(up)
+    /** When each of them was last given, and how long it lasts. */
+    const since = new Map(withUse.map((code) => [code, 0]))
+    const sets = new Map<string, ReadonlySet<string>>()
+    let damage = 0
+    for (const [n, blow] of use.blows!().entries()) {
+      const at = blow.at(speed) / FRAME_RATE
+      const now = [...since].flatMap(([code, from]) =>
+        at - from < (lengths.get(code) ?? addOnSeconds(code, skill)) - EPSILON ? [code] : [],
+      )
+      const key = now.join(' ')
+      let then = sets.get(key)
+      if (!then) sets.set(key, (then = now.length > 0 ? new Set([...up, ...now]) : up))
+      if (blow.base > 0) for (const code of now) gained.add(code)
+      damage += buffed(skill, blow, up, then)
+      for (const code of blow.gives) if (withHits.has(code)) since.set(code, at)
+      if (n === 0) for (const code of withFirst) since.set(code, at)
+    }
+    return { damage, gained }
+  }
+  /** How long an add-on of the skill lasts. */
+  const addOnSeconds = (code: string, skill: string) =>
+    skillAddOns.find(({ kind, skills }) => ADD_ON + kind === code && (skills.includes(skill) || skills.includes(keyOf(skill))))
+      ?.seconds ?? 0
+  /** `damage` of one use, with the buffs that are up when it starts and, for its later hits, those it gives itself. */
+  const damageOf = (skill: string, use: Use, up: ReadonlySet<string>, without?: string) =>
+    damageWithOwn(skill, use, up, without).damage
 
   const keyOf = source.whole
   const cooldownOf = source.cooldown
@@ -1182,13 +1308,14 @@ export function rulesOf(
   }
 
   /**
-   * A use applies its effects from the start of its skill. So does a passive
-   * the skill sets off, once an attack of it has landed, or with the use when
-   * it has none (0060, point 7). The add-ons of the skill start when its
-   * first hit lands, and not at all with no hit (0070, point 1): a part of a
-   * skill counts as its skill, and the same add-on from a later use renews
-   * the time (0059, points 4 and 5). `without`: the code of a buff this use
-   * does not give.
+   * A use applies its effects from the start of its skill, but those that its
+   * hits give: each of these hits starts them again, so they last from the
+   * last one. A passive the skill sets off starts with the use, if an attack
+   * of it lands or it has none (0060, point 7), and a debuff with the first
+   * hit. The add-ons of the skill start when its first hit lands, and not at
+   * all with no hit (0070, point 1): a part of a skill counts as its skill,
+   * and the same add-on from a later use renews the time (0059, point 5).
+   * `without`: the code of a buff this use does not give.
    */
   const apply = (
     started: Map<string, number>,
@@ -1202,27 +1329,22 @@ export function rulesOf(
     // The buffs of a skill are "nullified during cooldown".
     for (const code of up?.has(ON_COOLDOWN) ? [] : use.applies) {
       if (code === without || !lengths.has(code)) continue
-      started.set(code, at)
+      started.set(code, at + (use.given?.get(code)?.last(speed) ?? 0) / FRAME_RATE)
       applied.add(code)
     }
     for (const [n, passive] of timedPassives.entries()) {
-      const climbs = passive.by[skill] ?? passive.by[keyOf(skill)]
-      if (climbs === undefined || use.landed === false) continue
-      if (passive.spends !== undefined && !taken?.has(passive.spends)) continue
       if (without?.startsWith(`${passive.code}:`)) continue
       // 0060, point 8: it climbs from the highest level still up, each level
       // with its own length; at the highest a use only renews it. `started`
       // holds one level of a passive, the one last reached.
-      const codes = passiveLevels[n]
-      let level = 0
-      for (const [m, { code, seconds }] of codes.entries()) {
+      const level = climbsTo(n, skill, use, () => taken, ({ code, seconds }) => {
         const since = started.get(code)
-        if (since !== undefined && at - since < seconds - EPSILON) level = m + 1
-        started.delete(code)
-      }
-      const { code } = codes[Math.min(codes.length, level + climbs) - 1]
-      started.set(code, at)
-      applied.add(code)
+        return since !== undefined && at - since < seconds - EPSILON
+      })
+      if (!level) continue
+      for (const { code } of passiveLevels[n]) started.delete(code)
+      started.set(level.code, at + (needsHit(level.gives) ? (use.firstHit?.(speed) ?? 0) / FRAME_RATE : 0))
+      applied.add(level.code)
     }
     if (use.firstHit) {
       for (const addOn of skillAddOns) {
@@ -1389,6 +1511,9 @@ export function rulesOf(
     toSeconds,
     plainOf,
     damageOf,
+    damageWithOwn,
+    /** Whether the code is of a passive that starts with the first hit of the skill that sets it off. */
+    startsWithHit: (code: string) => levels.some((level) => level.code === code && needsHit(level.gives)),
     keyOf,
     cooldownOf,
     upAt,
@@ -1443,7 +1568,7 @@ function score(
   const sequence = parseSeq(combo.seq)
   const effects = effectsOf(source, sequence.map(({ skill }) => skill), options)
   const rules = rulesOf(data, options, effects)
-  const { states, begin, always, speedOf, toSeconds, plainOf, damageOf, keyOf, cooldownOf, upAt, buffsAt } = rules
+  const { states, begin, always, speedOf, toSeconds, plainOf, keyOf, cooldownOf, upAt, buffsAt } = rules
   const timingsOn = options.timings ?? timingsByDefault(combo.source)
 
   if (!timingsOn) {
@@ -1538,7 +1663,7 @@ function score(
       }
       if (wait > EPSILON) states?.wait(started)
       const key = keyOf(sequence[i].skill)
-      // A skill does not gain from the buff it applies itself: its own is
+      // What its own buffs give its later hits is in its damage: they are
       // applied once the step after it is known.
       const up = upAt(started, start)
       const cooldowns: CooldownChange[] = []
@@ -1725,7 +1850,7 @@ function score(
 
   // When each effect was renewed by a counted step, and what is up at the
   // end of the counted steps.
-  const renewals = new Map<string, number[]>(effects.map((e) => [e.code, []]))
+  const renewals = new Map<string, { first: number; last: number }[]>(effects.map((e) => [e.code, []]))
   const atEnd = new Map(before)
   const stepBuffs: Pick<StepResult, 'up' | 'applies' | 'built'>[] = []
   for (const w of counted) {
@@ -1734,16 +1859,29 @@ function score(
     const upNow = buffsAt(atEnd, start, up)
     const built = states && { up: new Set([...up].filter(isState)), before: states.now(atEnd, start) }
     for (const effect of effects) {
-      if (use?.applies.includes(effect.code)) renewals.get(effect.code)!.push(start)
+      if (!use?.applies.includes(effect.code)) continue
+      const given = use.given?.get(effect.code)
+      renewals.get(effect.code)!.push({
+        first: start + (given?.first(w.speed) ?? 0) / FRAME_RATE,
+        last: start + (given?.last(w.speed) ?? 0) / FRAME_RATE,
+      })
     }
     // Its effects, its add-ons and the passives it sets off.
     const applied = use ? apply(atEnd, w, use) : new Set<string>()
-    const after = (use?.firstHit?.(w.speed) ?? 0) / FRAME_RATE
-    const applies = buffsAt(atEnd, start, applied).map((buff) =>
-      buff.seconds !== undefined && buff.code.startsWith(ADD_ON)
-        ? { ...buff, seconds: exact(buff.seconds - after), after }
-        : buff,
-    )
+    const firstHit = (use?.firstHit?.(w.speed) ?? 0) / FRAME_RATE
+    const applies = buffsAt(atEnd, start, applied).map((buff) => {
+      const given = use?.given?.get(buff.code)
+      const byFirst = buff.code.startsWith(ADD_ON) || rules.startsWithHit(buff.code)
+      if (buff.seconds === undefined || (!given && !byFirst)) return buff
+      const after = given ? given.first(w.speed) / FRAME_RATE : firstHit
+      const last = given ? given.last(w.speed) / FRAME_RATE : firstHit
+      return {
+        ...buff,
+        seconds: exact(buff.seconds - last),
+        after,
+        ...(last - after > EPSILON && { renewed: last - after }),
+      }
+    })
     stepBuffs.push({
       up: upNow,
       applies,
@@ -1760,17 +1898,17 @@ function score(
     if (times.length === 0 && !up) return { code: effect.code, ok: 'always' in set, ...set }
     let longest = 0
     if (loopEnd !== undefined) {
-      longest = times[0] + duration - times[times.length - 1]
+      longest = times[0].first + duration - times[times.length - 1].last
     } else {
       let from = up ? (left as number) - effect.seconds : 0
-      for (const at of times) {
-        longest = Math.max(longest, at - from)
-        from = at
+      for (const { first, last } of times) {
+        longest = Math.max(longest, first - from)
+        from = last
       }
       longest = Math.max(longest, duration - from)
     }
-    for (const [n, at] of times.entries()) {
-      if (n > 0) longest = Math.max(longest, at - times[n - 1])
+    for (const [n, { first }] of times.entries()) {
+      if (n > 0) longest = Math.max(longest, first - times[n - 1].last)
     }
     const ok = 'always' in set || longest <= effect.seconds + EPSILON
     return { code: effect.code, longest, ok, ...set }
@@ -1781,7 +1919,10 @@ function score(
   const unseen = counted.filter(({ use }) => use?.unseen).length
   const unsure = counted.filter(({ use }) => use?.unsure).length
 
-  const damages = counted.map(({ i, up, use }) => damageOf(sequence[i].skill, use as Use, up))
+  const done = counted.map(({ i, up, use }) =>
+    rules.damageWithOwn(sequence[i].skill, use as Use, up, without?.step === i ? without.code : undefined),
+  )
+  const damages = done.map(({ damage }) => damage)
   const hasFigures = counted.length > 0
   const damage = hasFigures ? damages.reduce((sum, value) => sum + value, 0) : undefined
   const dps = damage !== undefined && duration > 0 ? damage / duration : undefined
@@ -1890,6 +2031,7 @@ function score(
       ...(w.weapon && { weapon: w.weapon }),
       damage: damages[n],
       share: damage ? damages[n] / damage : undefined,
+      ...(done[n].gained.size > 0 && { own: [...done[n].gained] }),
       ...stepBuffs[n],
     }
     sofar += damages[n]

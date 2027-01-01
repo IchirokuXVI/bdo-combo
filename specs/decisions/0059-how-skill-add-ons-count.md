@@ -4,6 +4,7 @@ Status: accepted
 Date: 2026-12-24
 Decided by: project owner (review of mocks 98 to 103 and 112)
 Points 2 and 4 changed by [0070](0070-what-a-buff-counts-for.md), 2026-12-26: an add-on needs a hit, and starts when the first one lands
+Point 4 would be changed by [0099](0099-a-skill-gains-from-its-own-buffs.md) (`proposed`), 2027-01-01: the skill's own later hits gain too
 
 ## Context
 

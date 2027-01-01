@@ -169,8 +169,8 @@ export const Empty = meta.story({
  * Plan 13, check of part B: mock 5 built by pressing rows, with Melee AP +20
  * up for 6 s; the second Shadow Slash moved to step 4 (mock 21); then waits
  * allowed (mock 63). The figures are those of dps-method.md, "Succession
- * Ninja", at the parameters of a first visit: 88,341 over 6.234 s; broken at
- * step 4, 43,120 over 2.882 s; with a wait of 0.118 s, 74,256 over 7.416 s.
+ * Ninja", at the parameters of a first visit: 89,240 over 6.234 s; broken at
+ * step 4, 45,067 over 2.882 s; with a wait of 0.118 s, 75,012 over 7.416 s.
  */
 export const BuildTheWorkedExample = meta.story({
   name: 'Build the worked example',
@@ -191,24 +191,24 @@ export const BuildTheWorkedExample = meta.story({
     ]) {
       await userEvent.click(row(singles, name))
     }
-    await expect(canvas.getByText('88,341')).toBeVisible()
+    await expect(canvas.getByText('89,240')).toBeVisible()
     await expect(canvas.getByText('6.23 s')).toBeVisible()
 
     await userEvent.click(canvas.getByRole('button', { name: /^9\. Prime: Shadow Slash III/ }))
     await userEvent.keyboard('{ArrowLeft>5/}')
-    await expect(canvas.getByText('43,120')).toBeVisible()
+    await expect(canvas.getByText('45,067')).toBeVisible()
     await expect(canvas.getByText('2.88 s')).toBeVisible()
     await expect(canvas.getByText('3 of 10')).toBeVisible()
     await expect(canvas.getByText('The combo breaks at step 4.')).toBeVisible()
 
     await userEvent.click(canvas.getByRole('switch', { name: 'Allow waits' }))
     await expect(canvas.getByText('0.1 s')).toBeVisible()
-    await expect(canvas.getByText('74,256')).toBeVisible()
+    await expect(canvas.getByText('75,012')).toBeVisible()
     await expect(canvas.getByText('7.42 s')).toBeVisible()
     await expect(canvas.getByText('A wait was added before step 4.')).toBeVisible()
 
     await userEvent.click(canvas.getByRole('button', { name: 'Undo' }))
-    await expect(canvas.getByText('43,120')).toBeVisible()
+    await expect(canvas.getByText('45,067')).toBeVisible()
     await expect(canvas.getByRole('switch', { name: 'Allow waits' })).not.toBeChecked()
   },
 })
@@ -227,7 +227,7 @@ export const ResetAndUndo = meta.story({
 
     await userEvent.click(canvas.getByRole('button', { name: 'Undo' }))
     await expect(canvas.getByRole('button', { name: /^10\. Prime: Shuriken Malice IV/ })).toBeVisible()
-    await expect(canvas.getByText('88,341')).toBeVisible()
+    await expect(canvas.getByText('89,240')).toBeVisible()
     await expect(canvas.getByRole('button', { name: 'Undo' })).toBeDisabled()
   },
 })
@@ -764,7 +764,7 @@ export const OpenedWithUnknownSteps = meta.story({
 
 /**
  * Mock 191 over the builder: the figures are those of dps-method.md
- * ("Succession Ninja") at a first visit, 87,908 over 6.234 s, at any attack
+ * ("Succession Ninja") at a first visit, 89,072 over 6.234 s, at any attack
  * speed, and no damage, since no AP is typed.
  */
 export const StatsOpen = meta.story({
@@ -773,7 +773,7 @@ export const StatsOpen = meta.story({
   play: async ({ canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Set yours' }))
     const stats = within(canvas.getByRole('dialog', { name: 'Stats' }))
-    await expect(stats.getByText('87,908')).toBeVisible()
+    await expect(stats.getByText('89,072')).toBeVisible()
     await expect(stats.getByText('6.23 s')).toBeVisible()
     await expect(stats.getByText('Any')).toBeVisible()
     await expect(stats.getByText('Your combo, with these stats')).toBeVisible()
@@ -823,9 +823,9 @@ export const ChangeTab = meta.story({
 
 /**
  * A tick in Stats changes the panel. C1 works up to 46% attack speed.
- * With attack speed level 3 the user has 42%, and C1 fits: 91,013. With Black
+ * With attack speed level 3 the user has 42%, and C1 fits: 91,567. With Black
  * Spirit's Rage ticked the user has 67%: the figures are those at 46% with
- * the Rage up, 99,391, and the panel says so (dps-method.md, "Succession Ninja"). The tick is the
+ * the Rage up, 99,816, and the panel says so (dps-method.md, "Succession Ninja"). The tick is the
  * Stats dialog's own.
  */
 export const ATickChangesTheFigures = meta.story({
@@ -836,12 +836,12 @@ export const ATickChangesTheFigures = meta.story({
   },
   play: async ({ canvas, userEvent }) => {
     const panel = within(canvas.getByRole('region', { name: 'Your combo' }))
-    await expect(panel.getByText('91,013')).toBeVisible()
+    await expect(panel.getByText('91,567')).toBeVisible()
     await expect(panel.queryByText('Too fast for this combo.')).toBeNull()
     await userEvent.click(panel.getByRole('button', { name: 'Change' }))
     await userEvent.click(canvas.getByRole('checkbox', { name: "Black Spirit's Rage" }))
     await userEvent.click(canvas.getByRole('button', { name: 'Close' }))
-    await expect(await panel.findByText('99,391')).toBeVisible()
+    await expect(await panel.findByText('99,816')).toBeVisible()
     await expect(panel.getByText('Too fast for this combo.')).toBeVisible()
   },
 })
@@ -877,19 +877,19 @@ export const TooFastOnAPhone = meta.story({
 
 /**
  * Mock 112, a loop: the repeating pass, then the first pass. The figures of
- * dps-method.md ("Succession Ninja"): 62,413 over 14.840 s, the first pass
- * 92,455, at 45% to 46% attack speed.
+ * dps-method.md ("Succession Ninja"): 63,117 over 14.840 s, the first pass
+ * 93,121, at 17% to 46% attack speed.
  */
 export const LoopWithItsFirstPass = meta.story({
   name: 'Loop with its first pass',
   args: { initial: ninja(LOOP, { loop: true }) },
   play: async ({ canvas }) => {
-    await expect(canvas.getByText('62,413')).toBeVisible()
+    await expect(canvas.getByText('63,117')).toBeVisible()
     await expect(canvas.getByText('DPS (%/s), repeating')).toBeVisible()
-    await expect(canvas.getByText('92,455')).toBeVisible()
+    await expect(canvas.getByText('93,121')).toBeVisible()
     await expect(canvas.getByText('DPS (%/s), first pass')).toBeVisible()
     await expect(canvas.getByText('14.84 s')).toBeVisible()
-    await expect(canvas.getByText('45% to 46%')).toBeVisible()
+    await expect(canvas.getByText('17% to 46%')).toBeVisible()
   },
 })
 
@@ -906,17 +906,17 @@ const typedAndChosen = (): Parameters => {
 /**
  * Mock 98: with the AP typed and a zone chosen, the damage shows beside the
  * skill percent. C1, at the 46% it works up to:
- * 93,287 / 100 x (2,220 - 1,975) x 1.75375 = 400,824 a second, and 4,387,759
+ * 93,855 / 100 x (2,220 - 1,975) x 1.75375 = 403,264 a second, and 4,414,467
  * over its 10.947 s (dps-method.md, "Succession Ninja").
  */
 export const DamageShown = meta.story({
   name: 'Damage shown',
   args: { initial: ninja(C1_SEQ, { up: false }), parameters: typedAndChosen() },
   play: async ({ canvas }) => {
-    await expect(canvas.getByText('93,287')).toBeVisible()
-    await expect(canvas.getByText('400,824')).toBeVisible()
+    await expect(canvas.getByText('93,855')).toBeVisible()
+    await expect(canvas.getByText('403,264')).toBeVisible()
     await expect(canvas.getByText('Damage per second')).toBeVisible()
-    await expect(canvas.getByText('4,387,759')).toBeVisible()
+    await expect(canvas.getByText('4,414,467')).toBeVisible()
     await expect(canvas.getByText('Damage of one pass')).toBeVisible()
   },
 })
@@ -1100,12 +1100,12 @@ export const GenerateAndUse = meta.story({
 
     const panel = within(canvas.getByRole('region', { name: 'Your combo' }))
     // C1 with the parameters of a first visit (dps-method.md, "Succession Ninja").
-    await expect(panel.queryByText('93,287')).toBeNull()
+    await expect(panel.queryByText('93,855')).toBeNull()
     await userEvent.click(canvas.getByRole('button', { name: 'Use this combo: combo 1' }))
-    await expect(panel.getByText('93,287')).toBeVisible()
+    await expect(panel.getByText('93,855')).toBeVisible()
     await expect(canvas.getByRole('button', { name: 'In the builder' })).toBeDisabled()
     await userEvent.click(canvas.getByRole('button', { name: 'Undo' }))
-    await expect(panel.queryByText('93,287')).toBeNull()
+    await expect(panel.queryByText('93,855')).toBeNull()
     await expect(canvas.getByRole('button', { name: 'Use this combo: combo 1' })).toBeEnabled()
   },
 })
@@ -1195,7 +1195,7 @@ export const GenerateAndUseALoop = meta.story({
     const panel = within(canvas.getByRole('region', { name: 'Your combo' }))
     await userEvent.click(canvas.getByRole('button', { name: 'Use this combo: loop 1' }))
     await expect(panel.getByText('DPS (%/s), repeating')).toBeVisible()
-    await expect(canvas.getAllByText('62,413')).toHaveLength(2)
+    await expect(canvas.getAllByText('63,117')).toHaveLength(2)
     await expect(canvas.getByRole('button', { name: 'In the builder' })).toBeDisabled()
 
     await userEvent.click(canvas.getByRole('button', { name: 'Undo' }))

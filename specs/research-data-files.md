@@ -773,6 +773,8 @@ one it was used with (Godslayer: Force Palm).
 | `seconds` | yes | its length; 0: none stated |
 | `group`, `level` | yes | its stacking place: buffs of one group share one place, and the higher level stays (not tested in the game) |
 | `gives` | no | what it gives, with the fields of "What a buff gives" above, one field |
+| `on_hit` | no, only with `gives` | `true`: no hit lists the buff, but the tooltip says "on hits", so every hit of the skill gives it. Dosa Succession's 8714 Prime: Cloudveil |
+| `unsure` | no, only with `gives` | `true`: a hit gives the buff and the data does not say which: the tooltip names one attack ("on attack 2 and 3 hits"), or it is a debuff of what the skill calls. It is taken as given with the use, and the use does not gain from it |
 
 A buff has `gives` only when its type is one the research names, it has a
 length, and a line of the skill's own tooltip says the same value and length.
@@ -795,7 +797,8 @@ gives". A buff without `gives` counts for nothing in DPS. A skill's list also
 holds buffs its tooltip does not name, such as those of Black Spirit's Rage.
 
 A buff that a hit names is given by that hit. A buff no hit names is taken as
-given when the skill is used.
+given when the skill is used, but for `on_hit`. A skill with `hits_under` or
+`summons` has neither mark.
 
 ### A route
 

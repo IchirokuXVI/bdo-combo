@@ -107,7 +107,7 @@ export type ComboTimelineData = {
   built?: { about: string; rows: readonly BuiltRow[]; /** The most places the box needs for it. */ places: number }
   /** How long the buffs last, when all last the same. */
   buffSeconds?: number
-  /** A buff that is drawn starts after its skill does: an add-on, with the first hit. */
+  /** A buff that is drawn starts after its skill does, with the hit that gives it. */
   fromFirstHit: boolean
   cooldowns: readonly CooldownLane[]
   /** The use that comes soonest after its skill is ready. */
@@ -368,9 +368,9 @@ export function comboTimeline(
     if (buff.seconds === undefined) return
     const code = plainCode(buff.code)
     if (!events.has(code)) events.set(code, [])
-    // An add-on starts with the first hit of its skill (decision 0070).
+    // One that a hit gives starts with it, and again with each later hit that gives it.
     const start = event.start + (buff.after ?? 0)
-    events.get(code)!.push({ ...event, start, seconds: buff.seconds })
+    events.get(code)!.push({ ...event, start, seconds: buff.seconds + (buff.renewed ?? 0) })
   }
   for (const buff of live[0] ? (result.steps[live[0].at].up ?? []) : []) note(buff, { start: 0 })
   for (const { at, start } of live) {
@@ -472,10 +472,10 @@ export function comboTimeline(
   // Every buff that a use gives, with when it starts and ends by itself.
   type Given = { at: number; code: string; from: number; to: number; seconds: number }
   const given = live.flatMap(({ at, start }): Given[] =>
-    (scoredAt(at).applies ?? []).flatMap(({ code, seconds, after = 0 }) =>
+    (scoredAt(at).applies ?? []).flatMap(({ code, seconds, after = 0, renewed = 0 }) =>
       seconds === undefined
         ? []
-        : [{ at, code, from: start + after, to: start + after + seconds, seconds }],
+        : [{ at, code, from: start + after, to: start + after + renewed + seconds, seconds }],
     ),
   )
   /** The same buff in the pass before and in the next one, when the combo repeats. */
@@ -632,6 +632,7 @@ export function comboTimeline(
         ? []
         : [`${buffName(plainCode(code), data!, steps)}, ${seconds.toFixed(1)} s left`],
     )
+    for (const code of scored.own ?? []) up.push(`${buffName(plainCode(code), data!, steps)}, its own`)
     if (alwaysOn) up.push('Buffs that are always on')
     const again = live.find(
       (one, i) => i > n && source.whole(one.code) === source.whole(skill),

@@ -958,9 +958,11 @@ def game_skill_problems():
                 out.append(f'{w}: needs buffs and starts'); continue
             for i, b in enumerate(s['buffs']):
                 wb = f'{w}: buff {i}'
-                if set(b) - {'gives'} != {'type', 'params', 'seconds', 'group', 'level'} or not isinstance(b['params'], list) or not all(
+                if set(b) - {'gives', 'on_hit', 'unsure'} != {'type', 'params', 'seconds', 'group', 'level'} or not isinstance(b['params'], list) or not all(
                         _num(v) for v in [b['type'], b['seconds'], b['group'], b['level'], *b['params']]):
-                    out.append(f'{wb}: needs type, params, seconds, group and level, all numbers, and may have gives')
+                    out.append(f'{wb}: needs type, params, seconds, group and level, all numbers, and may have gives, on_hit and unsure')
+                elif any(b.get(k, True) is not True for k in ('on_hit', 'unsure')) or ('on_hit' in b) + ('unsure' in b) > ('gives' in b):
+                    out.append(f'{wb}: on_hit or unsure, never both, is true and only on a buff with gives')
                 elif 'gives' in b:
                     out += gives_problems(wb, b['gives'])
                     if b['seconds'] <= 0:

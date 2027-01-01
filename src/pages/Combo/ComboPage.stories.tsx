@@ -154,7 +154,7 @@ const meta = preview.meta({
 })
 
 /**
- * Mocks 2 and 112, stopped, with the parameters of a first visit: 93,287
+ * Mocks 2 and 112, stopped, with the parameters of a first visit: 93,855
  * %/s, 10.95 s, attack speed up to 46%, and "With typical stats: Hermesia
  * Castle, 2,220 AP" under them. No warning about the 50% of a first visit,
  * which the user never set (mock 194). No damage: the user gave neither AP nor monster. Every slot in view.
@@ -325,8 +325,8 @@ const loop = '~M FB SS HA EM BS FC BM GC SF M ST CT DC MD SM FB RR M EM'
 
 /**
  * A loop saved from the builder is scored: the repeating pass first, with
- * its wait back to the start (62,413 %/s over 14.84 s), then its first pass
- * (92,455 %/s), as mock 112. It works from 45% to 46% attack speed.
+ * its wait back to the start (63,117 %/s over 14.84 s), then its first pass
+ * (93,121 %/s), as mock 112. It works from 17% to 46% attack speed.
  */
 export const SavedLoop = meta.story({ name: 'Saved loop', args: built(loop, true) })
 
