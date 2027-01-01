@@ -10,6 +10,7 @@ import {
   effectsOf,
   rulesOf,
   weaponAfter,
+  type Blow,
   type MethodData,
   type MethodOptions,
   type MethodSource,
@@ -171,8 +172,17 @@ function remembering(source: MethodSource): MethodSource {
       return time
     }
   }
-  const timed = (use: Use | undefined): Use | undefined =>
-    use && { ...use, frames: known(use.frames), firstHit: use.firstHit && known(use.firstHit) }
+  const timed = (use: Use | undefined): Use | undefined => {
+    if (!use) return undefined
+    const { blows } = use
+    let made: readonly Blow[] | undefined
+    return {
+      ...use,
+      frames: known(use.frames),
+      firstHit: use.firstHit && known(use.firstHit),
+      ...(blows && { blows: () => (made ??= blows().map((blow) => ({ ...blow, at: known(blow.at) }))) }),
+    }
+  }
   const before = once((skill, from, next) => timed(source.before(skill, from, next)))
   const early = once((skill, from, next) => {
     const uses = new Map<number, Use | undefined>()
@@ -429,7 +439,8 @@ export function growerOf(
     if (!bySpeed) gives.set(use, (bySpeed = new Map()))
     let text = bySpeed.get(speed)
     if (text === undefined) {
-      text = `${use.landed} ${use.landings} ${use.firstHit?.(speed)} ${use.applies.join(' ')}`
+      const applies = use.applies.map((code) => `${code}@${use.given?.get(code)?.last(speed) ?? 0}`)
+      text = `${use.landed} ${use.landings} ${use.firstHit?.(speed)} ${applies.join(' ')}`
       bySpeed.set(speed, text)
     }
     return text

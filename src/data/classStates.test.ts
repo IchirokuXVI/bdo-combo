@@ -38,7 +38,7 @@ describe('what a class builds up', () => {
     expect(steps[7].damage).toBeCloseTo(94353, -1)
     expect(steps[7].start).toBeCloseTo(4.18, 2)
     expect(duration).toBeCloseTo(5.78, 2)
-    expect(damage).toBeCloseTo(416257, -1)
+    expect(damage).toBeCloseTo(420372, -1)
   })
 
   it('is used up, so the next use has none of it and waits for its cooldown', () => {
@@ -81,8 +81,9 @@ describe('a use on cooldown', () => {
 
   it('has the hits with a cooldown of their own only when that is over', () => {
     // Typhoon is ready every 8 s, Carver every 6 s: 12452%, then 6060% with the first one's DP -20 (265 / 245).
+    // The second half of the first one comes after the hit that gives it.
     const { steps } = scoreMusa('4756 ~4756')
-    expect(steps[0].damage! / steps[1].damage!).toBeCloseTo((12452 / 6060) * (245 / 265), 4)
+    expect(steps[0].damage! / steps[1].damage!).toBeCloseTo((6226 * (245 + 265)) / (6060 * 265), 4)
   })
 })
 
@@ -226,13 +227,13 @@ describe('states of which only two can be up', () => {
       options,
     )
     // The usual critical hits of a skill with no bonus: 63%, dps-method.md. All AP +22 of Elements: Generate is up at
-    // each but the first, (245 + 22) / 245 = 1.090: it was last given at 12.37 s, for 5 s, in a pass of 18.02 s.
+    // each, (245 + 22) / 245 = 1.090: the first was not reached by the last one, but gives it itself.
     const circle = 9725 * 2.13085
     const setOff = steps.flatMap(({ damage }, i) => {
       const more = damage! - plain.steps[i].damage!
       return more > 1 ? [[i + 1, Number((more / circle).toFixed(3))]] : []
     })
-    expect(setOff).toEqual([1, 3, 4, 5, 8, 10, 11, 13].map((step) => [step, step === 1 ? 1 : 1.09]))
+    expect(setOff).toEqual([1, 3, 4, 5, 8, 10, 11, 13].map((step) => [step, 1.09]))
 
     // Water, earth and wood leave three circles, none of which the next feeds: metal then finds no water.
     const last = (seq: string, data = dosa) =>

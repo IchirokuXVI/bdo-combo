@@ -1,5 +1,8 @@
 """Work out a combo with the rules of specs/dps-method.md: what each buff gives, not a fixed bonus (research only).
 
+Not kept up since 2027-01-01 (the owner): it is from the first research and lacks the rule of decision 0099, that a
+skill gains from its own buffs. The app's figures come from src/data/dpsMethod.ts.
+
 The figures of the worked examples in dps-method.md come from here, and the
 app and the search scripts are compared with it. Everything is read from the
 data files: skills.json, combos.json, damage/buffs.json, damage/zones.json,

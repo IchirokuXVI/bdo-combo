@@ -551,8 +551,8 @@ export function ComboTimeline({ timeline, selected, onSelect, onHits, onTry }: C
 
             <Heading>
               {`Each lasts${timeline.buffSeconds === undefined ? '' : ` ${timeline.buffSeconds} s`} from the start of the skill that applies it${
-                timeline.fromFirstHit ? ', an add-on from its first hit' : ''
-              }. That skill does not gain from it.`}
+                timeline.fromFirstHit ? ', or from the hit that gives it' : ''
+              }. Later hits of that skill gain from it too.`}
             </Heading>
             {buffs.map(({ code, spans, marks }) => (
               <div key={code} aria-hidden="true" className={`${styles.lane} ${styles.buff}`}>
