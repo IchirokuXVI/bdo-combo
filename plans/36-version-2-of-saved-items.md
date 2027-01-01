@@ -1,7 +1,7 @@
 # Plan 36: version 2 of saved items, and the first transformer
 
 Written: 2027-01-01. This plan is disposable. Durable results go to `specs/`.
-Status: accepted with [decision 0098](../specs/decisions/0098-version-2-of-saved-items.md) (owner, 2027-01-01). Parts A and B are built (2027-01-01); C is not.
+Status: accepted with [decision 0098](../specs/decisions/0098-version-2-of-saved-items.md) (owner, 2027-01-01). Parts A, B and C are built (2027-01-01); the owner's own items are left.
 
 Read `AGENTS.md` first, then decision 0098, [saved-data.md](../specs/saved-data.md), and decisions [0032](../specs/decisions/0032-saved-items-in-the-browser-and-a-folder.md)
 (points 7, 8 and 10) and [0093](../specs/decisions/0093-sharing-with-links-and-images.md).

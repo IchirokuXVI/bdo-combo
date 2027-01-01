@@ -95,6 +95,7 @@ import {
   type ScoredClass,
   type ScoredCombo,
 } from '../../data/comboFigures.ts'
+import { leftOf } from '../../data/seq.ts'
 import { comboTimeline, stepEnds, type StepEnd } from '../../data/comboTimeline.ts'
 import { methodDataOf } from '../../data/gameMethod.ts'
 import {
@@ -593,7 +594,7 @@ export function BuilderPage({
     const goesOn = pick.skills.every((skill, i) => skill === sequence.steps[i]?.skill)
     const begun = { steps: withoutWaits(sequence.steps.slice(0, length)), leaves: sequence.leaves }
     const left = goesOn
-      ? { steps: sequence.steps.slice(length), leaves: begun.steps[length - 1].hits }
+      ? { steps: sequence.steps.slice(length), leaves: leftOf(begun.steps[length - 1]) }
       : NO_REST
     const next = snapshot({ steps: goesOn ? addSequence(steps, begun) : addSkills(steps, pick.skills) })
     change(next, `${pick.name} added`, selected, true, left)
@@ -630,10 +631,10 @@ export function BuilderPage({
   }
 
   /** A skill was given another length, in its bar or in the timeline: the hits it lands before the next one. */
-  function changeHits(at: number, { hits, keeps }: StepEnd) {
+  function changeHits(at: number, { hits, keeps, way }: StepEnd) {
     const of = result?.steps[at].hits?.of
     const said = `${nameOf(steps[at].skill)} lands ${hits} of ${of} hits`
-    change(snapshot({ steps: setHits(steps, at, keeps) }), said, at)
+    change(snapshot({ steps: setHits(steps, at, keeps, way) }), said, at)
   }
 
   function undo() {
@@ -799,7 +800,7 @@ export function BuilderPage({
   /** The timeline while a skill is dragged: the combo as it would be with that length. */
   const triedTimeline = () => {
     if (!tried || !data) return undefined
-    const placed = placedSteps(snapshot({ steps: setHits(steps, tried.at, tried.end.keeps) }))
+    const placed = placedSteps(snapshot({ steps: setHits(steps, tried.at, tried.end.keeps, tried.end.way) }))
     const after = scoreBuilt(placed, kept.loop, data, parameters, of, extra)
     return timelineOf(placed, after, buildingOptions(parameters, of, extra, after))
   }

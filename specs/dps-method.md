@@ -678,13 +678,19 @@ pressed once more, and one without has both in the data: the start's own, which 
 | what | rule |
 |---|---|
 | the numbers a step can have before a skill | those the start's own way can be left after ("A use left after some of its hits"), and those `also` can be left after, all its hits included, less the number the start's own way lands by itself |
-| a number both ways can land | the quicker of the two at the attack speed with no buff |
+| a number both ways can land | the quicker of the two at the attack speed with no buff. A step that says its way keeps that one |
+| the way in a step (`way` in `src/data/seq.ts`) | `:3h` is `held`, `:3t` is `plain` ([decision 0098](decisions/0098-version-2-of-saved-items.md)). The generator, the suggestions and the builder write it with the number, for a start with two ways: new data can make the other way the quicker, and the combo stays as it was made |
+| which way is which | `held` is the way the files give with the keys held, pressed on, or let go of early; `plain` is the start alone. A start marked `held` in the data is itself the first, and its `also` the second; without the mark, the other way round. Of a charge that goes on by itself, Infinite Power IV (8158), `held` is the charge let go early, and `plain` the full charge |
+| a way the data no longer has, or that no longer lands the number | the step lands all its hits, as with no number |
 | `of`, the most hits, as in "2 of 4" | the hits of the way with the most |
 | `hits_under` or `summons` | no numbers: the pieces do not say when the hits land. `also` is played only into a skill that the start's own way does not lead to |
 | before a wait, and as the last skill | the start's own way |
 
 Worked example, Drakania Awakening, 7013 Sundering Roar, 7332% a hit, before 6992 at +20% attack speed (`computed`,
 `src/data/bothWays.test.ts`): tapped 2 hits, 14 664%, 99.4 frames; with F pressed again 4 hits, 29 328%, 127.6 frames.
+
+Worked example of a number both ways land (same file), 6992 Tip of the Scale before 7013, left after 2 hits, at +20%: `6992:2h` takes
+(17 + 13) / 1.04 × 2 / 1.2 = 48.1 frames, `6992:2t` 22 / 1.04 × 2 / 1.2 = 35.3. `6992:2` is the second.
 
 A skill of kind `again` in `steps.json` right after itself, with no wait, is not held back by its cooldown and does its full damage. Its
 second use begins from a start that has no way out into itself, so a third one waits. Berserker Succession, 5438 Prime: Tackling Rock:

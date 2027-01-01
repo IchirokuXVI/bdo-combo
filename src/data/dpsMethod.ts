@@ -22,7 +22,7 @@ import { countedPassives, PASSIVE, withOneSpeed, type TimedPassive } from './cla
 import type { AddOnKind, Monster, SkillAddOn, Stats } from './parameters.ts'
 import type { Weapon } from './gameSkills.ts'
 import type { ComboKind, SkillCode } from './researchData.ts'
-import { parseSeq } from './seq.ts'
+import { parseSeq, type Way } from './seq.ts'
 import { BUFFS, ZONES } from './skillData.ts'
 import type {
   BuffsFile,
@@ -246,8 +246,9 @@ export type MethodSource = {
    * The use cut short by `next`; none when `next` cannot follow. `hits`: it
    * is left once it has landed that many (decision 0067). Left out, or a
    * number `next` does not allow: it lands every hit it can before `next`.
+   * `way`: played that way, and no other, for these hits; none: the quicker one.
    */
-  before: (skill: string, from: string | undefined, next: string, hits?: number) => Use | undefined
+  before: (skill: string, from: string | undefined, next: string, hits?: number, way?: Way) => Use | undefined
   /**
    * The other numbers of hits, 0 included, that `skill` can land before `next`: left early, or
    * played the other way, its key held or not. `own`: without those of the other way.
@@ -258,6 +259,10 @@ export type MethodSource = {
     next: string,
     own?: boolean,
   ) => readonly number[]
+  /** The way `before` takes for a number of `leaves`, for a step to keep; none for a skill with one way. */
+  wayOf: (skill: string, from: string | undefined, next: string, hits: number) => Way | undefined
+  /** Whether the skill, played this way, can land so many hits before `next`. */
+  allows: (skill: string, from: string | undefined, next: string, hits: number, way: Way) => boolean
   /** The use played in full before a wait; none when it cannot. */
   inFull: (skill: string, from: string | undefined) => Use | undefined
   /** The use as the last skill of a combo; none when it cannot be. */
@@ -270,9 +275,9 @@ export type MethodSource = {
   shorterBefore: (skill: string, next: string) => number | undefined
   /**
    * How `next` follows `skill`, for the style "Flow sequences" (decision
-   * 0064, point 4). Only for a pair that `before` allows. `hits`: as there.
+   * 0064, point 4). Only for a pair that `before` allows. `hits` and `way`: as there.
    */
-  link: (skill: string, from: string | undefined, next: string, hits?: number) => Link
+  link: (skill: string, from: string | undefined, next: string, hits?: number, way?: Way) => Link
   /** The usual input, when the source has one. */
   input: (skill: string) => string | undefined
   /** The skills of which a character can learn only one, two or more in each choice (decision 0066). */
@@ -799,6 +804,8 @@ export function footageSource(
     notCounted: () => [],
     // The footage does not say when the hits land.
     leaves: () => [],
+    wayOf: () => undefined,
+    allows: () => false,
     before: (skill, _from, next) => ending(skill, framesBefore(skillData, skill, next), next),
     inFull: (skill) => ending(skill, skills[skill] && framesInFull(skills[skill])),
     atEnd: (skill) => ending(skill, skills[skill] && framesAtEnd(skills[skill])),
@@ -972,6 +979,8 @@ export type Begun = {
   from?: string
   /** The hits it lands before the next skill, when it is left early (decision 0067). */
   hits?: number
+  /** Which way it is played for these hits, when the step says so. */
+  way?: Way
   /** What was up when it started. */
   up?: ReadonlySet<string>
   /** The weapon in hand when it started; none for a class and spec with one. */
@@ -1384,11 +1393,11 @@ export function rulesOf(
    * written. No use: it cannot follow.
    */
   const leading = (
-    prev: Pick<Begun, 'skill' | 'from' | 'hits' | 'weapon'>,
+    prev: Pick<Begun, 'skill' | 'from' | 'hits' | 'way' | 'weapon'>,
     skill: string,
     wait: boolean,
   ): { use?: Use; least: number } => {
-    const direct = wait ? undefined : source.before(prev.skill, prev.from, skill, prev.hits)
+    const direct = wait ? undefined : source.before(prev.skill, prev.from, skill, prev.hits, prev.way)
     if (direct) return { use: direct, least: 0 }
     const use = source.inFull(prev.skill, prev.from)
     const weapon = weaponAfter(use, prev.weapon)
@@ -1648,7 +1657,12 @@ function score(
     const early = new Map<string, number>()
     for (const [j, i] of timedAt.entries()) {
       const prev = walked[j - 1]
-      const begun = prev && { ...prev, skill: sequence[prev.i].skill, hits: sequence[prev.i].hits }
+      const begun = prev && {
+        ...prev,
+        skill: sequence[prev.i].skill,
+        hits: sequence[prev.i].hits,
+        way: sequence[prev.i].way,
+      }
       const next = rules.follow(lastUse, begun, sequence[i], first, (use, start, waited) => {
         const then = new Map(started)
         if (use) apply(then, prev, use)
@@ -1701,7 +1715,7 @@ function score(
     const lastSkill = sequence[last.i].skill
     const rule = source.entryBreak(firstStep.skill, lastSkill, firstStep.wait)
     const { use, least } = rules.leading(
-      { skill: lastSkill, from: last.from, weapon: last.weapon, hits: sequence[last.i].hits },
+      { skill: lastSkill, from: last.from, weapon: last.weapon, hits: sequence[last.i].hits, way: sequence[last.i].way },
       firstStep.skill,
       firstStep.wait,
     )
@@ -2001,7 +2015,7 @@ function score(
           ? inFull
           : next.wait
             ? source.inFull(step.skill, undefined)
-            : source.before(step.skill, undefined, next.skill, step.hits)
+            : source.before(step.skill, undefined, next.skill, step.hits, step.way)
       return {
         skill: step.skill,
         state: 'not-counted',
