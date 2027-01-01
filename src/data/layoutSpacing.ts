@@ -1,8 +1,9 @@
 // The spacing a layout remembers: finding it in its places, taking it out of
 // them and putting it back. No storage and no component. The rules:
 // specs/app-screens.md, "The spacing a saved layout remembers".
-import { drawnAt, ICON, savedAt, type LayoutSlots, type Spacing } from './layoutEditing.ts'
+import { drawnAt, ICON, placedSlots, savedAt, type LayoutSlots, type Spacing } from './layoutEditing.ts'
 import type { IconPosition } from './miniatureView.ts'
+import type { LayoutSlot } from './researchData.ts'
 
 /** Two slots are in one row, or one column, when they overlap by more than this, px. */
 const OVERLAP = 2
@@ -34,7 +35,9 @@ const moved = <Slots extends LayoutSlots>(
   layout: Slots,
   to: (at: IconPosition) => IconPosition,
 ): Slots => {
-  const move = <Slot extends IconPosition>(slot: Slot): Slot => {
+  const move = (slot: LayoutSlot): LayoutSlot => {
+    // Not shown on the layout: it has no place to move.
+    if (slot.dx === undefined) return slot
     const { dx, dy } = to(slot)
     return { ...slot, dx: exact(dx), dy: exact(dy) }
   }
@@ -48,7 +51,7 @@ const moved = <Slots extends LayoutSlots>(
 export function withSpacing<Slots extends LayoutSlots>(layout: Slots): Slots & { spacing: Spacing } {
   const { spacing } = layout
   if (spacing) return { ...layout, spacing }
-  const found = findSpacing([...layout.cd, ...layout.qs])
+  const found = findSpacing(placedSlots([...layout.cd, ...layout.qs]))
   return { ...moved(layout, (at) => savedAt(at, found, false)), spacing: found }
 }
 
@@ -64,6 +67,6 @@ export function asDrawn<Slots extends LayoutSlots>(layout: Slots): Slots {
  */
 export function ownSpacing(layout: LayoutSlots): Spacing | undefined {
   if (layout.spacing) return layout.spacing
-  const found = findSpacing([...layout.cd, ...layout.qs])
+  const found = findSpacing(placedSlots([...layout.cd, ...layout.qs]))
   return found.rows > 0 || found.columns > 0 ? found : undefined
 }

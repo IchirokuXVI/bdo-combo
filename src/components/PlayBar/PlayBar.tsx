@@ -68,6 +68,8 @@ export type LayoutControls = {
 export type BarEditing = {
   /** How many slots of each kind are on the layout. */
   placed: Readonly<Record<SlotKind, number>>
+  /** The kinds with no free slot left: also one that is not on the layout may have a skill. */
+  full?: readonly SlotKind[]
   /** The kind being dragged onto the layout now. */
   adding?: SlotKind
   /** The user pressed the button of a kind, to drag a new slot from it. */
@@ -130,7 +132,7 @@ const HELP = {
 } as const
 
 /** The buttons a new slot is dragged from (mocks 19 and 29), and what to do. */
-function AddSlots({ placed, adding, onAdd, dragging, selected }: BarEditing) {
+function AddSlots({ placed, full = [], adding, onAdd, dragging, selected }: BarEditing) {
   const count = selected > 1 ? `${selected} slots selected.` : undefined
   const [first, second] = count ? [count, HELP.several] : HELP[dragging]
   return (
@@ -146,7 +148,7 @@ function AddSlots({ placed, adding, onAdd, dragging, selected }: BarEditing) {
         )
         return (
           <span key={kind} className={styles.add}>
-            {placed[kind] < SLOTS_OF_EACH_KIND ? (
+            {placed[kind] < SLOTS_OF_EACH_KIND && !full.includes(kind) ? (
               <Button
                 kind="other"
                 pressed={adding === kind}

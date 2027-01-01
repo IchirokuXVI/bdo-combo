@@ -128,6 +128,12 @@ test('a slot with a skill is shown and every other slot is hidden', () => {
   expect(entry(text, 'UIData', 129)).toContain('IsShow="false"')
 })
 
+test('a slot with a skill that is not shown on the layout is hidden', () => {
+  const layout = { cd: [at(0, 0, 0)], qs: [{ slot: 14, skill: 'XX' }] }
+  // Q14 is Index 103 (format.md).
+  expect(entry(applied(accountFile(), layout, to('general')), 'UIData', 103)).toContain('IsShow="false"')
+})
+
 test('an account file of a version the app does not know is refused', () => {
   expect(applyPositions(accountFile(3), workedExample, to('general'))).toEqual({
     refused: 'The UIData block is of version 3. The app knows only version 2.',

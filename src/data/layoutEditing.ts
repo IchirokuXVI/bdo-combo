@@ -4,9 +4,9 @@
 // component. The rules: specs/app-screens.md, "Spacing and the grid",
 // decisions 0018, 0020 and 0035.
 import type { MiniatureView } from '../components/LayoutMiniature/LayoutMiniature.tsx'
-import { miniatureView, RATIO, type IconPosition } from './miniatureView.ts'
+import { isInView, miniatureView, RATIO, type IconPosition } from './miniatureView.ts'
 import { withKey, type SlotKey } from './quickSlotKeys.ts'
-import type { Layout, LayoutSlot } from './researchData.ts'
+import type { Layout, LayoutSlot, PlacedSlot } from './researchData.ts'
 
 /** The slots of a layout, the texts of its skills, its keys and its spacing: the part of it that editing saves. */
 export type LayoutSlots = Pick<Layout, 'cd' | 'qs' | 'inputs' | 'keys' | 'spacing'>
@@ -61,6 +61,11 @@ export function slotsProblem(slots: readonly LayoutSlot[], kind: SlotKind): stri
     seen.add(slot)
   }
   return undefined
+}
+
+/** The slots that are on the layout: a slot with no place has only a skill. */
+export function placedSlots(slots: readonly LayoutSlot[]): PlacedSlot[] {
+  return slots.filter((slot): slot is PlacedSlot => slot.dx !== undefined)
 }
 
 // --------------------------------------------------------------- positions
@@ -222,8 +227,65 @@ export function stopsChange<T extends HeldSkill>(from: T, to: T): T | undefined 
   return stuck(from, to) ? from : stuck(to, from) ? to : undefined
 }
 
+/**
+ * Gives a slot a skill. One that is not there gets it with no place: it is not
+ * shown on the layout (decision 0095, rows 14 and 17).
+ */
 export function setSkill(slots: LayoutSlots, name: string, skill: string): LayoutSlots {
-  return withUsedTexts(changeSlot(slots, name, (slot) => [{ ...slot, skill }]))
+  if (hasSlot(slots, name)) {
+    return withUsedTexts(changeSlot(slots, name, (slot) => [{ ...slot, skill }]))
+  }
+  const kind = kindOf(name)
+  return { ...slots, [kind]: [...slots[kind], { slot: slotNumber(name), skill }] }
+}
+
+const hasSlot = (slots: LayoutSlots, name: string) =>
+  slots[kindOf(name)].some(({ slot }) => slot === slotNumber(name))
+
+/** Puts a slot on the layout at a saved position: with its skill, or with none when it is not there. */
+export function showSlot(slots: LayoutSlots, name: string, { dx, dy }: IconPosition): LayoutSlots {
+  if (hasSlot(slots, name)) return moveSlots(slots, [{ name, to: { dx, dy } }])
+  const kind = kindOf(name)
+  return { ...slots, [kind]: [...slots[kind], { slot: slotNumber(name), skill: null, dx, dy }] }
+}
+
+/** How far from the middle a free place is looked for, in grid steps: more than 40 icons can fill. */
+const REACH = 24
+
+/**
+ * The saved position on the grid nearest to the middle of the view where an
+ * icon overlaps no other: inside the view when there is one (decision 0095,
+ * row 16).
+ */
+export function freePlace(
+  slots: readonly IconPosition[],
+  view: MiniatureView,
+  spacing: Spacing,
+): IconPosition {
+  const middle = {
+    dx: view.x + view.width / 2 - ICON / 2,
+    dy: view.y + view.height / 2 - ICON / 2,
+  }
+  const from = savedAt(middle, spacing, true)
+  const taken = slots.map((slot) => drawnAt(slot, spacing))
+  const steps = (size: number) => Math.max(REACH, Math.ceil(size / 2 / GRID))
+  const down = steps(view.height)
+  const across = steps(view.width)
+  let best: { at: IconPosition; inside: boolean; far: number } | undefined
+  for (let row = -down; row <= down; row++) {
+    for (let column = -across; column <= across; column++) {
+      const at = { dx: from.dx + column * GRID, dy: from.dy + row * GRID }
+      const drawn = drawnAt(at, spacing)
+      const inside = isInView(drawn, view)
+      const far = Math.hypot(drawn.dx - middle.dx, drawn.dy - middle.dy)
+      if (best && (best.inside === inside ? far >= best.far : best.inside)) continue
+      const overlaps = taken.some(
+        (one) => Math.abs(one.dx - drawn.dx) < ICON && Math.abs(one.dy - drawn.dy) < ICON,
+      )
+      if (!overlaps) best = { at, inside, far }
+    }
+  }
+  return best?.at ?? from
 }
 
 /**
@@ -265,7 +327,8 @@ export type Duplicate = { skill: string; slots: readonly string[] }
 
 /**
  * The skills in two or more cooldown slots (decision 0020, point 4). A
- * quickslot never counts, nor does a slot with no skill.
+ * quickslot never counts, nor does a slot with no skill. One that is not shown
+ * on the layout does (decision 0095, row 19).
  */
 export function duplicates(slots: LayoutSlots): Duplicate[] {
   const bySkill = new Map<string, number[]>()

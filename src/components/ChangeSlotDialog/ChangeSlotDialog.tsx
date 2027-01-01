@@ -23,11 +23,12 @@ const notFromQuickSlot = (slot: ListSlot) => `${slot.skill?.name} does not work 
 /** What the move changes: a title and a line. */
 function moveText(from: ListSlot, to: ListSlot): { title: string; line: string } {
   const key = to.hotkey ? `, which has the key ${to.hotkey}` : ''
-  if (!to.placed) {
+  if (!to.placed && !to.skill) {
+    const left = from.placed ? ' and leaves the layout' : ''
     return {
       title: `${to.name} is free`,
       line: from.skill
-        ? `${from.skill.name} moves to ${to.name}${key}. ${from.name} is left with no skill and leaves the layout.`
+        ? `${from.skill.name} moves to ${to.name}${key}. ${from.name} is left with no skill${left}.`
         : `This slot becomes ${to.name}${key}. ${from.name} leaves the layout.`,
     }
   }
@@ -36,9 +37,12 @@ function moveText(from: ListSlot, to: ListSlot): { title: string; line: string }
     `${skill} gets ${slot.name}${slot.hotkey ? ` and the key ${slot.hotkey}` : ''}`
   return {
     title: `${to.name} has ${to.skill.name}`,
-    line: from.skill
-      ? `The two skills change places: ${gets(from.skill.name, to)}, ${gets(to.skill.name, from)}.`
-      : `The two slots change places: ${gets(to.skill.name, from)}.`,
+    line:
+      (from.skill
+        ? `The two skills change places: ${gets(from.skill.name, to)}, ${gets(to.skill.name, from)}.`
+        : `The two slots change places: ${gets(to.skill.name, from)}.`) +
+      // Only the numbers change, so it is still not on the layout.
+      (to.placed ? '' : ` ${to.skill.name} is still not shown on the layout.`),
   }
 }
 
@@ -83,6 +87,8 @@ export function ChangeSlotDialog({
         title={held}
         aria-label={[
           // First what is drawn, in its order.
+          // A skill with no icon has its number drawn.
+          !one.skill?.icon && one.skill?.code,
           one.name,
           now ? 'now' : one.hotkey,
           held,
@@ -97,7 +103,10 @@ export function ChangeSlotDialog({
         }}
       >
         {one.skill ? (
-          <SkillIcon code={one.skill.code} src={one.skill.icon} size="list" />
+          // The space keeps the number of a skill with no icon apart. It is not drawn.
+          <>
+            <SkillIcon code={one.skill.code} src={one.skill.icon} size="list" />{' '}
+          </>
         ) : (
           <span className={styles.hole} />
         )}
@@ -127,7 +136,11 @@ export function ChangeSlotDialog({
       title={`Move ${slot} to another slot`}
       details={`${kindOf(slot) === 'qs' ? 'Quick slot' : 'Cooldown slot'} with ${
         from.skill
-          ? `${from.skill.name}. Its icon stays where it is on the layout.`
+          ? `${from.skill.name}. ${
+              from.placed
+                ? 'Its icon stays where it is on the layout.'
+                : 'It is still not shown on the layout after the move.'
+            }`
           : 'no skill yet. Its place on the layout stays.'
       }`}
       action={from.skill ? 'Move skill' : 'Move slot'}

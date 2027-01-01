@@ -77,6 +77,12 @@ test('a quick slot that gets a skill keeps its KeyboardKey and Memo', () => {
   )
 })
 
+test('a quick slot that is not shown on the layout gets its skill too', () => {
+  // applying-a-layout.md, "Which slots are shown".
+  const result = applyQuickSlots(characterFile(), { qs: [{ slot: 3, skill: 'XX' }] }, SKILLS)
+  expect('text' in result && result.text).toContain('Key="2" SkillNo="222"')
+})
+
 test('a quick slot the layout does not use keeps what the character has in it', () => {
   const result = applyQuickSlots(
     characterFile(),

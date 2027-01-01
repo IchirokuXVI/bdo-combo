@@ -129,6 +129,7 @@ too far apart to know which slot is which. Drawn in mocks 30, 31, 33 and 37.
 |---|---|
 | Slot names | C1 to C20 for cooldown slots, Q1 to Q20 for quickslots, the same in the picture, the list and every message |
 | Numbers on the picture | every slot shows its name while the layout is unlocked, except a quick slot that shows its key; locked, no slot does |
+| A slot that is not on the layout | can have a skill too: see "Slots that are not on the layout" |
 | Box beside a slot | opens when a slot is dropped, or when a slot is clicked without dragging it, while exactly one slot is selected. Shows its name, its skill, the text of its skill or the key of a quick slot, with "Choose skill" and "Remove". Its name is a button that changes the slot ("Changing the slot of a skill") |
 | Same slot marked twice | each selected slot is amber in the picture and in the list |
 | Map in the skill window | a small map of the layout with the slot marked, for when the window was opened from the list |
@@ -191,7 +192,7 @@ mocks 30 and 33.
 | Detail | Rule |
 |---|---|
 | Which skills the window lists | those the combo builder lists for the class and spec ("Which skills a class and spec has"): one row for each skill of `skill-classes.json`, in the builder's order |
-| A row | the skill's name, with its icon, and the slots it is already in. A skill with no tooltip data ([research-data-files.md](research-data-files.md), "skill-tooltips.json") has its number where the icon would be. The search matches the name |
+| A row | the skill's name, with its icon, and the slots it is already in: "In slot C16", "In slot Q14, not shown", "In slots C1 and Q14 (not shown)". A skill with no tooltip data ([research-data-files.md](research-data-files.md), "skill-tooltips.json") has its number where the icon would be. The search matches the name |
 | What the slot saves | the skill number, as text ([saved-data.md](saved-data.md)). A layout with the codes the app once had for Succession Ninja is converted as it is read |
 | A cooldown slot | every skill of the class, also one with no cooldown. The game's own window does not list those, but written into the game's files some of them do show (the owner's tests; which ones is `unverified`), so none is left out (owner, 2026-12-28) |
 | A quick slot | only the skills whose tooltip says they can go in a quick slot, with "Only skills that work from a quick slot are listed." (`proposed` [decision 0044](decisions/0044-tooltip-data-for-every-class.md), point 10). A skill with no tooltip data is listed too, and the line then says "Choose the skill this slot shows. The app does not know which of these the game allows in a quick slot." So it is until the tooltips are read, and for a class with none |
@@ -279,8 +280,8 @@ can still change.
 | "New layout" also sits where a combo needs a layout. It asks the same as Save, then opens an empty layout unlocked | a combo without a layout, Change layout |
 | A new slot takes the lowest free number | Layout tab |
 | A slot is removed from the box beside it, or from the dialog that chooses its skill | Layout, Skill of a slot |
-| A slot with no skill counts as not used, so it is hidden in game. A card leaves it out of its picture and its count | Layout tab, cards |
-| A slot with a skill is shown in game when the layout is applied, even if the game had it hidden | Layout tab, Apply layout |
+| A slot with no skill counts as not used, so it is hidden in game. A card leaves it out of its picture and its count, as it does a slot that is not on the layout | Layout tab, cards |
+| A slot with a skill and a place is shown in game when the layout is applied, even if the game had it hidden. One with no place on the layout stays hidden ("Slots that are not on the layout") | Layout tab, Apply layout |
 | A layout with duplicates can still be saved; the Library says why it cannot be applied | Layout tab, Library |
 | The quickslot choice also writes the keys; without it no key is written | Apply layout |
 | A card's miniature and every layout view draw the icons on the screenshot of "The screenshot" below. They draw them on a flat background (Raised) when the user removed the screenshot, and until the choice is read when the app starts. Owner, 2026-12-18, for the flat background; the app has screenshots since 2026-12-22 | Browse, combo page, full screen |
@@ -334,7 +335,7 @@ can still change.
 | The number on a used icon is its cooldown's seconds left, rounded up. It counts from the start of the use, so the skill being pressed shows it too, with its ring (owner, 2026-12-31). Every slot that holds the skill shows it, also those the combo has not used; the ring is only on the slot that is pressed (owner, 2026-12-31). A use on cooldown leaves it as it is, and a cooldown that another skill starts or cuts follows [dps-method.md](dps-method.md): that of Stub Arrow shows from the last arrow. Mock 2 at 2.40 s: Beheading the Dead started at 0.00 s with a 10 s cooldown, 7.60 s left, shows 8; Shuriken Malice started at 0.24 s with 4 s, 1.84 s left, shows 2 | layout view |
 | The change after each step's "Combo DPS so far" is `so_far(n) / so_far(n − 1) − 1`, one decimal, with its sign; step 1 has none. C1, step 2: 111,413 / 147,230 − 1 = −24.3% ([dps-method.md](dps-method.md), "Worked examples") | Combo tab |
 | The Press column, and "press" beside Now, take the link's `inputs` first, then its usual input, as above; `quick slot` is shown as "Quick slot". A note set in the layout never shows there | Combo tab, under the layout |
-| The slot a step lights comes from the link's `steps`. With none, it is the first slot that holds the skill or the skill it is a part of (`BH1` is in the slot of `BH`). A step with no slot lights nothing | layout view |
+| The slot a step lights comes from the link's `steps`. With none, or when that slot is not on the layout, it is the first slot of the layout that holds the skill or the skill it is a part of (`BH1` is in the slot of `BH`). A step with no slot lights nothing | layout view |
 | A skill with no tooltip data shows its name only, with no input or cooldown ([decision 0027](decisions/0027-combos-and-layouts-without-skill-data.md)) | Layout tab |
 | A combo's page has the class line with no count of layouts ("Ninja, Succession. Combo"), as mock 2 | combo page |
 | The current step (amber icon, amber bar, marked row) is shown once playing has started: while playing, or after the position moved past 0 s. Now and Next always show. Agent, 2026-12-18, from the build | combo page, full screen |
@@ -778,20 +779,45 @@ From [decision 0095](decisions/0095-several-slots-and-any-slot.md), rows 8 to
 | Detail | Rule |
 |---|---|
 | Where | the slot's name in the box beside it, and "Move to another slot" in the skill window, which the new window takes the place of |
-| Window | "Move Q4 to another slot", then "Quick slot with Ninja Step III. Its icon stays where it is on the layout.", or "Quick slot with no skill yet. Its place on the layout stays." |
+| Window | "Move Q4 to another slot", then "Quick slot with Ninja Step III. Its icon stays where it is on the layout.", or "Quick slot with no skill yet. Its place on the layout stays.". A slot that is not on the layout: "Quick slot with Ninjutsu: Oni Shadow. It is still not shown on the layout after the move." |
 | Shows | the 20 quick slots with their keys, and the 20 cooldown slots, on the layout or not. This slot says "Now" |
 | Chosen at the start | none: "No slot chosen", and "Move skill" is "not available" |
 | What changes | the number only. The icon keeps its place, a key its number, a text its skill |
-| The other slot is on the layout | the two change numbers, also when one of them has no skill |
+| The other slot is on the layout, or has a skill | the two change numbers, also when one of them has no skill. A slot that was not on the layout is still not on it, under its new number |
 | Cannot be chosen | a slot with which a skill would go from a cooldown slot to a quick slot that its tooltip says it does not work from, this slot's skill or the other's. One that is in a quick slot already can go to another. A skill with no tooltip data, and a slot with no skill, can go anywhere. Screen readers hear which skill it is |
-| A free slot | "Q6 is free", "Ninja Step III moves to Q6, which has the key F1. Q4 is left with no skill and leaves the layout." With no skill: "This slot becomes Q6, which has the key F1. Q4 leaves the layout." |
-| A slot with a skill | "Q6 has Prime: Malicious Cut", "The two skills change places: Ninja Step III gets Q6 and the key F1, Prime: Malicious Cut gets Q8 and the key F3." A slot with no key: only its name |
+| A free slot | "Q6 is free", "Ninja Step III moves to Q6, which has the key F1. Q4 is left with no skill and leaves the layout." With no skill: "This slot becomes Q6, which has the key F1. Q4 leaves the layout." From a slot that is not on the layout: "Q14 is left with no skill." |
+| A slot with a skill | "Q6 has Prime: Malicious Cut", "The two skills change places: Ninja Step III gets Q6 and the key F1, Prime: Malicious Cut gets Q8 and the key F3." A slot with no key: only its name. One that is not on the layout adds "Ninjutsu: Oni Shadow is still not shown on the layout." |
 | A slot of the layout with no skill | "Q6 has no skill yet", "The two slots change places." |
 | The button | "Move skill", or "Move slot" for a slot with no skill. It changes the layout as any edit: Save changes saves it |
-| After it | the slot is still selected, under its new name |
+| After it | the slot is still selected, under its new name, when it is on the layout |
 | A combo on the layout | its steps go with the skill ([saved-data.md](saved-data.md), "Save changes of a layout") |
 
-Agent, 2027-01-01, from the build: the texts for a slot with no skill.
+Agent, 2027-01-01, from the build: the texts for a slot with no skill, and
+those for a slot that is not on the layout.
+
+## Slots that are not on the layout
+
+Any of the 40 slots can have a skill, also one that the layout does not show
+([decision 0095](decisions/0095-several-slots-and-any-slot.md), rows 14 to 20; screens 218 to 220). What is saved is in
+[saved-data.md](saved-data.md), "Slots with no place".
+
+| Detail | Rule |
+|---|---|
+| Giving it a skill | unlocked, every row of the two lists is a button that opens the skill window. Choosing a skill does not put the slot on the layout |
+| The window, for a slot with a skill | "Choose the skill of this slot.", the warning "This slot has a skill but is not shown on the layout.", and the buttons "Show on the layout", "Move to another slot" and "Remove skill". The map marks nothing |
+| The window, for a slot with none | no warning, and only the button "Show on the layout" |
+| "Show on the layout" | puts the slot at the place on the grid nearest to the middle of the view where it overlaps no other slot, inside the view when there is one. The window closes and the slot is selected |
+| Its row | the warning icon and "Not shown on the layout", in place of the input and the cooldown. With the same skill in another cooldown slot: "Not shown on the layout. Also in slot C17" |
+| The line over a list | "19 of 20 used, 1 of them not shown.", then, unlocked, "Press a slot to choose its skill." |
+| Under the layout's name | "18 cooldown slots, 13 quick slots" counts only slots with a skill that are on the layout. Under it, with the warning icon: "2 more slots have a skill but are not shown on the layout", or "1 more slot has a skill but is not shown on the layout". Also locked and on a phone. On the page of a saved layout the line keeps its room when it is empty, so nothing moves |
+| Selecting | such a slot is never selected |
+| The buttons "Cooldown slot" and "Quick slot" | count the slots on the layout. "Not available" when none of the 20 numbers is free |
+| Pictures and cards | draw and count only slots that are on the layout |
+| Two cooldown slots with one skill | count as any other two: the layout cannot be applied |
+| Applying | the slot stays hidden. Its skill is written like the others when the choice of its kind is on |
+
+Agent, 2027-01-01, from the build: the room kept for the line, a slot with no
+free number, and the row with two warnings.
 
 ## Quick slot keys
 
@@ -1038,7 +1064,8 @@ of these hold:
    layout has, because a ready-made layout holds none that is empty; the
    text then says "2 more quick slots show in the game." A slot of the app's
    layout with no skill may be missing in the game, because applying the
-   layout hides it (agent, 2026-12-24).
+   layout hides it (agent, 2026-12-24). Slots that are not on the app's layout
+   are never compared, whatever their skill.
 2. There is a spacing of rows and one of columns, each 0% to 100% in steps of
    5%, at which every slot of the app's layout is drawn at most **2 px** from
    its place in the game, across and down. Both are measured from the screen
@@ -1132,7 +1159,7 @@ is written into which file, and the write itself, are in
 | The folder could not be read when the dialog opened | "The game's folder could not be read." with "Close this and try again. If it keeps failing, connect the folder again." Apply layout is "not available" |
 | "Is the game closed?", with the folder | one tick box, "Black Desert is closed", not ticked at the start, with "The game must be closed. While it is open, the new layout does not show, and the game writes its own settings over this change when it closes." (owner, 2026-12-22). Apply layout is "not available" until it is ticked (decision 0033, point 4) |
 | Files, by hand | "Choose your gamevariable.xml", and while a choice is on, "Choose the character's gameVariable.xml". Each shows the chosen file's name and size, and where to find it. A file the app cannot write into, or one not named gamevariable.xml (in any case), shows "This file cannot be used." with the reason. "Prepare the files" is "not available" while a file is missing, refused or still being checked |
-| The summary | one quiet paragraph that says exactly what is written, such as: "This writes the places of the 31 slots the layout uses to Preset 1, and hides the other 9. On Sample Ninja A it puts a skill in 18 cooldown slots and 13 quick slots, and sets the key of 3 quick slots. It empties the other 2 cooldown slots, and deletes the notes it can find for them. Every other quick slot and key of the character stays as it is. A copy of each file is kept first, in bdo-combo-data\game-backups." With the skill inputs on, "It shows the input of 17 skills under their cooldown slots, in place of any note there." stands before "It empties". The sentence "It empties" shows only with the cooldown slots on and fewer than 20 of them in the layout (owner, 2026-12-22: such slots are emptied). The last sentence about the character is, with only the cooldown slots on, "The quick slots and keys of the character stay as they are.", and with only the quick slots on, "Every other slot and key of the character stays as it is." A slot the layout does not use is hidden; its place is not written. With several accounts it says "to Preset 1 of account 1000001", or "of the account you choose" until one is chosen. A layout with no skill: "This hides all 40 slots in General: the layout has a skill in none of them." By hand it says "In the character's file" and ends "Nothing on your disk changes until you put the downloaded files in place." |
+| The summary | one quiet paragraph that says exactly what is written, such as: "This writes the places of the 31 slots the layout uses to Preset 1, and hides the other 9. On Sample Ninja A it puts a skill in 18 cooldown slots and 13 quick slots, and sets the key of 3 quick slots. It empties the other 2 cooldown slots, and deletes the notes it can find for them. Every other quick slot and key of the character stays as it is. A copy of each file is kept first, in bdo-combo-data\game-backups." When slots of a choice that is on have a skill and are not on the layout, "2 of these slots stay hidden: they are not on the layout." follows (or "1 of these slots stays hidden: it is not on the layout."). With the skill inputs on, "It shows the input of 17 skills under their cooldown slots, in place of any note there." stands before "It empties". The sentence "It empties" shows only with the cooldown slots on and fewer than 20 of them in the layout (owner, 2026-12-22: such slots are emptied). The last sentence about the character is, with only the cooldown slots on, "The quick slots and keys of the character stay as they are.", and with only the quick slots on, "Every other slot and key of the character stays as it is." A slot the layout does not use is hidden; its place is not written. With several accounts it says "to Preset 1 of account 1000001", or "of the account you choose" until one is chosen. A layout with no skill: "This hides all 40 slots in General: the layout has a skill in none of them.", or "the layout shows none of them." when its skills are all in slots that are not on it. By hand it says "In the character's file" and ends "Nothing on your disk changes until you put the downloaded files in place." |
 | A picked file that can no longer be read, by hand | "The file could not be read." with "Choose it again." |
 | The buttons | Cancel, and "Apply layout" with the folder or "Prepare the files" by hand |
 | Applied | the dialog closes, and a message above the Library's cards, or above the picture on the combo and layout page, says "Applied to Preset 1 of account 1000001, and to Sample Ninja A." then "Start the game to see it. The files as they were are in bdo-combo-data\game-backups\2026-12-22 21-14-05." The account's number is always in it. It stays until closed, or until Apply layout is pressed again |
@@ -1297,12 +1324,8 @@ marked.
 
 ## Accepted, not built yet
 
-This file describes the app as it is. This one changes it, and the change
-that builds it also rewrites the sections it names.
-
-| Decision | Mocks | Sections |
-|---|---|---|
-| [0095](decisions/0095-several-slots-and-any-slot.md), rows 14 to 20: a skill in a slot that is not on the layout | 218 to 220 | "Telling slots apart while editing", "Skills in a layout of a class with no research", "Details that come from the approved mocks", "Quick slot keys", "Import my keybinds", "Applying a layout" |
+Nothing now. A decision that changes this file and is not built yet has a row here: the
+decision, its mocks and the sections it changes.
 
 ## Open questions
 
