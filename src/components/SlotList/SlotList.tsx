@@ -32,8 +32,8 @@ export type SlotListProps = {
   slots: readonly ListSlot[]
   /** While the layout is unlocked: pressing a slot on the layout chooses its skill. */
   editing?: {
-    /** The name of the selected slot. */
-    selected?: string
+    /** The names of the selected slots. */
+    selected?: readonly string[]
     onPress: (name: string) => void
     /** The key of a quick slot was pressed: opens a `KeyDialog`. */
     onPressKey: (name: string) => void
@@ -113,7 +113,7 @@ export function SlotList({ title, slots, editing, action }: SlotListProps) {
                 <button
                   type="button"
                   className={`${styles.choose} ${slot.alsoIn ? styles.twice : ''}`}
-                  aria-current={slot.name === editing.selected || undefined}
+                  aria-current={editing.selected?.includes(slot.name) || undefined}
                   // The drawn code is decoration to a screen reader, so the name is
                   // written out with it: "C1 2124 Sah Spree of Sonan IV Also in slot C2".
                   {...(drawn

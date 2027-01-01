@@ -50,7 +50,13 @@ const layout: LayoutControls = {
   onChangeScreenshot: fn(),
 }
 
-const editing: BarEditing = { placed: { cd: 18, qs: 13 }, onAdd: fn() }
+const editing: BarEditing = {
+  placed: { cd: 18, qs: 13 },
+  onAdd: fn(),
+  dragging: 'view',
+  onDraggingChange: fn(),
+  selected: 0,
+}
 
 const meta = preview.meta({
   component: PlayBar,
@@ -117,16 +123,23 @@ export const NoSlotLeft = meta.story({
   },
 })
 
-// Locks and unlocks, as the page does.
-function WithLock({ combo = true }: { combo?: boolean }) {
-  const [unlocked, setUnlocked] = useState(false)
+/** Screens 212 and 213: what to do with the selected slots. */
+export const SeveralSlotsSelected = meta.story({
+  name: 'Several slots selected',
+  args: { layout: { ...layout, editing: { ...editing, dragging: 'select', selected: 11 } } },
+})
+
+// Locks and unlocks, and keeps what a drag does, as the page does.
+function WithLock({ combo = true, start = false }: { combo?: boolean; start?: boolean }) {
+  const [unlocked, setUnlocked] = useState(start)
+  const [dragging, setDragging] = useState(editing.dragging)
   return (
     <PlayBar
       play={combo ? play(0) : undefined}
       layout={{
         ...layout,
         onUnlockedChange: setUnlocked,
-        editing: unlocked ? editing : undefined,
+        editing: unlocked ? { ...editing, dragging, onDraggingChange: setDragging } : undefined,
       }}
     />
   )
@@ -147,6 +160,24 @@ export const UnlockAndLock = meta.story({
     await expect(canvas.queryByRole('button', { name: /^Add a cooldown slot/ })).toBeNull()
     await userEvent.click(canvas.getByRole('button', { name: 'Layout options' }))
     await expect(canvas.getByRole('switch', { name: 'Snap to grid' })).toBeDisabled()
+  },
+})
+
+/** Screen 214: two buttons choose what a drag over an empty part does. No button moves. */
+export const MoveTheViewOrSelect = meta.story({
+  name: 'Move the view or select slots',
+  render: () => <WithLock start />,
+  play: async ({ canvas, userEvent }) => {
+    const view = canvas.getByRole('button', { name: 'Move the view' })
+    const select = canvas.getByRole('button', { name: 'Select slots' })
+    await expect(view).toHaveAttribute('aria-pressed', 'true')
+    await userEvent.click(select)
+    await expect(select).toHaveAttribute('aria-pressed', 'true')
+    await expect(view).toHaveAttribute('aria-pressed', 'false')
+    await expect(canvas.getByText('Drag over slots to select them.')).toBeVisible()
+    await userEvent.click(view)
+    await expect(view).toHaveAttribute('aria-pressed', 'true')
+    await expect(canvas.getByText('Drag an icon to move it.')).toBeVisible()
   },
 })
 

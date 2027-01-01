@@ -1,7 +1,7 @@
 // The worked example of app-screens.md, "Spacing and the grid", and the rules
 // of decision 0020.
 import { describe, expect, test } from 'vitest'
-import { drawnAt, duplicates, removeSlot, savedAt, setKey, setSkill } from './layoutEditing.ts'
+import { drawnAt, duplicates, movedTogether, removeSlot, savedAt, setKey, setSkill } from './layoutEditing.ts'
 
 describe('the position of a slot', () => {
   test('is saved with the spacing taken out', () => {
@@ -12,6 +12,22 @@ describe('the position of a slot', () => {
     // Lines are 15 px apart: 7 px further is nearest to the same line, 8 px to the next.
     expect(savedAt({ dx: -528, dy: -200 }, spacing, true).dx).toBe(-450)
     expect(savedAt({ dx: -527, dy: -200 }, spacing, true).dx).toBe(-437.5)
+  })
+})
+
+describe('slots that move together', () => {
+  test('keep their distance when one of them is off the grid', () => {
+    // 20%: C1 is drawn at -535 and lines are 15 px apart, so two lines and 3 px
+    // further is -502. Saved, two lines are 25 px. C2 is 5 px off a line (-400).
+    const slots = [
+      { name: 'C1', dx: -450, dy: -200 },
+      { name: 'C2', dx: -395, dy: -150 },
+    ]
+    const spacing = { rows: 0, columns: 20 }
+    expect(movedTogether(slots, 'C1', { dx: -502, dy: -200 }, spacing, true)).toEqual([
+      { name: 'C1', to: { dx: -425, dy: -200 } },
+      { name: 'C2', to: { dx: -370, dy: -150 } },
+    ])
   })
 })
 

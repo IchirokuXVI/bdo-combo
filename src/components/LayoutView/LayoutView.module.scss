@@ -15,6 +15,12 @@
     cursor: grabbing;
   }
 
+  // A drag over an empty part draws a rectangle.
+  &.selecting,
+  &.selecting:active {
+    cursor: crosshair;
+  }
+
   // The view holds the pointer during a drag, so it shows the cursor.
   &:has(.grip:active) {
     cursor: move;
@@ -113,6 +119,32 @@
   box-shadow:
     inset 0 0 0 var(--line-1) var(--color-page),
     0 0 0 var(--line-3) var(--color-accent);
+}
+
+// Of several, the ring is inside the slot's edge: around it, it would cut the
+// names of the slots beside it (screens 211 to 213).
+.several .selected {
+  box-shadow: inset 0 0 0 var(--line-3) var(--color-accent);
+}
+
+// Where a slot was, while several are dragged (screen 213).
+.left {
+  position: absolute;
+  box-sizing: border-box;
+  aspect-ratio: 1;
+  border: var(--line-1) dashed var(--color-border);
+  border-radius: var(--corner-icon);
+  pointer-events: none;
+}
+
+// Drawn over slots to select them (screen 211).
+.rectangle {
+  position: absolute;
+  z-index: 3;
+  box-sizing: border-box;
+  border: var(--line-2) solid var(--color-text);
+  background: color-mix(in srgb, var(--color-text) 12%, transparent);
+  pointer-events: none;
 }
 
 .box {

@@ -1,17 +1,19 @@
 import {
   CornersOutIcon,
   DotsThreeVerticalIcon,
+  HandIcon,
   LockSimpleIcon,
   LockSimpleOpenIcon,
   PauseIcon,
   PlayIcon,
   PlusIcon,
+  SelectionIcon,
 } from '@phosphor-icons/react'
 import { useId } from 'react'
 import { seconds } from '../../data/format.ts'
 import { SLOTS_OF_EACH_KIND, type SlotKind } from '../../data/layoutEditing.ts'
 import { Button } from '../Button/Button.tsx'
-import type { Spacing } from '../LayoutView/LayoutView.tsx'
+import type { Dragging, Spacing } from '../LayoutView/LayoutView.tsx'
 import { Menu } from '../Menu/Menu.tsx'
 import { SelectField } from '../SelectField/SelectField.tsx'
 import { StableLabel } from '../StableLabel/StableLabel.tsx'
@@ -70,6 +72,11 @@ export type BarEditing = {
   adding?: SlotKind
   /** The user pressed the button of a kind, to drag a new slot from it. */
   onAdd: (kind: SlotKind) => void
+  /** What a drag over an empty part of the layout does. */
+  dragging: Dragging
+  onDraggingChange: (dragging: Dragging) => void
+  /** How many slots are selected. */
+  selected: number
 }
 
 export type PlayBarProps = {
@@ -90,8 +97,42 @@ const ADD: readonly { kind: SlotKind; label: string; name: string }[] = [
   { kind: 'qs', label: 'Quick slot', name: 'Add a quick slot' },
 ]
 
-/** The buttons a new slot is dragged from (mocks 19 and 29). */
-function AddSlots({ placed, adding, onAdd }: BarEditing) {
+const DRAGGING = [
+  { dragging: 'view', name: 'Move the view', icon: <HandIcon weight="bold" /> },
+  { dragging: 'select', name: 'Select slots', icon: <SelectionIcon weight="bold" /> },
+] as const
+
+/** What a drag over an empty part of the layout does, left of the view buttons (screen 214). */
+function DraggingButtons({ dragging, onDraggingChange }: BarEditing) {
+  return (
+    <span className={styles.joined} role="group" aria-label="Dragging an empty part">
+      {DRAGGING.map((one) => (
+        <Button
+          key={one.dragging}
+          kind="other"
+          pressed={one.dragging === dragging}
+          aria-label={one.name}
+          title={one.name}
+          onClick={() => onDraggingChange(one.dragging)}
+        >
+          {one.icon}
+        </Button>
+      ))}
+    </span>
+  )
+}
+
+/** What to do now, in two sentences. Each has the room of its longest text, so no button moves. */
+const HELP = {
+  view: ['Drag a new slot onto the layout.', 'Drag an icon to move it.'],
+  select: ['Drag over slots to select them.', 'Hold Ctrl or Shift to add more.'],
+  several: 'Drag one to move them all.',
+} as const
+
+/** The buttons a new slot is dragged from (mocks 19 and 29), and what to do. */
+function AddSlots({ placed, adding, onAdd, dragging, selected }: BarEditing) {
+  const count = selected > 1 ? `${selected} slots selected.` : undefined
+  const [first, second] = count ? [count, HELP.several] : HELP[dragging]
   return (
     <>
       {ADD.map(({ kind, label, name }) => {
@@ -125,8 +166,16 @@ function AddSlots({ placed, adding, onAdd }: BarEditing) {
         )
       })}
       <p className={styles.help}>
-        <span>Drag a new slot onto the layout.</span> <span>Drag an icon to move it.</span>
+        <StableLabel
+          text
+          options={[HELP.view[0], HELP.select[0], ...(count ? [count] : [])]}
+          value={first}
+        />{' '}
+        <StableLabel text options={[HELP.view[1], HELP.select[1], HELP.several]} value={second} />
       </p>
+      <span role="status" className={styles.readerOnly}>
+        {count}
+      </span>
     </>
   )
 }
@@ -140,7 +189,8 @@ function speedLabel(speed: number) {
  * or pause, position, speed, Rows and Columns spacing, the skill being
  * pressed and the next one, Show the whole screen and Show every slot,
  * Unlock or Lock, Full screen and the layout options. While the layout is unlocked, the buttons that add slots
- * are in place of the skills, and the buttons at the end stay where they are.
+ * are in place of the skills, two buttons choose what a drag over an empty part
+ * does, and the buttons at the end stay where they are.
  * Given `onClose`, the full screen's bar.
  * It keeps no state: the page owns the clock and the layout's settings.
  */
@@ -255,6 +305,7 @@ export function PlayBar({ play, layout, onClose }: PlayBarProps) {
               onChange={layout.onTextsChange}
             />
           )}
+          {editing && <DraggingButtons {...editing} />}
           {layout && (
             <ViewButtons
               onShowWholeScreen={layout.onShowWholeScreen}

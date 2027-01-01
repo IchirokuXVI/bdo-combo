@@ -1,11 +1,17 @@
 import { useState } from 'react'
-import { expect, fireEvent, fn } from 'storybook/test'
+import { expect, fireEvent, fn, type within } from 'storybook/test'
 import preview from '../../../.storybook/preview'
 import '../../data/ninjaLoaded.ts'
 import { comboPageData, layoutPageData, playAt } from '../../data/comboPage.ts'
 import { everySlotView, GRID } from '../../data/layoutEditing.ts'
 import { SlotBox } from '../SlotBox/SlotBox.tsx'
-import { LayoutView, type LayoutViewProps, type LayoutViewView, type ViewSlot } from './LayoutView.tsx'
+import {
+  LayoutView,
+  type LayoutViewProps,
+  type LayoutViewView,
+  type ViewEditing,
+  type ViewSlot,
+} from './LayoutView.tsx'
 
 // The real layouts (layouts.json) and C1 played on its own (combos.json).
 const c1 = comboPageData('ninja-succession', 'C1')!
@@ -166,9 +172,9 @@ export const ZoomIn = meta.story({
 // Keeps the slots and the selection, as the page does.
 function Editable(props: LayoutViewProps) {
   const [slots, setSlots] = useState<readonly ViewSlot[]>(props.slots)
-  const [selected, setSelected] = useState(props.editing?.selected)
+  const [selected, setSelected] = useState(props.editing?.selected ?? [])
   const [view, setView] = useState(props.view)
-  const slot = slots.find(({ name }) => name === selected)
+  const slot = slots.find(({ name }) => name === selected[0])
   return (
     <LayoutView
       {...props}
@@ -177,11 +183,14 @@ function Editable(props: LayoutViewProps) {
       onViewChange={setView}
       editing={{
         snap: true,
+        dragging: props.editing?.dragging ?? 'view',
         onAdd: fn(),
         selected,
         onSelect: setSelected,
-        onMove: (name, to) =>
-          setSlots(slots.map((one) => (one.name === name ? { ...one, ...to } : one))),
+        onMove: (moves) =>
+          setSlots(
+            slots.map((one) => ({ ...one, ...moves.find(({ name }) => name === one.name)?.to })),
+          ),
         box: slot && (
           <SlotBox
             name={slot.name}
@@ -197,6 +206,15 @@ function Editable(props: LayoutViewProps) {
       }}
     />
   )
+}
+
+const editing: ViewEditing = {
+  snap: true,
+  dragging: 'view',
+  selected: [],
+  onSelect: fn(),
+  onMove: fn(),
+  onAdd: fn(),
 }
 
 const unlocked = {
@@ -224,7 +242,7 @@ export const Unlocked = meta.story({
         times,
       }
     }),
-    editing: { snap: true, selected: 'C1', onSelect: fn(), onMove: fn(), onAdd: fn() },
+    editing: { ...editing, selected: ['C1'] },
   },
 })
 
@@ -241,7 +259,7 @@ export const UnlockedSlotWithNoIcon = meta.story({
     slots: c1.layout!.slots.map((slot) =>
       slot.skill === 'BO' ? { ...slot, icon: undefined } : slot,
     ),
-    editing: { snap: true, onSelect: fn(), onMove: fn(), onAdd: fn() },
+    editing,
   },
 })
 
@@ -252,7 +270,7 @@ export const UnlockedWithKeys = meta.story({
   args: {
     ...unlocked.args,
     slots: withKeys,
-    editing: { snap: true, selected: 'Q8', onSelect: fn(), onMove: fn(), onAdd: fn() },
+    editing: { ...editing, selected: ['Q8'] },
   },
 })
 
@@ -263,7 +281,7 @@ export const UnlockedZoomedOut = meta.story({
   args: {
     ...unlocked.args,
     view: { x: -1280, y: -720, width: 2560, height: 1440 },
-    editing: { snap: true, onSelect: fn(), onMove: fn(), onAdd: fn() },
+    editing,
   },
 })
 
@@ -274,7 +292,7 @@ export const UnlockedZoomedIn = meta.story({
   args: {
     ...unlocked.args,
     view: { x: -300, y: -100, width: 400, height: 225 },
-    editing: { snap: true, onSelect: fn(), onMove: fn(), onAdd: fn() },
+    editing,
   },
 })
 
@@ -289,7 +307,17 @@ export const UnlockedWithSkillInputs = meta.story({
     slots: c1.layout!.slots.map((slot) =>
       slot.name === 'C12' || slot.name === 'C17' ? { ...slot, times: 2 } : slot,
     ),
-    editing: { snap: true, selected: 'C16', onSelect: fn(), onMove: fn(), onAdd: fn() },
+    editing: { ...editing, selected: ['C16'] },
+  },
+})
+
+/** Screens 212 and 213: every selected slot has its ring inside its edge, and no box shows. */
+export const SeveralSelected = meta.story({
+  ...unlocked,
+  name: 'Several selected',
+  args: {
+    ...unlocked.args,
+    editing: { ...editing, dragging: 'select', selected: ['C12', 'C13', 'C1', 'C6', 'Q3'] },
   },
 })
 
@@ -392,5 +420,116 @@ export const MoveWithTheArrowKeys = meta.story({
     await userEvent.keyboard('{Enter}{ArrowLeft}{ArrowLeft}')
     await expect(left(slot)).toBeCloseTo(start - 2 * line, 0)
     await expect(slot).toHaveFocus()
+  },
+})
+
+type Canvas = ReturnType<typeof within>
+
+/** The names of the selected slots. */
+const selectedSlots = (canvas: Canvas) =>
+  canvas
+    .queryAllByRole('button', { pressed: true })
+    .map((slot: HTMLElement) => slot.getAttribute('aria-label')!.split(',')[0])
+    .sort()
+
+/** A drag over the picture between two points, in the layout's px. */
+async function dragOver(
+  canvas: Canvas,
+  from: readonly [number, number],
+  to: readonly [number, number],
+  keys: { ctrlKey?: boolean } = {},
+  lift = true,
+) {
+  const element = canvas.getByRole('group', { name: c1.layout!.name })
+  const rect = element.getBoundingClientRect()
+  const { x, y, width } = unlocked.args.view
+  const at = ([dx, dy]: readonly [number, number]) => ({
+    pointerId: 1,
+    button: 0,
+    clientX: rect.x + ((dx - x) * rect.width) / width,
+    clientY: rect.y + ((dy - y) * rect.width) / width,
+    ...keys,
+  })
+  await fireEvent.pointerDown(element, at(from))
+  await fireEvent.pointerMove(element, at(to))
+  if (lift) await fireEvent.pointerUp(element, at(to))
+}
+
+// C20 and C19 are one under the other at 250, C2 and Q5 at 325: each drag
+// starts between the two columns.
+const overC20AndC19 = [[312, -70], [290, 20]] as const
+const overC2 = [[312, -112], [330, -100]] as const
+const overQ5 = [[312, 60], [330, 70]] as const
+
+/**
+ * Screens 211 and 212: a rectangle takes every slot it touches; with Ctrl it
+ * adds to the selection, without it takes its place. Escape drops one.
+ */
+export const DrawRectangles = meta.story({
+  ...unlocked,
+  name: 'Select with a rectangle',
+  args: { ...unlocked.args, editing: { ...editing, dragging: 'select' } },
+  play: async ({ canvas, userEvent }) => {
+    await dragOver(canvas, ...overC20AndC19)
+    await expect(selectedSlots(canvas)).toEqual(['C19', 'C20'])
+    await dragOver(canvas, ...overC2, { ctrlKey: true })
+    await expect(selectedSlots(canvas)).toEqual(['C19', 'C2', 'C20'])
+
+    await dragOver(canvas, ...overQ5, {}, false)
+    await expect(selectedSlots(canvas)).toEqual(['Q5'])
+    await userEvent.keyboard('{Escape}')
+    await expect(selectedSlots(canvas)).toEqual(['C19', 'C2', 'C20'])
+    await fireEvent.pointerUp(canvas.getByRole('group', { name: c1.layout!.name }), { pointerId: 1 })
+    await expect(selectedSlots(canvas)).toEqual(['C19', 'C2', 'C20'])
+
+    await dragOver(canvas, ...overQ5)
+    await expect(selectedSlots(canvas)).toEqual(['Q5'])
+  },
+})
+
+/** Ctrl and a press adds a slot, and takes it out again; the box shows with one selected. */
+export const PressWithCtrl = meta.story({
+  ...unlocked,
+  name: 'Add a slot with Ctrl',
+  play: async ({ canvas, userEvent }) => {
+    const c12 = canvas.getByRole('button', { name: /^C12/ })
+    await userEvent.click(canvas.getByRole('button', c16))
+    await userEvent.keyboard('{Control>}')
+    await userEvent.click(c12)
+    await expect(selectedSlots(canvas)).toEqual(['C12', 'C16'])
+    await expect(canvas.queryByRole('group', { name: /^Slot/ })).toBeNull()
+    await userEvent.click(c12)
+    await userEvent.keyboard('{/Control}')
+    await expect(selectedSlots(canvas)).toEqual(['C16'])
+    await expect(canvas.getByRole('group', { name: 'Slot C16' })).toBeVisible()
+  },
+})
+
+/** Screen 213: dragging one of the selected slots moves them all, and they stay selected. */
+export const DragSeveral = meta.story({
+  ...unlocked,
+  name: 'Drag several slots',
+  args: { ...unlocked.args, editing: { ...editing, selected: ['C19', 'C2', 'C20'] } },
+  play: async ({ canvas }) => {
+    const slots = [/^C20/, /^C19/, /^C2,/].map((name) => canvas.getByRole('button', { name }))
+    const other = canvas.getByRole('button', { name: /^Q8/ })
+    const before = slots.map(left)
+    const otherBefore = left(other)
+    const rect = slots[0].getBoundingClientRect()
+    const line = rect.width / 4
+    const at = (move: number) => ({
+      pointerId: 1,
+      button: 0,
+      clientX: rect.x + rect.width / 2 + move,
+      clientY: rect.y + rect.height / 2,
+    })
+    await fireEvent.pointerDown(slots[0], at(0))
+    await fireEvent.pointerMove(slots[0], at(-4.2 * line))
+    await fireEvent.pointerUp(slots[0], at(-4.2 * line))
+    for (const [i, slot] of slots.entries()) {
+      await expect(left(slot)).toBeCloseTo(before[i] - 4 * line, 0)
+    }
+    await expect(left(other)).toBeCloseTo(otherBefore, 0)
+    await expect(selectedSlots(canvas)).toEqual(['C19', 'C2', 'C20'])
   },
 })

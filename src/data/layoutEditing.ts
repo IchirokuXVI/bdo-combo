@@ -154,8 +154,35 @@ function changeSlot(
   }
 }
 
-export function moveSlot(slots: LayoutSlots, name: string, { dx, dy }: IconPosition): LayoutSlots {
-  return changeSlot(slots, name, (slot) => [{ ...slot, dx, dy }])
+/** Where a slot goes: its name and its new saved position. */
+export type SlotMove = { name: string; to: IconPosition }
+
+/**
+ * Where several slots go when one of them is dragged to where it is drawn
+ * now: that one on the grid, the others by the same amount, so they keep their
+ * distances also off the grid (decision 0095, row 6).
+ */
+export function movedTogether(
+  slots: readonly ({ name: string } & IconPosition)[],
+  dragged: string,
+  drawn: IconPosition,
+  spacing: Spacing,
+  snap: boolean,
+): SlotMove[] {
+  const from = slots.find(({ name }) => name === dragged)
+  if (!from) return []
+  const at = savedAt(drawn, spacing, snap)
+  return slots.map(({ name, dx, dy }) => ({
+    name,
+    to: name === dragged ? at : { dx: dx + at.dx - from.dx, dy: dy + at.dy - from.dy },
+  }))
+}
+
+export function moveSlots(slots: LayoutSlots, moves: readonly SlotMove[]): LayoutSlots {
+  return moves.reduce(
+    (all, { name, to: { dx, dy } }) => changeSlot(all, name, (slot) => [{ ...slot, dx, dy }]),
+    slots,
+  )
 }
 
 export function removeSlot(slots: LayoutSlots, name: string): LayoutSlots {

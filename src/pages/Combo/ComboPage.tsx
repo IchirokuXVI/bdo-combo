@@ -21,6 +21,7 @@ import type { MiniatureView } from '../../components/LayoutMiniature/LayoutMinia
 import { Dialog } from '../../components/Dialog/Dialog.tsx'
 import {
   LayoutView,
+  type Dragging,
   type LayoutViewView,
   type Spacing,
   type ViewEditing,
@@ -60,7 +61,7 @@ import {
   addSlot,
   everySlotView,
   freeSlot,
-  moveSlot,
+  moveSlots,
   removeSlot,
   setKey,
   setSkill,
@@ -332,7 +333,7 @@ function MadeWithMessage({
  * layout opens on the full screen. It takes its data from outside, with the
  * changes not saved yet, and keeps only what is shown: the play clock,
  * spacing, grid, skill inputs, view, full screen and its own view, lock and
- * selected slot.
+ * selected slots.
  */
 export function ComboPage({
   title,
@@ -389,7 +390,8 @@ export function ComboPage({
   const fromList = useRef(false)
   const [wantsUnlocked, setWantsUnlocked] = useState(own?.startUnlocked ?? false)
   const [snap, setSnap] = useState(true)
-  const [selectedName, setSelectedName] = useState<string>()
+  const [selectedNames, setSelectedNames] = useState<readonly string[]>([])
+  const [dragging, setDragging] = useState<Dragging>('view')
   const [adding, setAdding] = useState<SlotKind>()
   const [choosing, setChoosing] = useState(false)
   const [writing, setWriting] = useState(false)
@@ -417,7 +419,10 @@ export function ComboPage({
   }
 
   const unlocked = wantsUnlocked && layout ? own : undefined
-  const selected = unlocked && layout?.slots.find(({ name }) => name === selectedName)
+  const allSelected =
+    unlocked && layout ? layout.slots.filter(({ name }) => selectedNames.includes(name)) : []
+  // The box and the windows of a slot are for one slot.
+  const selected = allSelected.length === 1 ? allSelected[0] : undefined
   const addingSlot = adding && unlocked && freeSlot(unlocked.slots, adding)
 
   function change(slots: LayoutSlots) {
@@ -458,7 +463,8 @@ export function ComboPage({
 
   function lock() {
     setWantsUnlocked(false)
-    setSelectedName(undefined)
+    setSelectedNames([])
+    setDragging('view')
     setAdding(undefined)
     // "Saved" is for who is still editing.
     setJustSaved(false)
@@ -478,7 +484,7 @@ export function ComboPage({
 
   function removeSelected() {
     if (unlocked && selected) change(removeSlot(unlocked.slots, selected.name))
-    setSelectedName(undefined)
+    setSelectedNames([])
     setChoosing(false)
   }
 
@@ -545,6 +551,9 @@ export function ComboPage({
           placed: { cd: unlocked.slots.cd.length, qs: unlocked.slots.qs.length },
           adding,
           onAdd: setAdding,
+          dragging,
+          onDraggingChange: setDragging,
+          selected: allSelected.length,
         },
       }
     : undefined
@@ -562,14 +571,15 @@ export function ComboPage({
 
   const viewEditing: ViewEditing | undefined = unlocked && {
     snap,
-    selected: selected?.name,
-    onSelect: setSelectedName,
-    onMove: (name, to) => change(moveSlot(unlocked.slots, name, to)),
+    dragging,
+    selected: allSelected.map(({ name }) => name),
+    onSelect: setSelectedNames,
+    onMove: (moves) => change(moveSlots(unlocked.slots, moves)),
     adding: addingSlot !== undefined ? slotName(adding!, addingSlot) : undefined,
     onAdd: (at) => {
       if (at && adding && addingSlot !== undefined) {
         change(addSlot(unlocked.slots, adding, at))
-        setSelectedName(slotName(adding, addingSlot))
+        setSelectedNames([slotName(adding, addingSlot)])
       }
       setAdding(undefined)
     },
@@ -652,13 +662,13 @@ export function ComboPage({
   const used = (slots: readonly ListSlot[]) => slots.filter((slot) => slot.skill).length
 
   const listEditing = unlocked && {
-    selected: selected?.name,
+    selected: allSelected.map(({ name }) => name),
     onPress: (name: string) => {
-      setSelectedName(name)
+      setSelectedNames([name])
       setChoosing(true)
     },
     onPressKey: (name: string) => {
-      setSelectedName(name)
+      setSelectedNames([name])
       setSettingKey(true)
     },
   }

@@ -39,34 +39,32 @@
     flex: none;
   }
 
-  .help > span {
-    display: block;
+  .help {
+    flex-direction: column;
   }
 }
 
-// With no combo the spacing is in this row too. The help goes over the
-// buttons, level with the labels of the spacing, so all fit in one row...
+// Too narrow for a button that adds slots beside the ones at the end: they go
+// under those, which do not move.
+@media (max-width: 900px) {
+  .withSkills:has(.adding) {
+    flex-wrap: wrap;
+
+    > .start {
+      order: 1;
+      flex-basis: 100%;
+    }
+  }
+}
+
+// With no combo the spacing is in this row too, and there is no room for the
+// buttons that add slots: they go under it, so the ones at the end do not move.
 .row:not(.withSkills) {
   > .start {
     display: contents;
   }
 
   .adding {
-    row-gap: var(--space-4);
-    width: min-content;
-    min-width: calc(8 * var(--space-48) + 2 * var(--space-32) + var(--space-24));
-  }
-
-  .help {
-    order: -1;
-    flex-basis: 100%;
-  }
-}
-
-// ...and where the page is too narrow for that, the buttons that add slots go
-// under it, so the ones at the end still do not move.
-@media (max-width: 1340px) {
-  .row:not(.withSkills) > .start > .adding {
     order: 1;
     width: 100%;
   }
@@ -163,6 +161,9 @@
 }
 
 .help {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-4);
   align-self: center;
   margin: 0;
   color: var(--color-quiet-text);
@@ -182,6 +183,23 @@
 
   > [role='switch'] {
     margin-right: var(--space-16);
+  }
+}
+
+// Two buttons in one outline (screen 214).
+.joined {
+  display: flex;
+  margin-right: var(--space-8);
+
+  > :first-child {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+
+  > :last-child {
+    margin-left: calc(-1 * var(--line-1));
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
   }
 }
 
