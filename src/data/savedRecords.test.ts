@@ -207,6 +207,31 @@ describe('changing the slots of a saved layout', () => {
     expect(written).toMatchObject([{ data: { entry: after } }, { id: 'link', updatedAt: noon }])
     expect((written[1] as LiveRecord<'link'>).data.steps).toEqual({ cd2: [8] })
   })
+
+  test('takes the steps of a skill to its new slot', () => {
+    const at = { dx: 0, dy: 0 }
+    const item = layout(morning)
+    const slots = (bh: number, m: number) => ({
+      cd: [{ slot: bh, skill: 'BH', ...at }],
+      qs: [
+        { slot: m, skill: 'M', ...at },
+        { slot: 9, skill: 'FC', ...at },
+      ],
+    })
+    const [own] = changeSlots([item], item.id, slots(0, 4), new Date(morning))
+    const link: SavedRecord = {
+      ...item,
+      id: 'link',
+      kind: 'link',
+      data: {
+        combo: { shipped: 'ninja-succession/C1' },
+        layout: { saved: item.id },
+        steps: { cd0: [1], qs4: [2, 5], qs9: [8] },
+      },
+    }
+    const written = changeSlots([own, link], item.id, slots(3, 6), new Date(noon))
+    expect((written[1] as LiveRecord<'link'>).data.steps).toEqual({ cd3: [1], qs6: [2, 5], qs9: [8] })
+  })
 })
 
 describe('reading a record', () => {

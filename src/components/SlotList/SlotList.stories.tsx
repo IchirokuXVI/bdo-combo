@@ -39,7 +39,7 @@ export const QuickSlotsOfC1 = meta.story({
   args: { title: 'Quick slots', slots: quickSlots },
 })
 
-/** Mock 54: the key is a button of its own; a slot that is not on the layout has none. */
+/** Mock 54 and screen 218: the key is a button of its own, also on a slot that is not on the layout. */
 export const QuickSlotsUnlocked = meta.story({
   name: 'Quick slots, unlocked',
   args: {
@@ -52,6 +52,8 @@ export const QuickSlotsUnlocked = meta.story({
     await expect(args.editing!.onPressKey).toHaveBeenLastCalledWith('Q8')
     await userEvent.click(canvas.getByRole('button', { name: 'Set key of Q11' }))
     await expect(args.editing!.onPressKey).toHaveBeenLastCalledWith('Q11')
+    await userEvent.click(canvas.getByRole('button', { name: 'Set key of Q20' }))
+    await expect(args.editing!.onPressKey).toHaveBeenLastCalledWith('Q20')
     await expect(args.editing!.onPress).not.toHaveBeenCalled()
   },
 })

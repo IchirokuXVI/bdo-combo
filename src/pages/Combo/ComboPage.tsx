@@ -6,6 +6,7 @@ import {
   type ConnectedApplyProps,
 } from '../../components/ApplyDialog/ConnectedApply.tsx'
 import { Button } from '../../components/Button/Button.tsx'
+import { ChangeSlotDialog } from '../../components/ChangeSlotDialog/ChangeSlotDialog.tsx'
 import { ChangeDialog, type ChangeItem } from '../../components/ChangeDialog/ChangeDialog.tsx'
 import {
   ComboFigures,
@@ -59,6 +60,7 @@ import type { ApplyFacts } from '../../data/applyLayout.ts'
 import { listed } from '../../data/format.ts'
 import {
   addSlot,
+  changeSlotNumber,
   everySlotView,
   freeSlot,
   moveSlots,
@@ -395,7 +397,9 @@ export function ComboPage({
   const [adding, setAdding] = useState<SlotKind>()
   const [choosing, setChoosing] = useState(false)
   const [writing, setWriting] = useState(false)
-  const [settingKey, setSettingKey] = useState(false)
+  const [changingSlot, setChangingSlot] = useState(false)
+  // The quick slot whose key is set, also one that is not on the layout.
+  const [settingKey, setSettingKey] = useState<string>()
   const [importing, setImporting] = useState(false)
   const [justSaved, setJustSaved] = useState(false)
   const [notSaved, setNotSaved] = useState<NotSavedReason>()
@@ -590,8 +594,9 @@ export function ComboPage({
         text={selected.text}
         hotkey={selected.hotkey}
         onChangeText={() => setWriting(true)}
-        onChangeKey={() => setSettingKey(true)}
+        onChangeKey={() => setSettingKey(selected.name)}
         onChooseSkill={() => setChoosing(true)}
+        onChangeSlot={() => setChangingSlot(true)}
         onRemove={removeSelected}
       />
     ),
@@ -668,8 +673,8 @@ export function ComboPage({
       setChoosing(true)
     },
     onPressKey: (name: string) => {
-      setSelectedNames([name])
-      setSettingKey(true)
+      if (layout?.slots.some((slot) => slot.name === name)) setSelectedNames([name])
+      setSettingKey(name)
     },
   }
 
@@ -867,8 +872,26 @@ export function ComboPage({
             change(setSkill(unlocked.slots, selected.name, code))
             setChoosing(false)
           }}
+          // One dialog at a time.
+          onChangeSlot={() => {
+            setChoosing(false)
+            setChangingSlot(true)
+          }}
           onRemove={removeSelected}
           onClose={() => setChoosing(false)}
+        />
+      )}
+      {changingSlot && unlocked && layout && selected && (
+        <ChangeSlotDialog
+          slot={selected.name}
+          quickSlots={layout.quickSlots}
+          cooldownSlots={layout.cooldownSlots}
+          onMove={(to) => {
+            change(changeSlotNumber(unlocked.slots, selected.name, to))
+            setSelectedNames([to])
+            setChangingSlot(false)
+          }}
+          onClose={() => setChangingSlot(false)}
         />
       )}
       {writing && unlocked && layout && selected?.skill && (
@@ -885,21 +908,21 @@ export function ComboPage({
           onClose={() => setWriting(false)}
         />
       )}
-      {settingKey && unlocked && layout && selected && (
+      {settingKey && unlocked && layout && (
         <ConnectedKeyDialog
           characters={keyCharacters}
           layout={{ class: className, spec }}
-          slot={slotNumber(selected.name)}
+          slot={slotNumber(settingKey)}
           keys={unlocked.slots.keys ?? {}}
           skillNames={Object.fromEntries(
             layout.quickSlots.map(({ name, skill }) => [slotNumber(name), skill?.name]),
           )}
           keyboard={keyboard}
           onUse={(key) => {
-            change(setKey(unlocked.slots, selected.name, key))
-            setSettingKey(false)
+            change(setKey(unlocked.slots, settingKey, key))
+            setSettingKey(undefined)
           }}
-          onClose={() => setSettingKey(false)}
+          onClose={() => setSettingKey(undefined)}
         />
       )}
       {importing && unlocked && layout && (

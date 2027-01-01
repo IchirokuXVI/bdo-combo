@@ -34,6 +34,8 @@ export type SkillDialogProps = {
   /** Given when the skills could not be read: the window says so, and "Try again" reads them again. */
   onReadAgain?: () => void
   onChoose: (code: string) => void
+  /** Moves the skill to another slot: opens a `ChangeSlotDialog` in place of this one. */
+  onChangeSlot: () => void
   /** Takes the slot off the layout. */
   onRemove: () => void
   onClose: () => void
@@ -53,8 +55,8 @@ function whereIs(code: string, slot: string, slots: readonly MiniatureSlot[]) {
 }
 
 /**
- * Chooses the skill of one slot of an unlocked layout, or takes the slot away
- * (mocks 30 and 33): a search, a map with the slot marked, and every skill
+ * Chooses the skill of one slot of an unlocked layout, moves it to another
+ * slot, or takes the slot away (mocks 30 and 33): a search, a map with the slot marked, and every skill
  * that fits the slot, with the slots it is already in. Where the tooltips do
  * not say which skills fit a quick slot, it lists them all and says that it
  * does not know. While those skills are read it
@@ -66,6 +68,7 @@ export function SkillDialog({
   skills,
   onReadAgain,
   onChoose,
+  onChangeSlot,
   onRemove,
   onClose,
 }: SkillDialogProps) {
@@ -108,9 +111,14 @@ export function SkillDialog({
             marked={slot}
           />
         </div>
-        <Button kind="other" onClick={onRemove}>
-          Remove slot
-        </Button>
+        <div className={styles.buttons}>
+          <Button kind="other" onClick={onChangeSlot}>
+            Move to another slot
+          </Button>
+          <Button kind="other" onClick={onRemove}>
+            Remove slot
+          </Button>
+        </div>
       </div>
       <div ref={list}>
         {found.length > 0 ? (

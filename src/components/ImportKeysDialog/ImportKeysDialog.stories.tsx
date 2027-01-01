@@ -172,9 +172,9 @@ export const FileRefused = meta.story({
   },
 })
 
-/** A layout with no quick slot has no key to import. */
+/** No quick slot on the layout: it has those that get a key (decision 0095, row 13). */
 export const NoQuickSlot = meta.story({
-  name: 'No quick slot',
+  name: 'No quick slot on the layout',
   args: { slots: { qs: [] } },
 })
 

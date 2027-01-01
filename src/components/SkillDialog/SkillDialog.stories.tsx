@@ -23,6 +23,7 @@ const meta = preview.meta({
     slots: layout.slots,
     skills: layout.skills,
     onChoose: fn(),
+    onChangeSlot: fn(),
     onRemove: fn(),
     onClose: fn(),
   },
@@ -130,6 +131,16 @@ export const ChooseByName = meta.story({
     await expect(canvas.getAllByRole('listitem')).toHaveLength(1)
     await userEvent.click(canvas.getByRole('button', { name: /Absolute: Black Moonlight/ }))
     await expect(args.onChoose).toHaveBeenCalledWith('3121')
+  },
+})
+
+/** Screen 218: the way to the slots, for a window opened from the list. */
+export const MoveToAnotherSlot = meta.story({
+  name: 'Move to another slot',
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Move to another slot' }))
+    await expect(args.onChangeSlot).toHaveBeenCalledOnce()
+    await expect(args.onRemove).not.toHaveBeenCalled()
   },
 })
 

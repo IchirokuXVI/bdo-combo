@@ -338,8 +338,9 @@ function slotList(context: Context, kind: SlotKind): ListSlot[] {
     const number = kind === 'cd' ? i : i + 1
     const name = slotName(kind, number)
     const slot = held.find((one) => one.slot === number)
-    if (!slot || !layout) return { name }
-    const hotkey = kind === 'qs' ? hotkeyOf(layout, number) : undefined
+    // A key is the slot's, also of one that is not on the layout.
+    const hotkey = kind === 'qs' && layout ? hotkeyOf(layout, number) : undefined
+    if (!slot) return { name, hotkey }
     if (slot.skill === null) return { name, placed: true, hotkey }
     // A quick slot has its key, and no text.
     const text = kind === 'cd' ? slotText(context, slot.skill) : undefined
@@ -357,6 +358,7 @@ function slotList(context: Context, kind: SlotKind): ListSlot[] {
         icon: iconOf(source, slot.skill),
         input: text && drawnText(text),
         cooldown: cooldownOf(source, slot.skill),
+        quickslot: source.info?.[slot.skill]?.quickslot,
       },
     }
   })

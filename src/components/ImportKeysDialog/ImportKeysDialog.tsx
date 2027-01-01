@@ -49,7 +49,7 @@ export type ImportFrom =
 export type ImportKept = { file?: File; read?: Read }
 
 export type ImportKeysDialogProps = {
-  /** The quick slots on the layout, with the keys the layout has now. */
+  /** The quick slots on the layout, and the keys the layout has now. */
   slots: Pick<LayoutSlots, 'qs' | 'keys'>
   /** Quick slot number → its skill, for the slots that have one. */
   skills: Readonly<Record<string, { code: string; name: string; icon?: string } | undefined>>
@@ -66,8 +66,8 @@ const keyText = (key: SlotKey | undefined) => (key ? keyLabel(key) : 'No key')
 
 /**
  * Import my keybinds (mocks 28 and 73 to 75; decision 0014, point 3): takes
- * the quick slot keys of one character and shows, for each quick slot on the
- * layout, its key now and after. With the game's folder the user picks a
+ * the quick slot keys of one character and shows the key now and after
+ * of each quick slot that is on the layout or has one of the two. With the game's folder the user picks a
  * character; without it, the character's settings file. It only reads, and
  * changes nothing until "Import keybinds". To set one key use a `KeyDialog`.
  */
@@ -119,9 +119,11 @@ export function ImportKeysDialog({ slots, skills, from, onImport, onClose }: Imp
   const keys = typeof result === 'object' && 'keys' in result ? result.keys : undefined
   const refused = typeof result === 'object' && 'refused' in result ? result.refused : undefined
   const who = character && characterLabel(character)
-  const none = slots.qs.length === 0
 
   const rows = keys ? importRows(slots, keys) : []
+  const shown = rows.filter(
+    ({ slot, now, after }) => now || after || slots.qs.some((one) => one.slot === slot),
+  )
   const leftOut = rows.flatMap((row) => leftOutText(row) ?? [])
   const changes = keys !== undefined && changesKeys(slots, keys)
 
@@ -130,28 +132,21 @@ export function ImportKeysDialog({ slots, skills, from, onImport, onClose }: Imp
       title="Import my keybinds"
       details="Uses the quick slot keys you set in the game."
       action="Import keybinds"
-      // With no quick slot there is nothing to import, whatever keys the layout holds.
-      actionUnavailable={none || !changes}
+      actionUnavailable={!changes}
       onAction={() => keys && onImport(keys)}
       onClose={onClose}
     >
-      {none && (
-        <p className={styles.text}>
-          This layout has no quick slot yet. Add one to the layout first: the import sets the keys
-          of the quick slots that are on it.
-        </p>
-      )}
-      {!none && folder && from.groups === 'failed' && (
+      {folder && from.groups === 'failed' && (
         <Message kind="problem" title="Your characters could not be read.">
           Check that the game's folder is still there, then open this window again.
         </Message>
       )}
-      {!none && folder && typeof from.groups === 'object' && everyone.length === 0 && (
+      {folder && typeof from.groups === 'object' && everyone.length === 0 && (
         <Message kind="problem" title="The game's folder has no character.">
           Start the game once with a character, close it, then open this window again.
         </Message>
       )}
-      {!none && folder && (from.groups === 'reading' || everyone.length > 0) && (
+      {folder && (from.groups === 'reading' || everyone.length > 0) && (
         <SelectField
           label="Character"
           fill
@@ -179,7 +174,7 @@ export function ImportKeysDialog({ slots, skills, from, onImport, onClose }: Imp
           onChange={setPicked}
         />
       )}
-      {!none && !folder && (
+      {!folder && (
         <>
           <p className={styles.text}>
             The game's folder is not connected. Choose the settings file of a character, and the
@@ -203,22 +198,22 @@ export function ImportKeysDialog({ slots, skills, from, onImport, onClose }: Imp
         </>
       )}
 
-      {!none && reading && (
+      {reading && (
         <p className={styles.note} role="status">
           {who ? `Reading the keys of ${who}` : 'Reading the file'}
         </p>
       )}
-      {!none && folder && who && (result === 'failed' || refused) && (
+      {folder && who && (result === 'failed' || refused) && (
         <Message kind="problem" title={`The keys of ${who} could not be read.`}>
           {refused ?? "Its settings file is not in the game's folder any more."}
         </Message>
       )}
 
-      {!none && keys && (
+      {shown.length > 0 && (
         <div>
-          <h3 className={styles.heading}>Keys of the quick slots on this layout</h3>
+          <h3 className={styles.heading}>Keys of the quick slots</h3>
           <ul className={styles.rows}>
-            {rows.map(({ slot, now, after }) => {
+            {shown.map(({ slot, now, after }) => {
               const skill = skills[slot]
               return (
                 <li key={slot} className={styles.row}>
@@ -253,7 +248,7 @@ export function ImportKeysDialog({ slots, skills, from, onImport, onClose }: Imp
           </ul>
         </Message>
       )}
-      {!none && keys && (
+      {keys && (
         <p className={styles.note}>
           {changes
             ? 'Only the keys of this layout change. Your game files stay as they are.'

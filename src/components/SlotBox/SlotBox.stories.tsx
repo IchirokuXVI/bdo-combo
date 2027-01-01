@@ -4,7 +4,7 @@ import { SlotBox } from './SlotBox.tsx'
 
 const meta = preview.meta({
   component: SlotBox,
-  args: { name: 'C1', onChangeText: fn(), onChangeKey: fn(), onChooseSkill: fn(), onRemove: fn() },
+  args: { name: 'C1', onChangeText: fn(), onChangeKey: fn(), onChooseSkill: fn(), onChangeSlot: fn(), onRemove: fn() },
 })
 
 /** Mock 37: a slot just dropped. Both buttons work; there is no text to change yet. */
@@ -27,6 +27,18 @@ export const QuickSlotWithSkill = meta.story({
     await userEvent.click(canvas.getByRole('button', { name: 'ALT + F12, change the key' }))
     await expect(args.onChangeKey).toHaveBeenCalledOnce()
     await expect(args.onChangeText).not.toHaveBeenCalled()
+  },
+})
+
+/** Screen 217: the number is a button. With the focus, two arrows are over it. */
+export const ChangeTheSlot = meta.story({
+  name: 'Change the slot',
+  args: { name: 'C20', skillName: 'Beheading the Dead', text: 'SFT+E' },
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.tab()
+    await expect(canvas.getByRole('button', { name: 'C20, change the slot' })).toHaveFocus()
+    await userEvent.keyboard('{Enter}')
+    await expect(args.onChangeSlot).toHaveBeenCalledOnce()
   },
 })
 

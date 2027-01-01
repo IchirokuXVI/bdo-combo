@@ -129,7 +129,7 @@ too far apart to know which slot is which. Drawn in mocks 30, 31, 33 and 37.
 |---|---|
 | Slot names | C1 to C20 for cooldown slots, Q1 to Q20 for quickslots, the same in the picture, the list and every message |
 | Numbers on the picture | every slot shows its name while the layout is unlocked, except a quick slot that shows its key; locked, no slot does |
-| Box beside a slot | opens when a slot is dropped, or when a slot is clicked without dragging it, while exactly one slot is selected. Shows its name, its skill, the text of its skill or the key of a quick slot, with "Choose skill" and "Remove" |
+| Box beside a slot | opens when a slot is dropped, or when a slot is clicked without dragging it, while exactly one slot is selected. Shows its name, its skill, the text of its skill or the key of a quick slot, with "Choose skill" and "Remove". Its name is a button that changes the slot ("Changing the slot of a skill") |
 | Same slot marked twice | each selected slot is amber in the picture and in the list |
 | Map in the skill window | a small map of the layout with the slot marked, for when the window was opened from the list |
 
@@ -769,6 +769,30 @@ What is written: [saved-data.md](saved-data.md), "Changing".
 | A step the files do not know | a combo with such a step opens all the same. The step shows what is saved, its code or its number, counts as a skill with no timings, and can be moved or removed |
 | Phone | one column: the combo, then the lists, then Buffs and Checks. A skill is selected with a tap, then dragged. The bar of the selected skill has its text, then Hits, then Clone and Remove side by side |
 
+## Changing the slot of a skill
+
+From [decision 0095](decisions/0095-several-slots-and-any-slot.md), rows 8 to
+12; screens 215 to 217. The rules are in `src/data/layoutEditing.ts`
+(`changeSlotNumber`, `stopsChange`).
+
+| Detail | Rule |
+|---|---|
+| Where | the slot's name in the box beside it, and "Move to another slot" in the skill window, which the new window takes the place of |
+| Window | "Move Q4 to another slot", then "Quick slot with Ninja Step III. Its icon stays where it is on the layout.", or "Quick slot with no skill yet. Its place on the layout stays." |
+| Shows | the 20 quick slots with their keys, and the 20 cooldown slots, on the layout or not. This slot says "Now" |
+| Chosen at the start | none: "No slot chosen", and "Move skill" is "not available" |
+| What changes | the number only. The icon keeps its place, a key its number, a text its skill |
+| The other slot is on the layout | the two change numbers, also when one of them has no skill |
+| Cannot be chosen | a slot with which a skill would go from a cooldown slot to a quick slot that its tooltip says it does not work from, this slot's skill or the other's. One that is in a quick slot already can go to another. A skill with no tooltip data, and a slot with no skill, can go anywhere. Screen readers hear which skill it is |
+| A free slot | "Q6 is free", "Ninja Step III moves to Q6, which has the key F1. Q4 is left with no skill and leaves the layout." With no skill: "This slot becomes Q6, which has the key F1. Q4 leaves the layout." |
+| A slot with a skill | "Q6 has Prime: Malicious Cut", "The two skills change places: Ninja Step III gets Q6 and the key F1, Prime: Malicious Cut gets Q8 and the key F3." A slot with no key: only its name |
+| A slot of the layout with no skill | "Q6 has no skill yet", "The two slots change places." |
+| The button | "Move skill", or "Move slot" for a slot with no skill. It changes the layout as any edit: Save changes saves it |
+| After it | the slot is still selected, under its new name |
+| A combo on the layout | its steps go with the skill ([saved-data.md](saved-data.md), "Save changes of a layout") |
+
+Agent, 2027-01-01, from the build: the texts for a slot with no skill.
+
 ## Quick slot keys
 
 Approved by the owner on 2026-12-20 with mocks 54 to 57. The rules are in
@@ -780,7 +804,8 @@ Approved by the owner on 2026-12-20 with mocks 54 to 57. The rules are in
 | The key is at the top of the quick slot's icon, also on cooldown and on the full screen: "8", "ALT + 8", "Shift" for left Shift. It is above the texts of the slots over it | layout view |
 | A key is drawn at every zoom: 14 px on an icon of 44 px or more on the screen, and smaller with the icon under that ([decision 0046](decisions/0046-whole-screen-view-and-texts-at-every-zoom.md), point 5). Unlocked, a quick slot with a key shows the key and not its name. Screen readers hear the key: "Q8, Ninja Step, ALT + 8" | layout view |
 | With no key: the slot's name while the layout is unlocked, nothing while it is locked | layout view |
-| The list of quick slots has a column with the keys. Unlocked, the key of each slot on the layout is a button, "Set key" with none | Layout tab |
+| The list of quick slots has a column with the keys, also of slots that are not on the layout. Unlocked, the key of every quick slot is a button, "Set key" with none ([decision 0095](decisions/0095-several-slots-and-any-slot.md), row 12) | Layout tab |
+| A key belongs to the number of its quick slot. It stays when the slot leaves the layout, and the slot has it again when it comes back | layout editing |
 | Unlocked, the list of quick slots has the button "Import my keybinds" right of its title, or under it where there is no room. See "Import my keybinds" | Layout tab |
 | The cards never show keys | cards |
 | The window "Key for Q11" opens from the list, and from the box beside the slot, also when the slot has no skill | layout editing |
@@ -841,11 +866,11 @@ are in `src/data/importKeys.ts`.
 | In every other state of the folder | "The game's folder is not connected. Choose the settings file of a character, and the app reads its quick slot keys from it.", then the button "Choose the character's gameVariable.xml" with the chosen file's name and size, and where the file is. The file is read in the browser (0041, row 15) |
 | Connecting from here | under the file button, "Or pick a character by its name:" with Connect folder, Allow access or Try again, as in the key picker. None in a browser that cannot open folders. Connect folder explains first, in place of this dialog; after Cancel the dialog is back with the chosen file and its table still there ("One dialog at a time") |
 | On a phone | not reached: a phone has no Unlock, so the button never shows. The one-column dialog of mock 75 shows only when a wide window with the layout unlocked is made narrower than 768 px |
-| The table | "Keys of the quick slots on this layout": one row for each quick slot on the layout, with or without a skill, by its number: the slot's name, its skill's icon, its key now, an arrow, its key after. Two columns, one in a window as narrow as a phone. "No key" for none |
+| The table | "Keys of the quick slots": one row for each quick slot on the layout, with or without a skill, and for any other that has a key now or after, by its number: the slot's name, its skill's icon, its key now, an arrow, its key after. Two columns, one in a window as narrow as a phone. "No key" for none |
 | A slot | takes the key the character has on that quick slot. With none on the character it ends with no key, also when the layout had one |
-| A quick slot that is not on the layout | gets no key |
+| A quick slot that is not on the layout | the same: the import covers all 20 (0095, row 13) |
 | A key a quick slot cannot have | left out: the slot ends with no key. Such a key is one the picker cannot set ("Quick slot keys"): a key that is not on the drawn keyboard, or F4, Tab, Space or left Shift with ALT |
-| The same key on two quick slots of the character | the lower slot takes it, and the higher one ends with no key: two slots of a layout never have the same key. 8 and ALT + 8 are two keys |
+| The same key on two quick slots of the character | a quick slot on the layout takes it before one that is not; of equals, the lower. The other ends with no key (0095, row 13): two slots of a layout never have the same key. 8 and ALT + 8 are two keys |
 | Keys left out | a message under the table, "1 key is left out" or "2 keys are left out", with one line for each: "Q2: The key with code 192 cannot be the key of a quick slot here.", "Q2: ALT + Tab cannot be the key of a quick slot here.", "Q3: 1 is also the key of Q1 on this character. Q1 keeps it." |
 | Under the table | "Only the keys of this layout change. Your game files stay as they are." |
 | Import keybinds | replaces every key of the layout with those of the table, and closes the dialog. It changes the layout as any edit: Save changes saves it, and leaving asks first |
@@ -854,14 +879,16 @@ are in `src/data/importKeys.ts`.
 | The keys of a character cannot be read | "The keys of Sample Ninja A could not be read." with the reason: "The ShortcutKey block is of version 14. The app knows only version 15." (0041, row 17), "The file has no ShortcutKey block.", or "Its settings file is not in the game's folder any more." |
 | A picked file cannot be used | "This file cannot be used." with the same reasons, or "The file could not be read. Choose it again." |
 | The characters cannot be read | "Your characters could not be read." with "Check that the game's folder is still there, then open this window again."; with none in the folder, "The game's folder has no character." |
-| A layout with no quick slot | "This layout has no quick slot yet. Add one to the layout first: the import sets the keys of the quick slots that are on it." Import keybinds is "not available", whatever keys the record holds |
+| A layout with no quick slot | the keys are imported like any others: the slots have them once they are on the layout |
 | Nothing is written | the app only reads the game's files here. A game file changes only when a layout is applied ("Applying a layout") |
 
 Worked example. The layout has quick slots 1, 2, 3 and 7, with 7 on quick
 slot 7. The character has 1 on quick slot 1, the key with code 192 on 2, 1
-on 3, nothing on 7, and F5 on 8. After the import the layout's `keys` is
-`{"1": {"keyCode": 49}}`: quick slot 2 has a key no quick slot can have,
-3 has the key of 1, 7 has none on the character, and 8 is not on the layout.
+on 3, nothing on 7, F5 on 8, and F5 on 5. After the import the layout's
+`keys` is `{"1": {"keyCode": 49}, "5": {"keyCode": 116}}`: quick slot 2 has a
+key no quick slot can have, 3 has the key of 1, 7 has none on the character,
+and 5 and 8, neither on the layout, have the same key, so the lower takes it.
+With 8 on the layout, 8 would take F5 and 5 would have none.
 
 ## Change combo and Change layout
 
@@ -1275,7 +1302,7 @@ that builds it also rewrites the sections it names.
 
 | Decision | Mocks | Sections |
 |---|---|---|
-| [0095](decisions/0095-several-slots-and-any-slot.md), rows 8 to 20: move a skill to another slot number, a skill in a slot that is not on the layout | 215 to 220 | "Telling slots apart while editing", "Skills in a layout of a class with no research", "Details that come from the approved mocks", "Quick slot keys", "Import my keybinds", "Applying a layout" |
+| [0095](decisions/0095-several-slots-and-any-slot.md), rows 14 to 20: a skill in a slot that is not on the layout | 218 to 220 | "Telling slots apart while editing", "Skills in a layout of a class with no research", "Details that come from the approved mocks", "Quick slot keys", "Import my keybinds", "Applying a layout" |
 
 ## Open questions
 
@@ -1320,13 +1347,8 @@ that builds it also rewrites the sections it names.
   [decision 0041](decisions/0041-applying-a-layout-and-importing-keys.md).
   The owner accepted it on 2026-12-22 without speaking of these; each has
   the default taken:
-  - Which quick slots the import covers. Default: every quick slot on the
-    layout, with or without a skill (row 28). The other option: only those
-    with a skill.
   - A key that is left out. Default: the slot ends with no key (row 29). The
     other option keeps the key the layout had.
-  - The same key on two quick slots of the character. Default: the lower
-    slot takes it (row 30). The other option gives it to neither.
   - The character chosen at the start. Default: the one the key picker
     showed last, else the first of the list (row 31). The other option
     chooses none.

@@ -1,7 +1,17 @@
 // The worked example of app-screens.md, "Spacing and the grid", and the rules
 // of decision 0020.
 import { describe, expect, test } from 'vitest'
-import { drawnAt, duplicates, movedTogether, removeSlot, savedAt, setKey, setSkill } from './layoutEditing.ts'
+import {
+  changeSlotNumber,
+  drawnAt,
+  duplicates,
+  movedTogether,
+  removeSlot,
+  savedAt,
+  setKey,
+  setSkill,
+  stopsChange,
+} from './layoutEditing.ts'
 
 describe('the position of a slot', () => {
   test('is saved with the spacing taken out', () => {
@@ -71,12 +81,69 @@ describe('the text of a skill', () => {
 })
 
 describe('the key of a quick slot', () => {
-  test('stays when its skill changes, and goes away with the slot', () => {
-    // saved-data.md: the key belongs to the slot, not to its skill.
+  test('stays when its skill changes, and when the slot leaves the layout', () => {
+    // saved-data.md: the key belongs to the number of the slot.
     const at = { dx: 0, dy: 0 }
     const slots = { cd: [], qs: [{ slot: 7, skill: 'BS', ...at }] }
     const set = setKey(slots, 'Q7', { keyCode: 56 })
     expect(setSkill(set, 'Q7', 'M').keys).toEqual({ 7: { keyCode: 56 } })
-    expect(removeSlot(set, 'Q7').keys).toBeUndefined()
+    expect(removeSlot(set, 'Q7').keys).toEqual({ 7: { keyCode: 56 } })
+  })
+})
+
+// Decision 0095, rows 9 to 12.
+describe('another number for a slot', () => {
+  const keys = { 6: { keyCode: 112 }, 8: { keyCode: 114 } }
+
+  test('leaves its place, and the key of the free number it takes', () => {
+    const slots = { cd: [], qs: [{ slot: 4, skill: 'NS', dx: 50, dy: 0 }], keys }
+    expect(changeSlotNumber(slots, 'Q4', 'Q6')).toEqual({
+      cd: [],
+      qs: [{ slot: 6, skill: 'NS', dx: 50, dy: 0 }],
+      keys,
+    })
+  })
+
+  test('is swapped with a slot that has it; places and keys stay', () => {
+    const slots = {
+      cd: [],
+      qs: [
+        { slot: 6, skill: 'MC', dx: 0, dy: 0 },
+        { slot: 8, skill: 'NS', dx: 50, dy: 0 },
+      ],
+      keys,
+    }
+    expect(changeSlotNumber(slots, 'Q8', 'Q6')).toEqual({
+      cd: [],
+      qs: [
+        { slot: 8, skill: 'MC', dx: 0, dy: 0 },
+        { slot: 6, skill: 'NS', dx: 50, dy: 0 },
+      ],
+      keys,
+    })
+  })
+
+  test('can be one of the other kind', () => {
+    // C6 is SlotNo 5.
+    const slots = {
+      cd: [{ slot: 5, skill: 'HA', dx: 0, dy: 0 }],
+      qs: [{ slot: 6, skill: 'MC', dx: 50, dy: 0 }],
+    }
+    expect(changeSlotNumber(slots, 'C6', 'Q6')).toEqual({
+      cd: [{ slot: 5, skill: 'MC', dx: 50, dy: 0 }],
+      qs: [{ slot: 6, skill: 'HA', dx: 0, dy: 0 }],
+    })
+  })
+
+  test('is refused when either skill would come to a quick slot it does not work from', () => {
+    const no = { name: 'C6', skill: { quickslot: false } }
+    const unknown = { name: 'C7', skill: {} }
+    const quick = { name: 'Q8', skill: { quickslot: true } }
+    expect(stopsChange(no, quick)).toBe(no)
+    expect(stopsChange(quick, no)).toBe(no)
+    expect(stopsChange(no, unknown)).toBeUndefined()
+    expect(stopsChange(quick, { name: 'Q13', skill: { quickslot: false } })).toBeUndefined()
+    expect(stopsChange(unknown, quick)).toBeUndefined()
+    expect(stopsChange<{ name: string; skill?: object }>({ name: 'Q9' }, quick)).toBeUndefined()
   })
 })
