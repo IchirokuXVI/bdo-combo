@@ -20,7 +20,7 @@ import { asDrawn } from './layoutSpacing.ts'
 import { cardLink, isSavedId, ownLinks } from './links.ts'
 import { picture } from './miniatureView.ts'
 import { ADD_ONS } from './parameterTicks.ts'
-import { defaultParameters, type Parameters } from './parameters.ts'
+import { defaultParameters, hasSetStats, type Parameters } from './parameters.ts'
 import {
   COMBO_SOURCES,
   LAYOUTS,
@@ -115,13 +115,26 @@ function buffName(source: ComboSource, seq: string, code: string): string {
 
 /**
  * The message when the user's attack speed does not fit a combo (mock 112;
- * 0058, point 15): `detail` for the combo's own page, `lines` for a card.
+ * 0058, point 15): `detail` for the combo's own page, `lines` for a card. None
+ * while the user has set no stats: they never set that speed (0094, point 12).
  */
-export function speedNote(source: ComboSource, entry: ComboInput, scored: ScoredCombo) {
-  return speedMessage(scored, {
-    skill: (code) => skillName(source, code),
-    buff: (code) => buffName(source, entry.seq, code),
-  })
+export function speedNote(
+  source: ComboSource,
+  entry: ComboInput,
+  scored: ScoredCombo,
+  parameters: Parameters,
+  /** The page shows the figures for other stats than these. */
+  elsewhere = false,
+) {
+  if (!hasSetStats(parameters, specFolder(source))) return undefined
+  return speedMessage(
+    scored,
+    {
+      skill: (code) => skillName(source, code),
+      buff: (code) => buffName(source, entry.seq, code),
+    },
+    elsewhere,
+  )
 }
 
 /**
@@ -197,7 +210,7 @@ export function browseItems(
         const shown = layoutById.get(cardLink(own)?.layout ?? '')
         const scored = parameters ? comboScore(source, entry, parameters) : undefined
         const score = scored?.result
-        const note = scored && speedNote(source, entry, scored)
+        const note = parameters && scored ? speedNote(source, entry, scored, parameters) : undefined
         return {
           key: `combo:${linkId}`,
           id: linkId,

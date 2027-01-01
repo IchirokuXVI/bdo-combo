@@ -79,10 +79,10 @@ export function endView(setting: EndSetting, parameters: Parameters, loop: boole
   const monsters = zone ? monstersOf(zone.name) : []
   const reasons: EndView['reasons'] = {}
   if (!gaveApAndMonster(parameters)) {
-    reasons.damage = noAp ? 'Set your AP in Parameters' : 'Set your monster in Parameters'
+    reasons.damage = noAp ? 'Set your AP in Stats' : 'Set your monster in Stats'
   }
-  if (noAp) reasons.monster = 'Set your AP in Parameters'
-  else if (!zone) reasons.monster = 'Choose a zone in Parameters'
+  if (noAp) reasons.monster = 'Set your AP in Stats'
+  else if (!zone) reasons.monster = 'Choose a zone in Stats'
   else if (needsBlessing(zone.name)) reasons.monster = 'The zone needs a blessing'
   else if (monsters.length === 0) reasons.monster = 'No measured HP for this zone yet'
 
@@ -106,7 +106,7 @@ export function endView(setting: EndSetting, parameters: Parameters, loop: boole
     const usable = hitPoints !== undefined && hitPoints > 0
     return {
       ...base,
-      help: 'Counted with your AP and the monster of Parameters.',
+      help: 'Counted with your AP and the monster of Stats.',
       end: usable ? { kind: 'damage', hitPoints } : undefined,
       asks: usable ? undefined : { kind: 'info', what: 'Type a total damage.', text: 'Such as 2,000,000.' },
       text: usable ? `ends at ${wholeNumber(hitPoints)} damage` : '',
@@ -154,7 +154,7 @@ export function noComboSaid(problem: NoCombo, { style, start, waits, end }: Aske
     case 'no-skills':
       return said('Every skill is excluded.', 'Take some out in Choose skills.')
     case 'no-hit-points':
-      return said('Your AP does no damage to this monster.', 'Check your AP in Parameters.')
+      return said('Your AP does no damage to this monster.', 'Check your AP in Stats.')
     case 'too-long': {
       const takes = `takes about ${Math.round(problem.seconds)} s.`
       const most = `A generated combo ends after ${LONGEST} s at most.`

@@ -2,6 +2,8 @@
 // reads them, and how they are made, changed, removed and compared. No
 // storage and no component. The rules: specs/saved-data.md.
 import type { LayoutSlots } from './layoutEditing.ts'
+import type { Parameters } from './parameters.ts'
+import { parametersIn } from './parametersKept.ts'
 import { canBeSet, sameKey, type SlotKey } from './quickSlotKeys.ts'
 import { keysInNumbers, seqInNumbers, slotsInNumbers } from './skillCodes.ts'
 import type { ComboEntry, Layout, LayoutSlot, Link } from './researchData.ts'
@@ -22,7 +24,15 @@ type ItemData = {
   characters: readonly string[]
 }
 
-export type ComboData = ItemData & { entry: Omit<ComboEntry, 'id' | 'name'> }
+export type ComboData = ItemData & {
+  entry: Omit<ComboEntry, 'id' | 'name'>
+  /**
+   * The user's stats when the combo builder last saved it, with the add-ons
+   * of its own class and spec only (decision 0094, point 10). A note: only
+   * its page uses them.
+   */
+  stats?: Parameters
+}
 export type LayoutData = ItemData & { entry: LayoutSlots }
 
 /** One end of a link: a saved item, or a ready-made one. */
@@ -164,8 +174,10 @@ const isLinkEnd = (value: unknown) =>
   isObject(value) && isFilled(value.saved) !== isFilled(value.shipped)
 
 const DATA_CHECKS: Record<RecordKind, (data: Json) => boolean> = {
-  combo: ({ entry, ...data }) =>
+  combo: ({ entry, stats, ...data }) =>
     isItem(data) &&
+    // Its parts are read one by one: a zone that is gone does not lose the combo.
+    isOptional(stats, isObject) &&
     isObject(entry) &&
     (entry.kind === 'combo' || entry.kind === 'loop') &&
     isText(entry.seq) &&
@@ -227,6 +239,12 @@ function inNumbers(record: SavedRecord): SavedRecord {
   return record
 }
 
+/** A record whose stats, if it has any, are read part by part, as those kept in the browser are. */
+function withReadStats(record: SavedRecord): SavedRecord {
+  if (!isLive(record, 'combo') || !record.data.stats) return record
+  return { ...record, data: { ...record.data, stats: parametersIn(record.data.stats) } }
+}
+
 /**
  * Turns unknown text into a record of the current version, or says why it
  * cannot. Every way a record comes in goes through here.
@@ -256,7 +274,7 @@ export function readRecord(text: string): ReadResult {
     record.deletedAt !== undefined
       ? isTime(record.deletedAt) && record.data === undefined
       : isObject(record.data) && DATA_CHECKS[record.kind as RecordKind](record.data)
-  return valid ? { ok: true, record: inNumbers(value as SavedRecord) } : damaged
+  return valid ? { ok: true, record: inNumbers(withReadStats(value as SavedRecord)) } : damaged
 }
 
 // ----------------------------------------------------- making and changing
@@ -403,6 +421,8 @@ export type BuiltCombo = {
   /** Skill numbers separated by spaces; `~X` is a wait before X. */
   seq: string
   loop: boolean
+  /** The user's stats now, with the add-ons of the combo's class and spec only. */
+  stats?: Parameters
 }
 
 /** The `entry` of a combo saved from the builder: the user's own, so its timings are on. */
@@ -430,6 +450,7 @@ export function saveBuilt(
       ...(combo.from !== undefined && { from: combo.from }),
       characters,
       entry: builtEntry(combo, make.now),
+      ...(combo.stats && { stats: combo.stats }),
     },
     make,
   )
@@ -453,7 +474,11 @@ export function changeBuilt(
   const changed = {
     ...saved,
     updatedAt: later(saved, now),
-    data: { ...saved.data, entry: builtEntry(combo, now) },
+    data: {
+      ...saved.data,
+      entry: builtEntry(combo, now),
+      ...(combo.stats && { stats: combo.stats }),
+    },
   }
 
   const was = skillsOfSeq(saved.data.entry.seq)
@@ -502,6 +527,37 @@ export function newLayout(
     { name, class: className, spec, characters, entry: { cd: [], qs: [] } },
     make,
   )
+}
+
+/**
+ * Saves what a shared link holds: its combo, its layout and the link between
+ * them, with new ids, so nothing of the user is replaced. The name is that of
+ * `named`, the item the user is asked about; the other keeps its own. The
+ * shared stats stay as those the combo was made with (decision 0093, point 8).
+ */
+export function saveShared(
+  shared: readonly LiveRecord<'combo' | 'layout' | 'link'>[],
+  named: 'combo' | 'layout',
+  { name, characters }: Choices,
+  make: Making,
+): { write: SavedRecord[]; ids: { combo?: string; layout?: string } } {
+  const newIds = new Map(shared.map(({ id }) => [id, make.newId()]))
+  const end = (one: LinkEnd): LinkEnd => ('saved' in one ? { saved: newIds.get(one.saved)! } : one)
+  const ids: { combo?: string; layout?: string } = {}
+  const write = shared.map((record) => {
+    const changed = { ...record, id: newIds.get(record.id)!, updatedAt: make.now.toISOString() }
+    if (record.kind === 'link') {
+      const { data } = record
+      return { ...changed, data: { ...data, combo: end(data.combo), layout: end(data.layout) } } as SavedRecord
+    }
+    ids[record.kind] = changed.id
+    const { data } = record
+    return {
+      ...changed,
+      data: { ...data, characters, ...(record.kind === named && { name }) },
+    } as SavedRecord
+  })
+  return { write, ids }
 }
 
 /** A saved item with another name or other characters. */

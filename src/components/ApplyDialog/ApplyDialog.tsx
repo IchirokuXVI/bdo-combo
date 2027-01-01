@@ -12,6 +12,7 @@ import { Button } from '../Button/Button.tsx'
 import { ChoiceRows } from '../ChoiceRows/ChoiceRows.tsx'
 import { Dialog } from '../Dialog/Dialog.tsx'
 import { FileButton } from '../FileButton/FileButton.tsx'
+import { TEXT_ROWS } from '../FullScreen/fullScreenRules.ts'
 import { Message } from '../Message/Message.tsx'
 import { SelectField } from '../SelectField/SelectField.tsx'
 import { Stepper } from '../Stepper/Stepper.tsx'
@@ -120,7 +121,7 @@ function typedScreen(width: string, height: string, scale: string): Screen | und
 /** Exactly what will be written, in sentences. */
 function summary(
   facts: ApplyFacts,
-  { cooldown, quick }: Pick<ApplyChoices, 'cooldown' | 'quick'>,
+  { cooldown, inputs, quick }: Pick<ApplyChoices, 'cooldown' | 'inputs' | 'quick'>,
   /** "General", or "General of account 1000001". */
   where: string,
   who: string,
@@ -142,9 +143,9 @@ function summary(
     const keys =
       quick && facts.keys > 0 ? `, and sets the key of ${count(facts.keys, 'quick slot')}` : ''
     sentences.push(`${who} it puts a skill in ${slots}${keys}.`)
-    if (cooldown && facts.texts > 0) {
+    if (inputs) {
       sentences.push(
-        `It writes the input guide text of ${count(facts.texts, 'skill')} the layout sets one for.`,
+        `It shows the input of ${count(facts.texts, 'skill')} under ${facts.texts === 1 ? 'its cooldown slot' : 'their cooldown slots'}, in place of any note there.`,
       )
     }
     // The cooldown slots the layout gives no skill (owner, 2026-12-22).
@@ -166,10 +167,14 @@ function summary(
 }
 
 /**
- * Apply layout (mocks 69 to 72): which of the game's layouts to overwrite,
+ * Apply layout (mocks 69 to 72): which of the game's layouts to update,
  * with which spacing and on which screen, and whether to also write the
- * cooldown slots, the quick slots and their keys of one character. The
- * cooldown slots the layout gives no skill are then emptied. With the
+ * cooldown slots, with or without the skill inputs under them, and the quick
+ * slots and their keys of one character. The
+ * cooldown slots the layout gives no skill are then emptied. The skill inputs
+ * need room under each row, so they raise Rows, and say so, with a button
+ * that puts it back; the user's own notes the game may not show right are a
+ * warning. With the
  * game's folder the app writes the files, only after the user ticks that the
  * game is closed, and asks again after an attempt that wrote nothing. Without
  * it the user picks their own files, and downloads each changed one from its
@@ -196,8 +201,13 @@ export function ApplyDialog({
   const several = accounts.length > 1
 
   const [target, setTarget] = useState<GameLayout>('general')
-  const [spacing, setSpacing] = useState(startSpacing)
+  /** As the user set it: `spacing` below is what is written. */
+  const [ownSpacing, setOwnSpacing] = useState(startSpacing)
+  // The user set Rows with the inputs on, or left it as it was: it is not raised again.
+  const [keepsRows, setKeepsRows] = useState(false)
   const [cooldown, setCooldown] = useState(false)
+  const [wantsInputs, setWantsInputs] = useState(false)
+  const [showsTexts, setShowsTexts] = useState(false)
   const [quick, setQuick] = useState(false)
   // Not chosen by the user yet: the one that alone fits, also when the
   // characters are read after the dialog opened.
@@ -214,6 +224,7 @@ export function ApplyDialog({
   const [changed, setChanged] = useState<readonly ChangedFile[]>()
   // The number of the last check of each file: an older one that ends later is not shown.
   const checks = useRef({ account: 0, character: 0 })
+  const inputsPart = useRef<HTMLDivElement>(null)
 
   const known = game?.screen
   const asks = !folder || (game !== undefined && !known)
@@ -226,6 +237,10 @@ export function ApplyDialog({
       : undefined
   const noCooldown = facts.noCooldown ?? noCharacter
   const noQuick = facts.noQuick ?? noCharacter
+  // The texts stand under the cooldown slots: only with those (decision 0097).
+  const inputs = wantsInputs && cooldown && !facts.noInputs
+  const raisesRows = inputs && !keepsRows && ownSpacing.rows < TEXT_ROWS
+  const spacing = raisesRows ? { ...ownSpacing, rows: TEXT_ROWS } : ownSpacing
   const contents = cooldown || quick
   const chosen = contents ? characters.find((one) => one.id === character) : undefined
   // Whose layout is written: the character's account, else the one chosen, else the only one.
@@ -273,7 +288,11 @@ export function ApplyDialog({
     if (result.kind === 'same') {
       // Only what was compared may be called the same.
       const left = [
-        ...(cooldown ? [] : ['the cooldown slots and their input guide']),
+        ...(cooldown
+          ? inputs
+            ? []
+            : ['the skill inputs']
+          : ['the cooldown slots and their skill inputs']),
         ...(quick ? [] : ['the quick slots and their keys']),
       ]
       return onApplied(
@@ -284,7 +303,7 @@ export function ApplyDialog({
             }
           : {
               title: `Nothing was written: what you chose to apply is already in ${where(result.account)}.`,
-              text: `Not compared: ${left.join(', and ')}. To apply them too, turn on their "Overwrite" choice.`,
+              text: `Not compared: ${left.join(', and ')}. To apply them too, turn on their choice.`,
             },
       )
     }
@@ -323,7 +342,7 @@ export function ApplyDialog({
 
   async function act() {
     if (!screen) return
-    const choices: ApplyChoices = { target, spacing, screen, cooldown, quick }
+    const choices: ApplyChoices = { target, spacing, screen, cooldown, inputs, quick }
     setBusy(true)
     setProblem(undefined)
     try {
@@ -424,7 +443,7 @@ export function ApplyDialog({
       )}
 
       <ChoiceRows
-        label="Which game layout should it overwrite?"
+        label="Which game layout should it update?"
         shown
         beside
         options={targets.map((id) => ({
@@ -440,13 +459,16 @@ export function ApplyDialog({
           label="Rows"
           what="space between rows"
           value={spacing.rows}
-          onChange={(rows) => setSpacing({ ...spacing, rows })}
+          onChange={(rows) => {
+            setOwnSpacing({ ...ownSpacing, rows })
+            if (inputs) setKeepsRows(true)
+          }}
         />
         <Stepper
           label="Columns"
           what="space between columns"
           value={spacing.columns}
-          onChange={(columns) => setSpacing({ ...spacing, columns })}
+          onChange={(columns) => setOwnSpacing({ ...ownSpacing, columns })}
         />
       </div>
 
@@ -480,14 +502,73 @@ export function ApplyDialog({
 
       <div className={styles.part}>
         <Toggle
-          label="Overwrite the cooldown slots on my character"
+          label="Update the cooldown slots on my character"
           help={noCooldown}
           checked={cooldown && !noCooldown}
           unavailable={noCooldown !== undefined}
           onChange={(on) => choose({ cooldown: on, quick })}
         />
+        <div ref={inputsPart} className={`${styles.part} ${styles.under}`}>
+          <Toggle
+            label="Show skill inputs in-game"
+            help={
+              noCooldown
+                ? undefined
+                : (facts.noInputs ??
+                  (cooldown
+                    ? 'Replaces the notes the character has for these skills.'
+                    : 'Only with the cooldown slots updated.'))
+            }
+            checked={inputs}
+            unavailable={!cooldown || facts.noInputs !== undefined}
+            onChange={(on) => {
+              setWantsInputs(on)
+              setProblem(undefined)
+            }}
+          />
+          {raisesRows && (
+            <Message
+              kind="information"
+              outline="quiet"
+              title={`Your row spacing was adjusted to ${TEXT_ROWS}% to make room for the skill inputs.`}
+              action={
+                <Button
+                  kind="minor"
+                  onClick={() => {
+                    setKeepsRows(true)
+                    // This button goes away with its message.
+                    inputsPart.current?.querySelector('button')?.focus()
+                  }}
+                >
+                  Leave it at {ownSpacing.rows}%
+                </Button>
+              }
+            />
+          )}
+          {inputs && facts.unsureTexts.length > 0 && (
+            <Message
+              kind="information"
+              title="You have text in skill inputs that might not be shown properly in-game."
+              action={
+                <Button kind="minor" onClick={() => setShowsTexts(!showsTexts)}>
+                  {showsTexts ? 'Hide texts' : 'Show texts'}
+                </Button>
+              }
+            >
+              {showsTexts && (
+                <ul className={styles.texts}>
+                  {facts.unsureTexts.map(({ name, text }) => (
+                    <li key={name}>
+                      {name}: {text}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </Message>
+          )}
+        </div>
         <Toggle
-          label="Overwrite the quick slots and their keys"
+          label="Update the quick slots and their keys"
           help={noQuick}
           checked={quick && !noQuick}
           unavailable={noQuick !== undefined}
@@ -561,7 +642,7 @@ export function ApplyDialog({
       <p className={styles.note}>
         {summary(
           facts,
-          { cooldown, quick },
+          { cooldown, inputs, quick },
           `${gameLayoutName(target)}${whichAccount}`,
           folder ? `On ${chosen?.name ?? 'the character'}` : "In the character's file",
           folder

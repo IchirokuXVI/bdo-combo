@@ -3,7 +3,7 @@
 // `comboPageData`, `layoutPageData`).
 import type { LibraryItem } from '../pages/Library/LibraryPage.tsx'
 import { browseItems, FIRST_PARAMETERS } from './browse.ts'
-import { comboPageData, drawnInputs, layoutPageData } from './comboPage.ts'
+import { comboPageData, drawnInputs, layoutPageData, ownNotes } from './comboPage.ts'
 import {
   COMBO_SOURCES,
   LAYOUTS,
@@ -24,6 +24,7 @@ import { nameOrClass, type Character } from './knownCharacters.ts'
 import { classSkills, skillNames, slotSeq, type SkillTable } from './skillVersions.ts'
 import {
   isLive,
+  type ComboData,
   type LinkEnd,
   type SavedItem,
   type SavedRecord,
@@ -139,24 +140,32 @@ function layoutOf(
   { id, kind }: SavedItem,
   { layouts, links }: LayoutsFile,
 ): ApplyLayout | undefined {
-  const layoutIs =
-    kind === 'layout'
-      ? layoutId({ saved: id })
-      : cardLink(ownLinks(links, 'combo', comboId({ saved: id })))?.layout
-  return layoutIs === undefined ? undefined : layoutById(layoutIs, layouts)
+  if (kind === 'layout') {
+    const own = layoutId({ saved: id })
+    // Its page plays the combo of its first link.
+    return layoutById(own, layouts, ownLinks(links, 'layout', own)[0])
+  }
+  const link = cardLink(ownLinks(links, 'combo', comboId({ saved: id })))
+  return link && layoutById(link.layout, layouts, link)
 }
 
 /**
  * A ready-made or saved layout as Apply layout needs it, such as the one a
- * page shows: its texts are those the picture draws (decision 0052), and its
- * places have no spacing in them: the user chooses it there.
+ * page shows: its texts are those the picture draws (decisions 0052 and
+ * 0097), with the combo of `link`, and its places have no spacing in them:
+ * the user chooses it there.
  */
-export function layoutById(id: string, layouts: LayoutsFile['layouts']): ApplyLayout | undefined {
+export function layoutById(
+  id: string,
+  layouts: LayoutsFile['layouts'],
+  link?: Link,
+): ApplyLayout | undefined {
   const layout = layouts.find((one) => one.id === id)
   return (
     layout && {
-      layout: { ...withSpacing(layout), inputs: drawnInputs(layout) },
+      layout: { ...withSpacing(layout), inputs: drawnInputs(layout, link) },
       skills: knownNotes(layout),
+      notes: ownNotes(layout),
     }
   )
 }
@@ -196,6 +205,8 @@ export function libraryItems(
     const key =
       kind === 'combo' ? `combo:${comboId({ saved: id })}` : `layout:${layoutId({ saved: id })}`
     const applied = layoutOf(item, layoutsFile)
+    const source =
+      applied && sourceFor(applied.layout.class, applied.layout.spec, savedSources)
     const own = applied && layoutsFile.layouts.find((one) => one.id === applied.layout.id)
     return {
       ...cards.get(key)!,
@@ -203,12 +214,9 @@ export function libraryItems(
       apply: applied && {
         layout: applied.layout.name,
         ...(kind === 'combo' && { from: data.name }),
-        facts: applyFacts(applied),
+        facts: applyFacts(applied, source),
         spacing: own && ownSpacing(own),
-        cannot: cannotApply(
-          applied,
-          sourceFor(applied.layout.class, applied.layout.spec, savedSources).names,
-        ),
+        cannot: cannotApply(applied, source?.names),
       },
       linkedSaved: linked.includes(id),
       characterIds: data.characters,
@@ -222,7 +230,9 @@ export function libraryItems(
  * `shown` is the id of the layout or the combo shown with it, when it is not
  * the one it starts with. `table` names the skills; before it is loaded they
  * have the names of their tooltips, or show their numbers. The figures are
- * those with `parameters` (decision 0058, point 10).
+ * those with `parameters` (decision 0058, point 10), or on a combo's page
+ * with `withItsStats` those with the stats it was made with (0094, point 4).
+ * `shared`: the item is that of a shared link, and so are its stats.
  */
 export function savedPageData(
   records: readonly SavedRecord[],
@@ -230,13 +240,18 @@ export function savedPageData(
   shown?: string,
   table?: SkillTable,
   parameters: Parameters = FIRST_PARAMETERS,
+  withItsStats = false,
+  shared = false,
 ) {
   const item = savedItems(records).find((one) => one.id === id)
   if (!item) return undefined
   const { sources, layoutsFile } = everyFile(records, table)
-  return item.kind === 'combo'
-    ? comboPageData(SAVED_FOLDER, id, sources, layoutsFile, shown, parameters)
-    : layoutPageData(layoutId({ saved: id }), sources, layoutsFile, shown, parameters)
+  if (item.kind === 'combo') {
+    const { stats } = item.data as ComboData
+    const made = stats && { stats, seen: withItsStats, shared }
+    return comboPageData(SAVED_FOLDER, id, sources, layoutsFile, shown, parameters, made)
+  }
+  return layoutPageData(layoutId({ saved: id }), sources, layoutsFile, shown, parameters)
 }
 
 /**

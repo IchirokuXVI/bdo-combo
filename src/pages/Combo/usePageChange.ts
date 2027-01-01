@@ -44,9 +44,13 @@ const otherOf = (kind: Kind): Kind => (kind === 'combo' ? 'layout' : 'combo')
  * 2026-12-19). `leave` runs a step that takes the layout, and the changes to
  * it that are not saved, off the page. The cards of Change combo have their
  * numbers with `parameters`.
+ *
+ * The page of a shared link has its own `path`, and its items are in no
+ * address but its own and are not saved: nothing is assigned to them, and
+ * another item's page opens without them.
  */
 export function usePageChange(
-  page: { kind: Kind; id: string },
+  page: { kind: Kind; id: string; path?: string; shared?: (id: string) => boolean },
   data: ComboPageData | undefined,
   records: readonly SavedRecord[],
   parameters: Parameters,
@@ -59,13 +63,15 @@ export function usePageChange(
 
   const { class: className, spec } = data
   const onPage: OnPage = { combo: data.combo?.id, layout: data.layout?.id }
-  const ownPage = isSavedId(page.id)
+  const { shared = () => false } = page
+  const ownPage = isSavedId(page.id) && !shared(page.id)
 
   function open(kind: Kind, id: string, shown?: string, state?: OpenState) {
     const search = new URLSearchParams()
     if (state?.unlocked || params.get('tab') === 'layout') search.set('tab', 'layout')
-    if (shown) search.set(otherOf(kind), shown)
-    navigate(`${itemPath(kind, id)}${search.size > 0 ? `?${search}` : ''}`, { state })
+    const path = kind === page.kind && id === page.id ? page.path : undefined
+    if (shown && (path || !shared(shown))) search.set(otherOf(kind), shown)
+    navigate(`${path ?? itemPath(kind, id)}${search.size > 0 ? `?${search}` : ''}`, { state })
   }
 
   function listOf(kind: Kind) {
@@ -76,7 +82,10 @@ export function usePageChange(
     return {
       canAssign,
       pair,
-      items: () => changeItems(records, kind, onPage, parameters),
+      items: () =>
+        changeItems(records, kind, onPage, parameters).map((item) =>
+          shared(item.id) ? { ...item, saved: false } : item,
+        ),
       onUse: ({ id, assigned }: ChangeItem) => {
         const step: ChangeStep = {
           write: canAssign && !assigned ? () => assignLayout(...pair(id)) : undefined,
@@ -111,7 +120,7 @@ export function usePageChange(
       let id = ''
       return leave({
         write: () => {
-          const result = createLayout({ name, characters, class: className, spec }, onPage.combo)
+          const result = createLayout({ name, characters, class: className, spec }, onPage.combo && !shared(onPage.combo) ? onPage.combo : undefined)
           if ('notSaved' in result) return result.notSaved
           id = `saved:${result.id}`
           return undefined

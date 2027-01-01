@@ -4,7 +4,7 @@ import { characterGroups, type KnownCharacter } from '../../data/characterGroups
 import type { FoundClass } from '../../data/characterClass.ts'
 import type { KeysRead } from '../../data/importKeys.ts'
 import type { CharacterKey } from '../../data/quickSlotKeys.ts'
-import { useConnectFolder, type PageFolder } from './useConnectFolder.tsx'
+import { useConnectFolder, type PageFolder } from '../../components/ConnectFolderDialog/useConnectFolder.tsx'
 import { useFolderCharacters } from './useFolderCharacters.ts'
 
 /** A character of the game's folder: the account and the number it is known by there. */

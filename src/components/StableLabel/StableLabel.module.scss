@@ -7,6 +7,14 @@
   text-align: center;
 }
 
+.sentences {
+  display: grid;
+
+  > .text {
+    text-align: left;
+  }
+}
+
 .hidden {
   visibility: hidden;
 }

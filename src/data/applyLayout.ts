@@ -13,8 +13,8 @@ import {
   applyKeys,
   applyQuickSlots,
   checkCharacterFile,
+  gameNote,
   layoutNotes,
-  noteProblem,
 } from './characterFile.ts'
 import { fromBytes, toBytes } from './gameFileText.ts'
 import { duplicates, type Spacing } from './layoutEditing.ts'
@@ -26,14 +26,19 @@ export type ApplyChoices = {
   target: GameLayout
   spacing: Spacing
   screen: Screen
-  /** Also the skills of the cooldown slots of a character, and the layout's own texts for them. */
+  /** Also the skills of the cooldown slots of a character. */
   cooldown: boolean
+  /** With `cooldown` only: also the text of each of those skills, as the picture draws it (decision 0097). */
+  inputs: boolean
   /** Also the skills of its quick slots, and their keys. */
   quick: boolean
 }
 
-/** The layout to apply, with what is known of the numbers of its skills (`knownNotes`). */
-export type ApplyLayout = { layout: Layout; skills: Skills }
+/**
+ * The layout to apply, with what is known of the numbers of its skills
+ * (`knownNotes`). `notes`: the skills whose text is the user's own note.
+ */
+export type ApplyLayout = { layout: Layout; skills: Skills; notes?: readonly string[] }
 
 export type GameTexts = { account: string; character?: string }
 
@@ -54,7 +59,11 @@ export function newTexts(
 
   let character = texts.character
   if (choices.cooldown) {
-    const changed = applyCooldownSlots(character, layout, skills)
+    const changed = applyCooldownSlots(
+      character,
+      choices.inputs ? layout : { cd: layout.cd },
+      skills,
+    )
     if ('refused' in changed) return changed
     character = changed.text
   }
@@ -76,15 +85,23 @@ export type ApplyFacts = {
   quickSlots: number
   /** Quick slots with a key in the layout. */
   keys: number
-  /** Cooldown slots with a text the layout sets. */
+  /** Skills in a cooldown slot with a text to show under it. */
   texts: number
-  /** Why the cooldown slots cannot be written: a skill with no number, or a text the game cannot hold. */
+  /** The user's own notes with a character the game does not know: a warning. */
+  unsureTexts: readonly { name: string; text: string }[]
+  /** Why the cooldown slots cannot be written: a skill with no number. */
   noCooldown?: string
+  /** Why their texts cannot be: there are none at all. */
+  noInputs?: string
   /** The same for the quick slots. */
   noQuick?: string
 }
 
-export function applyFacts({ layout, skills }: ApplyLayout): ApplyFacts {
+/** `named` names the skills that are only known by their number. */
+export function applyFacts(
+  { layout, skills, notes = [] }: ApplyLayout,
+  named?: Pick<ComboSource, 'names' | 'info'>,
+): ApplyFacts {
   const used = (slots: Layout['cd']) => slots.filter(({ skill }) => skill !== null).length
   const reason = (kind: 'cd' | 'qs') => {
     const [missing] = skillsWithNoNumber(layout[kind], kind, skills)
@@ -92,13 +109,22 @@ export function applyFacts({ layout, skills }: ApplyLayout): ApplyFacts {
   }
   const cooldownSlots = used(layout.cd)
   const quickSlots = used(layout.qs)
+  const texts = layoutNotes(layout)
   return {
     shown: cooldownSlots + quickSlots,
     cooldownSlots,
     quickSlots,
     keys: Object.keys(layout.keys ?? {}).length,
-    texts: layoutNotes(layout).length,
-    noCooldown: reason('cd') ?? noteProblem(layout, skills),
+    texts: texts.length,
+    unsureTexts: texts
+      .filter(({ skill, text }) => notes.includes(skill) && gameNote(text) !== text)
+      .map(({ skill, text }) => ({
+        name: skillName({ ...named, file: { skills } }, skill),
+        text,
+      })),
+    noCooldown: reason('cd'),
+    noInputs:
+      texts.length === 0 ? 'The app knows no input of the skills in the cooldown slots.' : undefined,
     noQuick: reason('qs'),
   }
 }

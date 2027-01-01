@@ -129,7 +129,7 @@
   --height-timeline-so-far: 64px;
   --icon-timeline-lane: 20px;
 
-  // Layers: an open list sits over the cards, the navbar's menu over those
+  // Layers: an open list sits over the cards, the navbar's More over those
   // lists, and the full screen over everything
   --layer-list: 10;
   --layer-navbar: 11;
@@ -144,7 +144,11 @@
   --height-navbar: 56px;
   --width-navbar-glow: 112px;
   --height-navbar-glow: 44px;
-  --width-navbar-menu: 176px;
+  --height-navbar-phone: 48px;
+  --width-navbar-glow-phone: 72px;
+  --height-navbar-glow-phone: 36px;
+  --width-navbar-more: 200px;
+  --icon-more: 20px;
   --emblem-side: 36px;
   --emblem-middle: 50px;
 }

@@ -137,7 +137,11 @@ export const ChangeTheClass = meta.story({
       canvas.getByRole('heading', { name: 'No loops for Drakania, Awakening yet' }),
     ).toBeVisible()
     await userEvent.click(canvas.getByRole('button', { name: 'Clear filters' }))
-    await expect(canvas.getByText('So far there are only combos for Succession Ninja.')).toBeVisible()
+    await expect(
+      canvas.getByText(
+        'So far there are only combos for Succession Ninja, Succession Guardian and Succession Drakania.',
+      ),
+    ).toBeVisible()
     await userEvent.click(canvas.getByRole('button', { name: 'Layouts' }))
     await expect(canvas.getAllByRole('article')).toHaveLength(1)
     await choose('Ninja, Succession')

@@ -1,7 +1,7 @@
 # Saved data
 
 Status: draft
-Last updated: 2026-12-29
+Last updated: 2026-12-31
 
 The shape of everything the user saves, and the rules for reading, changing
 and comparing it. From decisions
@@ -32,7 +32,7 @@ browser's storage), `src/data/snapshots.ts` (files with many records),
 | the same store | `folder`, `lastCopy` | the folder the user chose, and when the two sides were last the same; not records |
 | the same store | `characters` | the characters of the game's folder when it was read last, in the game's order, each with the class and spec the app found; see "What the app finds". Not records, so neither export nor the folder has them |
 | local storage | `bdo-combo:builder` | the combo being built: class and spec, the steps as a `seq` with its `~`, Loop, Allow waits, Buff damage bonus, the effects up with their seconds left as typed, and `from`: the id of the combo it was opened from (`ninja-succession/C1`, `saved/<record id>`), and after it is saved the id of its record. Not a record, so neither export nor the folder has it. An entry that cannot be read starts an empty combo; one that names a skill the files do not have keeps its class with no steps, unless it has a `from`: a combo opened from another keeps every step ([app-screens.md](app-screens.md), "Saving and opening"). Undo is not kept ([decision 0040](decisions/0040-undo-and-reset-in-the-combo-builder.md)) |
-| local storage | `bdo-combo:parameters-2` | the parameters of the combo builder, one set for every combo ([decision 0058](decisions/0058-parameters-typed-before-consumables.md), point 10): the stats as typed, the attack speed and critical hit rate levels, the monster (`{"zone": "Hermesia Castle"}`, `{"dp": 1900}`, or none), the ids of the ticks of "Equipment and buffs", the add-ons that are always on, and the six add-on rows of each class and spec folder, each with the planner's skill number and up to two add-ons. Not a record, so neither export nor the folder has it. Each part that cannot be read falls back alone to its default and the rest is kept: a zone the files no longer have leaves no monster, a tick or add-on that no longer exists is dropped, a level that is not 0 to 5 is 5. An entry that cannot be read at all starts with the defaults. The ids of the ticks are in `src/data/parameterTicks.ts` and are never renamed. With two tabs, the last change wins, and the other tab follows. Every page that shows a combo's figure reads it. The entry `bdo-combo:parameters`, from before [decision 0084](decisions/0084-gear-as-ticks.md), is not read and stays where it is: its stats were typed without passives and gear |
+| local storage | `bdo-combo:parameters-2` | the user's stats, from the Stats dialog, one set for every combo ([decision 0058](decisions/0058-parameters-typed-before-consumables.md), point 10): the stats as typed, the attack speed and critical hit rate levels, the monster (`{"zone": "Hermesia Castle"}`, `{"dp": 1900}`, or none), the ids of the ticks of "Equipment and buffs", the add-ons that are always on, and the six add-on rows of each class and spec folder, each with the planner's skill number and up to two add-ons. Not a record, so neither export nor the folder has it. Each part that cannot be read falls back alone to its default and the rest is kept: a zone the files no longer have leaves no monster, a tick or add-on that no longer exists is dropped, a level that is not 0 to 5 is 5. An entry that cannot be read at all starts with the defaults. The ids of the ticks are in `src/data/parameterTicks.ts` and are never renamed. With two tabs, the last change wins, and the other tab follows. Every page that shows a combo's figure reads it. The entry `bdo-combo:parameters`, from before [decision 0084](decisions/0084-gear-as-ticks.md), is not read and stays where it is: its stats were typed without passives and gear |
 | local storage | `bdo-combo:timeline` | `open` while the timeline of the combo builder is left open, no entry when it is closed ([app-screens.md](app-screens.md), "Timeline"). Not a record |
 | local storage | `bdo-combo:generator` | the settings of the suggestions and of the Generator tab of the combo builder ([decision 0064](decisions/0064-suggestions-and-the-combo-generator.md), point 3): `style` (`most-damage`, `flow` or `low-apm`), `suggestions` (`false` while the block is closed), and `excluded`, by class and spec folder: `byCooldown`, `seconds`, and `added` and `removed` with skill codes or numbers, and ids of strings in `added`; `start` (`nothing` or `builder`); `end`, with `kind` (`time`, `damage` or `monster`), `seconds`, `pass` (the longest pass of a loop) and `damage` as typed, and the name of the `monster`, as listed ("Whole pack" for a pack; a name the zone does not have, such as one from before [decision 0077](decisions/0077-whole-pack-in-the-generator.md), counts as the first of its list); `loop`, `true` while the generator makes loops ([decision 0074](decisions/0074-generated-loops.md)); `noHits`, `true` while "Cancels before the first hit" is on; `picks`, by class and spec folder, the numbers of the skills to learn ([decision 0066](decisions/0066-skills-that-cannot-be-learned-together.md), point 5). The combos it found are not kept. Not a record. Each part that cannot be read falls back alone to its default: Most damage, open, cooldowns of 60 s or more excluded, from nothing, 10 s, no loops, a pass of 40 s, no cancels before the first hit, no picks. With two tabs, the last change wins |
 | session storage | `bdo-combo:search:browse`, `bdo-combo:search:library` | the last filters of the page, for the back link; not a record |
@@ -59,6 +59,7 @@ browser's storage), `src/data/snapshots.ts` (files with many records),
 | `from` | no | the ready-made item it was copied from: `ninja-succession/C1`, `ninja-succession:c1`. Also on a combo saved from the combo builder that was opened from a ready-made one; see "The saved copy of a ready-made item" |
 | `characters` | yes | ids of character records, none or more |
 | `entry` | yes | of a combo: its entry in `combos.json` without `id` and `name`; `kind` is `combo` or `loop`. One saved from the combo builder has only `kind`, `seq` and `source`; in its `seq` a wait (`~`) may stand before any step, and a step may be a skill number. `2157:1` is a skill left after 1 hit, `~2157:1` the same after a wait; a number can also ask for the other way of a skill, its key held or not ([decision 0057](decisions/0057-scoring-a-class-from-the-game-files.md), point 2) ([decision 0067](decisions/0067-leaving-a-skill-after-some-of-its-hits.md)); with no number it lands all the hits it can before the next skill. The number stays as saved, and counts only while the next skill allows it. An older version of the app cannot read it. Of a layout: `cd`, `qs` and the optional `inputs` of `layouts.json`, where the `skill` of a slot may also be `null`: no skill chosen yet, or a skill number of `skill-classes.json`, written as text (`"3121"`), for a class with no `combos.json` ([decision 0042](decisions/0042-skills-in-a-layout-of-any-class.md)); a layout holds only codes or only numbers, never both; the optional `keys`, see "The keys of quick slots"; and the optional `spacing`, on a layout saved from the game and on one whose spacing the app worked out: `{"rows": 25, "columns": 0}`, each a whole number from 0 to 100 in steps of 5, written also when both are 0. Left out means not known, and the app works it out from the places. The `dx` and `dy` of such a layout may have decimals ([app-screens.md](app-screens.md), "The spacing a saved layout remembers"). Other fields: [research-data-files.md](research-data-files.md) |
+| `stats` | no; a combo only | the user's stats when the combo builder last saved the combo, in the shape the browser keeps them in (`Parameters` in `src/data/parameters.ts`), with the `addOns` of the combo's own class and spec only ([decision 0094](decisions/0094-one-set-of-stats-and-a-flat-navbar.md), point 10). A note: only the combo's page uses it. Edit keeps it. A ready-made combo that is saved, and a combo saved before 2026-12-31, have none. It is read part by part, as the browser's own: a zone or a tick that is gone is left out, and the combo is still read |
 
 ### `data` of a link
 
@@ -224,10 +225,45 @@ Every record, wherever it comes from, goes through one check.
 
 The Library says how many could not be read, in the browser and in the folder.
 
+## The data in a link
+
+What Share writes after `#/shared/`, as `<version>.<data>` (decision
+[0093](decisions/0093-sharing-with-links-and-images.md);
+`src/data/shareLink.ts`). `<version>` is that of a record. `<data>` is JSON,
+compressed (`deflate-raw`), in base64url with no `=`:
+
+| Field | Required | Meaning |
+|---|---|---|
+| `combo` | this or `layout` | `name`, `class`, `spec`, and `entry` with `kind`, `seq`, `source` and `about` |
+| `layout` | this or `combo` | `name`, `class`, `spec`, and `entry` with `inputs`, `keys`, `spacing`, `cd` and `qs` |
+| `link` | no | `inputs` and `steps` of the link between the two |
+| `stats` | no | with a combo only: the user's stats, with the add-ons of its class and spec, as a list |
+
+`stats` is a list with no field names, so that a long link still fits in a chat
+message. Its order never changes; a new value goes at the end:
+
+1. the ten typed texts: `ap`, `critRate`, `critDamage`, `attackSpeed`,
+   `backDamage`, `downDamage`, `airDamage`, `backShare`, `downShare`, `airShare`;
+2. `attackSpeedLevel`; 3. `critRateLevel`;
+4. the name of the zone, or a number: the custom DP, or `null`;
+5. `ticks`; 6. `alwaysOn`;
+7. the add-on rows, each `[skill or null, ...add-ons]`.
+
+- Never in a link: characters, `from`, record ids, and the stats a saved combo
+  was made with.
+- Reading puts each part in a record with a new id, and passes it through the
+  check of "Reading": a tick or zone that is gone drops alone. More than 100 kB
+  of JSON is not read. A higher `<version>` is "newer"; anything else that
+  cannot be read is "damaged".
+- There is no checksum. A link cut short is always noticed. One with a changed
+  letter is noticed 95 times in 100 (1,732 of 1,829 changes to one link,
+  `computed` 2026-12-31 with a one-off script); else it opens as other valid data.
+
 ## Changing
 
 | Action | Writes |
 |---|---|
+| Save a shared combo or layout | everything in the link, with new ids: the combo with the shared stats as its `stats`, the layout, and the link between them. No `from`. The name is that of the item the page is of; the other keeps its own |
 | Save a ready-made combo | a copy of it, and of each of its links; of several, the first gets `card`. A link points at the saved copy of its layout when there is one, else at the ready-made layout |
 | Save a ready-made layout | a copy of it. Links of saved combos to the ready-made layout point at the copy from then on. The layout's own links to ready-made combos are not copied |
 | New layout | a layout with empty `cd` and `qs`, and no `from`. On the page of a combo, also a link from that combo |
@@ -316,6 +352,9 @@ records in it are left out and counted.
 
 ## Old formats
 
+Shared links count as files of users: they stay in chats, so the rules below
+are for them too.
+
 **Not started yet** (2026-12-19). Nobody uses the app, so the shape may change
 with no new version, converter or test, also when it is on `production`. The
 rules below start when the owner says so
@@ -328,6 +367,10 @@ change to the shape comes with, in the same change:
    run one after another and are never removed;
 2. a sample file of the old version in the repository, and a test that
    converts it.
+
+The stats of a saved combo have the shape of those in the browser, so a change
+in what one of their fields means now changes records too. The browser's own
+could be left behind under another key; these cannot.
 
 Skill codes and the ids of ready-made combos and layouts are in users' files.
 Renaming or removing one counts as a change of shape, and a code is never used

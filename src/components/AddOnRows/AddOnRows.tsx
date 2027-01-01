@@ -14,8 +14,8 @@ export type AddOnSkillOption = {
    * in the list (32 px).
    */
   icon?: ReactNode
-  /** In the group "In this combo", else "Not in this combo". */
-  inCombo: boolean
+  /** In the group "In this combo", else "Not in this combo". Left out with no combo: one list. */
+  inCombo?: boolean
 }
 
 /** An add-on that can be picked, such as "Critical hit damage +5%". */
@@ -34,7 +34,7 @@ export type AddOnRow = {
   /**
    * What the row adds to the damage per second, such as "+2.4%". Left out:
    * nothing is shown. The row says "Not in this combo" by itself when its
-   * skill is not `inCombo`.
+   * skill's `inCombo` is `false`.
    */
   adds?: string
 }
@@ -80,10 +80,16 @@ function Row({
     picture: <span className={styles.listIcon}>{one.icon}</span>,
     unavailable: elsewhere.includes(one.no) ? NOT_AVAILABLE : undefined,
   })
+  const inGroup = (group: string, inCombo: boolean) => ({
+    group,
+    options: skills.filter((one) => one.inCombo === inCombo).map(skillOption),
+  })
   const groups = [
-    { group: 'In this combo', options: skills.filter((one) => one.inCombo).map(skillOption) },
-    { group: 'Not in this combo', options: skills.filter((one) => !one.inCombo).map(skillOption) },
-  ].filter((group) => group.options.length > 0)
+    ...skills.filter((one) => one.inCombo === undefined).map(skillOption),
+    ...[inGroup('In this combo', true), inGroup('Not in this combo', false)].filter(
+      ({ options }) => options.length > 0,
+    ),
+  ]
 
   /** The options of one of the two add-on fields: the other field's add-on cannot be picked again. */
   const addOnOptions = (other: string | undefined): SelectOption[] => [
@@ -137,7 +143,7 @@ function Row({
           />
         </div>
         <span className={styles.adds}>
-          {skill && !skill.inCombo && <span className={styles.outside}>Not in this combo</span>}
+          {skill?.inCombo === false && <span className={styles.outside}>Not in this combo</span>}
           {skill?.inCombo && row.adds !== undefined && (
             <span
               className={
@@ -173,7 +179,7 @@ function Row({
 }
 
 /**
- * "Skill add-ons" of the Parameters tab (mocks 98 and 103): six rows, each
+ * "Skill add-ons" of the Stats dialog (mocks 98 and 103): six rows, each
  * a skill and two different add-ons, with what the row adds to the damage
  * per second, then the ticks of "Always on". A skill picked in another row,
  * and the add-on of the row's other field, are "not available". The add-on

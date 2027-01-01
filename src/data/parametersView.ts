@@ -1,5 +1,5 @@
-// What the Parameters tab of the combo builder shows (app-screens.md,
-// "Parameters"; mocks 98 to 103 and 183 to 185): from what the user set, the class and the
+// What the Stats dialog shows (app-screens.md, "Stats"; mocks 98 to 103,
+// 183 to 185 and 191): from what the user set, the class and the
 // combo, to the props of each part. The words are those of the mocks, the
 // values those of the data files. It adds no formula: the figures are
 // `scoreWith`'s. No component.
@@ -521,7 +521,7 @@ export function addOnSkills(
         name: of.skills[steps[0]]?.name ?? skill.name,
         tier: skill.tier,
         icon: icon?.(skill.no),
-        inCombo: first >= 0,
+        ...(combo && { inCombo: first >= 0 }),
       },
       first,
     }

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useContext, useEffect, useRef, useState } from 'react'
 import {
   Navigate,
   useBlocker,
@@ -10,7 +10,7 @@ import {
 import { applyFacts, cannotApply } from '../../data/applyLayout.ts'
 import { applyingOf } from '../../data/applying.ts'
 import { comboOpening } from '../../data/builtCombo.ts'
-import { comboPageData, layoutPageData } from '../../data/comboPage.ts'
+import { comboPageData, layoutPageData, linkBetween } from '../../data/comboPage.ts'
 import {
   allowFolder,
   chooseFolder,
@@ -26,6 +26,7 @@ import { fileKeys } from '../../data/importKeys.ts'
 import { useKeyCharacter } from '../../data/keyCharacter.ts'
 import { pickable } from '../../data/knownCharacters.ts'
 import { lastSearch } from '../../data/lastSearch.ts'
+import { sourceFor } from '../../data/researchData.ts'
 import { copyLayout, editSaved, saveShipped, saveSlots } from '../../data/savedActions.ts'
 import {
   everyFile,
@@ -46,12 +47,16 @@ import {
   sizeText,
   userScreen,
 } from '../../data/appScreenshots.ts'
-import { chooseScreenshot, useScreenshot } from '../../data/screenshot.ts'
+import { pageShareImage, shareStats, shareTarget } from '../../data/pageShare.ts'
+import { chooseScreenshot, sharePicture, useScreenshot } from '../../data/screenshot.ts'
+import { downloadImage } from '../../data/shareImage.ts'
 import type { SavedRecord } from '../../data/savedRecords.ts'
 import { useSaved } from '../../data/savedStore.ts'
-import { useParameters } from '../../data/useParameters.ts'
+import { useParametersLater } from '../../data/useParameters.ts'
 import { useKeyboard } from '../../data/userKeyboard.ts'
 import type { NotSavedReason } from '../../components/NotSavedMessage/NotSavedMessage.tsx'
+import { ConnectedStats } from '../../components/StatsDialog/ConnectedStats.tsx'
+import { OpenDialogContext } from '../../components/StatsDialog/openDialog.ts'
 import { useOpenBuilder } from '../Builder/useOpenBuilder.ts'
 import { keepSpacing } from '../../data/lastSpacing.ts'
 import { ComboPage, type ComboPageProps, type ComboPageTab } from './ComboPage.tsx'
@@ -73,95 +78,144 @@ function automaticText(): string | undefined {
 }
 
 /** The page with its tab kept in the address, as `?tab=layout`. */
-function PageWithTab(
+export function PageWithTab(
   props: Omit<
     ComboPageProps,
-    'apply' | 'back' | 'tab' | 'onTabChange' | 'screenshot' | 'keyboard' | 'keyCharacters' | 'builder'
+    | 'apply'
+    | 'back'
+    | 'tab'
+    | 'onTabChange'
+    | 'screenshot'
+    | 'keyboard'
+    | 'keyCharacters'
+    | 'builder'
+    | 'share'
+    | 'onStats'
   > & {
-    from: 'browse' | 'library'
+    /** What the page is of. */
+    kind: 'combo' | 'layout'
+    from: 'browse' | 'library' | 'shared'
     /** The records with the changes of the page that are not saved yet. Default: the saved ones. */
     shownRecords?: readonly SavedRecord[]
     /** The characters the saved item is for. */
     characterIds?: readonly string[]
   },
 ) {
-  const { from, shownRecords, characterIds = [], ...page } = props
+  const { kind, from, shownRecords, characterIds = [], ...page } = props
   const { choice, resolution, picture } = useScreenshot()
   const keyboard = useKeyboard()
   const folder = useFolder()
   const keyCharacter = useKeyCharacter()
   const { records } = useSaved()
+  const pageRecords = shownRecords ?? records
+  const parameters = useParametersLater()
   const known = useCharacters(records)
   const builder = useOpenBuilder(records)
+  const { show } = useContext(OpenDialogContext)
   const [params, setParams] = useSearchParams()
   const tab: ComboPageTab = params.get('tab') === 'layout' ? 'layout' : 'combo'
   const comboId = page.combo?.id
   // What the page shows, with the changes that are not saved yet.
+  const { layouts, links } = everyFile(pageRecords).layoutsFile
   const applied =
     page.layout &&
-    layoutById(page.layout.id, everyFile(shownRecords ?? records).layoutsFile.layouts)
+    layoutById(
+      page.layout.id,
+      layouts,
+      comboId === undefined ? undefined : linkBetween(links, comboId, page.layout.id),
+    )
+  const { combo } = page
+  const shared = { ...page, kind }
+  const ownScreenshot = choice === 'own' ? picture : undefined
   return (
-    <ComboPage
-      {...page}
-      onSpacingChange={keepSpacing}
-      apply={
-        applied
-          ? {
-              facts: applyFacts(applied),
-              cannot: cannotApply(applied) !== undefined,
-              characterIds,
-              characters: known,
-              folder: folder.kind,
-              ...applyingOf(applied, known),
-            }
-          : undefined
-      }
-      builder={{
-        unsaved: builder.unsaved,
-        onOpen: () => {
-          const opening = comboId && comboOpening(comboId, records)
-          if (opening) builder.open(opening)
-        },
-      }}
-      keyboard={keyboard}
-      keyCharacters={{
-        ...keyCharacter,
-        folder: folder.kind,
-        onChooseFolder: chooseFolder,
-        onConnectAgain: () => void (folder.kind === 'ask' ? allowFolder() : retryFolder()),
-        readCharacters: gameCharacters,
-        readKeys: gameKeys,
-        readSlotKeys: gameSlotKeys,
-        readFileKeys: async (file) => fileKeys(await file.text()),
-        readFace: gameFace,
-        known,
-      }}
-      back={
-        from === 'browse'
-          ? { href: `${base}#/${lastSearch('browse')}`, label: 'Back to Browse' }
-          : { href: `${base}#/library${lastSearch('library')}`, label: 'Back to Saved' }
-      }
-      screenshot={{
-        current: choice,
-        screenshots: screenshotOptions,
-        automatic: automaticText(),
-        resolution,
-        onUse: chooseScreenshot,
-        onRemove: picture && (() => void chooseScreenshot('none')),
-      }}
-      tab={tab}
-      // The tab replaces the address rather than adding a step to Back.
-      onTabChange={(next) =>
-        setParams(
-          (now) => {
-            if (next === 'layout') now.set('tab', 'layout')
-            else now.delete('tab')
-            return now
+    <>
+      <ComboPage
+        {...page}
+        onStats={() => show('stats')}
+        onSpacingChange={keepSpacing}
+        apply={
+          applied
+            ? {
+                facts: applyFacts(applied, sourceFor(applied.layout.class, applied.layout.spec)),
+                cannot: cannotApply(applied) !== undefined,
+                characterIds,
+                characters: known,
+                folder: folder.kind,
+                ...applyingOf(applied, known),
+              }
+            : undefined
+        }
+        builder={{
+          unsaved: builder.unsaved,
+          onOpen: () => {
+            const opening = comboId && comboOpening(comboId, pageRecords)
+            if (!opening) return
+            // A shared combo is in no place the builder can find again.
+            builder.open(from === 'shared' && isSavedId(comboId) ? { ...opening, from: undefined } : opening)
           },
-          { replace: true },
-        )
-      }
-    />
+        }}
+        share={{
+          kind,
+          name: page.title,
+          withOther: page.combo !== null && page.layout !== null,
+          stats: shareStats(shared, parameters),
+          hasOwnScreenshot: ownScreenshot !== undefined && page.layout !== null,
+          link: (withStats) => shareTarget(shared, pageRecords, withStats ? parameters : undefined),
+          image: ({ withStats, ownScreenshot: own }) =>
+            pageShareImage(
+              shared,
+              pageRecords,
+              own ? ownScreenshot : sharePicture(),
+              withStats ? parameters : undefined,
+            ),
+          onDownload: (image) => downloadImage(page.title, image),
+        }}
+        keyboard={keyboard}
+        keyCharacters={{
+          ...keyCharacter,
+          folder: folder.kind,
+          onChooseFolder: chooseFolder,
+          onConnectAgain: () => void (folder.kind === 'ask' ? allowFolder() : retryFolder()),
+          readCharacters: gameCharacters,
+          readKeys: gameKeys,
+          readSlotKeys: gameSlotKeys,
+          readFileKeys: async (file) => fileKeys(await file.text()),
+          readFace: gameFace,
+          known,
+        }}
+        back={
+          from === 'browse'
+            ? { href: `${base}#/${lastSearch('browse')}`, label: 'Back to Browse' }
+            : from === 'library'
+              ? { href: `${base}#/library${lastSearch('library')}`, label: 'Back to Library' }
+              : { href: `${base}#/`, label: 'Go to Browse' }
+        }
+        screenshot={{
+          current: choice,
+          screenshots: screenshotOptions,
+          automatic: automaticText(),
+          resolution,
+          onUse: chooseScreenshot,
+          onRemove: picture && (() => void chooseScreenshot('none')),
+        }}
+        tab={tab}
+        // The tab replaces the address rather than adding a step to Back.
+        onTabChange={(next) =>
+          setParams(
+            (now) => {
+              if (next === 'layout') now.set('tab', 'layout')
+              else now.delete('tab')
+              return now
+            },
+            { replace: true },
+          )
+        }
+      />
+      <ConnectedStats
+        of={{ class: page.class, spec: page.spec }}
+        combo={combo?.scored && { ...combo.scored, name: combo.name, figures: combo.figures }}
+      />
+    </>
   )
 }
 
@@ -178,7 +232,7 @@ export function ComboRoute({ kind }: { kind: 'combo' | 'layout' }) {
   const navigate = useNavigate()
   const [params] = useSearchParams()
   // The user's parameters: every figure of the page follows them (decision 0058, point 10).
-  const [parameters] = useParameters()
+  const parameters = useParametersLater()
   // The names, icons and inputs of the skills of the ready-made items.
   useSkillInfo(READY_MADE_CLASSES)
   const { sources, layoutsFile } = everyFile(records)
@@ -207,6 +261,7 @@ export function ComboRoute({ kind }: { kind: 'combo' | 'layout' }) {
       key={`${kind}:${from}:${shown}`}
       {...data}
       change={change}
+      kind={kind}
       from="browse"
       saving={
         copy
@@ -254,7 +309,7 @@ export function SavedRoute() {
 
 function SavedPage({ id }: { id: string }) {
   const { records } = useSaved()
-  const [parameters] = useParameters()
+  const parameters = useParametersLater()
   const known = useCharacters(records)
   const navigate = useNavigate()
   const { pathname, search, state } = useLocation()
@@ -272,7 +327,12 @@ function SavedPage({ id }: { id: string }) {
   useSkillInfo(numberClasses(records, id))
   // The times of its combo, from the game's files.
   useGameSkills(numberSpecs(records, id))
-  const page = useSavedPage(records, id, parameters, saveSlots, partner, table)
+  // Seen with the stats the combo was made with: only until the page is left
+  // (decision 0094, point 5), or Stats opens, whose figures are the user's.
+  const { open: openDialog, close } = useContext(OpenDialogContext)
+  const [withItsStats, setWithItsStats] = useState(false)
+  if (withItsStats && openDialog === 'stats') setWithItsStats(false)
+  const page = useSavedPage(records, id, parameters, saveSlots, partner, table, withItsStats)
   const changed = page?.slots?.changed ?? false
   // The user said Discard, and the page still has to show it.
   const discarded = useRef(false)
@@ -288,6 +348,11 @@ function SavedPage({ id }: { id: string }) {
       (currentLocation.pathname !== nextLocation.pathname ||
         layoutIn(currentLocation) !== layoutIn(nextLocation)),
   )
+  // One dialog at a time: the question takes the place of Stats or Characters.
+  const asksToLeave = blocker.state === 'blocked'
+  useEffect(() => {
+    if (asksToLeave) close()
+  }, [asksToLeave, close])
   // What to do once the changes are discarded.
   const [next, setNext] = useState<ChangeStep & { refused?: NotSavedReason }>()
   const onPage =
@@ -320,9 +385,11 @@ function SavedPage({ id }: { id: string }) {
     <PageWithTab
       {...data}
       change={change}
+      kind={item.kind}
       from="library"
       shownRecords={page.records}
       characterIds={characters}
+      onSeeStats={setWithItsStats}
       saving={{
         task: { kind: 'edit', item: item.kind, name, class: item.data.class, characters },
         characters: pickable(known),

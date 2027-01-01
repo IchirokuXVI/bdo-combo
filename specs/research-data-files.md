@@ -16,13 +16,15 @@ written (marked **added**). Links are many-to-many:
 | File | Holds |
 |---|---|
 | [`../docs/research/ninja-succession/combos.json`](../docs/research/ninja-succession/combos.json) | Succession Ninja skill codes, strings, openers, combos, loops, community combos |
+| [`../docs/research/guardian-succession/combos.json`](../docs/research/guardian-succession/combos.json) | Succession Guardian: a loop and a player's combo, in skill numbers |
+| [`../docs/research/drakania-succession/combos.json`](../docs/research/drakania-succession/combos.json) | Succession Drakania: a loop and a player's combo, in skill numbers |
 | [`../docs/research/ninja-succession/skills.json`](../docs/research/ninja-succession/skills.json) | Succession Ninja skill data: hits, crit bonus, cooldowns, inputs, frames, link pairs, effects |
 | [`../docs/research/damage/buffs.json`](../docs/research/damage/buffs.json) | Black Spirit's Rage and the class buff of each class and spec: what each gives |
 | [`../docs/research/damage/class-passives.json`](../docs/research/damage/class-passives.json) | The passives of each class and spec that change a skill's percent: critical hits, special attack damage, attack and casting speed |
 | [`../docs/research/damage/class-mechanics.json`](../docs/research/damage/class-mechanics.json) | What the mechanic of a class adds to a skill: helpers' hits, stronger versions ([decision 0080](decisions/0080-a-file-for-what-a-class-adds.md), `proposed`) |
 | [`../docs/research/damage/sheet-figures.json`](../docs/research/damage/sheet-figures.json) | Damage that only a class sheet gives ([decision 0076](decisions/0076-figures-only-a-class-sheet-has.md)) |
 | [`../docs/research/damage/zones.json`](../docs/research/damage/zones.json) | Zones: the monsters' damage reduction, the AP cap, the recommended total AP |
-| [`../docs/research/damage/parameters.json`](../docs/research/damage/parameters.json) | What the Parameters view counts: more zones, items, lightstone sets, add-ons, levels |
+| [`../docs/research/damage/parameters.json`](../docs/research/damage/parameters.json) | What the Stats dialog counts: more zones, items, lightstone sets, add-ons, levels |
 | [`../docs/research/damage/monster-hp.json`](../docs/research/damage/monster-hp.json) | The HP of monsters, measured from public videos and the owner's recordings |
 | [`../docs/research/damage/addon-skills.json`](../docs/research/damage/addon-skills.json) | The skills that take add-ons, for each class and spec, with their tiers |
 | [`../docs/research/ui-layout/layouts.json`](../docs/research/ui-layout/layouts.json) | Built-in UI layouts of every class, and the links between layouts and combos |
@@ -69,7 +71,10 @@ A figure a source published goes in `published`, with its source id.
 ### `skills`
 
 An object: skill code → entry. Every code used in a sequence or a layout
-of that class and spec must be here.
+of that class and spec must be here. `{}` in a file with no codes, such as
+Succession Guardian's and Succession Drakania's: its combos, and the layouts of its class and spec, hold
+skill numbers, as text, which must be numbers of the class's
+`skill-tooltips.json` files.
 
 | field | required | values |
 |---|---|---|
@@ -101,7 +106,7 @@ A list, in this order: strings, combos, loops, community combos.
 | `id` | yes | unique in the file. An opener is a string whose id starts with `OP` |
 | `kind` | yes | `string`, `combo`, `loop` |
 | `name` | yes | short label for people |
-| `seq` | yes | skill codes separated by spaces; a `string` has at least 2 (owner, 2026-12-22; `research_data.py` checks it); `~X` = a wait before X (may be 0 frames), on the first skill = the wait back to the start (in a combo the user saves, when the first skill has no time: on the first skill that has one, [dps-method.md](dps-method.md), "Window"). In `combos.json`, waits only in loops. In a combo the user saves ([saved-data.md](saved-data.md)), a wait may stand before any step, and a step may be a skill number of `skill-classes.json`, written as text, for a class with no `combos.json` ([decision 0039](decisions/0039-how-the-combo-builder-checks-a-combo.md)); codes and numbers are not mixed in one combo |
+| `seq` | yes | skill codes separated by spaces; a `string` has at least 2 (owner, 2026-12-22; `research_data.py` checks it); `~X` = a wait before X (may be 0 frames), on the first skill = the wait back to the start (in a combo the user saves, when the first skill has no time: on the first skill that has one, [dps-method.md](dps-method.md), "Window"). In `combos.json`, waits only in loops. `X:8` is X left after 8 of its hits ([decision 0067](decisions/0067-leaving-a-skill-after-some-of-its-hits.md)). In a combo the user saves ([saved-data.md](saved-data.md)), a wait may stand before any step, and a step may be a skill number of `skill-classes.json`, written as text, for a class with no `combos.json` ([decision 0039](decisions/0039-how-the-combo-builder-checks-a-combo.md)); codes and numbers are not mixed in one combo |
 | `strings` | no | string ids in order, display only. A combo may name only some of its strings; skills between them are single skills. When a string shares its first skill with the one before (ST06 + ST07 share Cut Throat), the skill is played once |
 | `exit` | no, **added**, strings only | the follower the last skill's time is given for: a skill code, or text starting with `any` (`any`, `any but a flow`) for the skill's full time |
 | `source` | yes | source ids from `docs/research/sources.md`, comma-separated (`S06, S12`); `computed: <script>`; `user, <date>`; or **added** `agent, <date>` for a choice the agent made that the user has not confirmed |
@@ -339,7 +344,7 @@ code. `research_data.py` checks the shape of these files.
 For decisions [0058](decisions/0058-parameters-typed-before-consumables.md) and
 [0059](decisions/0059-how-skill-add-ons-count.md). Research and sources:
 [parameters.md](../docs/research/damage/parameters.md). The app reads it in
-`src/data/parameterTicks.ts`, for the Parameters tab of the combo builder and
+`src/data/parameterTicks.ts`, for the Stats dialog and
 every figure. `zones.json`, which alone has recommended AP, is read only where a
 combo is scored without the parameters: `dps_method.py` and the app's tests.
 
@@ -430,10 +435,11 @@ gives it, and that it is what the script would write today.
 | `class`, `spec` | yes | `Ninja`, `Succession` |
 | `note` | no, **added** | free text, usually where the reasoning is written |
 | `inputs` | no, **added** | skill code → the text the layout shows for that skill: an input other than the usual one (Black Moonlight after Fox Claw is `LMB`), or any note. It is shown before a link's `inputs` and the usual input ([app-screens.md](app-screens.md)) |
+| `spacing` | no | `{rows, columns}`, the spacing the layout is drawn with, as in a saved one ([saved-data.md](saved-data.md)): `guardian-succession:rows` |
 | `cd` | yes | cooldown slots: `{slot, skill, dx, dy}`, `slot` = `SlotNo` 0 to 19, `skill` = a skill code of the class's `combos.json`, or a skill number when it has none |
 | `qs` | yes | quickslots: `{slot, skill, dx, dy}`, `slot` = in-game quickslot 1 to 20 (QS1 …), not a key ([decision 0014](decisions/0014-user-can-change-quickslot-keybinds.md)). These layouts have no keys; a saved one can ([saved-data.md](saved-data.md), "The keys of quick slots") |
 
-A class with no `combos.json` has no codes: its layouts hold skill numbers, as
+A class with no `combos.json`, or one whose `skills` is `{}`, has no codes: its layouts hold skill numbers, as
 text (`"7036"`), in `skill` and in `inputs`. They must be numbers of the
 class's `skill-tooltips.json` files, lower ranks included, which also say what
 a quickslot takes. A layout taken from the game keeps its places in whole px,

@@ -1,5 +1,5 @@
 import { ArrowArcLeftIcon, ArrowCounterClockwiseIcon } from '@phosphor-icons/react'
-import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Button } from '../../components/Button/Button.tsx'
 import { ClassField } from '../../components/ClassField/ClassField.tsx'
 import { CheckList } from '../../components/CheckList/CheckList.tsx'
@@ -14,6 +14,7 @@ import {
   NotSavedMessage,
   type NotSavedReason,
 } from '../../components/NotSavedMessage/NotSavedMessage.tsx'
+import { Message } from '../../components/Message/Message.tsx'
 import { PageHeader } from '../../components/PageHeader/PageHeader.tsx'
 import { PickList } from '../../components/PickList/PickList.tsx'
 import {
@@ -23,6 +24,8 @@ import {
 } from '../../components/SaveDialog/SaveDialog.tsx'
 import { SelectedSkillBar } from '../../components/SelectedSkillBar/SelectedSkillBar.tsx'
 import { SkillIcon } from '../../components/SkillIcon/SkillIcon.tsx'
+import type { StatsDialogProps } from '../../components/StatsDialog/StatsDialog.tsx'
+import type { StatsCombo } from '../../components/StatsDialog/StatsForm.tsx'
 import { StableLabel } from '../../components/StableLabel/StableLabel.tsx'
 import { Suggestions, type SuggestionsState } from '../../components/Suggestions/Suggestions.tsx'
 import { Tabs } from '../../components/Tabs/Tabs.tsx'
@@ -85,7 +88,6 @@ import {
   type Sequence,
 } from '../../data/comboBuilder.ts'
 import {
-  ADD_ON_SKILLS,
   monsterLine,
   speedMessage,
   speedsText,
@@ -104,13 +106,12 @@ import {
   withoutIgnored,
   type GameChoice,
 } from '../../data/gameSkills.ts'
-import { stepNames, type Parameters as UserParameters } from '../../data/parameters.ts'
+import { hasSetStats, type Parameters as UserParameters } from '../../data/parameters.ts'
 import { sourceFor, type ComboSource } from '../../data/researchData.ts'
 import { useSkillInfo } from '../../data/skillInfo.ts'
 import { classSkills, loadSkillTable, type SkillTable } from '../../data/skillVersions.ts'
 import styles from './BuilderPage.module.scss'
 import { GeneratorTab, type GeneratorAsked } from './GeneratorTab.tsx'
-import { ParametersTab, type TabCombo } from './ParametersTab.tsx'
 
 /** What Undo brings back (decision 0040, point 3). */
 type Snapshot = Pick<KeptBuilder, 'steps' | 'loop' | 'waits'>
@@ -141,8 +142,8 @@ export type BuilderSaving = {
   ) => { from: string } | { notSaved: NotSavedReason }
 }
 
-/** The tabs of the builder, under the panel with the figures (mocks 98 and 147). */
-export type BuilderTab = 'combo' | 'parameters' | 'generator'
+/** The tabs of the builder, under the panel with the figures (mocks 147 and 195). */
+export type BuilderTab = 'combo' | 'generator'
 
 export type BuilderPageProps = {
   /** The combo as it was kept in this browser, opened from a page, or an empty one. */
@@ -151,13 +152,18 @@ export type BuilderPageProps = {
   onKeep: (kept: KeptBuilder) => void
   saving: BuilderSaving
   /**
-   * What the user set in the Parameters tab: every figure is worked out
+   * What the user set in the Stats dialog: every figure is worked out
    * with it (decision 0058, point 10). The route keeps it; a story passes
    * it from outside, never from the browser's storage.
    */
   parameters: UserParameters
-  /** Called with the parameters as they are after each change in the Parameters tab. */
-  onParameters: (parameters: UserParameters) => void
+  /** The Stats dialog, which the navbar opens too. */
+  stats: {
+    open: boolean
+    onOpen: () => void
+    /** Draws it, while it is open, for the class and the combo of the builder. */
+    dialog: (of: ClassSpec, combo: StatsDialogProps['combo']) => ReactNode
+  }
   /** The tab shown. The route takes it from the address, so the navbar's link opens it too. */
   tab: BuilderTab
   /** Called with the tab the user chooses. */
@@ -198,7 +204,7 @@ const SAVE_LABELS = ['Save combo', 'Save changes', 'Saved']
  * What the builder adds to the parameters for the combo being built: "Buff
  * damage bonus", and the effects already up, which a loop does not have.
  * What is as on a first visit is left out, so the combo is scored once for
- * the panel, the Parameters tab and the saving rule.
+ * the panel, the Stats dialog and the saving rule.
  */
 function builderExtra(
   bonus: boolean,
@@ -219,10 +225,10 @@ function builderExtra(
 
 /**
  * The combo builder (decisions 0016, 0039, 0040 and 0058; mocks 5, 20 to
- * 22, 60 to 68, 98, 101, 103, 112, 147 to 158 and 163 to 174): the panel with the combo's
- * figures, then three tabs. Combo has the steps and their checks, the strings and
- * skills that can be added; Parameters has what the user set once for every
- * combo; Generator makes whole combos. Undo, Reset combo and Save are in the header. Every figure and
+ * 22, 60 to 68, 98, 101, 103, 112, 147 to 158, 163 to 174 and 195): the panel with the combo's
+ * figures, then two tabs. Combo has the steps and their checks, the strings and
+ * skills that can be added; Generator makes whole combos. The Stats dialog
+ * over it says what each tick adds to the combo being built. Undo, Reset combo and Save are in the header. Every figure and
  * every rule comes from `comboBuilder.ts`, worked out with the parameters;
  * this page only keeps the state.
  */
@@ -231,7 +237,7 @@ export function BuilderPage({
   onKeep,
   saving,
   parameters,
-  onParameters,
+  stats,
   tab,
   onTab,
   timelineOpen: firstOpen = false,
@@ -403,8 +409,9 @@ export function BuilderPage({
   const grey = result !== undefined && hasGrey(result, steps.length)
   // Skills that cannot be learned together: like grey ones, to fix before anything is added.
   const apart = useMemo(() => (skills ? notTogether(steps, skills) : []), [steps, skills])
+  // Not while Stats is open: each key would start the search again.
   const asks =
-    tab === 'combo' && settings.suggestions && !kept.loop && !grey && apart.length === 0
+    tab === 'combo' && !stats.open && settings.suggestions && !kept.loop && !grey && apart.length === 0
   const request: SuggestRequest | undefined = useMemo(
     () =>
       asks && data && suggestible
@@ -701,8 +708,10 @@ export function BuilderPage({
         }),
       }
     : { timed: false, skills: steps.length }
+  // None while the user has set no stats (0094, point 12).
+  const setStats = hasSetStats(parameters, folder)
   const speed =
-    withDps && data
+    withDps && data && setStats
       ? speedMessage(scored, { skill: nameOf, buff: (code) => buffName(code, data, steps) })
       : undefined
 
@@ -801,21 +810,10 @@ export function BuilderPage({
 
   // What each tick and add-on adds is worked out for this combo. None for an
   // empty builder, or a combo with no figures.
-  const tabCombo: TabCombo | undefined = useMemo(
+  const statsCombo: StatsCombo | undefined = useMemo(
     () => (data && withDps ? { input: comboOf(steps, kept.loop), data, extra } : undefined),
     [data, withDps, steps, kept.loop, extra],
   )
-  // The icon of a skill that takes add-ons: the planner's number names the
-  // skill, and the first of its steps with an icon draws it.
-  const addOnIcon = (no: number) => {
-    const skill = ADD_ON_SKILLS.classes[folder]?.find((one) => one.no === no)
-    if (!skill || !skills) return undefined
-    for (const code of stepNames(NO_SKILLS)(skill)) {
-      const src = skills.iconOf(code)
-      if (src) return <SkillIcon code={code} src={src} size="fill" />
-    }
-    return undefined
-  }
 
   const suggestions = suggestionsState()
   const sequenceOf = (id: string): Sequence | undefined => {
@@ -1032,8 +1030,15 @@ export function BuilderPage({
           <div className={styles.figures}>
             <ComboFigures
               figures={figures}
-              line={withDps ? monsterLine(parameters) : undefined}
-              speed={speed}
+              stats={
+                withDps
+                  ? {
+                      whose: setStats ? 'yours' : 'typical',
+                      line: monsterLine(parameters),
+                      onOpen: stats.onOpen,
+                    }
+                  : undefined
+              }
             />
           </div>
           {skills && steps.length > 0 && (
@@ -1047,6 +1052,13 @@ export function BuilderPage({
               ))}
             </ol>
           )}
+          {speed && (
+            <div className={styles.speed}>
+              <Message kind="information" title={speed.what}>
+                {speed.detail}
+              </Message>
+            </div>
+          )}
         </section>
         <div className={styles.tabs}>
           <Tabs
@@ -1055,19 +1067,6 @@ export function BuilderPage({
             onChange={(id) => onTab(id as BuilderTab)}
             tabs={[
               { id: 'combo', label: 'Combo', content: comboTab },
-              {
-                id: 'parameters',
-                label: 'Parameters',
-                content: (
-                  <ParametersTab
-                    parameters={parameters}
-                    onChange={onParameters}
-                    of={of}
-                    combo={tabCombo}
-                    icon={addOnIcon}
-                  />
-                ),
-              },
               {
                 id: 'generator',
                 label: 'Generator',
@@ -1104,6 +1103,10 @@ export function BuilderPage({
           {status}
         </p>
       </main>
+      {stats.dialog(
+        kept,
+        statsCombo && { ...statsCombo, name: opened?.name ?? 'Your combo', figures },
+      )}
       {asking && (
         <Dialog
           title="Replace the combo you are building?"

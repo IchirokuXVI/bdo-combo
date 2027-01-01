@@ -7,7 +7,11 @@ import {
 } from '../../components/ApplyDialog/ConnectedApply.tsx'
 import { Button } from '../../components/Button/Button.tsx'
 import { ChangeDialog, type ChangeItem } from '../../components/ChangeDialog/ChangeDialog.tsx'
-import { ComboFigures, type Figures } from '../../components/ComboFigures/ComboFigures.tsx'
+import {
+  ComboFigures,
+  type Figures,
+  type FiguresStats,
+} from '../../components/ComboFigures/ComboFigures.tsx'
 import { DamageChart, type ChartStep } from '../../components/DamageChart/DamageChart.tsx'
 import { Emblem, type EmblemProps } from '../../components/Emblem/Emblem.tsx'
 import { FullScreen } from '../../components/FullScreen/FullScreen.tsx'
@@ -40,6 +44,7 @@ import {
   ScreenshotDialog,
   type ScreenshotDialogProps,
 } from '../../components/ScreenshotDialog/ScreenshotDialog.tsx'
+import { ShareDialog, type ShareDialogProps } from '../../components/ShareDialog/ShareDialog.tsx'
 import { SkillDialog, type SkillChoice } from '../../components/SkillDialog/SkillDialog.tsx'
 import { SkillTextDialog, type SkillText } from '../../components/SkillTextDialog/SkillTextDialog.tsx'
 import { SlotBox } from '../../components/SlotBox/SlotBox.tsx'
@@ -65,6 +70,7 @@ import {
   type LayoutSlots,
   type SlotKind,
 } from '../../data/layoutEditing.ts'
+import type { PlayedCombo } from '../../data/comboPage.ts'
 import { ConnectedImportDialog } from './ConnectedImportDialog.tsx'
 import { ConnectedKeyDialog, type PageKeyCharacters } from './ConnectedKeyDialog.tsx'
 import styles from './ComboPage.module.scss'
@@ -80,10 +86,14 @@ export type PageCombo = {
   figures: Figures
   /** "2 skills have no timings. They add no time and no damage.", when some steps have none. */
   untimed?: string
-  /** The line under the figures: the zone, or the custom DP, and the AP used (decision 0058, point 9). */
-  line?: string
+  /** Whose stats the figures are for, with the zone, or the custom DP, and the AP used (decision 0094). */
+  stats?: FiguresStats
+  /** What was scored, for the Stats dialog. The page does not use it. */
+  scored?: PlayedCombo['scored']
   /** The user's attack speed does not fit the combo (mock 112): the words in bold, then the sentence. */
-  speed?: { what: string; detail: string }
+  speed?: PlayedCombo['speed']
+  /** It was made with other stats than the user's, and can be seen with them (mocks 192 and 193). */
+  madeWith?: PlayedCombo['madeWith']
 }
 
 /** The layout shown on the page. */
@@ -152,9 +162,10 @@ export type PageEditing =
       /** Opens the page unlocked. */
       startUnlocked?: boolean
     }
-  /** A ready-made layout never changes: Unlock first saves a copy. */
+  /** A ready-made layout never changes, and that of a shared link is not saved: Unlock first saves a copy. */
   | {
       kind: 'ready-made'
+      shared?: boolean
       characters: readonly SaveCharacter[]
       /** Saves the copy, and returns why it could not. */
       onSaveCopy: (values: SaveValues) => NotSavedReason | undefined
@@ -208,6 +219,8 @@ export type ComboPageProps = ComboPageData & {
   apply?: PageApply
   change: PageChange
   builder: PageBuilder
+  /** The link and the image of what is on the page. */
+  share: Omit<ShareDialogProps, 'onClose'>
   /** The picture behind every layout: one choice for the whole app. */
   screenshot: Pick<
     ScreenshotDialogProps,
@@ -220,6 +233,10 @@ export type ComboPageProps = ComboPageData & {
   keyboard: KeyboardSetting
   /** The characters of the game's folder: the key picker shows the keys one of them uses. */
   keyCharacters: PageKeyCharacters
+  /** Opens the Stats dialog, from the line under the figures. */
+  onStats: () => void
+  /** Shows the combo with the stats it was made with, or with the user's again. With `combo.madeWith`. */
+  onSeeStats?: (itsOwn: boolean) => void
   /** The user is leaving the layout with unsaved changes: asks first. */
   leaving?: {
     onStay: () => void
@@ -254,6 +271,59 @@ function chartSteps(steps: readonly ComboStep[]): ChartStep[] | undefined {
     : undefined
 }
 
+/** The user's attack speed does not fit. It keeps the room of what it says in the other view. */
+function SpeedMessage({ what, detail, also }: NonNullable<PageCombo['speed']>) {
+  const both = (one: string, other = one) => (
+    <StableLabel text options={one === other ? [one] : [one, other]} value={one} />
+  )
+  return (
+    <Message kind="information" title={both(what, also?.what)}>
+      {both(detail, also?.detail)}
+    </Message>
+  )
+}
+
+const MADE_WITH = {
+  own: ['This combo was made with other stats', "You are seeing this combo's stats"],
+  shared: ['This combo was shared with other stats', 'You are seeing the shared stats'],
+} as const
+
+/**
+ * The combo was made, or shared, with other stats: shows it with those, and back. Its
+ * box and its button keep their size and place in both.
+ */
+function MadeWithMessage({
+  seen,
+  texts,
+  typical,
+  shared,
+  onSee,
+}: NonNullable<PageCombo['madeWith']> & { onSee: (itsOwn: boolean) => void }) {
+  const see = 'See it with those stats'
+  const back = typical ? 'See typical stats' : 'Back to my stats'
+  const titles = MADE_WITH[shared ? 'shared' : 'own']
+  return (
+    <Message
+      kind="information"
+      outline={seen ? 'marked' : 'quiet'}
+      title={<StableLabel text options={titles} value={titles[seen ? 1 : 0]} />}
+      action={
+        <span className={styles.see}>
+          <Button kind="other" onClick={() => onSee(!seen)}>
+            <StableLabel options={[see, back]} value={seen ? back : see} />
+          </Button>
+        </span>
+      }
+    >
+      <StableLabel
+        text
+        options={[...new Set([texts.unseen, texts.seen])]}
+        value={seen ? texts.seen : texts.unseen}
+      />
+    </Message>
+  )
+}
+
 /**
  * The combo and layout page (decision 0013; mocks 2, 3, 13, 16, 25 and 36),
  * the layout with every slot and its bar of controls, then the Combo and
@@ -278,9 +348,12 @@ export function ComboPage({
   apply,
   change: pageChange,
   builder,
+  share,
   screenshot,
   keyboard,
   keyCharacters,
+  onStats,
+  onSeeStats,
   leaving,
   tab,
   onTabChange,
@@ -309,7 +382,7 @@ export function ComboPage({
   // What Rows was before the texts made room, until the user changes Rows.
   const [rowsBefore, setRowsBefore] = useState<number>()
   const [asking, setAsking] = useState<
-    'save' | 'unlock' | 'combo' | 'layout' | 'new layout' | 'screenshot' | 'builder' | 'apply'
+    'save' | 'unlock' | 'combo' | 'layout' | 'new layout' | 'screenshot' | 'builder' | 'apply' | 'share'
   >()
   const [applied, setApplied] = useState<AppliedMessage>()
   // New layout was opened from Change layout: Cancel goes back there.
@@ -325,10 +398,12 @@ export function ComboPage({
   const [justSaved, setJustSaved] = useState(false)
   const [notSaved, setNotSaved] = useState<NotSavedReason>()
 
-  // Another combo starts from its beginning, stopped.
-  const [clockOf, setClockOf] = useState(combo?.id)
-  if (combo?.id !== clockOf) {
-    setClockOf(combo?.id)
+  // Another combo starts from its beginning, stopped; so does the same one
+  // seen with other stats, which has other times.
+  const played = combo && `${combo.id}${combo.madeWith?.seen ? ', its stats' : ''}`
+  const [clockOf, setClockOf] = useState(played)
+  if (played !== clockOf) {
+    setClockOf(played)
     clock.pause()
     clock.seek(0)
   }
@@ -529,10 +604,23 @@ export function ComboPage({
   const comboTab = combo ? (
     <div className={styles.stack}>
       <div className={styles.figuresRow}>
-        <ComboFigures figures={combo.figures} line={combo.line} speed={combo.speed} />
-        <Button kind="other" onClick={() => setAsking('combo')}>
-          <StableLabel options={CHANGE_LABELS} value="Change combo" />
-        </Button>
+        <ComboFigures
+          figures={combo.figures}
+          stats={combo.stats && { ...combo.stats, onOpen: onStats }}
+        />
+        <div className={styles.changeCombo}>
+          <Button kind="other" onClick={() => setAsking('combo')}>
+            <StableLabel options={CHANGE_LABELS} value="Change combo" />
+          </Button>
+        </div>
+        {(combo.speed || combo.madeWith) && (
+          <div className={styles.messages}>
+            {combo.speed && <SpeedMessage {...combo.speed} />}
+            {combo.madeWith && onSeeStats && (
+              <MadeWithMessage {...combo.madeWith} onSee={onSeeStats} />
+            )}
+          </div>
+        )}
       </div>
       {combo.untimed && <p className={styles.about}>{combo.untimed}</p>}
       {combo.about && <p className={styles.about}>{combo.about}</p>}
@@ -639,7 +727,9 @@ export function ComboPage({
         emblem={<Emblem {...emblem} />}
         actions={
           <>
-            <Button kind="unavailable">Share (later)</Button>
+            <Button kind="other" onClick={() => setAsking('share')}>
+              Share
+            </Button>
             {combo && (
               <Button
                 kind="other"
@@ -819,7 +909,13 @@ export function ComboPage({
       )}
       {asking === 'unlock' && layout && editing?.kind === 'ready-made' && (
         <SaveDialog
-          task={{ kind: 'unlock', item: 'layout', name: layout.name, class: layout.class }}
+          task={{
+            kind: 'unlock',
+            item: 'layout',
+            name: layout.name,
+            class: layout.class,
+            shared: editing.shared,
+          }}
           characters={editing.characters}
           onSave={(values) => {
             const refused = editing.onSaveCopy(values)
@@ -829,6 +925,7 @@ export function ComboPage({
           onClose={() => setAsking(undefined)}
         />
       )}
+      {asking === 'share' && <ShareDialog {...share} onClose={() => setAsking(undefined)} />}
       {asking === 'apply' && layout && apply && (
         <ConnectedApply
           target={{ layout: layout.name, facts: apply.facts }}

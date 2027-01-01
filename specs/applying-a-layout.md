@@ -1,7 +1,7 @@
 # Applying a layout
 
 Status: draft
-Last updated: 2026-12-23
+Last updated: 2027-01-01
 
 How a saved layout is put into the game's settings files, and how the quick
 slot keys of a character are read. From decisions
@@ -13,8 +13,9 @@ slot keys of a character are read. From decisions
 [0037](decisions/0037-quick-slot-keys.md) and
 [0041](decisions/0041-applying-a-layout-and-importing-keys.md), which the
 owner accepted on 2026-12-22, and from
-[0050](decisions/0050-apply-writes-the-input-guide.md) and
-[0052](decisions/0052-apply-writes-short-inputs.md).
+[0050](decisions/0050-apply-writes-the-input-guide.md),
+[0052](decisions/0052-apply-writes-short-inputs.md) and
+[0097](decisions/0097-skill-inputs-are-a-choice.md).
 Each rule that comes only from 0041 says so.
 The rows the owner answered in person say "owner, 2026-12-22".
 
@@ -57,8 +58,9 @@ outside `bdo-combo-data`.
 | Choice of the user | File | What changes |
 |---|---|---|
 | always | `UserCache\<account>\gamevariable.xml` | the 40 slot entries of General or of one preset |
-| Overwrite the cooldown slots | the character's `gameVariable.xml` | the `SkillCoolTimeSlot` line of all 20 cooldown slots: the layout's skill, or empty for a slot the layout gives none; and the note (`SkillCoolTimeMemo` line) of an emptied slot's skill is deleted (owner, 2026-12-22); and the note of each skill the layout sets a text for (0050) |
-| Overwrite the quick slots and their keys | the same file | the `QuickSlotData` line of each quick slot the layout gives a skill, and the `ShortcutKey_Action_Key` line of each quick slot that has a key in the layout |
+| Update the cooldown slots | the character's `gameVariable.xml` | the `SkillCoolTimeSlot` line of all 20 cooldown slots: the layout's skill, or empty for a slot the layout gives none; and the note (`SkillCoolTimeMemo` line) of an emptied slot's skill is deleted (owner, 2026-12-22) |
+| Show skill inputs in-game, only with the choice above | the same file | the note of each skill in a cooldown slot that has a text (0097) |
+| Update the quick slots and their keys | the same file | the `QuickSlotData` line of each quick slot the layout gives a skill, and the `ShortcutKey_Action_Key` line of each quick slot that has a key in the layout |
 
 Nothing else is written: not the `.bdcp` pack, not `GameOption.txt` (decision
 0002, point 3).
@@ -107,8 +109,7 @@ and refuses with the reason.
 | a skill with no number | "The app does not know the game's number of Ghost Step." |
 | with the cooldown slots: one of the 20 `SkillCoolTimeSlot` lines, `SlotNo` 0 to 19, is missing or is there twice, also one the layout does not use | "The file has no line for C7 (SlotNo 6)." |
 | with the cooldown slots: such a line has no `SkillNo` | "The line of C7 (SlotNo 6) has no SkillNo." |
-| with the cooldown slots: a text of the layout with a character outside plain ASCII, or `"`, `&`, `<`, `>`. The choice is then "not available" with this reason | "The text of Fox Claw has a character the app cannot write into the game: ⇧" |
-| with the cooldown slots: two notes under the number of a text | "The file has 2 notes for one skill (SkillNo 958)." |
+| with the skill inputs: two notes under the number of a text | "The file has 2 notes for one skill (SkillNo 958)." |
 | a slot number the game does not have: a cooldown slot outside 0 to 19, a quick slot outside 1 to 20 | "The layout has a quick slot (number 21) the game does not have." |
 | the same slot twice in the layout | "The layout has Q3 twice." |
 | a skill with `quickslot: false` in a quick slot | "Heart Aiming cannot go in a quick slot." A skill number of a class with no data has no such field and is allowed |
@@ -207,7 +208,7 @@ layout's class and spec: skill number → its `note_no`.
 |---|---|---|
 | `applyCooldownSlots(text, layout, skills)` | `SkillCoolTimeSlot SlotNo="n"` of all 20 cooldown slots | `SkillNo`: the skill's number, or `0` for a slot the layout gives no skill |
 | the same | `SkillCoolTimeMemo SkillNo="s"` of a skill taken out of an emptied slot | the line is removed |
-| the same | `SkillCoolTimeMemo SkillNo="n"` of each skill in a cooldown slot with a text in the layout's `inputs` | `Memo`: that text, as it is given. A line that is not there is added, in the order of `SkillNo` |
+| the same | `SkillCoolTimeMemo SkillNo="n"` of each skill in a cooldown slot with a text in the `inputs` it is given; none without the choice "Show skill inputs in-game" | `Memo`: that text, with `?` for a character the game does not know. A line that is not there is added, in the order of `SkillNo` |
 | `applyQuickSlots(text, layout, skills)` | `Quick… Key="k"` of each quick slot the layout gives a skill; quick slot n is `Key` n − 1 | `QuickSlotSkillData Key SkillNo SkillLevel="1" Position KeyboardKey [Memo]` |
 
 A slot the layout gives no skill is one the layout does not have, or has
@@ -231,13 +232,17 @@ happens to its contents was decided by the owner on 2026-12-22 (0041, rows
 - A text is written as the picture draws it: "SFT+E" for the input
   "Shift + E", and the user's own note as it was written
   ([0052](decisions/0052-apply-writes-short-inputs.md)). `layoutById` in `savedItems.ts`
-  gives the layout with those texts; `applyCooldownSlots` changes none.
+  gives the layout with the text of every skill in a cooldown slot: its own,
+  else how the combo shown presses it, else its usual input (0097, point 6).
+  `applyCooldownSlots` changes only the characters the game does not know:
+  `?` for each one outside plain ASCII, and for `"`, `&`, `<`, `>` (0097,
+  point 10). For a note the user wrote, the dialog warns (point 8).
 - A text is written under the skill's `note_no` of `combos.json`, else its
   `no` ([research-data-files.md](research-data-files.md)). A text written
   under the number of the slot shows in the game, which moves it to the base
   number when it closes (`edit-experiments.md`, 2026-12-15 16:46 and 17:16).
-- A skill whose text the layout does not set (the app shows its default)
-  keeps the note the character has.
+- A skill with no text keeps the note the character has. With "Show skill
+  inputs in-game" off, every skill in a slot does.
 - When the last note is deleted, the block becomes
   `<SkillCoolTimeMemo Version="1"/>`, as the game writes a block with no
   note (`format.md`).
@@ -450,8 +455,8 @@ these.
   not known. Default: both are kept (row 11).
 - Putting a copy of a game file back. Default: the app has no way to; the
   user copies the file back by hand (row 9).
-- The input guide: only texts the layout itself sets are written
-  ([0050](decisions/0050-apply-writes-the-input-guide.md)). The other option
-  also writes the defaults the app shows.
+- How long a note can be. Some usual inputs are sentences of 100 characters
+  or more; the longest note tried in the game is `W+LMB+RMB`. Default: they
+  are written whole for now (owner, 2027-01-01).
 - A `ShortcutKey` block of version 14. Default: refused (row 17).
 - The terms of service (decision 0002) are still not settled.

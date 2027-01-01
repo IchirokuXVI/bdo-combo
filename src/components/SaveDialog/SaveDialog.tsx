@@ -18,8 +18,8 @@ type Item = { item: 'combo' | 'layout'; name: string; class: string }
 export type SaveTask =
   /** A ready-made combo or layout goes to the Library. */
   | (Item & { kind: 'save' })
-  /** A ready-made layout goes to the Library, to be unlocked there (decision 0015). */
-  | (Item & { kind: 'unlock'; item: 'layout' })
+  /** A ready-made layout, or that of a shared link, goes to the Library, to be unlocked there (decision 0015). */
+  | (Item & { kind: 'unlock'; item: 'layout'; shared?: boolean })
   /** A saved one gets another name or other characters; `characters` are the ids of its own now. */
   | (Item & { kind: 'edit'; characters: readonly string[] })
   /** A combo built in the combo builder, saved for the first time: it has no name yet. */
@@ -145,7 +145,9 @@ function textsOf(task: SaveTask | GameSaveTask, of?: SaveClass) {
   return {
     title: unlock ? 'Save this layout to edit it' : `${edit ? 'Edit' : 'Save'} ${task.item}`,
     details: unlock
-      ? 'Ready-made layouts stay as they are. You edit your own copy.'
+      ? task.shared
+        ? 'It was shared with you and is not saved yet. You edit your own copy.'
+        : 'Ready-made layouts stay as they are. You edit your own copy.'
       : task.name,
     oldName: task.name,
     help: `Leave it empty to keep the name "${task.name}".`,

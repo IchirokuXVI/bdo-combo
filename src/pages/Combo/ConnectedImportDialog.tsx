@@ -6,7 +6,7 @@ import {
 } from '../../components/ImportKeysDialog/ImportKeysDialog.tsx'
 import { characterGroups } from '../../data/characterGroups.ts'
 import type { PageKeyCharacters } from './ConnectedKeyDialog.tsx'
-import { useConnectFolder } from './useConnectFolder.tsx'
+import { useConnectFolder } from '../../components/ConnectFolderDialog/useConnectFolder.tsx'
 import { useFolderCharacters } from './useFolderCharacters.ts'
 
 /**

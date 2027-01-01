@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { expect, fireEvent, fn, within } from 'storybook/test'
 import preview from '../../../.storybook/preview'
+import { ConnectedStats } from '../../components/StatsDialog/ConnectedStats.tsx'
+import { OpenDialogContext, type AppDialog } from '../../components/StatsDialog/openDialog.ts'
 import { NINJA_SPEC } from '../../data/ninjaLoaded.ts'
 import { emptyBuilder, type KeptBuilder } from '../../data/builderKept.ts'
 import type { ClassSpec } from '../../data/classes.ts'
@@ -17,7 +19,7 @@ import { RAGE_TICK, setTick } from '../../data/parameterTicks.ts'
 import { fixedParameters } from '../../data/parametersKept.ts'
 import { loadedSkillInfo, loadSkillInfo } from '../../data/skillInfo.ts'
 import { loadSkillTable } from '../../data/skillVersions.ts'
-import { useParameters } from '../../data/useParameters.ts'
+import { useParametersLater } from '../../data/useParameters.ts'
 import { BuilderPage, type BuilderPageProps, type BuilderSaving } from './BuilderPage.tsx'
 
 const data = methodDataOf(sourceFor(NINJA_SPEC.class, NINJA_SPEC.spec))!
@@ -54,28 +56,33 @@ function ninja(seq: string, { loop = false, waits = false, up = true } = {}): Ke
 }
 
 /**
- * The page as its route shows it, with the parameters and the tab kept by
- * the story: the parameters come from outside (`parameters`), never from
+ * The page as its route shows it, with the parameters, the tab and whether
+ * Stats is open kept by the story: the parameters come from outside (`parameters`), never from
  * the browser's storage, so one story cannot change another.
  */
-function Builder({ parameters: first, onParameters, tab: firstTab, onTab, ...page }: BuilderPageProps) {
+function Builder({ parameters: first, stats, tab: firstTab, onTab, ...page }: BuilderPageProps) {
   const [store] = useState(() => fixedParameters(first))
-  const [parameters, keep] = useParameters(store)
+  const parameters = useParametersLater(store)
   const [tab, setTab] = useState(firstTab)
+  const [open, setOpen] = useState<AppDialog | undefined>(stats.open ? 'stats' : undefined)
+  const dialog = { open, show: setOpen, close: () => setOpen(undefined) }
   return (
-    <BuilderPage
-      {...page}
-      parameters={parameters}
-      onParameters={(next) => {
-        keep(next)
-        onParameters(next)
-      }}
-      tab={tab}
-      onTab={(next) => {
-        setTab(next)
-        onTab(next)
-      }}
-    />
+    <OpenDialogContext value={dialog}>
+      <BuilderPage
+        {...page}
+        parameters={parameters}
+        stats={{
+          open: open === 'stats',
+          onOpen: () => setOpen('stats'),
+          dialog: (of, combo) => <ConnectedStats of={of} combo={combo} store={store} />,
+        }}
+        tab={tab}
+        onTab={(next) => {
+          setTab(next)
+          onTab(next)
+        }}
+      />
+    </OpenDialogContext>
   )
 }
 
@@ -122,7 +129,7 @@ const meta = preview.meta({
     initial: emptyBuilder(),
     onKeep: fn(),
     parameters: defaultParameters(),
-    onParameters: fn(),
+    stats: { open: false, onOpen: fn(), dialog: () => null },
     tab: 'combo',
     onTab: fn(),
     saving: {
@@ -756,37 +763,38 @@ export const OpenedWithUnknownSteps = meta.story({
 })
 
 /**
- * Mocks 98 and 101: the Parameters tab, under the same panel. The figures
- * are those of dps-method.md ("Succession Ninja") at a first visit: 87,908 over
- * 6.234 s, at any attack speed, and no damage, since no AP is typed.
+ * Mock 191 over the builder: the figures are those of dps-method.md
+ * ("Succession Ninja") at a first visit, 87,908 over 6.234 s, at any attack
+ * speed, and no damage, since no AP is typed.
  */
-export const ParametersTabOpen = meta.story({
-  name: 'Parameters tab',
-  args: { initial: ninja(MOCK_5, { up: false }), tab: 'parameters' },
-  play: async ({ canvas }) => {
-    await expect(canvas.getByRole('tab', { name: 'Parameters' })).toHaveAttribute(
-      'aria-selected',
-      'true',
-    )
-    await expect(canvas.getByText('87,908')).toBeVisible()
-    await expect(canvas.getByText('6.23 s')).toBeVisible()
-    await expect(canvas.getByText('Any')).toBeVisible()
-    await expect(canvas.getByText('Hermesia Castle, 2,220 AP')).toBeVisible()
-    await expect(canvas.queryByText('Damage per second')).toBeNull()
+export const StatsOpen = meta.story({
+  name: 'Stats open',
+  args: { initial: ninja(MOCK_5, { up: false }) },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Set yours' }))
+    const stats = within(canvas.getByRole('dialog', { name: 'Stats' }))
+    await expect(stats.getByText('87,908')).toBeVisible()
+    await expect(stats.getByText('6.23 s')).toBeVisible()
+    await expect(stats.getByText('Any')).toBeVisible()
+    await expect(stats.getByText('Your combo, with these stats')).toBeVisible()
+    await userEvent.keyboard('{Escape}')
+    await expect(canvas.queryByRole('dialog')).toBeNull()
+    await expect(canvas.getByRole('button', { name: 'Set yours' })).toHaveFocus()
   },
 })
 
-/** Mock 103: on a phone the panel is not kept in view, and the icons go under the figures. */
-export const ParametersTabOnAPhone = meta.story({
-  name: 'Parameters tab, on a phone',
-  globals: { viewport: { value: 'phone' } },
-  args: { initial: ninja(MOCK_5, { up: false }), tab: 'parameters' },
-})
-
-/** The Parameters tab of an empty builder: no figure to work out what a tick adds from. */
-export const ParametersTabOfAnEmptyBuilder = meta.story({
-  name: 'Parameters tab of an empty builder',
-  args: { tab: 'parameters' },
+/**
+ * No stats set: the combo that works up to 46% has no warning about the 50% of a
+ * first visit, which the user never set (decision 0094, point 12).
+ */
+export const NoStatsSet = meta.story({
+  name: 'No stats set, no warning',
+  args: { initial: ninja(C1_SEQ, { up: false }) },
+  play: async ({ canvas }) => {
+    await expect(canvas.getByText('Up to 46%')).toBeVisible()
+    await expect(canvas.getByText(/^With typical stats: Hermesia Castle, 2,220 AP/)).toBeVisible()
+    await expect(canvas.queryByText('Too fast for this combo.')).toBeNull()
+  },
 })
 
 /**
@@ -801,8 +809,8 @@ export const ChangeTab = meta.story({
     await userEvent.click(canvas.getByRole('button', { name: 'Remove' }))
     await expect(canvas.getByRole('list', { name: 'Skills of the combo' }).children).toHaveLength(9)
 
-    await userEvent.click(canvas.getByRole('tab', { name: 'Parameters' }))
-    await expect(args.onTab).toHaveBeenLastCalledWith('parameters')
+    await userEvent.click(canvas.getByRole('tab', { name: 'Generator' }))
+    await expect(args.onTab).toHaveBeenLastCalledWith('generator')
     await expect(canvas.queryByRole('button', { name: /^9\. Prime: Shadow Slash III/ })).toBeNull()
     await expect(canvas.getByRole('list', { name: 'Skills of the combo' }).children).toHaveLength(9)
 
@@ -814,25 +822,27 @@ export const ChangeTab = meta.story({
 })
 
 /**
- * A tick in Parameters changes the panel. C1 works up to 46% attack speed.
+ * A tick in Stats changes the panel. C1 works up to 46% attack speed.
  * With attack speed level 3 the user has 42%, and C1 fits: 91,013. With Black
  * Spirit's Rage ticked the user has 67%: the figures are those at 46% with
  * the Rage up, 99,391, and the panel says so (dps-method.md, "Succession Ninja"). The tick is the
- * Parameters tab's own.
+ * Stats dialog's own.
  */
 export const ATickChangesTheFigures = meta.story({
   name: 'A tick changes the figures',
   args: {
     initial: ninja(C1_SEQ, { up: false }),
     parameters: { ...defaultParameters(), attackSpeedLevel: 3 },
-    tab: 'parameters',
   },
   play: async ({ canvas, userEvent }) => {
-    await expect(canvas.getByText('91,013')).toBeVisible()
-    await expect(canvas.queryByText('Too fast for this combo.')).toBeNull()
+    const panel = within(canvas.getByRole('region', { name: 'Your combo' }))
+    await expect(panel.getByText('91,013')).toBeVisible()
+    await expect(panel.queryByText('Too fast for this combo.')).toBeNull()
+    await userEvent.click(panel.getByRole('button', { name: 'Change' }))
     await userEvent.click(canvas.getByRole('checkbox', { name: "Black Spirit's Rage" }))
-    await expect(canvas.getByText('99,391')).toBeVisible()
-    await expect(canvas.getByText('Too fast for this combo.')).toBeVisible()
+    await userEvent.click(canvas.getByRole('button', { name: 'Close' }))
+    await expect(await panel.findByText('99,391')).toBeVisible()
+    await expect(panel.getByText('Too fast for this combo.')).toBeVisible()
   },
 })
 

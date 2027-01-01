@@ -3,7 +3,7 @@ import { expect, fn, mocked, waitFor, within } from 'storybook/test'
 import preview from '../../../.storybook/preview'
 import '../../data/ninjaLoaded.ts'
 import type { NotSavedReason } from '../../components/NotSavedMessage/NotSavedMessage.tsx'
-import { CLASS_SPECS, CLASSES, FIRST_CLASS } from '../../data/classes.ts'
+import { CLASS_SPECS, FIRST_CLASS } from '../../data/classes.ts'
 import { COMBO_SOURCES, LAYOUTS } from '../../data/researchData.ts'
 import { layoutPageData } from '../../data/comboPage.ts'
 import { knownCharacters } from '../../data/knownCharacters.ts'
@@ -109,9 +109,6 @@ const notConnected: LibraryFolder = {
   onCloseDifference: fn(),
   onChoose: fn(async (): Promise<ChooseResult> => ({ kind: 'connected' })),
   onConnectAgain: fn(),
-  // Characters 1 to 4 are in the game; the fifth named one is not any more.
-  readCharacters: async () => found,
-  readFace: sampleFace,
   readVersions: async () => [
     {
       id: 'one',
@@ -166,17 +163,15 @@ const meta = preview.meta({
     layoutOf: () => layoutPageData(freestyle.id)!.layout!,
     unreadable: 0,
     characters,
-    classes: CLASSES,
     classSpecs: CLASS_SPECS,
-    filters: { ...FIRST_CLASS, show: 'all', character: '' },
+    filters: { show: 'all', character: '' },
+    oneClass: FIRST_CLASS,
     onFiltersChange: fn(),
     onGoToBrowse: fn(),
     onEdit: saves(),
     onRemove: saves(),
     onCreateLayout: saves(),
     newCombo: { unsaved: () => false, onOpen: fn() },
-    onSaveCharacter: saves(),
-    onRemoveCharacter: saves(),
     folder: notConnected,
     backups: {
       onExport: fn(),
@@ -213,7 +208,7 @@ const meta = preview.meta({
   },
 })
 
-/** Mock 4: the item changed last first. */
+/** Mock 4: all classes, the item changed last first. */
 export const SavedItems = meta.story({ name: 'Saved items' })
 
 /** Mock 14. */
@@ -224,13 +219,13 @@ export const NothingSaved = meta.story({
 
 export const FiltersMatchNothing = meta.story({
   name: 'Filters match nothing',
-  args: { filters: { ...FIRST_CLASS, show: 'combos', character: 'character-3' } },
+  args: { filters: { of: FIRST_CLASS, show: 'combos', character: 'character-3' } },
 })
 
 /** Mock 159: the saved items are of other classes, and the page says which. */
 export const NothingForThisClass = meta.story({
   name: 'Nothing saved for this class',
-  args: { filters: { class: 'Kunoichi', spec: 'Awakening', show: 'all', character: '' } },
+  args: { filters: { of: { class: 'Kunoichi', spec: 'Awakening' }, show: 'all', character: '' } },
 })
 
 export const OneItemNotRead = meta.story({ name: 'One item not read', args: { unreadable: 1 } })
@@ -240,7 +235,7 @@ export const Phone = meta.story({
   globals: { viewport: { value: 'phone' } },
 })
 
-/** A character shows every item that has it; another class forgets the character and shows its own items. */
+/** A character shows every item that has it. Its own class keeps it; another class forgets it and shows its own items. */
 export const FilterByCharacter = meta.story({
   name: 'Filter by character',
   play: async ({ canvas, userEvent }) => {
@@ -251,6 +246,9 @@ export const FilterByCharacter = meta.story({
     await userEvent.click(canvas.getByRole('button', { name: 'Combos' }))
     await expect(names()).toBe(1)
     await userEvent.click(canvas.getByRole('button', { name: 'All' }))
+    await userEvent.click(canvas.getByRole('combobox', { name: 'Class' }))
+    await userEvent.click(canvas.getByRole('option', { name: 'Ninja, Succession' }))
+    await expect(names()).toBe(2)
     await userEvent.click(canvas.getByRole('combobox', { name: 'Class' }))
     await userEvent.click(canvas.getByRole('option', { name: 'Warrior, Awakening' }))
     await expect(names()).toBe(1)
@@ -356,25 +354,6 @@ export const ConnectTheFolder = meta.story({
   },
 })
 
-/** Removing a character names its items, and Cancel goes back to Characters. */
-export const RemoveACharacter = meta.story({
-  name: 'Remove a character',
-  args: { folder: connected },
-  play: async ({ args, canvas, userEvent }) => {
-    await userEvent.click(canvas.getByRole('button', { name: 'Characters' }))
-    const remove = { name: 'Remove Sample Ninja E' }
-    await userEvent.click(await canvas.findByRole('button', remove))
-    await expect(canvas.getByRole('dialog')).toHaveTextContent(
-      'It is taken off 1 saved item: Freestyle: strings in rows, grouped by role.',
-    )
-    await userEvent.click(canvas.getByRole('button', { name: 'Cancel' }))
-    await userEvent.click(await canvas.findByRole('button', remove))
-    await userEvent.click(canvas.getByRole('button', { name: 'Remove' }))
-    await expect(args.onRemoveCharacter).toHaveBeenCalledOnce()
-    await expect(canvas.getByRole('dialog', { name: 'Characters' })).toBeVisible()
-  },
-})
-
 /** A file of another app is refused; a right one, and a version, ask before they change anything. */
 export const ImportAndRestore = meta.story({
   name: 'Import and restore',
@@ -395,10 +374,10 @@ export const ImportAndRestore = meta.story({
   },
 })
 
-/** New combo opens the builder with an empty combo of the class the Library shows. */
+/** With all classes shown, New combo opens the builder with an empty combo of the class shown last. */
 export const NewCombo = meta.story({
   name: 'New combo',
-  args: { filters: { class: 'Kunoichi', spec: 'Awakening', show: 'all', character: '' } },
+  args: { filters: { show: 'all', character: '' }, oneClass: { class: 'Kunoichi', spec: 'Awakening' } },
   play: async ({ args, canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'Create new' }))
     await userEvent.click(canvas.getByRole('button', { name: 'New combo' }))

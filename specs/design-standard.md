@@ -1,7 +1,7 @@
 # Design standard
 
 Status: accepted
-Last updated: 2026-12-26
+Last updated: 2026-12-31
 
 The parts and rules every screen is built from
 ([decision 0019](decisions/0019-one-design-standard.md)). Drawn as screen 27 in
@@ -12,7 +12,7 @@ changes and earlier versions were approved with mocks 38 to 52 on 2026-12-19,
 and the parts for quick slot keys with mocks 54 to 57 on 2026-12-20. The
 owner approved mocks 69 to 75 on 2026-12-22, 69 with changes to its texts,
 and the parts for the Skills page with mocks 88 to 97 on 2026-12-24. The
-parts of Parameters came with mocks 98 to 103 and 112, approved on 2026-12-24;
+parts of Stats came with mocks 98 to 103 and 112, approved on 2026-12-24;
 where those mocks and this standard disagreed, the owner chose on the same day
 to keep the standard (the tick of a chosen row, the message with its icon, 16 px
 text in fields). The warning icon and the cards of one size came with mocks 137 to 139,
@@ -81,7 +81,7 @@ Weights: 400, 500, 600.
 | Generator | Style and Skills 224 wide, Start from 232, Generate combo 184; a result 166 high, 352 on a phone; the message 136 high on a phone; the column of excluded skills 380; a row of a skill 56 high; the progress bar 4 |
 | Button at the end of a suggestion | 44 wide, 56 on a phone |
 | Seconds field beside a tick box | 60 |
-| Parameters | the field of a stat 112; the columns "Added" and "Used", and what a row of add-ons adds, 72; the column with the monster, the stats and the add-ons 480 and the column of ticks 560 before they share a row |
+| Stats | the field of a stat 112; the columns "Added" and "Used", and what a row of add-ons adds, 72; the column with the monster, the stats and the add-ons 480 and the column of ticks 560 before they share a row |
 
 ## Page header
 
@@ -89,11 +89,11 @@ Every page has it; the full screen view does not.
 
 | Part | Look |
 |---|---|
-| Navbar | flat bar in Panel, 56 px high, one line (Line) under it. From the left: the app's name (title font, 22), a link 44 px high that is never marked as current, 32 px, then the names of the sections (16, weight 500, quiet text), each with 16 px at each side. A name that opens a menu has a 12 px arrow, 8 px after it. The right side is empty. Mocks 125 to 132 |
-| Navbar, on a phone | the app's name, 44 px high, with the names in a second row, 44 px high; 89 px in all |
-| Current section of the navbar | light text; an amber diamond of 8 px on the line, with a ring of 2 px in the page colour; an amber glow of 112 x 44 px rising from the line. Diamond and glow are centred on the word, not on the word and its arrow, and have the same size for every name |
-| Section under the pointer, or with its menu open | light text, no diamond |
-| Menu of a section | Raised, outline in Border, 176 px wide or more, directly under the line and starting at the left edge of the name's box; one row of 44 px for each page, text only. The page under the pointer has a Line background; the current page is amber, weight 600. The diamond stays on top of the menu |
+| Navbar | flat bar in Panel, 56 px high, one line (Line) under it. From the left: the app's name (title font, 22), a link 44 px high that is never marked as current, 32 px, then the names of the pages (16, weight 500, quiet text), each with 16 px at each side. At the right end the buttons Characters and Stats, as the names, with an icon of 16 px before the word. No menus. Mock 198 |
+| Navbar, on a phone | one row, 48 px high and the line: the app's name, Browse, Library, Builder and the button More (an icon of 20 px in 44 x 44). It fits at 360 px |
+| More | a box under the button, Raised, outline in Border, 200 px wide, one row of 44 px for each page and button. The current page in it is amber, weight 600, and More then has the diamond |
+| Current page of the navbar | light text; an amber diamond of 8 px on the line, with a ring of 2 px in the page colour; an amber glow of 112 x 44 px rising from the line, 72 x 36 on a phone. Diamond and glow are centred on the word and have the same size for every name |
+| Name under the pointer | light text, no diamond |
 | Title | one size on every page, 56, and 28 on a phone. It starts at the same place on every page and is on one line, so the title line, and the Class field under it, never move. On a phone "Combos and layouts" fits at 360 px. Only a long name that the user or a creator gave can wrap there. Owner, 2026-12-26 |
 | Emblem | three diamonds, sides of 36, 50 and 36 px, left of the title. On a phone 0.62 of that, on every page |
 | Title line | runs from the emblem to the right edge and ends in a small diamond |
@@ -108,7 +108,7 @@ Every page has it; the full screen view does not.
 | Layout with no combo | the layout symbol |
 
 A long title is cut with dots; on a phone it wraps. Nothing but the current
-section of the navbar and the current tab gets an amber diamond.
+page of the navbar and the current tab gets an amber diamond.
 
 ## Parts
 
@@ -147,17 +147,18 @@ section of the navbar and the current tab gets an amber diamond.
 | Warning icon | icon (16, text colour) 8 px after a value, with no outline; what can be pressed is at least 44 px. It opens a popover under the row, 280 px wide or as wide as the card allows (mock 138) | a value with a problem, such as an attack speed that does not fit the combo |
 | Stepper | label on top, as a field; then one outlined box: minus, the value (18, title font), plus, each button 44 x 44 | a number changed in fixed steps, such as Rows and Columns spacing |
 | Slider | a track with the amber accent, 44 px high, its value beside it (18, title font); 200 px wide for the attack speed, on a phone as wide as fits | a position along a time, such as the play position; the attack speed on the Skills page |
-| Figures row | the main number (40, title font) and the other numbers (28), each with its label in quiet text under it. With the parameters (mocks 98 and 112): "DPS (%/s)", the damage when there is one, the duration and the attack speed needed; for a loop the repeating pass, then the first. Under the row one line (14, quiet text) with the monster and the AP used, then a message when the user's attack speed does not fit | a combo's DPS, duration, total damage and skills |
-| Monster field | a field the user types in, with the field's label, box and list. The chosen zone's monster DP, or "Custom DP", is at the right of the box in quiet text (14). A row of the list has the zone (weight 500 when chosen, with the tick), its type of monster under it (14, quiet text) and "Monster DP 1,975, AP Cap 2,250" at the right (14, quiet text); on a phone those go under the name. A typed number is the first row, "Use 1,900 as a custom DP". Under the box one line: what it means in weight 600, then a sentence (mocks 99, 100 and 102) | the monster of Parameters |
+| Message with a view | a message with a quiet outline (Border), and the amber accent while its view is on. Its button is at the right end, in the middle of its height; on a phone under the text, as wide as the box. It keeps the room of its longest text (mocks 192, 193 and 199) | the stats a combo was made with |
+| Figures row | the main number (40, title font) and the other numbers (28), each with its label in quiet text under it. With the parameters (mocks 98 and 112): "DPS (%/s)", the damage when there is one, the duration and the attack speed needed; for a loop the repeating pass, then the first. Under the row one line (14, quiet text) with whose stats they are, the monster and the AP used, and a minor button of the same size, "Set yours" or "Change" (mock 194). When the user's attack speed does not fit, a message under it in a row of its own, as wide as the page or the panel | a combo's DPS, duration, total damage and skills |
+| Monster field | a field the user types in, with the field's label, box and list. The chosen zone's monster DP, or "Custom DP", is at the right of the box in quiet text (14). A row of the list has the zone (weight 500 when chosen, with the tick), its type of monster under it (14, quiet text) and "Monster DP 1,975, AP Cap 2,250" at the right (14, quiet text); on a phone those go under the name. A typed number is the first row, "Use 1,900 as a custom DP". Under the box one line: what it means in weight 600, then a sentence (mocks 99, 100 and 102) | the monster of Stats |
 | Level picker | the name (weight 500) and what the level gives (14, quiet text), then the levels in one outline, 44 px each, the chosen one a pressed button; on a phone the levels go under the name | a level from 0 to 5: attack speed, critical hit rate |
-| Stat rows | rows split by lines: the stat's name (weight 500) with a note under it (14, quiet text), a field 112 wide with its unit at the end, and the columns "Added" and "Used", 72 each and right-aligned: Added in quiet text when 0; Used in the title font, 18. The column names are 14 in quiet text. An empty field shows in quiet text the value that counts while nothing is typed. Groups have a title (weight 500). On a phone the name takes the row, and "Added" and "Used" have their names over them | "Your stats" of Parameters |
-| Add-on rows | rows split by lines: the skill's icon (44; a dashed box with none), the skill's field, and what the row adds at the right (title font, 18; quiet when 0; "Not in this combo" in 14, quiet text), 72 wide; under them two fields side by side for the add-ons. Fields with something picked have the amber outline. On a phone what the row adds goes under the skill, and the add-on fields one over the other. "Always on" is a group of tick boxes under the rows, two a row | the skill add-ons of Parameters |
-| Tick groups | groups with a title (weight 500) and their rule after it (14, quiet text); tick boxes two a row, one a row on a phone, each with its name (weight 500), what it gives under it (14, quiet text) and what it adds at the right (title font, 18). A minor button at the right of the heading clears them | "Equipment and buffs" of Parameters |
+| Stat rows | rows split by lines: the stat's name (weight 500) with a note under it (14, quiet text), a field 112 wide with its unit at the end, and the columns "Added" and "Used", 72 each and right-aligned: Added in quiet text when 0; Used in the title font, 18. The column names are 14 in quiet text. An empty field shows in quiet text the value that counts while nothing is typed. Groups have a title (weight 500). On a phone the name takes the row, and "Added" and "Used" have their names over them | "Your stats" of Stats |
+| Add-on rows | rows split by lines: the skill's icon (44; a dashed box with none), the skill's field, and what the row adds at the right (title font, 18; quiet when 0; "Not in this combo" in 14, quiet text), 72 wide; under them two fields side by side for the add-ons. Fields with something picked have the amber outline. On a phone what the row adds goes under the skill, and the add-on fields one over the other. "Always on" is a group of tick boxes under the rows, two a row | the skill add-ons of Stats |
+| Tick groups | groups with a title (weight 500) and their rule after it (14, quiet text); tick boxes two a row, one a row on a phone, each with its name (weight 500), what it gives under it (14, quiet text) and what it adds at the right (title font, 18). A minor button at the right of the heading clears them | "Equipment and buffs" of Stats |
 | Chart bar | border-coloured bar, its width a time and its height a value, a page-coloured line between bars; the current one amber, the one under the pointer or keys text-coloured; an amber line 2 px wide at the play position | the damage chart of the Combo tab |
 | Table of steps | labels 14 in quiet text over a border-coloured line; rows split by raised lines; numbers right-aligned; the current row has the line colour | the steps of a combo |
 | List of slots | slot name (18, title font), the skill's icon (32), its name and a note line (14, quiet text); a slot not used has a dashed icon and quiet text. While editing, each placed slot is an outlined row that can be pressed; the selected one is amber, one whose skill is in another cooldown slot has a light outline 2 px wide. A quick slot has its key at the right of its row, in a column as wide as "ALT + F12" (112); while editing it is a button of its own, "Set key" with none | the cooldown slots and quickslots of a layout |
 | Screenshot | centred on the screen centre behind the icons and the grid, black past its edge; with none, the raised background | every layout view and miniature |
-| Layout view | 16:9, raised background; icons with a page-coloured edge and icon corners. A quick slot shows its key in a page-coloured tag at the top of its icon (14, title font), above every text and never wider than the icon: a longer key goes on two lines after "ALT +". The current icon has a 3 px amber ring. A used icon has a page-coloured sweep (80% over the part of its cooldown left, 25% over the rest) and its seconds left (14, title font). While editing, every slot that shows no key has its name in the same tag at the icon's bottom; the selected one has the 3 px amber ring; a slot with no skill shows a plus; a skill in several cooldown slots has a light tag at the top right, "2x". With the skill inputs shown, each text is one whole line centred under its icon, above every icon, in the text colour (text font, weight 500) with a page-coloured outline. Its size is 28% of the icon's and its middle 19% of the icon under the icon's bottom edge, as in the game; this is the one text whose size follows a zoom | the layout on the combo and layout page and on the full screen |
+| Layout view | 16:9, raised background; icons with a page-coloured edge and icon corners. A quick slot shows its key in a page-coloured tag at the top of its icon (14, title font), above every text and never wider than the icon: a longer key goes on two lines after "ALT +". The current icon has a 3 px amber ring. A used icon has a page-coloured sweep (80% over the part of its cooldown left, 25% over the rest) and its seconds left (14, title font). So has every other slot with the same skill. The current icon has both, as its cooldown runs from its first frame; with the skill inputs shown, it keeps its text. While editing, every slot that shows no key has its name in the same tag at the icon's bottom; the selected one has the 3 px amber ring; a slot with no skill shows a plus; a skill in several cooldown slots has a light tag at the top right, "2x". With the skill inputs shown, each text is one whole line centred under its icon, above every icon, in the text colour (text font, weight 500) with a page-coloured outline. Its size is 28% of the icon's and its middle 19% of the icon under the icon's bottom edge, as in the game; this is the one text whose size follows a zoom | the layout on the combo and layout page and on the full screen |
 | Layout placeholder | the layout view's size and background, a panel box in the middle with the message and its buttons | a combo with no layout |
 | Grid | lines in the line colour, every fourth one in the border colour | over the layout view while View grid is on |
 | Slots outside | a raised tag in a corner of the layout view, "+N outside" (14) | when zoom or move leaves slots out of view |

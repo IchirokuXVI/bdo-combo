@@ -58,7 +58,7 @@ export type SlotTile = {
   label: string
 }
 
-/** What a slot's icon shows while a combo plays. */
+/** What a slot's icon shows while a combo plays. The skill being pressed is on cooldown too. */
 export type SlotPlay = {
   /** The skill being pressed now: an amber ring. */
   current?: boolean
@@ -234,9 +234,9 @@ function slotLabel(slot: ViewSlot, texts: boolean, play?: SlotPlay) {
   const drawn = slot.skill && !slot.icon && slot.skill !== slot.skillName ? `, ${slot.skill}` : ''
   const holds = slot.skillName ?? slot.tile?.label ?? 'no skill yet'
   const name = `${slot.name}${drawn}, ${holds}${hotkey}${text}${twice}`
-  if (play?.current) return `${name}, pressed now`
-  if (play?.seconds !== undefined) return `${name}, ${play.seconds} s of cooldown left`
-  return name
+  const pressed = play?.current ? ', pressed now' : ''
+  const cooldown = play?.seconds !== undefined ? `, ${play.seconds} s of cooldown left` : ''
+  return `${name}${pressed}${cooldown}`
 }
 
 /** What pointing at a slot says: "Shadow Clone", then "Quick slot 3, key 3". */
@@ -253,8 +253,8 @@ function SlotDetails({ slot }: { slot: ViewSlot }) {
  * screenshot or a flat background. It opens showing
  * every slot (decision 0030); dragging moves the view, the scroll wheel or
  * two fingers zoom it, and it says how many slots are left outside. While a
- * combo plays, the current slot has an amber ring and used slots their
- * cooldown. An icon is drawn at 40 px in the middle of its 50 px slot, as in
+ * combo plays, the current slot has an amber ring, and it and used slots
+ * their cooldown. An icon is drawn at 40 px in the middle of its 50 px slot, as in
  * the game. With `texts`, each skill's text is one whole line under its icon,
  * as in the game, under the icons of the slots it reaches. A quick slot shows its key
  * at the top of its icon, over the texts. Texts and keys are drawn at every
@@ -636,7 +636,7 @@ export function LayoutView({
         drawn.map(
           (slot) =>
             slot.text &&
-            play[slot.name]?.seconds === undefined && (
+            (play[slot.name]?.current || play[slot.name]?.seconds === undefined) && (
               <span
                 key={`${slot.name}text`}
                 aria-hidden="true"

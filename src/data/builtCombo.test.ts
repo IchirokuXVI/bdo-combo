@@ -6,7 +6,7 @@ import { fromSeq } from './comboBuilder.ts'
 import { loadGameSkills } from './gameSkills.ts'
 import { defaultParameters } from './parameters.ts'
 import { RAGE_TICK, setTick } from './parameterTicks.ts'
-import type { LiveRecord, Making, SavedRecord } from './savedRecords.ts'
+import { changeItem, type LiveRecord, type Making, type SavedRecord } from './savedRecords.ts'
 
 // The times of Succession Ninja are in the game's files.
 await loadGameSkills({ class: 'Ninja', spec: 'Succession' })
@@ -79,4 +79,30 @@ test('a combo that is too fast for the user is saved all the same', () => {
   }
   const saved = builtRecords([], c1, choices, at(morning), undefined, parameters)
   expect('write' in saved && saved.write).toHaveLength(1)
+})
+
+test('a saved combo keeps the stats it was made with, until its steps are saved again', () => {
+  // Decision 0094, point 10: all of them, with the add-ons of its own class and spec only.
+  const kunoichi = { class: 'Kunoichi', spec: 'Awakening', loop: false }
+  const own = { 'kunoichi-awakening': [{ skill: 2124, addOns: ['crit_rate' as const] }] }
+  const first = defaultParameters()
+  const withAp = (ap: string) => ({
+    ...first,
+    typed: { ...first.typed, ap },
+    addOns: { ...own, 'ninja-succession': [{ skill: 1662, addOns: ['monster_dp' as const] }] },
+  })
+  const save = (records: SavedRecord[], seq: string, ap: string, from?: string) => {
+    const built = { ...kunoichi, steps: fromSeq(seq), from }
+    const result = builtRecords(records, built, choices, at(noon), undefined, withAp(ap))
+    if ('refused' in result) throw new Error(result.refused)
+    return result.write[0] as LiveRecord<'combo'>
+  }
+  const saved = save([], '2142 3110', '2,310')
+  expect(saved.data.stats).toEqual({ ...withAp('2,310'), addOns: own })
+
+  // "Edit" changes the name only; the builder's next save has the stats of that day.
+  const renamed = changeItem(saved, { name: 'Another name', characters: [] }, new Date(noon))
+  expect(renamed.data).toMatchObject({ name: 'Another name', stats: { typed: { ap: '2,310' } } })
+  const again = save([renamed], '2142 3110 2128', '2,400', savedFrom(saved.id))
+  expect(again.data).toMatchObject({ name: 'Another name', stats: { typed: { ap: '2,400' } } })
 })

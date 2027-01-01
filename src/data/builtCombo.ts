@@ -7,7 +7,7 @@ import { fromSeq, saveProblem, toSeq, type SaveProblem } from './comboBuilder.ts
 import { findCombo } from './comboPage.ts'
 import { methodDataOf } from './gameMethod.ts'
 import { specFolder } from './gameSkills.ts'
-import { defaultParameters, type Parameters } from './parameters.ts'
+import { defaultParameters, statsFor, type Parameters } from './parameters.ts'
 import { isSavedId } from './links.ts'
 import { COMBO_SOURCES, SAVED_FOLDER, sourceFor, type ComboSource } from './researchData.ts'
 import {
@@ -130,7 +130,8 @@ export function builtProblem(
 /**
  * The records that saving the combo being built writes, and the id of its
  * record; or why it is refused: the button is not the only guard. `parameters`
- * are the user's, for the attack speeds the combo works at. A combo
+ * are the user's, for the attack speeds the combo works at, and kept with it
+ * as the stats it was made with (decision 0094, point 10). A combo
  * opened from a saved one is written into that record, with no `choices`
  * needed; any other becomes a new record, which keeps the ready-made combo it
  * was opened from as `from`.
@@ -145,7 +146,8 @@ export function builtRecords(
 ): { write: SavedRecord[]; id: string } | { refused: SaveProblem | 'gone' } {
   const problem = builtProblem(built, sources, parameters)
   if (problem) return { refused: problem }
-  const combo = { seq: toSeq(built.steps), loop: built.loop }
+  const stats = statsFor(parameters, specFolder(built))
+  const combo = { seq: toSeq(built.steps), loop: built.loop, stats }
   const saved = savedCombo(built.from, records)
   if (saved) return { write: changeBuilt(records, saved.id, combo, make.now), id: saved.id }
   // "Save changes" of a combo removed meanwhile, such as in another tab.

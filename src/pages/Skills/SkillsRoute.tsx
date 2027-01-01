@@ -2,10 +2,12 @@ import { useEffect, useRef } from 'react'
 import { useNavigationType, useSearchParams } from 'react-router'
 import { CLASS_SPECS, type ClassSpec } from '../../data/classes.ts'
 import { useSkillFiles } from '../../data/gameSkills.ts'
+import { shownClass } from '../../data/lastClass.ts'
 import { keepSearch, lastSearch } from '../../data/lastSearch.ts'
 import { MONSTER_ROWS, SITE_ROWS, SOURCED_SPECS, skillSourceRows } from '../../data/otherSources.ts'
 import { OVERRIDES } from '../../data/ourChanges.ts'
 import { loadedSkillInfo, useSkillInfo } from '../../data/skillInfo.ts'
+import { ConnectedStats } from '../../components/StatsDialog/ConnectedStats.tsx'
 import { OtherSourcesPage } from './OtherSourcesPage.tsx'
 import { SkillsPage } from './SkillsPage.tsx'
 
@@ -59,19 +61,22 @@ export function SkillsRoute() {
   }, [search, type])
 
   return (
-    <SkillsPage
-      of={of}
-      // A class replaces the address rather than adding a step to Back.
-      onClassChange={(next) => setParams(searchOf(next), { replace: true })}
-      file={files[0]}
-      failed={failed}
-      onRetry={retry}
-      skill={skill}
-      iconOf={(no) => iconOf(of, no)}
-      hrefOf={(no) => hrefOf(of, no)}
-      skillRef={column}
-      sourcesHref={SOURCES_HREF}
-    />
+    <>
+      <SkillsPage
+        of={of}
+        // A class replaces the address rather than adding a step to Back.
+        onClassChange={(next) => setParams(searchOf(next), { replace: true })}
+        file={files[0]}
+        failed={failed}
+        onRetry={retry}
+        skill={skill}
+        iconOf={(no) => iconOf(of, no)}
+        hrefOf={(no) => hrefOf(of, no)}
+        skillRef={column}
+        sourcesHref={SOURCES_HREF}
+      />
+      <ConnectedStats of={of} />
+    </>
   )
 }
 
@@ -90,15 +95,19 @@ export function OtherSourcesRoute() {
   }, [])
 
   return (
-    <OtherSourcesPage
-      skills={skills}
-      failed={failed}
-      onRetry={retry}
-      monsters={MONSTER_ROWS}
-      sites={SITE_ROWS}
-      backHref={`${base}#/skills${lastSearch('skills')}`}
-      iconOf={iconOf}
-      hrefOf={hrefOf}
-    />
+    <>
+      <OtherSourcesPage
+        skills={skills}
+        failed={failed}
+        onRetry={retry}
+        monsters={MONSTER_ROWS}
+        sites={SITE_ROWS}
+        backHref={`${base}#/skills${lastSearch('skills')}`}
+        iconOf={iconOf}
+        hrefOf={hrefOf}
+      />
+      {/* The page has no class: the one shown last. */}
+      <ConnectedStats of={shownClass(new URLSearchParams())} />
+    </>
   )
 }

@@ -2,6 +2,8 @@
 // them there too), with types for the fields the app reads. Field names and
 // rules: specs/research-data-files.md. Nothing that spec marks optional is
 // required here.
+import drakaniaSuccessionFile from '../../docs/research/drakania-succession/combos.json'
+import guardianSuccessionFile from '../../docs/research/guardian-succession/combos.json'
 import ninjaSuccessionFile from '../../docs/research/ninja-succession/combos.json'
 import layoutsFile from '../../docs/research/ui-layout/layouts.json'
 import { loadedGameSkills, type GameSkillsFile } from './gameSkills.ts'
@@ -71,7 +73,7 @@ export type Layout = {
   inputs?: Readonly<Record<string, string>>
   /** Quick slot number → its key. Only a saved layout has them. */
   keys?: SlotKeys
-  /** The spacing its places had, taken out of them. Only a saved layout has it. */
+  /** The spacing its places had, taken out of them. */
   spacing?: Spacing
   cd: readonly LayoutSlot[]
   qs: readonly LayoutSlot[]
@@ -155,13 +157,28 @@ export const COMBO_SOURCES: readonly ComboSource[] = [
       })),
     },
   },
+  {
+    // docs/research/guardian-succession/combos.json: skill numbers, no codes.
+    folder: 'guardian-succession',
+    class: 'Guardian',
+    spec: 'Succession',
+    file: guardianSuccessionFile as CombosFile,
+  },
+  {
+    // docs/research/drakania-succession/combos.json: skill numbers, no codes.
+    folder: 'drakania-succession',
+    class: 'Drakania',
+    spec: 'Succession',
+    file: drakaniaSuccessionFile as CombosFile,
+  },
 ]
 
 const inNumbers = <T extends { inputs?: Readonly<Record<string, string>> }>(one: T): T =>
   one.inputs ? { ...one, inputs: keysInNumbers(one.inputs) } : one
 
-// docs/research/ui-layout/layouts.json
-const { layouts, links } = layoutsFile as LayoutsFile
+// docs/research/ui-layout/layouts.json. Over `unknown`: TypeScript gives each `inputs` the skills of the others too, as
+// `undefined`. research_data.py checks the file.
+const { layouts, links } = layoutsFile as unknown as LayoutsFile
 export const LAYOUTS: LayoutsFile = {
   layouts: layouts.map((layout) => ({
     ...inNumbers(layout),

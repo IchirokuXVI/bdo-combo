@@ -24,6 +24,7 @@ import {
 } from '../../data/savedRecords.ts'
 import { changeItems } from '../../data/changeLists.ts'
 import { loadSkillTable, type SkillTable } from '../../data/skillVersions.ts'
+import { pageShareImage, shareTarget } from '../../data/pageShare.ts'
 import { comboPageData, layoutPageData } from '../../data/comboPage.ts'
 import { sampleFace } from '../../components/CharacterCard/sampleFace.ts'
 import {
@@ -84,7 +85,7 @@ const noFolder: PageKeyCharacters = {
 // The game's folder as Apply layout reads it. Made up, as in the Library's stories.
 const apply: PageApply = {
   // C1's layout: 18 cooldown slots and 13 quick slots.
-  facts: { shown: 31, cooldownSlots: 18, quickSlots: 13, keys: 0, texts: 0 },
+  facts: { shown: 31, cooldownSlots: 18, quickSlots: 13, keys: 0, texts: 0, unsureTexts: [] },
   cannot: false,
   characterIds: [],
   characters: [],
@@ -123,6 +124,16 @@ const meta = preview.meta({
     },
     apply,
     builder: { unsaved: () => false, onOpen: fn() },
+    share: {
+      kind: 'combo',
+      name: c1.title,
+      withOther: true,
+      stats: 'unset',
+      hasOwnScreenshot: false,
+      link: () => shareTarget({ ...c1, kind: 'combo' }, []),
+      image: () => pageShareImage({ ...c1, kind: 'combo' }, [], undefined),
+      onDownload: fn(),
+    },
     change: {
       combo: { items: () => changeItems([], 'combo', onPage, parameters), onUse: saves() },
       layout: { items: () => changeItems([], 'layout', onPage, parameters), onUse: saves() },
@@ -138,13 +149,15 @@ const meta = preview.meta({
     keyCharacters: noFolder,
     tab: 'combo',
     onTabChange: fn(),
+    onStats: fn(),
   },
 })
 
 /**
  * Mocks 2 and 112, stopped, with the parameters of a first visit: 93,287
- * %/s, 10.95 s, attack speed up to 46%, and "Hermesia Castle, 2,220 AP" under
- * them. The first visit has 50%, so it says that this is too fast. No damage: the user gave neither AP nor monster. Every slot in view.
+ * %/s, 10.95 s, attack speed up to 46%, and "With typical stats: Hermesia
+ * Castle, 2,220 AP" under them. No warning about the 50% of a first visit,
+ * which the user never set (mock 194). No damage: the user gave neither AP nor monster. Every slot in view.
  */
 export const C1ComboTab = meta.story({ name: 'C1, Combo tab' })
 
@@ -183,7 +196,7 @@ export const WithDamagePhone = meta.story({
 /** Mock 3: C1 to C20 and Q1 to Q20. A ready-made layout has no keys. */
 export const C1LayoutTab = meta.story({ name: 'C1, Layout tab', args: { tab: 'layout' } })
 
-/** Mock 2 at 2.40 s: Heart Aiming lit, its row marked, the cooldowns of the skills before. */
+/** Mock 2 at 2.40 s: Heart Aiming lit, its row marked, its cooldown and those of the skills before. */
 export const PlayingAt240 = meta.story({ name: 'Playing at 2.40 s', args: { startTime: 2.4 } })
 
 /**
@@ -269,7 +282,7 @@ export const SavedEmptyLayout = meta.story({
   name: 'Saved layout with no slots',
   args: {
     ...savedPageData([empty], empty.id, undefined, undefined, parameters)!,
-    back: { href: '#/library', label: 'Back to Saved' },
+    back: { href: '#/library', label: 'Back to Library' },
     saving: {
       task: { kind: 'edit', item: 'layout', name: 'New layout', class: 'Warrior', characters: [] },
       characters: [],
@@ -288,7 +301,7 @@ function built(seq: string, loop = false): Partial<ComboPageProps> {
   )
   return {
     ...savedPageData([record], record.id, undefined, undefined, parameters)!,
-    back: { href: '#/library', label: 'Back to Saved' },
+    back: { href: '#/library', label: 'Back to Library' },
     saving: {
       task: { kind: 'edit', item: 'combo', name: 'Test combo', class: 'Ninja', characters: [] },
       characters: [],
@@ -323,6 +336,89 @@ export const SavedLoopPhone = meta.story({
   args: built(loop, true),
 })
 
+// Mocks 192 and 193: made with 2,413 AP and 40% attack speed; the user has 2,220 AP and 50%.
+const madeWith: Parameters = {
+  ...parameters,
+  typed: { ...parameters.typed, ap: '2310', attackSpeed: '5' },
+}
+const madeCombo = saveBuilt(
+  {
+    seq: COMBO_SOURCES[0].file.combos.find(({ id }) => id === 'C1')!.seq,
+    loop: false,
+    class: 'Ninja',
+    spec: 'Succession',
+    stats: madeWith,
+  },
+  { name: 'My first Ninja combo', characters: [] },
+  { now: new Date('2026-12-31T10:00:00.000Z'), newId: () => 'made-combo' },
+)
+
+/** The page of that combo, which keeps whether it is seen with its own stats, as its route does. */
+function MadeWithOtherStats({
+  user,
+  shared = false,
+  ...props
+}: ComboPageProps & { user: Parameters; shared?: boolean }) {
+  const [itsOwn, setItsOwn] = useState(shared)
+  const data = savedPageData([madeCombo], madeCombo.id, undefined, undefined, user, itsOwn, shared)!
+  return <ComboPage {...props} {...built('')} {...data} onSeeStats={setItsOwn} />
+}
+
+/**
+ * Mocks 192 and 193: a saved combo made with other stats is seen with them,
+ * and back. The warning is about the user's own speed in both, and the button
+ * does not move. A different time starts the player again.
+ */
+export const MadeWithOthers = meta.story({
+  name: 'Made with other stats',
+  render: (args) => <MadeWithOtherStats {...args} user={withApAndMonster} />,
+  play: async ({ canvas, userEvent }) => {
+    const dps = () => canvas.getByText('DPS (%/s)').parentElement!.textContent
+    const before = dps()
+    const position = canvas.getByRole('slider', { name: 'Position in the combo' })
+    fireEvent.change(position, { target: { value: '4.1' } })
+    const see = canvas.getByRole('button', { name: 'See it with those stats' })
+    const place = (button: HTMLElement) => {
+      const { x, y, width } = button.getBoundingClientRect()
+      return { x, y: y + window.scrollY, width }
+    }
+    // A font that is still loading changes the width of every button.
+    await document.fonts.ready
+    const was = place(see)
+
+    await userEvent.click(see)
+    await expect(canvas.getByText(/With this combo's stats: Hermesia Castle, 2,413 AP/)).toBeVisible()
+    await expect(dps()).not.toBe(before)
+    await expect(position).toHaveValue('0')
+    const back = canvas.getByRole('button', { name: 'Back to my stats' })
+    await expect(back).toHaveFocus()
+    await expect(place(back)).toEqual(was)
+
+    await userEvent.click(back)
+    await expect(canvas.getByText(/With your stats: Hermesia Castle, 2,220 AP/)).toBeVisible()
+    await expect(dps()).toBe(before)
+  },
+})
+
+/** Mock 199: the button under the text, and Change combo after the messages. */
+export const MadeWithOthersPhone = meta.story({
+  name: 'Made with other stats, on a phone',
+  globals: { viewport: { value: 'phone' } },
+  render: (args) => <MadeWithOtherStats {...args} user={withApAndMonster} />,
+})
+
+/** The user has set no stats: no warning, and the way back is to the typical ones (mock 194). */
+export const MadeWithOthersTypical = meta.story({
+  name: 'Made with other stats, no stats set',
+  render: (args) => <MadeWithOtherStats {...args} user={parameters} />,
+})
+
+/** Mock 194: a shared link with stats starts with them. Its details are those the route gives. */
+export const SharedWithStats = meta.story({
+  name: 'From a shared link with stats',
+  render: (args) => <MadeWithOtherStats {...args} user={withApAndMonster} shared />,
+})
+
 /** Moving the position to a step lights its slot and marks its row. */
 export const MoveToAStep = meta.story({
   name: 'Move to a step',
@@ -331,7 +427,10 @@ export const MoveToAStep = meta.story({
     fireEvent.change(canvas.getByRole('slider', { name: 'Position in the combo' }), {
       target: { value: '4.1' },
     })
-    await expect(canvas.getByRole('img', { name: 'C10, Prime: Black Moonlight III, pressed now' })).toBeVisible()
+    // It has just started: its 10 s of cooldown run while it is pressed.
+    await expect(
+      canvas.getByRole('img', { name: 'C10, Prime: Black Moonlight III, pressed now, 10 s of cooldown left' }),
+    ).toBeVisible()
     const rows = canvas.getAllByRole('row').filter((row) => row.getAttribute('aria-current') === 'step')
     await expect(rows).toHaveLength(1)
     await expect(rows[0]).toHaveTextContent('Prime: Black Moonlight III')
@@ -495,7 +594,7 @@ function SavedLayout(
       {...rest}
       {...page.data}
       apply={{ ...apply, cannot: page.data.layout!.duplicates.length > 0 }}
-      back={{ href: '#/library', label: 'Back to Saved' }}
+      back={{ href: '#/library', label: 'Back to Library' }}
       saving={{
         task: { kind: 'edit', item: 'layout', name, class: page.data.class, characters: [] },
         characters: [],

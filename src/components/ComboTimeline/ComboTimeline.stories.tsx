@@ -13,6 +13,8 @@ import kunoichiFile from '../../../docs/research/kunoichi-awakening/game-skills.
 import kunoichiTooltips from '../../../docs/research/kunoichi-awakening/skill-tooltips.json'
 import kunoichiSuccessionFile from '../../../docs/research/kunoichi-succession/game-skills.json'
 import kunoichiSuccessionTooltips from '../../../docs/research/kunoichi-succession/skill-tooltips.json'
+import maehwaFile from '../../../docs/research/maehwa-succession/game-skills.json'
+import maehwaTooltips from '../../../docs/research/maehwa-succession/skill-tooltips.json'
 import musaFile from '../../../docs/research/musa-succession/game-skills.json'
 import musaTooltips from '../../../docs/research/musa-succession/skill-tooltips.json'
 import mysticFile from '../../../docs/research/mystic-succession/game-skills.json'
@@ -274,6 +276,20 @@ export const UsedOnCooldown = meta.story({
       musaTooltips,
     ),
     selected: 3,
+  },
+})
+
+/** Maehwa Succession: the cooldown of Stub Arrow starts with its third arrow, not with its use. */
+export const CooldownStartedByAnotherSkill = meta.story({
+  name: 'A cooldown that another skill starts',
+  args: {
+    timeline: ofClass(
+      fromSeq('3183 4244 4244 4244 ~3183'),
+      { class: 'Maehwa', spec: 'Succession', folder: 'maehwa-succession' },
+      maehwaFile,
+      maehwaTooltips,
+    ),
+    selected: 0,
   },
 })
 

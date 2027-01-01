@@ -2,6 +2,7 @@
 // tables, never from the code's output.
 import { describe, expect, test } from 'vitest'
 import type { SlotKeys } from './quickSlotKeys.ts'
+import { defaultParameters } from './parameters.ts'
 import { COMBO_SOURCES, LAYOUTS } from './researchData.ts'
 import {
   assign,
@@ -17,6 +18,7 @@ import {
   saveCombo,
   savedCopy,
   saveLayout,
+  saveShared,
   showOnCard,
   unassign,
   type LiveRecord,
@@ -120,6 +122,24 @@ describe('the links of a saved combo', () => {
     const then = saveLayout(comboFirst, c1Layout, choices, at(noon))
     expect(then.find(isLink)!.data.layout).toEqual({ saved: then[0].id })
   })
+})
+
+test('saving a shared combo and layout replaces nothing, and joins the two copies', () => {
+  const layouts = saveLayout([], c1Layout, choices, at(morning))
+  // The user has the very items of the link: they shared them themselves.
+  const mine = [...layouts, ...saveCombo(layouts, c1, LAYOUTS.links, choices, at(morning))]
+  const shared = mine as Parameters<typeof saveShared>[0]
+  const { write, ids } = saveShared(shared, 'combo', { name: 'Theirs', characters: ['me'] }, at(noon))
+
+  expect(write.map(({ id }) => id).filter((id) => mine.some((one) => one.id === id))).toEqual([])
+  const link = write.find((record): record is LiveRecord<'link'> => record.kind === 'link')!
+  expect(link.data).toMatchObject({ combo: { saved: ids.combo }, layout: { saved: ids.layout } })
+  const names = write.flatMap((record) =>
+    record.kind === 'combo' || record.kind === 'layout'
+      ? [[record.kind, (record as LiveRecord<'combo'>).data.name]]
+      : [],
+  )
+  expect(names).toEqual([['layout', 'Mine'], ['combo', 'Theirs']])
 })
 
 describe('the layout on the card of a saved combo', () => {
@@ -280,6 +300,22 @@ describe('reading a record', () => {
     }
     expect(read('2157:1 2128 ~2157')).toBe('2157:1 2128 ~2157')
     expect(read('FC:1 ~FC')).toBe('4720:1 ~4720')
+  })
+
+  test('a combo made with stats whose zone is gone is still read, with its other stats', () => {
+    const start = defaultParameters()
+    const stats = {
+      ...start,
+      typed: { ...start.typed, ap: '2,310' },
+      monster: { zone: 'A zone the game removed' },
+    }
+    const making = { class: 'Kunoichi', spec: 'Awakening', loop: false, seq: '2142', stats }
+    const record = saveBuilt(making, choices, at(morning))
+    const { monster: _gone, ...rest } = stats
+    expect(readRecord(JSON.stringify(record))).toEqual({
+      ok: true,
+      record: { ...record, data: { ...record.data, stats: rest } },
+    })
   })
 
   test('tells one from a newer version of the app from a damaged one', () => {

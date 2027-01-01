@@ -6,13 +6,19 @@ import { SelectField } from '../SelectField/SelectField.tsx'
 import styles from './ClassField.module.scss'
 
 export type ClassFieldProps = {
-  /** The class and spec the page shows. */
-  value: ClassSpec
-  /** Called only when the user chooses another one. */
-  onChange: (of: ClassSpec) => void
   /** A quiet line at the right of the field, under it on a phone: what the page holds. */
   note?: ReactNode
-}
+} & (
+  | {
+      /** Whether "All classes" can be chosen, as in the Library. */
+      all?: false
+      /** The class and spec the page shows. With `all`, none for all classes. */
+      value: ClassSpec
+      /** Called only when the user chooses another one. With `all`, with none for all classes. */
+      onChange: (of: ClassSpec) => void
+    }
+  | { all: true; value: ClassSpec | undefined; onChange: (of: ClassSpec | undefined) => void }
+)
 
 const OPTIONS = CLASS_SPECS.map((of) => ({
   value: className(of),
@@ -20,13 +26,17 @@ const OPTIONS = CLASS_SPECS.map((of) => ({
   picture: <ClassIcon class={of.class} />,
 }))
 
+const ALL = { value: '', label: 'All classes' }
+
 /**
  * The class and spec a whole page is about, for the `fields` of its
  * `PageHeader`: on Browse, Saved, the combo builder and Skills, always in the
- * same place. A page shows one class at a time, so there is no "All classes".
+ * same place. Only the Library offers "All classes" (decision 0096).
  * For a class asked in a dialog use `SelectField`.
  */
-export function ClassField({ value, onChange, note }: ClassFieldProps) {
+export function ClassField(props: ClassFieldProps) {
+  const { value, note } = props
+  const shown = value ? className(value) : ALL.value
   return (
     <div className={styles.row}>
       <div className={styles.field}>
@@ -36,11 +46,13 @@ export function ClassField({ value, onChange, note }: ClassFieldProps) {
           fill
           search="Search classes"
           pictures
-          options={OPTIONS}
-          value={className(value)}
+          options={props.all ? [ALL, ...OPTIONS] : OPTIONS}
+          value={shown}
           onChange={(chosen) => {
+            if (chosen === shown) return
             const next = CLASS_SPECS.find((one) => className(one) === chosen)
-            if (next && chosen !== className(value)) onChange(next)
+            if (next) props.onChange(next)
+            else if (props.all) props.onChange(undefined)
           }}
         />
       </div>

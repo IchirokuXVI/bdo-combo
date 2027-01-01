@@ -3,7 +3,7 @@
 // outside). The rules: app-screens.md, "Details that come from the approved
 // mocks"; the figures: dps-method.md, with the user's parameters, through
 // `scoreWith` only (decision 0058, point 10).
-import type { Figures } from '../components/ComboFigures/ComboFigures.tsx'
+import type { Figures, FiguresStats } from '../components/ComboFigures/ComboFigures.tsx'
 import type { SlotPlay, ViewSlot } from '../components/LayoutView/LayoutView.tsx'
 import type { SkillText } from '../components/SkillTextDialog/SkillTextDialog.tsx'
 import type { SkillChoice } from '../components/SkillDialog/SkillDialog.tsx'
@@ -12,13 +12,22 @@ import type { ComboStep } from '../components/StepTable/StepTable.tsx'
 import type { ComboPageData, PageLayout } from '../pages/Combo/ComboPage.tsx'
 import { comboScore, FIRST_PARAMETERS, speedNote } from './browse.ts'
 import { classLine } from './classLine.ts'
-import { monsterLine, speedsText } from './comboFigures.ts'
+import {
+  countTheSame,
+  madeWithTexts,
+  monsterLine,
+  speedsText,
+  type ScoredClass,
+} from './comboFigures.ts'
+import type { ComboInput, MethodData } from './dpsMethod.ts'
 import { noTimings } from './format.ts'
+import { methodDataOf } from './gameMethod.ts'
+import { specFolder } from './gameSkills.ts'
 import { shortInput } from './inputText.ts'
 import { ownSpacing, withSpacing } from './layoutSpacing.ts'
 import { cardLink, ownLinks } from './links.ts'
 import { duplicates, SLOTS_OF_EACH_KIND, slotName, type SlotKind } from './layoutEditing.ts'
-import type { Parameters } from './parameters.ts'
+import { hasSetStats, type Parameters } from './parameters.ts'
 import { keyLabel } from './quickSlotKeys.ts'
 import {
   COMBO_SOURCES,
@@ -100,20 +109,28 @@ function drawnText({ set, default: usual, known }: SkillText): string | undefine
 }
 
 /**
- * The texts a layout sets, as the picture draws them: what Apply layout
- * writes into the game's input guide (decision 0052).
+ * The text of each skill in a cooldown slot, as the picture draws it with
+ * `link`: what Apply layout writes into the game's input guide (decisions
+ * 0052 and 0097).
  */
-export function drawnInputs(layout: Layout): Layout['inputs'] {
-  const context = { source: sourceFor(layout.class, layout.spec), layout }
-  return (
-    layout.inputs &&
-    Object.fromEntries(
-      Object.entries(layout.inputs).map(([code, text]) => [
-        code,
-        drawnText(slotText(context, code)) ?? text,
-      ]),
-    )
+export function drawnInputs(layout: Layout, link?: Link): Record<string, string> {
+  const context = { source: sourceFor(layout.class, layout.spec), layout, link }
+  return Object.fromEntries(
+    layout.cd.flatMap(({ skill }) => {
+      if (skill === null) return []
+      const drawn = drawnText(slotText(context, skill))
+      return drawn ? [[skill, drawn]] : []
+    }),
   )
+}
+
+/** The skills whose text in the layout is the user's own note, not an input the app knows. */
+export function ownNotes(layout: Layout): string[] {
+  const context = { source: sourceFor(layout.class, layout.spec), layout }
+  return Object.keys(layout.inputs ?? {}).filter((skill) => {
+    const { set, known } = slotText(context, skill)
+    return set !== undefined && !known.includes(set)
+  })
 }
 
 /** The key of a quick slot, "ALT + 8"; none when it has none. */
@@ -170,11 +187,32 @@ export type PlayedCombo = {
   steps: ComboStep[]
   figures: Figures
   untimed?: string
-  /** "Hermesia Castle, 2,220 AP" (0058, point 9). A combo with a DPS only: no other figure counts them. */
-  line?: string
+  /** Whose stats the figures are for (0094). A combo with a DPS only: no other figure counts them. */
+  stats?: FiguresStats
+  /** What was scored, for the Stats dialog to say what each tick adds. With a DPS only. */
+  scored?: { input: ComboInput; data: MethodData; skills: ScoredClass['skills'] }
   /** The user's attack speed does not fit (0058, point 15): the words in bold, then the sentence. */
-  speed?: { what: string; detail: string }
+  speed?: SpeedText & {
+    /** What it says in the other view of `madeWith`, so the page keeps room for both. */
+    also?: SpeedText
+  }
+  /** The combo was made with stats that are not the user's (0094, point 4). */
+  madeWith?: {
+    /** The figures, the chart and the steps are for those stats. */
+    seen: boolean
+    /** "Hermesia Castle, 2,413 AP and 40% attack speed.", in each view. */
+    texts: { unseen: string; seen: string }
+    /** The user has set no stats: the way back is to the typical ones. */
+    typical: boolean
+    /** They came with a shared link (0094, point 11). */
+    shared?: boolean
+  }
 }
+
+type SpeedText = { what: string; detail: string }
+
+/** The stats a saved combo was made with, or a shared one came with, and whether its page shows it with them. */
+export type MadeWith = { stats: Parameters; seen: boolean; shared?: boolean }
 
 /**
  * A combo's steps and figures as its page shows them, played on `layout`
@@ -182,20 +220,47 @@ export type PlayedCombo = {
  * too fast for the user, they are those at the highest attack speed that
  * works. The steps and the chart show `%/s`; damage in hit points is in the
  * figures alone, when the user gave both AP and monster (0058, point 17).
+ * With `made` seen, all of it is for those stats, and only the message about
+ * the attack speed is still the user's (0094, points 4 and 6).
  */
 export function comboSteps(
   combo: FoundCombo,
   layout?: Layout,
   link?: Link,
   parameters: Parameters = FIRST_PARAMETERS,
+  made?: MadeWith,
 ): PlayedCombo {
   const { source, entry } = combo
   const context: Context = { source, layout, link }
-  const scored = comboScore(source, entry, parameters)
+  const folder = specFolder(source)
+  const user = comboScore(source, entry, parameters)
+  const typical = !hasSetStats(parameters, folder)
+  const other =
+    made && !countTheSame(made.stats, parameters, { folder, skills: source.file.skills })
+      ? { ...made, scored: comboScore(source, entry, made.stats) }
+      : undefined
+  // Only a DPS counts stats: a combo with none, as before its times are loaded, has no other view.
+  const madeWith =
+    user && other?.scored && (user.result.dps ?? other.scored.result.dps) !== undefined
+      ? {
+          seen: other.seen,
+          texts: madeWithTexts(other.stats, other.scored),
+          typical,
+          ...(other.shared && { shared: true }),
+        }
+      : undefined
+  const seen = madeWith?.seen === true
+  const shown = seen ? other!.stats : parameters
+  const scored = seen ? other!.scored : user
   const score = scored?.result
-  const note = scored && speedNote(source, entry, scored)
+  const note = user && speedNote(source, entry, user, parameters, seen)
+  const also = madeWith && user && speedNote(source, entry, user, parameters, !seen)
   const attackSpeed = speedsText(scored?.speeds)
   const codes = skillsOfSeq(entry.seq)
+  const method = methodDataOf({ ...source, folder })?.source
+
+  const wholeOf = (code: string) => method?.whole(code) ?? code
+  const held = layout ? namedSlots(layout) : []
 
   const steps = codes.map((code, i): ComboStep => {
     const result = score?.steps[i]
@@ -208,7 +273,12 @@ export function comboSteps(
       icon: iconOf(source, code),
       press: pressOf(context, code),
       slot: stepSlot(context, i + 1, code),
+      slots: held.flatMap(({ name, skill }) =>
+        skill !== null && wholeOf(skill) === wholeOf(code) ? [name] : [],
+      ),
       cooldown: cooldownOf(source, code),
+      whole: wholeOf(code),
+      cooldowns: result?.cooldowns,
       start: result?.start,
       seconds: result?.seconds,
       damage: result?.damage,
@@ -236,8 +306,21 @@ export function comboSteps(
           passDamage: score.passDamage,
         }),
     },
-    ...(score?.dps !== undefined && { line: monsterLine(parameters) }),
-    ...(note && { speed: { what: note.what, detail: note.detail } }),
+    ...(scored?.result.dps !== undefined && {
+      stats: {
+        whose: seen ? (other!.shared ? 'shared' : 'combo') : typical ? 'typical' : 'yours',
+        line: monsterLine(shown),
+      },
+      scored: { input: entry, data: scored.data, skills: source.file.skills },
+    }),
+    ...(note && {
+      speed: {
+        what: note.what,
+        detail: note.detail,
+        ...(also && { also: { what: also.what, detail: also.detail } }),
+      },
+    }),
+    ...(madeWith && { madeWith }),
     // Some steps have a time and some have none: the page says how many are left out.
     untimed:
       score && score.untimed > 0 && score.untimed < codes.length
@@ -348,7 +431,8 @@ function emblemSkills(steps: readonly ComboStep[]): [string, string, string] | u
 /**
  * The page of a combo: its steps and figures, played on the layout its card
  * shows (app-screens.md), or on none. `shown` is the id of another layout to
- * play it on, assigned or not; one that does not fit is ignored.
+ * play it on, assigned or not; one that does not fit is ignored. `made` are
+ * the stats a saved combo was made with.
  */
 export function comboPageData(
   folder: string,
@@ -357,6 +441,7 @@ export function comboPageData(
   layoutsFile: LayoutsFile = LAYOUTS,
   shown?: string,
   parameters: Parameters = FIRST_PARAMETERS,
+  made?: MadeWith,
 ): ComboPageData | undefined {
   const found = findCombo(folder, id, sources)
   if (!found) return undefined
@@ -369,7 +454,7 @@ export function comboPageData(
     ? linkBetween(layoutsFile.links, comboId, chosen.id)
     : cardLink(ownLinks(layoutsFile.links, 'combo', comboId))
   const layout = chosen ?? layoutsFile.layouts.find((one) => one.id === link?.layout)
-  const played = comboSteps(found, layout, link, parameters)
+  const played = comboSteps(found, layout, link, parameters, made)
   const skills = emblemSkills(played.steps)
   return {
     title: entry.name,
@@ -388,7 +473,7 @@ export function comboPageData(
 }
 
 /** The link that joins a combo and a layout, if any: its inputs and steps count. */
-const linkBetween = (links: readonly Link[], combo: string, layout: string) =>
+export const linkBetween = (links: readonly Link[], combo: string, layout: string) =>
   links.find((link) => link.combo === combo && link.layout === layout)
 
 /**
@@ -454,9 +539,12 @@ export type PlayState = {
 
 /**
  * The step being pressed at `time`, the next one, and each slot's icon: the
- * current step's slot is lit; a slot used before shows its cooldown's
- * seconds left, rounded up, counted from the start of its last use. A combo
- * with no times stays on its first step. A step with no slot lights nothing.
+ * current step's slot is lit, and every slot of a skill used so far shows its
+ * cooldown's seconds left, rounded up. A cooldown counts from the start of
+ * the use, also while the skill is pressed; a use on cooldown leaves it as it
+ * is, some skills take seconds off another's, and one that other skills start
+ * (the arrows of Stub Arrow) counts from the last of them. A combo with no
+ * times stays on its first step. A step with no slot lights nothing.
  */
 export function playAt(steps: readonly ComboStep[], time: number): PlayState {
   if (steps.length === 0) return { slots: {} }
@@ -464,23 +552,34 @@ export function playAt(steps: readonly ComboStep[], time: number): PlayState {
   for (const [i, step] of steps.entries()) {
     if (step.start !== undefined && step.start <= time + EPSILON) current = i
   }
-  const slots: Record<string, SlotPlay> = {}
+  // When the cooldown of each skill counts from.
+  const from = new Map<string, number>()
   for (const step of steps.slice(0, current + 1)) {
-    if (!step.slot) continue
-    if (step === steps[current]) {
-      slots[step.slot] = { current: true }
-      continue
-    }
-    const left =
-      step.cooldown !== undefined && step.start !== undefined
-        ? step.cooldown - (time - step.start)
-        : 0
-    if (left > EPSILON) {
-      slots[step.slot] = { seconds: Math.ceil(left - EPSILON), left: left / step.cooldown! }
-    } else {
-      delete slots[step.slot]
+    for (const { skill, sooner } of step.cooldowns ?? []) {
+      const since = from.get(skill)
+      if (sooner === undefined) from.set(skill, step.start!)
+      else if (since !== undefined) from.set(skill, since - sooner)
     }
   }
+  // One that a later step starts, before the skill is used again, has not started yet.
+  const later = new Set<string>()
+  for (const { skill, sooner, byOther } of steps.slice(current + 1).flatMap((step) => step.cooldowns ?? [])) {
+    if (sooner !== undefined || later.has(skill)) continue
+    later.add(skill)
+    if (byOther) from.delete(skill)
+  }
+  const slots: Record<string, SlotPlay> = {}
+  for (const step of steps.slice(0, current + 1)) {
+    const since = from.get(step.whole ?? step.skill)
+    const left =
+      step.cooldown !== undefined && since !== undefined ? step.cooldown - (time - since) : 0
+    if (left <= EPSILON) continue
+    for (const slot of step.slots ?? []) {
+      slots[slot] = { seconds: Math.ceil(left - EPSILON), left: left / step.cooldown! }
+    }
+  }
+  const pressed = steps[current].slot
+  if (pressed) slots[pressed] = { current: true, ...slots[pressed] }
   return {
     current,
     next: current + 1 < steps.length ? current + 1 : undefined,

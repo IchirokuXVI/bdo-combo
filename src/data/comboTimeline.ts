@@ -12,6 +12,7 @@ import {
   type ComboResult,
   type MethodData,
   type MethodOptions,
+  type CooldownChange,
   type StepBuff,
   type StepResult,
 } from './dpsMethod.ts'
@@ -172,6 +173,52 @@ const clipped = (spans: readonly Span[], axis: number): Span[] =>
       : [{ from: Math.max(0, from), to: Math.min(axis, to), ...(to > axis && { open: true }) }],
   )
 
+/** What a step does to the cooldown of one skill. */
+const changesOf = (step: StepResult, skill: string) =>
+  (step.cooldowns ?? []).filter((one) => one.skill === skill)
+
+/** The skill's own use, off cooldown. */
+const startsIt = ({ sooner, byOther }: CooldownChange) => sooner === undefined && !byOther
+
+/** One full use of a skill, and its cooldown with what other skills do to it. */
+type CooldownRun = {
+  step: TimelineStep
+  pass: number
+  used: number
+  /** Later than the use when other skills start it. */
+  begins: number
+  ready: number
+}
+
+/** The cooldowns of a skill over these passes of the combo, each `end` seconds long. */
+function cooldownRuns(
+  skill: string,
+  cooldown: number,
+  live: readonly TimelineStep[],
+  result: ComboResult,
+  passes: readonly number[],
+  end: number,
+): CooldownRun[] {
+  const runs: CooldownRun[] = []
+  for (const pass of passes) {
+    for (const step of live) {
+      const start = step.start + pass * end
+      for (const change of changesOf(result.steps[step.at], skill)) {
+        const run = runs.at(-1)
+        if (startsIt(change)) {
+          runs.push({ step, pass, used: start, begins: start, ready: start + cooldown })
+        } else if (run && change.byOther) {
+          run.begins = start
+          run.ready = start + cooldown
+        } else if (run && run.ready > start) {
+          run.ready = Math.max(start, run.ready - (change.sooner ?? 0))
+        }
+      }
+    }
+  }
+  return runs
+}
+
 /**
  * The lengths a step can have before the next one, fewest hits first: those
  * the game lets it be left at, less those at which the next skill is not
@@ -199,10 +246,23 @@ export function stepEnds(
   // When the next skill is ready; for the last one of a loop, when all of them are.
   const ready = (last ? live : [next]).map(({ code }) => {
     const cooldown = source.cooldown(code)
-    const same = live.filter((one) => source.whole(one.code) === source.whole(code))
-    const used = same.filter((one) => one.at <= at).at(-1)
-    if (cooldown === undefined || !used) return 0
-    return used.start + cooldown - (last ? same[0].start : 0)
+    const changes = live.flatMap((one) =>
+      changesOf(result.steps[one.at], source.whole(code)).map((change) => ({ ...change, at: one.at, start: one.start })),
+    )
+    // Used on cooldown, it need not be ready.
+    if (!last && !changes.some((one) => one.at === next.at && startsIt(one))) return 0
+    let from: number | undefined
+    for (const { at: by, start, sooner } of changes) {
+      if (by > at) break
+      if (sooner === undefined) from = start
+      else if (from !== undefined) from -= sooner
+    }
+    if (cooldown === undefined || from === undefined) return 0
+    if (!last) return from + cooldown
+    // In the next pass, what is taken off before its first use counts for this one.
+    const first = changes.findIndex(startsIt)
+    const early = changes.slice(0, first).reduce((sum, { sooner = 0 }) => sum + sooner, 0)
+    return from + cooldown - early - changes[first].start
   })
   const soonest = Math.max(...ready) - step.start
   const ends = [undefined, ...source.leaves(step.code, from, next.code)]
@@ -354,22 +414,21 @@ export function comboTimeline(
     broken?.kind === 'cooldown' ? drawn.find(({ at }) => at === broken.step - 1) : undefined
   let closest: ComboTimelineData['closest']
   const again = (step: TimelineStep) => result.steps[step.at].built?.up.has(ON_COOLDOWN) ?? false
+  const runsOf = (key: string, cooldown: number) =>
+    cooldownRuns(key, cooldown, live, result, repeats ? [-1, 0, 1] : [0], end)
   const cooldowns = [...lanes].map(([key, all]): CooldownLane => {
     const cooldown = source.cooldown(all[0].code)!
-    // One used on cooldown neither waits for it nor starts it again.
-    const own = all.filter((step) => !again(step))
+    // One used on cooldown neither waits for it nor starts it again: it has no run.
     const onIt = (repeats ? [0, 1] : [0]).flatMap((pass) =>
       all.filter(again).map((step) => ({ at: step.start + pass * end, again: true as const })),
     )
-    const uses = (repeats ? [-1, 0, 1] : [0]).flatMap((pass) =>
-      own.map((step) => ({ step, pass, start: step.start + pass * end })),
-    )
+    const uses = runsOf(key, cooldown)
     const ready: Span[] = []
     for (const [i, use] of uses.entries()) {
       const next = uses[i + 1]
       if (!next) continue
-      ready.push({ from: use.start + cooldown, to: next.start })
-      const spare = Math.max(0, next.start - use.start - cooldown)
+      ready.push({ from: use.ready, to: next.used })
+      const spare = Math.max(0, next.used - use.ready)
       if (use.pass === 0 && (!closest || spare < closest.spare)) {
         closest = {
           name: nameOf(key),
@@ -384,9 +443,9 @@ export function comboTimeline(
       name: nameOf(key),
       icon: skills.iconOf(key),
       cooldown,
-      spans: clipped(uses.map(({ start }) => ({ from: start, to: start + cooldown })), axis),
+      spans: clipped(uses.map(({ begins, ready: to }) => ({ from: begins, to })), axis),
       ready: clipped(ready.filter(({ from, to }) => to - from > EPSILON), axis),
-      uses: [...uses.map(({ start }) => ({ at: start })), ...onIt].filter(
+      uses: [...uses.map(({ used: at }) => ({ at })), ...onIt].filter(
         ({ at }) => at >= -EPSILON && at < axis,
       ),
       ...(early && source.whole(early.code) === key && { early: early.start }),
@@ -577,7 +636,12 @@ export function comboTimeline(
     const again = live.find(
       (one, i) => i > n && source.whole(one.code) === source.whole(skill),
     )
-    const readyAt = step.start + (cooldown ?? 0)
+    // Used on cooldown: when the one that runs is over.
+    const run =
+      cooldown === undefined
+        ? undefined
+        : runsOf(source.whole(skill), cooldown).findLast(({ used: at }) => at <= step.start + EPSILON)
+    const readyAt = run?.ready ?? step.start
     const before = scoredAt(live[n - 1]?.at ?? at).comboDps
     const facts: Fact[] = [
       {

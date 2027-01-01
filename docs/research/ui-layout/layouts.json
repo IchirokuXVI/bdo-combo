@@ -127,6 +127,79 @@
     {"slot": 5, "skill": "6987", "dx": 62, "dy": -471},
     {"slot": 20, "skill": "7048", "dx": 115, "dy": -347}
    ]
+  },
+  {
+   "id": "guardian-succession:rows",
+   "name": "Combo rows and full kit",
+   "class": "Guardian",
+   "spec": "Succession",
+   "note": "Reasoning: docs/research/ui-layout/guardian-rows.md",
+   "inputs": {"5197": "Shift + F", "5190": "Shift + LMB", "5200": "Shift + RMB", "5210": "RMB", "5124": "S + F", "5193": "LMB + RMB", "5204": "Shift + Q", "5063": "LMB", "5212": "Space", "5208": "S + LMB", "5077": "S + RMB", "5236": "Shift + X", "5215": "S + C", "5211": "S + E", "5096": "W + Shift", "5014": "A/D + RMB", "5099": "W + F", "5059": "W + RMB", "5145": "W + Q", "6115": "LMB", "5213": "Shift + E"},
+   "spacing": {"rows": 30, "columns": 30},
+   "cd": [
+    {"slot": 0, "skill": "5197", "dx": -425, "dy": -100},
+    {"slot": 1, "skill": "5190", "dx": -375, "dy": -100},
+    {"slot": 2, "skill": "5200", "dx": -325, "dy": -100},
+    {"slot": 3, "skill": "5210", "dx": -275, "dy": -100},
+    {"slot": 4, "skill": "5124", "dx": -225, "dy": -100},
+    {"slot": 5, "skill": "5193", "dx": -425, "dy": -50},
+    {"slot": 6, "skill": "5204", "dx": -375, "dy": -50},
+    {"slot": 7, "skill": "5063", "dx": -325, "dy": -50},
+    {"slot": 8, "skill": "5212", "dx": -275, "dy": -50},
+    {"slot": 9, "skill": "5208", "dx": -225, "dy": -50},
+    {"slot": 10, "skill": "5077", "dx": -425, "dy": 25},
+    {"slot": 11, "skill": "5236", "dx": -375, "dy": 25},
+    {"slot": 12, "skill": "5215", "dx": -325, "dy": 25},
+    {"slot": 13, "skill": "5211", "dx": -275, "dy": 25},
+    {"slot": 14, "skill": "5096", "dx": 175, "dy": -100},
+    {"slot": 15, "skill": "5014", "dx": 225, "dy": -100},
+    {"slot": 16, "skill": "5099", "dx": 275, "dy": -100},
+    {"slot": 17, "skill": "5059", "dx": 175, "dy": -50},
+    {"slot": 18, "skill": "5145", "dx": 225, "dy": -50},
+    {"slot": 19, "skill": "6115", "dx": 275, "dy": -50}
+   ],
+   "qs": [
+    {"slot": 1, "skill": "5238", "dx": -425, "dy": 75},
+    {"slot": 2, "skill": "5214", "dx": -375, "dy": 75},
+    {"slot": 3, "skill": "5213", "dx": 175, "dy": 25}
+   ]
+  },
+  {
+   "id": "drakania-succession:rows",
+   "name": "Combo rows and full kit",
+   "class": "Drakania",
+   "spec": "Succession",
+   "note": "Reasoning: docs/research/ui-layout/drakania-succession-rows.md",
+   "inputs": {"6911": "W + RMB", "6900": "Shift + RMB", "6917": "S + RMB", "6980": "C", "6983": "Shift + X", "7046": "S + E", "6921": "RMB", "6904": "Shift + F", "6918": "F", "6908": "Shift + LMB", "6981": "S + C", "6919": "Shift + E", "6923": "E", "6914": "S + LMB", "6920": "Shift + Q", "6815": "A/D + RMB", "6839": "W + F", "6840": "Space", "6926": "SFT+ASD", "6932": "W + E"},
+   "spacing": {"rows": 30, "columns": 30},
+   "cd": [
+    {"slot": 0, "skill": "6911", "dx": -525, "dy": -100},
+    {"slot": 1, "skill": "6900", "dx": -475, "dy": -100},
+    {"slot": 2, "skill": "6917", "dx": -425, "dy": -100},
+    {"slot": 3, "skill": "6980", "dx": -375, "dy": -100},
+    {"slot": 4, "skill": "6983", "dx": -325, "dy": -100},
+    {"slot": 5, "skill": "7046", "dx": -275, "dy": -100},
+    {"slot": 6, "skill": "6921", "dx": -225, "dy": -100},
+    {"slot": 7, "skill": "6904", "dx": -525, "dy": -50},
+    {"slot": 8, "skill": "6918", "dx": -475, "dy": -50},
+    {"slot": 9, "skill": "6908", "dx": -425, "dy": -50},
+    {"slot": 10, "skill": "6981", "dx": -375, "dy": -50},
+    {"slot": 11, "skill": "6919", "dx": -325, "dy": -50},
+    {"slot": 12, "skill": "6923", "dx": -275, "dy": -50},
+    {"slot": 13, "skill": "6914", "dx": -525, "dy": 25},
+    {"slot": 14, "skill": "6920", "dx": -475, "dy": 25},
+    {"slot": 15, "skill": "6815", "dx": 175, "dy": -100},
+    {"slot": 16, "skill": "6839", "dx": 225, "dy": -100},
+    {"slot": 17, "skill": "6840", "dx": 275, "dy": -100},
+    {"slot": 18, "skill": "6926", "dx": 175, "dy": -50},
+    {"slot": 19, "skill": "6932", "dx": 225, "dy": -50}
+   ],
+   "qs": [
+    {"slot": 1, "skill": "6976", "dx": 175, "dy": 25},
+    {"slot": 2, "skill": "6987", "dx": 225, "dy": 25},
+    {"slot": 3, "skill": "6895", "dx": -425, "dy": 25},
+    {"slot": 4, "skill": "6984", "dx": -375, "dy": 25}
+   ]
   }
  ],
  "links": [
@@ -135,6 +208,30 @@
    "layout": "ninja-succession:c1",
    "inputs": {"BM": "LMB"},
    "steps": {"cd15": [1], "cd11": [2], "cd12": [3], "cd0": [4], "cd5": [5], "cd13": [6, 21], "cd8": [8], "cd9": [9], "cd10": [11], "cd2": [13], "cd4": [14], "cd7": [15], "cd6": [16], "cd14": [17], "cd16": [19], "qs1": [7], "qs2": [10], "qs10": [12], "qs11": [18], "qs12": [20]}
+  },
+  {
+   "combo": "guardian-succession/L1",
+   "layout": "guardian-succession:rows",
+   "inputs": {"5210": "RMB", "5193": "Hold LMB + RMB", "5204": "Shift + Q, then LMB", "5063": "LMB"},
+   "steps": {"cd0": [1], "cd1": [2], "cd2": [3], "cd3": [4], "cd4": [5], "cd5": [6], "cd6": [7], "cd7": [8]}
+  },
+  {
+   "combo": "guardian-succession/C1",
+   "layout": "guardian-succession:rows",
+   "inputs": {"5210": "RMB", "5204": "Shift + Q, then LMB", "5063": "LMB", "5212": "Space", "5208": "Hold S + LMB"},
+   "steps": {"cd0": [1], "cd1": [2], "cd2": [3], "cd3": [4], "cd4": [5], "cd6": [6], "cd7": [7], "cd8": [8], "cd9": [9]}
+  },
+  {
+   "combo": "drakania-succession/L1",
+   "layout": "drakania-succession:rows",
+   "inputs": {"6900": "Shift + RMB, then RMB", "6826": "RMB", "6923": "E", "6981": "S + C, keep holding C"},
+   "steps": {"cd0": [1], "cd1": [2], "cd2": [4], "cd3": [5], "cd4": [6], "cd5": [7], "cd7": [8], "cd8": [9], "cd9": [10], "cd10": [11], "cd12": [12]}
+  },
+  {
+   "combo": "drakania-succession/C1",
+   "layout": "drakania-succession:rows",
+   "inputs": {"6900": "Shift + RMB, then RMB", "6826": "RMB", "6923": "E"},
+   "steps": {"cd6": [1, 9], "cd0": [2], "cd1": [3], "cd2": [5], "cd3": [6], "cd4": [7], "cd5": [8], "cd7": [10], "cd9": [11], "cd11": [12], "cd12": [13]}
   }
  ]
 }
