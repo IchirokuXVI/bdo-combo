@@ -1,6 +1,6 @@
 # Witch Awakening from the game's files
 
-Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` by
+Checked: 2027-01-01. Client 3569, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`witch-awakening.json`](witch-awakening.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -17,7 +17,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | hits not explained | 0 |
 | with ways into other skills | 36 |
 | starts | 45 |
-| pairs "start of A into B" with a way in | 847 |
+| pairs "start of A into B" with a way in | 805 |
 | of them only with a condition that could not be judged | 46 |
 
 ## Checks
@@ -50,7 +50,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | 838 | Freeze V | damage only in ours | | replaced here by 3137 Absolute: Freeze |
 | 842 | Frigid Fog IV | damage only in ours | | replaced here by 3138 Absolute: Frigid Fog |
 | 845 | Blizzard III | damage only in ours | | replaced here by 3139 Absolute: Blizzard |
-| 846 | Ultimate: Blizzard | damage only in ours | | no way in the class's file starts it; 6 attacks of other skills' pieces have its number |
+| 846 | Ultimate: Blizzard | damage only in ours | | replaced by 3139 Absolute: Blizzard |
 | 849 | Fireball Explosion III | damage only in ours | | replaced here by 3143 Absolute: Fireball Explosion |
 | 855 | Multiple Magic Arrows | damage only in ours | | replaced here by 3140 Absolute: Multiple Magic Arrows |
 | 859 | Residual Lightning IV | damage only in ours | | replaced here by 3134 Absolute: Residual Lightning |

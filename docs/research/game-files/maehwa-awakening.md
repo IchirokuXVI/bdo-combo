@@ -1,6 +1,6 @@
 # Maehwa Awakening from the game's files
 
-Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` by
+Checked: 2027-01-01. Client 3569, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`maehwa-awakening.json`](maehwa-awakening.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -17,7 +17,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | hits not explained | 0 |
 | with ways into other skills | 53 |
 | starts | 89 |
-| pairs "start of A into B" with a way in | 1938 |
+| pairs "start of A into B" with a way in | 1885 |
 | of them only with a condition that could not be judged | 90 |
 
 ## Checks
@@ -47,28 +47,28 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | 1528 | Blunt Kick | damage only in ours | | replaced here by 3179 Absolute: Blunt Kick |
 | 1529 | Sweep Kick | damage only in ours | | replaced here by 3180 Absolute: Sweep Kick |
 | 1530 | Roundhouse Kick | damage only in ours | | replaced here by 3181 Absolute: Roundhouse Kick |
-| 1531 | Ultimate: Upper Kick | damage only in ours | | no way in the class's file starts it; 4 attacks of other skills' pieces have its number |
-| 1532 | Ultimate: Blunt Kick | damage only in ours | | no way in the class's file starts it; 8 attacks of other skills' pieces have its number |
-| 1533 | Ultimate: Sweep Kick | damage only in ours | | no way in the class's file starts it; 2 attacks of other skills' pieces have its number |
-| 1534 | Ultimate: Roundhouse Kick | damage only in ours | | no way in the class's file starts it; 4 attacks of other skills' pieces have its number |
+| 1531 | Ultimate: Upper Kick | damage only in ours | | replaced by 3178 Absolute: Upper Kick |
+| 1532 | Ultimate: Blunt Kick | damage only in ours | | replaced by 3179 Absolute: Blunt Kick |
+| 1533 | Ultimate: Sweep Kick | damage only in ours | | replaced by 3180 Absolute: Sweep Kick |
+| 1534 | Ultimate: Roundhouse Kick | damage only in ours | | replaced by 3181 Absolute: Roundhouse Kick |
 | 1537 | Carver III | damage only in ours | | replaced here by 3182 Absolute: Carver |
 | 1540 | Stub Arrow II | damage only in ours | | replaced here by 3183 Absolute: Stub Arrow |
 | 1543 | Charged Stub Arrow | damage only in ours | | replaced here by 3231 Absolute: Charged Stub Arrow |
-| 1544 | Charged Stub Arrow: Enhanced | damage only in ours | | no way in the class's file starts it; 10 attacks of other skills' pieces have its number |
+| 1544 | Charged Stub Arrow: Enhanced | damage only in ours | | replaced by 3231 Absolute: Charged Stub Arrow |
 | 1553 | Divider V | damage only in ours | | replaced here by 3184 Absolute: Divider |
 | 1557 | Dragon Bite III | damage only in ours | | replaced here by 3185 Absolute: Dragon Bite |
 | 1558 | Dragon Claw | damage only in ours | | replaced here by 3186 Absolute: Dragon Claw |
-| 1559 | Ultimate: Dragon Claw | damage only in ours | | no way in the class's file starts it; 4 attacks of other skills' pieces have its number |
+| 1559 | Ultimate: Dragon Claw | damage only in ours | | replaced by 3186 Absolute: Dragon Claw |
 | 1560 | Blooming | damage only in ours | | replaced here by 3189 Absolute: Blooming |
 | 1563 | Blind Thrust III | damage only in ours | | replaced here by 3187 Absolute: Blind Thrust |
 | 1565 | Nemesis Slash II | damage only in ours | | replaced here by 3188 Absolute: Nemesis Slash |
-| 1567 | Blooming: Phantom | damage only in ours | | no way in the class's file starts it; 22 attacks of other skills' pieces have its number |
+| 1567 | Blooming: Phantom | damage only in ours | | replaced by 3189 Absolute: Blooming |
 | 1568 | Lunar Slash | damage only in ours | | replaced here by 3190 Absolute: Lunar Slash |
-| 1574 | Chaos: Red Moon III | damage only in ours | | no way in the class's file starts it; 50 attacks of other skills' pieces have its number |
+| 1574 | Chaos: Red Moon III | damage only in ours | | replaced by 3191 Absolute: Red Moon |
 | 1578 | Cyclone Slash II | damage only in ours | | replaced here by 3192 Absolute: Cyclone Slash |
 | 1580 | Blind Slash II | damage only in ours | | replaced here by 3193 Absolute: Blind Slash |
-| 1581 | Ultimate: Blind Slash | damage only in ours | | no way in the class's file starts it; 2 attacks of other skills' pieces have its number |
-| 1586 | Maehwa: Decapitation V | damage only in ours | | no way in the class's file starts it; 4 attacks of other skills' pieces have its number |
+| 1581 | Ultimate: Blind Slash | damage only in ours | | replaced by 3193 Absolute: Blind Slash |
+| 1586 | Maehwa: Decapitation V | damage only in ours | | replaced by 3194 Absolute: Decapitation |
 | 1596 | Backstep Slash III | damage only in ours | | replaced here by 3195 Absolute: Backstep Slash |
 | 2034 | Red: Blooming III | damage only in ours | | in no skill window of the game, and no key starts it; no attack in the class's file has its number |
 | 6782 | Red: Carver IV | damage only in ours | | in no skill window of the game, and no key starts it; no attack in the class's file has its number |

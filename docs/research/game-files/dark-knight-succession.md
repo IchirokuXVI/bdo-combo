@@ -1,6 +1,6 @@
 # Dark Knight Succession from the game's files
 
-Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` by
+Checked: 2027-01-01. Client 3569, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`dark-knight-succession.json`](dark-knight-succession.json). How to read it, and what holds for every class: [`classes.md`](classes.md).

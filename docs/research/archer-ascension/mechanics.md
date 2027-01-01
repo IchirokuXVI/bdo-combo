@@ -14,7 +14,7 @@ How to read this page: [class-mechanics.md](../class-mechanics.md). The combos a
 | kind | `state` |
 | built by, how much | 3915 (180 s) |
 | most, and how long | 30 s |
-| what it changes | 3941 Piercing Light goes at once with its full charge (11 304% x2 for 7972% x2), and 3932 Luthraghon's Call too (7438% x2, max 4 hits, for 6053% x2, max 3 hits); All AP +20 |
+| what it changes | 3941 Piercing Light goes at once with its full charge (11 869% x2 for 8371% x2), and 3932 Luthraghon's Call too (7438% x2, max 4 hits, for 6053% x2, max 3 hits); All AP +20 |
 | used up or runs out | runs out |
 | when it does not work | - |
 | what the app does today | not counted; both skills count 0 in the app |
@@ -81,7 +81,7 @@ For [plan 28](../../../plans/28-class-mechanics-solutions.md). "Files": the game
 | what | how sure | source |
 |---|---|---|
 | Watcher lasts 30 s of 180: AP +20, accuracy, Critical Hit Rate +100%, and +10% to the damage of back, down, air and critical hits | files | buff 12772, group 604, and the effects of 3915 |
-| 3941 and 3932 use line 2 while it is on: 11 304% x2 and 7438% x2, up to 4 hits | files | ways in that ask for the buff |
+| 3941 and 3932 use line 2 while it is on: 11 869% x2 and 7438% x2, up to 4 hits | files | ways in that ask for the buff |
 | Breath of the Spirit gives small damage over time or a slow, not a new attack | files | effects of 3447 and 3431 |
 
 **C**, Borsty, S111, in keys: W+RMB, W+E, A/D+F, Shift+E, S+F, Shift+LMB, S+Q, Q, Shift+RMB, RMB (held for 3 skills), Shift+E.

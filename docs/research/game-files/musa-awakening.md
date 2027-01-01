@@ -1,6 +1,6 @@
 # Musa Awakening from the game's files
 
-Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` by
+Checked: 2027-01-01. Client 3569, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`musa-awakening.json`](musa-awakening.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -17,7 +17,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | hits not explained | 0 |
 | with ways into other skills | 55 |
 | starts | 93 |
-| pairs "start of A into B" with a way in | 2079 |
+| pairs "start of A into B" with a way in | 2033 |
 | of them only with a condition that could not be judged | 52 |
 
 ## Checks
@@ -39,10 +39,10 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | skill | name | what | values | reason |
 |---|---|---|---|---|
 | 159 | Retaliation III | damage only in ours | | replaced here by 3155 Absolute: Retaliation |
-| 392 | Ultimate: Upper Kick | damage only in ours | | no way in the class's file starts it; 8 attacks of other skills' pieces have its number |
-| 393 | Ultimate: Blunt Kick | damage only in ours | | no way in the class's file starts it; 16 attacks of other skills' pieces have its number |
-| 394 | Ultimate: Sweep Kick | damage only in ours | | no way in the class's file starts it; 4 attacks of other skills' pieces have its number |
-| 395 | Ultimate: Roundhouse Kick | damage only in ours | | no way in the class's file starts it; 8 attacks of other skills' pieces have its number |
+| 392 | Ultimate: Upper Kick | damage only in ours | | replaced by 3156 Absolute: Upper Kick |
+| 393 | Ultimate: Blunt Kick | damage only in ours | | replaced by 3157 Absolute: Blunt Kick |
+| 394 | Ultimate: Sweep Kick | damage only in ours | | replaced by 3158 Absolute: Sweep Kick |
+| 395 | Ultimate: Roundhouse Kick | damage only in ours | | replaced by 3159 Absolute: Roundhouse Kick |
 | 398 | Cyclone Slash II | damage only in ours | | replaced here by 3170 Absolute: Cyclone Slash |
 | 400 | Blind Slash II | damage only in ours | | replaced here by 3171 Absolute: Blind Slash |
 | 414 | Slice X | damage only in ours | | replaced here by 3153 Absolute: Slice |
@@ -57,17 +57,17 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | 1277 | Carver III | damage only in ours | | replaced here by 3160 Absolute: Carver |
 | 1280 | Stub Arrow II | damage only in ours | | replaced here by 3161 Absolute: Stub Arrow |
 | 1283 | Charged Stub Arrow | damage only in ours | | replaced here by 3230 Absolute: Charged Stub Arrow |
-| 1284 | Charged Stub Arrow: Enhanced | damage only in ours | | no way in the class's file starts it; 8 attacks of other skills' pieces have its number |
+| 1284 | Charged Stub Arrow: Enhanced | damage only in ours | | replaced by 3230 Absolute: Charged Stub Arrow |
 | 1298 | Dragon Bite III | damage only in ours | | replaced here by 3163 Absolute: Dragon Bite |
 | 1299 | Dragon Claw | damage only in ours | | replaced here by 3164 Absolute: Dragon Claw |
-| 1300 | Ultimate: Dragon Claw | damage only in ours | | no way in the class's file starts it; 14 attacks of other skills' pieces have its number |
+| 1300 | Ultimate: Dragon Claw | damage only in ours | | replaced by 3164 Absolute: Dragon Claw |
 | 1314 | Blooming | damage only in ours | | replaced here by 3167 Absolute: Blooming |
 | 1321 | Blind Thrust III | damage only in ours | | replaced here by 3165 Absolute: Blind Thrust |
-| 1323 | Blooming: Phantom | damage only in ours | | no way in the class's file starts it; 17 attacks of other skills' pieces have its number |
+| 1323 | Blooming: Phantom | damage only in ours | | replaced by 3167 Absolute: Blooming |
 | 1324 | Lunar Slash | damage only in ours | | replaced here by 3168 Absolute: Lunar Slash |
 | 1447 | Rising Storm III | damage only in ours | | replaced here by 3169 Absolute: Rising Storm |
 | 1450 | Nemesis Slash II | damage only in ours | | replaced here by 3166 Absolute: Nemesis Slash |
-| 1459 | Ultimate: Blind Slash | damage only in ours | | no way in the class's file starts it; 2 attacks of other skills' pieces have its number |
+| 1459 | Ultimate: Blind Slash | damage only in ours | | replaced by 3171 Absolute: Blind Slash |
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
 
 Left out of the table: 4 lines that differ by an "x" the website dropped.

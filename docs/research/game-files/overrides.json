@@ -65,9 +65,9 @@
     },
     {
       "spec": "striker-awakening", "skill": 2579, "kind": "set", "field": "damage",
-      "was": [[3199, 2], [3199, 2], [1132, 4]], "value": [[3199, 6], [3199, 2], [1132, 4]],
-      "why": "Each of its 4 attacks hits twice, 8 hits of 3199% in all. The tooltip writes attacks 1, 2 and 3 as one line.",
-      "source": "user, 2026-12-28", "client": 3561
+      "was": [[3349, 2], [3349, 2], [1132, 4]], "value": [[3349, 6], [3349, 2], [1132, 4]],
+      "why": "Each of its 4 attacks hits twice, 8 hits of 3349% in all (3199% when it was measured, client 3561). The tooltip writes attacks 1, 2 and 3 as one line.",
+      "source": "user, 2026-12-28", "client": 3569
     },
     {
       "spec": "seraph-ascension", "skill": 9856, "kind": "set", "field": "cooldown",

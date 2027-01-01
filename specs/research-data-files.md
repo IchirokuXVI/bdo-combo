@@ -686,7 +686,7 @@ spec with ready-made combos.
 
 | field | required | values |
 |---|---|---|
-| `client` | yes | the client version the files were read from: 3561 |
+| `client` | yes | the client version the files were read from: 3569 |
 | `checked`, `region`, `patch` | yes | as every file; `patch` names the client |
 | `class`, `spec` | yes | `Hashashin`, `Succession`; in lower case with `-` they give the folder |
 | `ignored` | yes | skill number → `name`, `use` (the skill the game uses in its place; may be missing), `why`, `source`, from the `ignore` entries of `overrides.json`; `attacks` (how many the data file has for it; missing: not looked for), `keys` and `tooltip`, from the data file. May be empty |

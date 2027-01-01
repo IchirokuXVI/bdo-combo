@@ -139,7 +139,8 @@ How much a shard adds is measured (below).
 
 ## Measured by the owner
 
-2026-12-28, Marni's Combat Analyzer on a scarecrow, all critical; F not held where it does not say so.
+2026-12-28, client 3561, Marni's Combat Analyzer on a scarecrow, all critical; F not held where it does not say so.
+Client 3569 raised these percents (2579: 3199% to 3349%); what a shard multiplies and the number of hits are taken as the same.
 
 | what | too few shards | with shards | so |
 |---|---|---|---|

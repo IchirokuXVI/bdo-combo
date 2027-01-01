@@ -1,6 +1,6 @@
 # Warrior Succession from the game's files
 
-Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` by
+Checked: 2027-01-01. Client 3569, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`warrior-succession.json`](warrior-succession.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -25,11 +25,11 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | check | result |
 |---|---|
 | skills and ranks in the class's windows, against [`skill-classes.json`](../skill-classes.json) | 223 the same class, 0 another class, 45 not in ours |
-| names, against [`skill-tooltips.json`](../warrior-succession/skill-tooltips.json) (S04, 2026-12-22) | 89 of 89 |
-| cooldowns | 89 of 89 |
-| tooltip lines | 568 the same; 0 only in the game, 0 only in ours |
-| key lines | 221 the same; 0 only in the game, 0 only in ours |
-| skills with damage | 34 in both; 1 only here, 32 only in ours |
+| names, against [`skill-tooltips.json`](../warrior-succession/skill-tooltips.json) (S04, 2026-12-22) | 86 of 86 |
+| cooldowns | 86 of 86 |
+| tooltip lines | 553 the same; 0 only in the game, 0 only in ours |
+| key lines | 212 the same; 0 only in the game, 0 only in ours |
+| skills with damage | 33 in both; 2 only here, 32 only in ours |
 | hits against the tooltip | 26 same; 7 same, with a key held or pressed; 2 other hits than the tooltip's; 2 same, with every max used; 1 not explained; 1 each tooltip line alone |
 | the time rule against the lengths stored in the class's file | 4077 of 4081 directly, 4 more when counted in steps of 1/100 s; 36 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 399 of 123937: word 216 398, word 75 1 |
@@ -70,6 +70,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | 2852 | Absolute: Take Down | damage only in ours | | replaced here by 4070 Prime: Take Down |
 | 4062 | Succession: Warrior's Spirit | damage only in ours | | in no skill window of the game, and no key starts it; 31 attacks of other skills' pieces have its number |
 | 4831 | Succession: Charging Thrust | damage only in ours | | replaced here by 2835 Absolute: Charging Thrust |
+| 2835 | Absolute: Charging Thrust | damage only here | | ours has the tooltip of its Succession version, 4831 |
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
 | 2851 | Absolute: Ground Roar | hits | tooltip 476% x1; found 476%: 2 | **unexplained** |
 

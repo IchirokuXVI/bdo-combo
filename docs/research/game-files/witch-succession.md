@@ -1,6 +1,6 @@
 # Witch Succession from the game's files
 
-Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` by
+Checked: 2027-01-01. Client 3569, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`witch-succession.json`](witch-succession.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -25,11 +25,11 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | check | result |
 |---|---|
 | skills and ranks in the class's windows, against [`skill-classes.json`](../skill-classes.json) | 265 the same class, 0 another class, 45 not in ours |
-| names, against [`skill-tooltips.json`](../witch-succession/skill-tooltips.json) (S04, 2026-12-21) | 105 of 105 |
-| cooldowns | 105 of 105 |
-| tooltip lines | 650 the same; 1 only in the game, 4 only in ours |
-| key lines | 266 the same; 0 only in the game, 0 only in ours |
-| skills with damage | 37 in both; 1 only here, 36 only in ours |
+| names, against [`skill-tooltips.json`](../witch-succession/skill-tooltips.json) (S04, 2026-12-21) | 100 of 100 |
+| cooldowns | 100 of 100 |
+| tooltip lines | 612 the same; 1 only in the game, 4 only in ours |
+| key lines | 251 the same; 0 only in the game, 0 only in ours |
+| skills with damage | 37 in both; 1 only here, 32 only in ours |
 | hits against the tooltip | 20 same; 9 same, with a key held or pressed; 4 same, line by line, on one enemy; 3 same, with every max used; 1 not explained; 1 same, line by line |
 | the time rule against the lengths stored in the class's file | 4348 of 4352 directly, 4 more when counted in steps of 1/100 s; 61 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 1129 of 134286: kind 26 800, word 216 329 |
@@ -73,10 +73,6 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | 3141 | Absolute: Concentrated Magic Arrow | damage only in ours | | replaced by 5314 Prime: Earth Arrow III |
 | 3143 | Absolute: Fireball Explosion | damage only in ours | | replaced by 4993 Prime: Fireball Explosion: Areal III |
 | 3146 | Absolute: Earth's Response | damage only in ours | | replaced by 4957 Prime: Earth's Response: Flow |
-| 4961 | Prime: Equilibrium Break | damage only in ours | | replaced here by 4962 Prime: Equilibrium Break |
-| 4963 | Prime: Voltaic Pulse | damage only in ours | | replaced here by 4964 Prime: Voltaic Pulse |
-| 4965 | Prime: Aqua Jail Explosion | damage only in ours | | replaced here by 4966 Prime: Aqua Jail Explosion |
-| 4967 | Prime: Bolide of Destruction | damage only in ours | | replaced here by 4968 Prime: Bolide of Destruction |
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
 | 4950 | Prime: Blizzard: Storm | hits | tooltip 4834% x1, 3223% x6; found 4834%: 3, 6, 12; 3223%: none | **unexplained** |
 

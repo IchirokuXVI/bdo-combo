@@ -1,6 +1,6 @@
 # Dosa Succession from the game's files
 
-Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` by
+Checked: 2027-01-01. Client 3569, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`dosa-succession.json`](dosa-succession.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -25,14 +25,14 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | check | result |
 |---|---|
 | skills and ranks in the class's windows, against [`skill-classes.json`](../skill-classes.json) | 205 the same class, 0 another class, 46 not in ours |
-| names, against [`skill-tooltips.json`](../dosa-succession/skill-tooltips.json) (S04, 2026-12-22) | 81 of 81 |
-| cooldowns | 81 of 81 |
-| tooltip lines | 670 the same; 0 only in the game, 0 only in ours |
-| key lines | 169 the same; 0 only in the game, 0 only in ours |
-| skills with damage | 26 in both; 1 only here, 30 only in ours |
+| names, against [`skill-tooltips.json`](../dosa-succession/skill-tooltips.json) (S04, 2026-12-22) | 80 of 80 |
+| cooldowns | 80 of 80 |
+| tooltip lines | 662 the same; 0 only in the game, 0 only in ours |
+| key lines | 168 the same; 0 only in the game, 0 only in ours |
+| skills with damage | 25 in both; 2 only here, 30 only in ours |
 | hits against the tooltip | 20 same; 6 same, with every max used; 5 same, with a key held or pressed; 2 same, line by line; 1 same, line by line, by its summon; 1 within the tooltip's max |
 | the time rule against the lengths stored in the class's file | 3987 of 3991 directly, 4 more when counted in steps of 1/100 s; 27 with slow motion left out |
-| ways into a skill, on foot, with a condition that has no name | 379 of 78214: word 216 379 |
+| ways into a skill, on foot, with a condition that has no name | 402 of 78237: word 216 402 |
 
 ## Differences
 
@@ -69,6 +69,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | 8685 | Airy Piercer II | damage only in ours | | replaced here by 8686 Absolute: Airy Piercer |
 | 8831 | Succession: Airy Piercer | damage only in ours | | replaced here by 8686 Absolute: Airy Piercer |
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
+| 8686 | Absolute: Airy Piercer | damage only here | | ours has the tooltip of its Succession version, 8831 |
 
 Conditions that could not be judged, by the pairs that need them: `not learned(8631)` 71.
 

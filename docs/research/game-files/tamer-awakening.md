@@ -1,6 +1,6 @@
 # Tamer Awakening from the game's files
 
-Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` by
+Checked: 2027-01-01. Client 3569, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`tamer-awakening.json`](tamer-awakening.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -17,22 +17,22 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | hits not explained | 1 |
 | with ways into other skills | 55 |
 | starts | 90 |
-| pairs "start of A into B" with a way in | 1874 |
-| of them only with a condition that could not be judged | 119 |
+| pairs "start of A into B" with a way in | 1822 |
+| of them only with a condition that could not be judged | 103 |
 
 ## Checks
 
 | check | result |
 |---|---|
 | skills and ranks in the class's windows, against [`skill-classes.json`](../skill-classes.json) | 266 the same class, 0 another class, 45 not in ours |
-| names, against [`skill-tooltips.json`](../tamer-awakening/skill-tooltips.json) (S04, 2026-12-22) | 106 of 106 |
+| names, against [`skill-tooltips.json`](../tamer-awakening/skill-tooltips.json) (S04, 2027-01-01) | 106 of 106 |
 | cooldowns | 106 of 106 |
-| tooltip lines | 863 the same; 1 only in the game, 2 only in ours |
+| tooltip lines | 871 the same; 1 only in the game, 2 only in ours |
 | key lines | 227 the same; 0 only in the game, 0 only in ours |
 | skills with damage | 53 in both; 1 only here, 22 only in ours |
 | hits against the tooltip | 32 same; 7 same, with a key held or pressed; 6 same, line by line, over all its versions; 3 each tooltip line alone; 3 same, with every max used; 2 within the tooltip's max, over all its versions; 1 not explained; 1 same, line by line |
-| the time rule against the lengths stored in the class's file | 4483 of 4487 directly, 4 more when counted in steps of 1/100 s; 64 with slow motion left out |
-| ways into a skill, on foot, with a condition that has no name | 3732 of 144012: word 60 1731, word 246 1680, word 216 321 |
+| the time rule against the lengths stored in the class's file | 4481 of 4485 directly, 4 more when counted in steps of 1/100 s; 64 with slow motion left out |
+| ways into a skill, on foot, with a condition that has no name | 3732 of 143836: word 60 1731, word 246 1680, word 216 321 |
 
 ## Differences
 
@@ -44,8 +44,8 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | 14 | Bolt Wave IV | damage only in ours | | replaced here by 2915 Absolute: Bolt Wave |
 | 17 | Jolt Wave III | damage only in ours | | replaced here by 2916 Absolute: Jolt Wave |
 | 31 | Heuklang: Leaf Slash | damage only in ours | | no way in the class's file starts it; no attack there has its number, so only its tooltip is known |
-| 42 | Flash: Stance Shift II | damage only in ours | | no way in the class's file starts it; 4 attacks of other skills' pieces have its number |
-| 87 | Flash: Pole Thrust III | damage only in ours | | no way in the class's file starts it; 2 attacks of other skills' pieces have its number |
+| 42 | Flash: Stance Shift II | damage only in ours | | replaced by 2923 Absolute: Flash Stance Shift |
+| 87 | Flash: Pole Thrust III | damage only in ours | | replaced by 2922 Absolute: Flash Pole Thrust |
 | 128 | Leaf Slash X | damage only in ours | | replaced here by 2914 Absolute: Leaf Slash |
 | 135 | Soaring Kick III | damage only in ours | | replaced here by 2920 Absolute: Soaring Kick |
 | 205 | Whiplash V | damage only in ours | | replaced here by 2930 Absolute: Whiplash |
@@ -66,7 +66,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
 | 1238 | Heuklang: Lightning of Earth | hits | tooltip 1739% x2, 3618% x3; found 1739%: 3; 3618%: none | **unexplained** |
 
-Conditions that could not be judged, by the pairs that need them: `word216?` 48; `not learned(1306)` 40; `buff(8009,0,0)` 31.
+Conditions that could not be judged, by the pairs that need them: `not learned(1306)` 40; `word216?` 32; `buff(8009,0,0)` 31.
 
 Leaps, taken to land on level ground: 1938 Skyreach.
 
@@ -108,22 +108,22 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 1305 | Heuklang: Upward Claw | 9 | 2656% x2, 2656% x2, 4903% x2, 4903% x2 | same, line by line, over all its versions | 88, 86 |
 | 1306 | Dark Gaoler | 12 | 7495% x2, 7495% x1 | same | 298, 191 |
 | 1909 | Celestial Bo Staff Training V | 0 | 852% x2, 852% x1, 852% x1, 852% x2, 852% x2 | each tooltip line alone | 154, 187, 109, 126, 187 |
-| 1912 | Skybound Stab III | 6 | 4165% x1, 4165% x2 | same | 166 |
-| 1916 | Beast Rampage IV | 4 | 3871% x2, 3871% x2 | same | 223, 216 |
-| 1921 | Allround Spinner IV | 7 | 5309% x4, 5309% x2 | same | 254, 246, 8 |
+| 1912 | Skybound Stab III | 6 | 5460% x1, 5460% x2 | same | 166 |
+| 1916 | Beast Rampage IV | 4 | 4672% x2, 4672% x2 | same | 223, 216 |
+| 1921 | Allround Spinner IV | 7 | 6123% x4, 6123% x2 | same | 254, 246, 8 |
 | 1926 | Legendary Beast Dance IV | 4 | 4486% x4, 4486% x4, 8077% x2 | each tooltip line alone | 249, 141, 236, 143 |
 | 1927 | Cloud Stomping | 7 | 5665% x1, 3776% x1 | same, with a key held or pressed | 202, 171 |
 | 1929 | Echo Pierce III | 6 | 5028% x2 | same | 131, 8 |
 | 1932 | Moonlight Strike III | 4 | 4758% x2 | same | 114, 116 |
 | 1934 | Flow: Ascension | 3 | 6576% x2 | same | 137 |
 | 1935 | Heuklang: Howling | 10 | 531% x4, 6086% x2 | same | 171 |
-| 1937 | Flow: Intimidation | 6 | 4516% x2 | same | 163 |
+| 1937 | Flow: Intimidation | 6 | 4672% x2 | same | 163 |
 | 1938 | Skyreach | 9 | 2816% x1, 5632% x2 | same | 261 |
 | 1939 | Flow: Soaring Strike | 7 | 10777% x2 | same | 230 |
 | 1940 | Flow: Full Moon | 5 | 8668% x2 | same | 171 |
 | 2555 | Legendary Beast Dance: Echo | 5 | 4038% x4, 8075% x2 | same, line by line | 213, 199 |
-| 2741 | Horror Slam | 15 | 5679% x2 | same | 299 |
-| 2742 | Resonance | 13 | 6627% x2 | same | 209 |
+| 2741 | Horror Slam | 12 | 7695% x2 | same | 293 |
+| 2742 | Resonance | 12 | 6627% x2 | same | 209 |
 | 2829 | Jolt Stab | 7 | 3869% x2, 4638% x2 | same | 158 |
 | 2830 | Legendary Beast's Claw | 8 | 2048% x2, 2843% x1 | same, with every max used | 141 |
 | 2914 | Absolute: Leaf Slash | 0 | 1616% x1, 1616% x1, 1616% x1, 1616% x1, 1616% x1, 1616% x1, 1616% x1 | each tooltip line alone | 144, 131, 155 |
@@ -139,8 +139,8 @@ Frames: all pieces of a start played to the end, 60 per second, no attack speed 
 | 2925 | Absolute: Trample | 5 | 2153% x2 | same | 257, 259, 254 |
 | 2926 | Absolute: Scratch | 6 | 1775% x2 | same | 98, 105 |
 | 2927 | Absolute: Throat-Burn | 7 | 1572% x2, 1572% x2 | same | 200 |
-| 2928 | Absolute: Roaring | 9 | 2153% x4, 1707% x2 | same | 74 |
-| 2929 | Absolute: Surging Tide | 12 | 2842% x2 | same | 133 |
+| 2928 | Absolute: Roaring | 9 | 2153% x4, 1707% x2 | same | 83 |
+| 2929 | Absolute: Surging Tide | 12 | 2842% x2 | same | 178 |
 | 2930 | Absolute: Whiplash | 0 | 3069% x1 | same | 118, 116 |
 | 2931 | Absolute: Upward Claw | 6 | 1449% x2, 1449% x2 | same, with a key held or pressed | 76, 59 |
 | 2932 | Absolute: Lightning of Earth | 0 | 1739% x1, 1739% x1, 2957% x1 | same, with a key held or pressed | 138, 105, 116, 169, 124 |

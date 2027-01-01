@@ -1,6 +1,6 @@
 # Berserker Succession from the game's files
 
-Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` by
+Checked: 2027-01-01. Client 3569, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`berserker-succession.json`](berserker-succession.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -25,11 +25,11 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | check | result |
 |---|---|
 | skills and ranks in the class's windows, against [`skill-classes.json`](../skill-classes.json) | 223 the same class, 0 another class, 45 not in ours |
-| names, against [`skill-tooltips.json`](../berserker-succession/skill-tooltips.json) (S04, 2026-12-22) | 80 of 80 |
-| cooldowns | 80 of 80 |
-| tooltip lines | 684 the same; 0 only in the game, 1 only in ours |
-| key lines | 211 the same; 0 only in the game, 0 only in ours |
-| skills with damage | 30 in both; 1 only here, 31 only in ours |
+| names, against [`skill-tooltips.json`](../berserker-succession/skill-tooltips.json) (S04, 2026-12-22) | 78 of 78 |
+| cooldowns | 78 of 78 |
+| tooltip lines | 670 the same; 0 only in the game, 1 only in ours |
+| key lines | 208 the same; 0 only in the game, 0 only in ours |
+| skills with damage | 29 in both; 2 only here, 31 only in ours |
 | hits against the tooltip | 21 same; 11 same, with a key held or pressed; 2 same, with every max used; 1 within the tooltip's max |
 | the time rule against the lengths stored in the class's file | 4186 of 4192 directly, 4 more when counted in steps of 1/100 s; 70 with slow motion left out |
 | ways into a skill, on foot, with a condition that has no name | 256 of 143029: word 216 256 |
@@ -70,6 +70,7 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | 2898 | Absolute: Raging Thunder | damage only in ours | | replaced here by 5432 Prime: Raging Thunder III |
 | 2902 | Absolute: Weakling Hunt | damage only in ours | | replaced here by 5459 Succession: Weakling Hunt |
 | 2904 | Absolute: Beastly Wind Slash | damage only in ours | | replaced here by 5429 Prime: Beastly Wind Slash IV |
+| 389 | Ultimate: Frenzied Destroyer | damage only here | | ours has the tooltip of its Succession version, 1813 |
 | 3559 | Godslayer: Force Palm | damage only here | | every class has this skill; our saved tooltips leave it out |
 | | 2 pieces | time rule | largest: 2.4 of 30 per second | of the party skill or a film: no skill with damage uses them |
 

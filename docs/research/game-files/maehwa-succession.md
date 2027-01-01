@@ -1,6 +1,6 @@
 # Maehwa Succession from the game's files
 
-Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` by
+Checked: 2027-01-01. Client 3569, EU install. Region: NA/EU client. `computed` by
 [`game_files_class.py`](../../../scripts/research/game_files_class.py), checked and written by
 [`game_files_report.py`](../../../scripts/research/game_files_report.py). Data:
 [`maehwa-succession.json`](maehwa-succession.json). How to read it, and what holds for every class: [`classes.md`](classes.md).
@@ -25,10 +25,10 @@ Checked: 2026-12-26. Client 3561, EU install. Region: NA/EU client. `computed` b
 | check | result |
 |---|---|
 | skills and ranks in the class's windows, against [`skill-classes.json`](../skill-classes.json) | 225 the same class, 0 another class, 45 not in ours |
-| names, against [`skill-tooltips.json`](../maehwa-succession/skill-tooltips.json) (S04, 2026-12-22) | 110 of 110 |
-| cooldowns | 110 of 110 |
-| tooltip lines | 762 the same; 2 only in the game, 4 only in ours |
-| key lines | 265 the same; 0 only in the game, 0 only in ours |
+| names, against [`skill-tooltips.json`](../maehwa-succession/skill-tooltips.json) (S04, 2026-12-22) | 109 of 109 |
+| cooldowns | 109 of 109 |
+| tooltip lines | 761 the same; 2 only in the game, 4 only in ours |
+| key lines | 261 the same; 0 only in the game, 0 only in ours |
 | skills with damage | 35 in both; 1 only here, 45 only in ours |
 | hits against the tooltip | 28 same; 3 same, line by line, over all its pieces; 3 same, with a key held or pressed; 2 same, line by line, over all its versions; 1 each tooltip line alone; 1 within the tooltip's max; 1 not explained |
 | the time rule against the lengths stored in the class's file | 4172 of 4176 directly, 4 more when counted in steps of 1/100 s; 90 with slow motion left out |

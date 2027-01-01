@@ -180,10 +180,10 @@ describe('a skill with more attacks in the files than hits on one enemy', () => 
 
 describe('a skill that its class adds hits to', () => {
   test('counts them in its figures as the combo builder does, beside what was read, with their source', () => {
-    // Tamer Awakening, Allround Spinner (1921): 6 x 5309 = 31854, and 5 hits of Heuklang at 933%: 36519.
+    // Tamer Awakening, Allround Spinner (1921): 6 x 6123 = 36738, and 5 hits of Heuklang at 933%: 41403.
     const { figures, changes } = skillDetails(tamer, '1921', 0)!
     expect(figures.slice(0, 2)).toMatchObject([
-      { value: '36,519%', read: '31,854%' },
+      { value: '41,403%', read: '36,738%' },
       { value: '11', read: '6' },
     ])
     expect(changes).toMatchObject([{ title: 'Added by us: Heuklang', ours: '5 hits of 933%' }])
