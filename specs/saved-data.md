@@ -466,8 +466,8 @@ own.
 
 The rules below hold from the release that has version 2 on
 ([decision 0098](decisions/0098-version-2-of-saved-items.md), point 2).
-That release is not out yet (2027-01-01). Shared links count as files of
-users: they stay in chats, so the rules are for them too.
+That release went out on 2027-01-02. Shared links count as files of users:
+they stay in chats, so the rules are for them too.
 
 Every format is read for ever (decision 0032, point 10). A change to the
 shape, also one that only adds a field, comes with, in the same change:
