@@ -123,5 +123,6 @@ Research findings are not specs. They live in
 | [0095](decisions/0095-several-slots-and-any-slot.md) | Several slots of a layout are selected and moved together; a skill can be moved to any slot number, and set in a slot that is not on the layout | accepted |
 | [0096](decisions/0096-the-library-shows-all-classes.md) | The Library starts on all classes, and the app's name in the navbar opens it (changes 0069, points 2 and 4) | accepted |
 | [0097](decisions/0097-skill-inputs-are-a-choice.md) | Showing the skill inputs in the game is a choice of its own when a layout is applied, and the dialog says "Update" in place of "Overwrite" | accepted |
+| [0098](decisions/0098-version-2-of-saved-items.md) | Version 2 of saved items, with what version 1 cannot tell later, and how transformers run from then on; no Ninja codes in the app (changes 0071, point 2) | accepted |
 
 Template: [decisions/TEMPLATE.md](decisions/TEMPLATE.md)

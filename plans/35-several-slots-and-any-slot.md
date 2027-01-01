@@ -104,7 +104,7 @@ no key to a quick slot that is not on the layout".
 ## Part C: slots that are not on the layout
 
 1. **The data** (row 17): `dx` and `dy` of `LayoutSlot` become optional, both or none, and none only with a skill. The check in `savedRecords.ts` says so. `research_data.py` does not change:
-   ready-made layouts keep a place for every slot.
+   ready-made layouts keep a place for every slot. If plan [36](36-version-2-of-saved-items.md) is released by then, this is a new version of saved items, with a transformer, a sample file and a test.
 2. **Then follow the type check.** It finds every use of `dx` and `dy`. A type `PlacedSlot` and one function `placedSlots` keep it in one place. These compile without an error and still have to change:
 
    | Where | Must |
