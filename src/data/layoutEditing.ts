@@ -186,8 +186,40 @@ export function moveSlots(slots: LayoutSlots, moves: readonly SlotMove[]): Layou
 }
 
 export function removeSlot(slots: LayoutSlots, name: string): LayoutSlots {
-  const left = withUsedTexts(changeSlot(slots, name, () => []))
-  return kindOf(name) === 'qs' ? setKey(left, name, undefined) : left
+  return withUsedTexts(changeSlot(slots, name, () => []))
+}
+
+/**
+ * Gives a slot another number, also one of the other kind. A slot of the
+ * layout that has that number takes this one's. Each keeps its place and its
+ * skill; a key stays with its number (decision 0095, rows 9, 10 and 12).
+ */
+export function changeSlotNumber(slots: LayoutSlots, from: string, to: string): LayoutSlots {
+  const renamed = { [from]: to, [to]: from }
+  const all = (['cd', 'qs'] as const).flatMap((kind) =>
+    slots[kind].map((slot) => {
+      const before = slotName(kind, slot.slot)
+      const name = renamed[before] ?? before
+      return { kind: kindOf(name), slot: { ...slot, slot: slotNumber(name) } }
+    }),
+  )
+  const ofKind = (kind: SlotKind) => all.filter((one) => one.kind === kind).map(({ slot }) => slot)
+  return { ...slots, cd: ofKind('cd'), qs: ofKind('qs') }
+}
+
+/** A slot and the skill in it, with whether the game lets that skill go in a quick slot. */
+type HeldSkill = { name: string; skill?: { quickslot?: boolean } }
+
+/**
+ * The slot whose skill stops two slots from changing their numbers: it would
+ * go to a quick slot, and does not work from one. Nothing when they can
+ * change, as when both are quick slots: then no skill comes to one. A skill the app does not know this of can go anywhere
+ * (decision 0095, row 11).
+ */
+export function stopsChange<T extends HeldSkill>(from: T, to: T): T | undefined {
+  const stuck = (one: T, other: T) =>
+    kindOf(one.name) === 'cd' && kindOf(other.name) === 'qs' && one.skill?.quickslot === false
+  return stuck(from, to) ? from : stuck(to, from) ? to : undefined
 }
 
 export function setSkill(slots: LayoutSlots, name: string, skill: string): LayoutSlots {
@@ -195,8 +227,8 @@ export function setSkill(slots: LayoutSlots, name: string, skill: string): Layou
 }
 
 /**
- * Sets the key of a quick slot, or none. The key is the slot's, not its
- * skill's. Another slot that had it is left with none (decision 0037).
+ * Sets the key of a quick slot, or none, also of one that is not on the
+ * layout. The key is the slot's, not its skill's. Another slot that had it is left with none (decision 0037).
  */
 export function setKey(slots: LayoutSlots, name: string, key: SlotKey | undefined): LayoutSlots {
   const { keys: before = {}, ...others } = slots

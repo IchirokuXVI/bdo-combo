@@ -571,8 +571,8 @@ export function changeItem(item: SavedItem, { name, characters }: Choices, now: 
 
 /**
  * A saved layout with other slots, texts, keys and spacing, written into the
- * record as it is now. A step of a saved link is dropped when its slot is gone or holds
- * another skill. Nothing when the layout does not exist any more.
+ * record as it is now. The steps of a saved link follow a skill to its new slot, and are
+ * dropped when its slot is gone or holds another skill. Nothing when the layout does not exist any more.
  */
 export function changeSlots(
   records: readonly SavedRecord[],
@@ -607,18 +607,31 @@ export function changeSlots(
     ])
   const was = skills(before)
   const is = skills({ cd, qs })
+  /** The slot that holds the skill of this one now: itself, or the only one the skill is new in. */
+  const slotNow = (slot: string) => {
+    const skill = was.get(slot)
+    if (is.has(slot) && is.get(slot) === skill) return slot
+    if (!skill) return undefined
+    const taken = [...is].filter(([name, held]) => held === skill && was.get(name) !== skill)
+    return taken.length === 1 ? taken[0][0] : undefined
+  }
   const links = records
     .filter((record) => isLive(record, 'link'))
     .flatMap((link) => {
       const { steps, ...data } = link.data
       if (!steps || !('saved' in data.layout) || data.layout.saved !== id) return []
       const all = Object.entries(steps)
-      const kept = all.filter(([slot]) => is.has(slot) && is.get(slot) === was.get(slot))
-      if (kept.length === all.length) return []
+      if (all.every(([slot]) => slotNow(slot) === slot)) return []
+      const kept = new Map<string, number[]>()
+      for (const [slot, numbers] of all) {
+        const now = slotNow(slot)
+        // Two slots of one skill can both have gone to the same one.
+        if (now) kept.set(now, [...(kept.get(now) ?? []), ...numbers].sort((a, b) => a - b))
+      }
       return {
         ...link,
         updatedAt: later(link, now),
-        data: { ...data, ...(kept.length > 0 && { steps: Object.fromEntries(kept) }) },
+        data: { ...data, ...(kept.size > 0 && { steps: Object.fromEntries(kept) }) },
       }
     })
   return [changed, ...links]

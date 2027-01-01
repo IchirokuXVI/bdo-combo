@@ -36,6 +36,12 @@
   }
 }
 
+.buttons {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
 // Four columns on a computer, one on a phone (mock 30).
 .skills {
   display: grid;

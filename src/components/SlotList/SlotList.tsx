@@ -23,6 +23,8 @@ export type ListSlot = {
     input?: string
     /** Seconds; none when unknown. */
     cooldown?: number
+    /** Whether the game lets it go in a quick slot. Left out: the app does not know. */
+    quickslot?: boolean
   }
 }
 
@@ -30,7 +32,7 @@ export type SlotListProps = {
   /** "Cooldown slots" or "Quick slots". */
   title: string
   slots: readonly ListSlot[]
-  /** While the layout is unlocked: pressing a slot on the layout chooses its skill. */
+  /** While the layout is unlocked: pressing a slot on the layout chooses its skill. Every quick slot can be given a key. */
   editing?: {
     /** The names of the selected slots. */
     selected?: readonly string[]
@@ -64,8 +66,8 @@ function text(slot: ListSlot, editing: boolean) {
  * One kind of slot of a layout, all twenty of them: the skill in each, with
  * its input and cooldown, or "Not used" for a slot the game hides (mock 3).
  * Slots are named as in the layout picture. Quick slots have their key at the
- * right (mock 54). With `editing`, the slots on the layout and their keys are
- * buttons (mock 37). `action` is a button for the whole list (mock 28).
+ * right (mock 54). With `editing`, the slots on the layout are buttons
+ * (mock 37), and so is the key of every quick slot. `action` is a button for the whole list (mock 28).
  */
 export function SlotList({ title, slots, editing, action }: SlotListProps) {
   const id = useId()
@@ -132,7 +134,7 @@ export function SlotList({ title, slots, editing, action }: SlotListProps) {
               )}
               {kindOf(slot.name) === 'qs' && (
                 <span className={styles.hotkey}>
-                  {editing && slot.placed ? (
+                  {editing ? (
                     <Button
                       kind="other"
                       aria-label={

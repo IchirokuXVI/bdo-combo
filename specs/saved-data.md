@@ -208,8 +208,10 @@ A ready-made item is saved once
   has one.
 - Two quick slots never have the same `keyCode` and `alt`. 8 and ALT + 8 are
   two keys.
-- The key belongs to the slot: it stays when the skill changes, and goes when
-  the slot is removed.
+- The key belongs to the number of the quick slot: it stays when the skill
+  changes, moves to another slot or is removed. A quick slot that is not in
+  `qs` can have one too
+  ([decision 0095](decisions/0095-several-slots-and-any-slot.md), row 12).
 - A record that breaks one of these counts as one that cannot be read.
 
 ## Reading
@@ -271,7 +273,7 @@ message. Its order never changes; a new value goes at the end:
 | Unassign | `deletedAt` in place of the link's `data` |
 | Show on card | `card` on the chosen link, and the link that had it without it |
 | Unlock a ready-made layout | the same as Save a ready-made layout. On the page of a combo, also a link from that combo to the copy when it has none, with the `inputs` and `steps` of the ready-made link if there is one |
-| Save changes of a layout | its `cd`, `qs`, `inputs` (left out when no text is set) and `keys` (left out when no key is set), in the record as it is now, so a new name is kept. In its saved links, the `steps` of a slot that is gone or holds another skill are dropped |
+| Save changes of a layout | its `cd`, `qs`, `inputs` (left out when no text is set) and `keys` (left out when no key is set), in the record as it is now, so a new name is kept. In its saved links, the `steps` of a slot that is gone or holds another skill go to the slot that holds its skill now, when there is exactly one that did not hold it before; else they are dropped |
 | Save combo, in the combo builder | a combo with the builder's class and spec, the name and characters of the dialog, and as `entry` only: `kind` (`combo`, or `loop` with Loop on), `seq` with its `~`, and `source` `user, <date>`, so its timings are on. No `strings`. Opened from a ready-made combo, it keeps that one as `from`, but is not its saved copy ("The saved copy of a ready-made item"); the ready-made combo's links are not copied. Refused, by the function that saves and not only by the button, when the combo is empty, has grey skills, or is a loop that cannot start again |
 | Save changes, of a saved combo opened in the combo builder | nothing while the combo has no change. Else the same `entry`, in the record as it is now, so its name, its characters and its `from` are kept. In its saved links, a step is dropped from a slot's `steps` when it no longer holds the skill it held; a slot left with no step is dropped, and `steps` is left out when none is left |
 | Edit | `name`, `characters` |

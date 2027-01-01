@@ -706,6 +706,61 @@ export const AddASlotAndSave = meta.story({
   },
 })
 
+/**
+ * Q6 has the key F1 and is not on the layout. A new quick slot, Q4, becomes Q6
+ * at its place, with that key; then its skill moves to C4, from the skill window.
+ */
+export const ChangeTheSlot = meta.story({
+  name: 'Change the slot of a skill',
+  args: onLayoutTab,
+  render: (args) => (
+    <SavedLayout
+      {...args}
+      records={changeSlots(
+        copy,
+        copy[0].id,
+        { ...shipped, qs: shipped.qs.filter(({ slot }) => slot < 4) },
+        make.now,
+      )}
+    />
+  ),
+  play: async ({ canvas, userEvent }) => {
+    const press = (name: string | RegExp) => userEvent.click(canvas.getByRole('button', { name }))
+    await press('Set key of Q6')
+    await press('F1')
+    await press('Use key')
+    await expect(canvas.getByRole('button', { name: 'F1, change the key of Q6' })).toBeVisible()
+
+    const view = canvas.getByRole('group', { name: 'My map' }).getBoundingClientRect()
+    const to = pointer(view.x + view.width / 2, view.y + view.height / 2)
+    await fireEvent.pointerDown(
+      canvas.getByRole('button', { name: 'Add a quick slot, 3 of 20 used' }),
+      pointer(0, 0),
+    )
+    await fireEvent.pointerMove(window, to)
+    await fireEvent.pointerUp(window, to)
+    const place = canvas.getByRole('button', { name: 'Q4, no skill yet' }).getBoundingClientRect()
+
+    await press('Q4, change the slot')
+    await press('Q6, F1, No skill')
+    await press('Move slot')
+    const moved = canvas.getByRole('group', { name: 'Slot Q6' })
+    await expect(within(moved).getByRole('button', { name: 'F1, change the key' })).toBeVisible()
+    await expect(
+      canvas.getByRole('button', { name: 'Q6, no skill yet, F1' }).getBoundingClientRect(),
+    ).toEqual(place)
+
+    await press('Choose skill')
+    await press(/^Prime: Red Rain/)
+    await press('Choose skill')
+    await press('Move to another slot')
+    await press('C4, No skill')
+    await press('Move skill')
+    await expect(canvas.getByRole('group', { name: 'Slot C4' })).toHaveTextContent('Prime: Red Rain')
+    await expect(canvas.getByRole('button', { name: 'F1, change the key of Q6' })).toBeVisible()
+  },
+})
+
 /** The browser refused: the changes stay, also after Lock, and the page says why. */
 export const ChangesNotSaved = meta.story({
   name: 'Changes not saved',

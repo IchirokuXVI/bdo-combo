@@ -200,6 +200,7 @@ function Editable(props: LayoutViewProps) {
             onChangeText={fn()}
             onChangeKey={fn()}
             onChooseSkill={fn()}
+            onChangeSlot={fn()}
             onRemove={fn()}
           />
         ),
