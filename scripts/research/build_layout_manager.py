@@ -5,7 +5,7 @@ published as a claude.ai artifact, which loads no files from the repo), so this
 embeds the skill icons (docs/research/ui-layout/icons/*.webp) and the default
 Ninja screenshot as data URIs, and the built-in layouts (BUILTIN): every layout of
 docs/research/ui-layout/layouts.json with its first link, the linked combo from
-combos.json and its timeline computed by ui_layout_timeline.py at build time
+footage-combos.json and its timeline computed by ui_layout_timeline.py at build time
 (a layout with no link, such as the freestyle one, has no combo and no Play).
 
 The screenshot is docs/research/ui-layout/screenshots/3440x1440.webp, the one

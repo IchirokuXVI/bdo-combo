@@ -6,6 +6,7 @@ import { NotSavedMessage, type NotSavedReason } from '../NotSavedMessage/NotSave
 import { ClassIcon } from '../ClassIcon/ClassIcon.tsx'
 import { Message } from '../Message/Message.tsx'
 import { SelectField } from '../SelectField/SelectField.tsx'
+import { LONGEST_NAME } from '../../data/savedRecords.ts'
 import { TextField } from '../TextField/TextField.tsx'
 import { TickRows } from '../TickRows/TickRows.tsx'
 
@@ -271,7 +272,7 @@ export function SaveDialog({ task, characters, onSave, onClose }: SaveDialogProp
         </Message>
       )}
       {task.kind === 'new layout' && classField}
-      <TextField label="Name (optional)" value={name} onChange={setName} help={texts.help} />
+      <TextField label="Name (optional)" value={name} onChange={setName} help={texts.help} maxLength={LONGEST_NAME} />
       {asked && game && (
         <ChoiceRows
           label="What should be saved?"

@@ -33,8 +33,8 @@ const farOut: Layout = {
   ...c1,
   qs: [
     ...c1.qs,
-    { slot: 19, skill: 'TK', dx: -900, dy: -500 },
-    { slot: 20, skill: 'DD', dx: 850, dy: 450 },
+    { slot: 19, skill: '3105', dx: -900, dy: -500 },
+    { slot: 20, skill: '3107', dx: 850, dy: 450 },
   ],
 }
 

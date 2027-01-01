@@ -3,7 +3,7 @@
 // export nor the folder has it. Undo is not kept here (decision 0040).
 import { CLASS_SPECS, FIRST_CLASS, type ClassSpec } from './classes.ts'
 import { fromSeq, toSeq, type BuildStep } from './comboBuilder.ts'
-import { seqInNumbers } from './skillCodes.ts'
+import { skillNumber } from './skillNumberNow.ts'
 
 /** Local storage. One entry: with two tabs, the last change wins. */
 const KEY = 'bdo-combo:builder'
@@ -65,7 +65,7 @@ function readEffects(value: unknown): Record<string, KeptEffect> {
  * Whether every step is a skill number. The page checks the numbers against
  * the skill table, once the table is loaded.
  */
-const knownSteps = (steps: readonly BuildStep[]) =>
+const inNumbers = (steps: readonly BuildStep[]) =>
   steps.every(({ skill }) => /^\d+$/.test(skill))
 
 /**
@@ -89,7 +89,8 @@ export function openedBuilder(opening: BuilderOpening, now: KeptBuilder): KeptBu
  * The kept combo. An entry that cannot be read starts an empty combo; one
  * that names a skill the files no longer have keeps its class and settings
  * with no steps, unless it was opened from a combo: that one keeps every
- * step, as it was opened.
+ * step, as it was opened. One with a step that is no number, kept while the
+ * app had skill codes, has no steps and was opened from nothing.
  */
 export function readBuilder(): KeptBuilder {
   let stored: unknown
@@ -101,16 +102,17 @@ export function readBuilder(): KeptBuilder {
   if (!isRecord(stored)) return emptyBuilder()
   const of = CLASS_SPECS.find((one) => one.class === stored.class && one.spec === stored.spec)
   if (!of || typeof stored.seq !== 'string') return emptyBuilder()
-  // One kept while the app still had skill codes for Succession Ninja has codes, and an old one may have another number of a skill.
-  const steps = fromSeq(seqInNumbers(stored.seq, of.class))
+  // An old one may have another number of a skill.
+  const steps = fromSeq(stored.seq).map((step) => ({ ...step, skill: skillNumber(step.skill, of.class) }))
+  const known = inNumbers(steps)
   return {
     ...of,
-    steps: typeof stored.from === 'string' || knownSteps(steps) ? steps : [],
+    steps: known ? steps : [],
     loop: stored.loop === true,
     waits: stored.waits === true,
     bonus: stored.bonus !== false,
     effectsUp: readEffects(stored.effectsUp),
-    ...(typeof stored.from === 'string' ? { from: stored.from } : {}),
+    ...(known && typeof stored.from === 'string' ? { from: stored.from } : {}),
   }
 }
 

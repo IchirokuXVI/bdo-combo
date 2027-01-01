@@ -13,7 +13,7 @@ import { ConnectedCharacters, type ConnectedCharactersProps } from './ConnectedC
 const records = ['A', 'B', 'C', 'D', 'E'].map(
   (letter, i): SavedRecord => ({
     format: 'bdo-combo-item',
-    version: 1,
+    version: 2,
     id: `character-${i + 1}`,
     kind: 'character',
     updatedAt: '2026-12-19T09:00:00.000Z',

@@ -9,7 +9,7 @@ const meta = preview.meta({ component: Popover })
 export const SkillDamageAndTime = meta.story({
   name: "A skill's damage and time",
   args: {
-    icon: <SkillIcon code="RR" src={redRain} size="list" />,
+    icon: <SkillIcon code="4724" src={redRain} size="list" />,
     title: 'Red Rain',
     lines: ['96,994% damage', 'Takes 1.23 s'],
   },

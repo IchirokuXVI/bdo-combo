@@ -3,7 +3,7 @@ import preview from '../../../.storybook/preview'
 import '../../data/ninjaLoaded.ts'
 import { comboPageData } from '../../data/comboPage.ts'
 import { layoutPageData } from '../../data/comboPage.ts'
-import { setSkill } from '../../data/layoutEditing.ts'
+import { placedSlots, setSkill } from '../../data/layoutEditing.ts'
 import { COMBO_SOURCES, LAYOUTS } from '../../data/researchData.ts'
 import { Button } from '../Button/Button.tsx'
 import { SlotList } from './SlotList.tsx'
@@ -39,19 +39,21 @@ export const QuickSlotsOfC1 = meta.story({
   args: { title: 'Quick slots', slots: quickSlots },
 })
 
-/** Mock 54: the key is a button of its own; a slot that is not on the layout has none. */
+/** Mock 54 and screen 218: the key is a button of its own, also on a slot that is not on the layout. */
 export const QuickSlotsUnlocked = meta.story({
   name: 'Quick slots, unlocked',
   args: {
     title: 'Quick slots',
     slots: quickSlots,
-    editing: { selected: 'Q8', onPress: fn(), onPressKey: fn() },
+    editing: { selected: ['Q8'], onPress: fn(), onPressKey: fn() },
   },
   play: async ({ args, canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: 'ALT + 8, change the key of Q8' }))
     await expect(args.editing!.onPressKey).toHaveBeenLastCalledWith('Q8')
     await userEvent.click(canvas.getByRole('button', { name: 'Set key of Q11' }))
     await expect(args.editing!.onPressKey).toHaveBeenLastCalledWith('Q11')
+    await userEvent.click(canvas.getByRole('button', { name: 'Set key of Q20' }))
+    await expect(args.editing!.onPressKey).toHaveBeenLastCalledWith('Q20')
     await expect(args.editing!.onPress).not.toHaveBeenCalled()
   },
 })
@@ -74,7 +76,7 @@ const changed = layoutPageData(c1.id, COMBO_SOURCES, {
     {
       ...c1,
       ...setSkill(c1, 'C1', '4724'),
-      cd: setSkill(c1, 'C1', '4724').cd.map((slot) =>
+      cd: placedSlots(setSkill(c1, 'C1', '4724').cd).map((slot) =>
         slot.slot === 1 ? { ...slot, skill: null } : slot,
       ),
     },
@@ -82,18 +84,38 @@ const changed = layoutPageData(c1.id, COMBO_SOURCES, {
   links: [],
 })!.layout!
 
-/** Mocks 31 and 37: pressing a slot on the layout chooses its skill; C4 is not on it. */
+/** Screen 218 and mock 31: pressing a slot chooses its skill, also C4, which is not on the layout. */
 export const Unlocked = meta.story({
   args: {
     slots: changed.cooldownSlots,
-    editing: { selected: 'C2', onPress: fn(), onPressKey: fn() },
+    editing: { selected: ['C2'], onPress: fn(), onPressKey: fn() },
   },
   play: async ({ args, canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('button', { name: /^C1 Prime: Red Rain Also in slot C/ }))
     await expect(args.editing!.onPress).toHaveBeenCalledWith('C1')
     await expect(canvas.getByRole('button', { name: /^C2 Choose a skill/ })).toBeVisible()
-    await expect(canvas.queryByRole('button', { name: /^C4/ })).toBeNull()
+    await userEvent.click(canvas.getByRole('button', { name: 'C4 Not used Hidden in game' }))
+    await expect(args.editing!.onPress).toHaveBeenLastCalledWith('C4')
   },
+})
+
+// Story data: Dark Frenzy in C4, which is not on the layout.
+const withC4 = layoutPageData(c1.id, COMBO_SOURCES, {
+  layouts: [{ ...c1, ...setSkill(c1, 'C4', '4725') }],
+  links: [],
+})!.layout!
+
+/** Screen 218: C4 has a skill and is not on the layout. */
+export const NotShown = meta.story({
+  name: 'A slot not shown on the layout',
+  args: { slots: withC4.cooldownSlots, editing: { onPress: fn(), onPressKey: fn() } },
+})
+
+/** Screen 220: the same while the layout is locked, on a phone. */
+export const NotShownPhone = meta.story({
+  name: 'A slot not shown on the layout, phone',
+  globals: { viewport: { value: 'phone' } },
+  args: { slots: withC4.cooldownSlots },
 })
 
 /**

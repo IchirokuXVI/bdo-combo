@@ -4,11 +4,13 @@ import type { ComboPageData } from '../pages/Combo/ComboPage.tsx'
 import { comboScore } from './browse.ts'
 import { findCombo } from './comboPage.ts'
 import { specFolder } from './gameSkills.ts'
+import { CLIENT } from './client.ts'
 import { isSavedId } from './links.ts'
-import { hasSetStats, statsFor, type Parameters } from './parameters.ts'
+import { hasSetStats, type Parameters } from './parameters.ts'
 import { LAYOUTS } from './researchData.ts'
-import { everyFile } from './savedItems.ts'
-import type { SavedRecord } from './savedRecords.ts'
+import { everyFile, linkEnd } from './savedItems.ts'
+import { isLive, savedEntry, type SavedRecord } from './savedRecords.ts'
+import { toSavedStats } from './savedStats.ts'
 import type { ShareImage } from './shareImage.ts'
 import type { LinkTarget } from './shareLink.ts'
 
@@ -23,6 +25,13 @@ const NO_SPACING = { rows: 0, columns: 0 }
 const comboOf = (id: string, records: readonly SavedRecord[]) => {
   const [folder, comboId] = id.split('/')
   return findCombo(folder, comboId, everyFile(records).sources)
+}
+
+/** The game client an item is for: a ready-made one is for that of the app's data. None: a saved one that does not say. */
+function clientOf(id: string, records: readonly SavedRecord[]): number | undefined {
+  const end = linkEnd(id)
+  if ('shipped' in end) return CLIENT
+  return records.filter((one) => isLive(one, 'combo', 'layout')).find((one) => one.id === end.saved)?.data.client
 }
 
 /** Whether "Share with my stats" is there, and whether there are any: on a combo's page only. */
@@ -63,10 +72,25 @@ export function shareTarget(
   )
   return {
     shared: {
-      ...(entry && { combo: { ...of, name: combo!.name, entry } }),
-      ...(places && { layout: { ...of, name: places.name, entry: places } }),
+      ...(entry && {
+        combo: {
+          ...of,
+          name: combo!.name,
+          client: clientOf(combo!.id, records),
+          built: entry.built,
+          entry: savedEntry(entry),
+        },
+      }),
+      ...(places && {
+        layout: {
+          ...of,
+          name: places.name,
+          client: clientOf(layout!.id, records),
+          entry: places,
+        },
+      }),
       ...(link && { link }),
-      ...(stats && { stats: statsFor(stats, specFolder(of)) }),
+      ...(stats && { stats: toSavedStats(stats, of) }),
     },
   }
 }

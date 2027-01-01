@@ -19,6 +19,34 @@ Ultimate: Nemesis Slash of Musa, 3 hits of 3120% as the files have it, the blade
 | Witch, both | 2169 Earthen Eruption, "2452% x3, 3538% x4, 4046% x3" | F, played to its end | the last three attacks have lines 3, 2 and 2; another start of the skill has line 3 three times | 33646 | hits 9 and 10 weaker than hit 8 | 32630 |
 | Archer | 3942 Light's Path, x3 of Greatbow Training X | RMB, beside one LMB arrow that is not the last | every arrow has line 3, which has no percentage | 2652 an arrow, 3 times the LMB one | 3.9 times the LMB arrow | 3447 an arrow |
 
+### A skill's own buffs
+
+For [decision 0099](../../../specs/decisions/0099-a-skill-gains-from-its-own-buffs.md). Hits vary by about 2.5%, so
+repeat each step a few times. First land some hits with a skill that gives no debuff: the very first hit was about 2%
+low in an earlier test.
+
+| class and spec | skill | do | counted now | if the test shows | then |
+|---|---|---|---|---|---|
+| Kunoichi Succession | 4662 Prime: Shadow Explosion, 3 equal hits, monster DP -20 for 5 s from each | 1: with no debuff up. 2: with that of 4659 Prime: Shackles still up | in 1, hit 1 is lower than hits 2 and 3, which are as in 2 | all three in 1 lower than in 2 | no gain from its own debuff |
+| | | | | all three in 1 as in 2 | the giving hit gains too |
+
+### Cooldown slots that do not count down
+
+Seen in the game by the owner (reported 2027-01-02) with the layout
+`agent-awakening:rows` of [`layouts.json`](../ui-layout/layouts.json): the slots
+below show no cooldown after the skill is used. The cause is not known: an error
+of the game, or the wrong skill number in the slot. Each is one of a pair of which
+a character has only one ([`choices.json`](choices.json)), so the character may have
+the other one. The owner tests it later.
+
+| class and spec | keys | in the slot | the other skill with the same keys | what to try |
+|---|---|---|---|---|
+| Agent Awakening | Shift + X | 9970 Sin (7 s) | 9971 Penance (8 s) | look which of the two is learned; put the skill in the slot by hand in the game and use it |
+| Agent Awakening | Shift + Z | 9992 Letusa (10 s) | 9991 Nantusa (8 s) | the same |
+
+If a skill put in by hand counts down, save and compare the number the game
+wrote in the slot with ours. If it does not either, it is the game.
+
 ## Left unchanged
 
 | class and spec | skill | what is wrong or not known | what it needs |

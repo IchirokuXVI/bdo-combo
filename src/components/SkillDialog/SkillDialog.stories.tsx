@@ -23,6 +23,7 @@ const meta = preview.meta({
     slots: layout.slots,
     skills: layout.skills,
     onChoose: fn(),
+    onChangeSlot: fn(),
     onRemove: fn(),
     onClose: fn(),
   },
@@ -50,6 +51,31 @@ export const CooldownSlot = meta.story({ name: 'Cooldown slot' })
 
 /** Mock 33: skills that do not fit a quickslot, such as Heart Aiming, are left out. */
 export const QuickSlot = meta.story({ name: 'Quick slot', args: { slot: 'Q10' } })
+
+// Story data: Dark Frenzy in C4 and Oni Shadow in Q14, which are not on the layout.
+const codeOf = (name: string) => layout.skills!.find((skill) => skill.name === name)!.code
+const notShown = [
+  { name: 'C4', skill: codeOf('Prime: Dark Frenzy') },
+  { name: 'Q14', skill: codeOf('Ninjutsu: Oni Shadow') },
+]
+
+/** Screen 219: the slot has a skill and is not on the layout. */
+export const NotShown = meta.story({
+  name: 'Not shown on the layout',
+  args: { slot: 'C4', notShown, onShow: fn() },
+  play: async ({ args, canvas, userEvent }) => {
+    await expect(canvas.getByRole('button', { name: /^Ninjutsu: Oni Shadow/ })).toHaveTextContent(
+      'In slot Q14, not shown',
+    )
+    await userEvent.click(canvas.getByRole('button', { name: 'Show on the layout' }))
+    await expect(args.onShow).toHaveBeenCalledOnce()
+    await userEvent.click(canvas.getByRole('button', { name: 'Remove skill' }))
+    await expect(args.onRemove).toHaveBeenCalledOnce()
+  },
+})
+
+/** A slot with no skill that is not on the layout: it can only be shown, or given a skill. */
+export const NotUsed = meta.story({ name: 'Not used', args: { slot: 'Q14', onShow: fn() } })
 
 /** A class the app has no skills for. */
 export const NoSkills = meta.story({
@@ -130,6 +156,16 @@ export const ChooseByName = meta.story({
     await expect(canvas.getAllByRole('listitem')).toHaveLength(1)
     await userEvent.click(canvas.getByRole('button', { name: /Absolute: Black Moonlight/ }))
     await expect(args.onChoose).toHaveBeenCalledWith('3121')
+  },
+})
+
+/** Screen 218: the way to the slots, for a window opened from the list. */
+export const MoveToAnotherSlot = meta.story({
+  name: 'Move to another slot',
+  play: async ({ args, canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Move to another slot' }))
+    await expect(args.onChangeSlot).toHaveBeenCalledOnce()
+    await expect(args.onRemove).not.toHaveBeenCalled()
   },
 })
 

@@ -7,7 +7,7 @@ per-character file, to match the positions that ui_write_general.py writes.
 Which skill is in which slot: the layout in docs/research/ui-layout/layouts.json
 (default ninja-succession:c1). Every slot of the layout is written,
 also those that already hold the skill.
-Skill numbers: `no` of each skill in docs/research/ninja-succession/combos.json,
+Skill numbers: `no` of each skill in docs/research/ninja-succession/footage-combos.json,
 BDO Codex ids from skills.md and skill-list.md (the Ninja's existing slots use
 the same numbers).
 
@@ -25,7 +25,7 @@ Game must be closed.
 How to run (standard library only):
     python scripts/research/ui_write_slots.py            # dry run
     python scripts/research/ui_write_slots.py --write    # back up, then write
-Options: --layout ID, --combo ID (combo id in combos.json, for the memo text),
+Options: --layout ID, --combo ID (combo id in footage-combos.json, for the memo text),
 --file PATH, --backup-dir PATH, --keybinds-from PATH.
 """
 import argparse
@@ -44,7 +44,7 @@ DEFAULT_FILE = os.path.join(DOCS, "Black Desert", "UserCache", "942020", "400",
                             "40000000016777253", "gameVariable.xml")  # the Ninja
 DEFAULT_BACKUP = os.path.join(DOCS, "bdo-ui-backup")
 
-# Code -> SkillNo written into a slot: `no` of the skill in combos.json
+# Code -> SkillNo written into a slot: `no` of the skill in footage-combos.json
 # (specs/research-data-files.md), read with D.slot_no. It is the maximum-rank
 # BDO Codex id (decision 0006). CS is Absolute: Crescent Slash (3113).
 # Succession: Crescent Slash (5321) only follows it and does not work in a
@@ -118,7 +118,7 @@ def main():
     ap.add_argument("--write", action="store_true")
     ap.add_argument("--keybinds-from", help="copy of the file whose KeyboardKey and Memo to keep")
     ap.add_argument("--layout", default="ninja-succession:c1", help="layout id in layouts.json")
-    ap.add_argument("--combo", default="C1", help="combo id in combos.json whose link gives the memo inputs")
+    ap.add_argument("--combo", default="C1", help="combo id in footage-combos.json whose link gives the memo inputs")
     a = ap.parse_args()
     layout = D.layout(a.layout)
     # A layout with no link to a combo (the freestyle one) takes the inputs of its own strings.

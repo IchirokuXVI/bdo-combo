@@ -144,7 +144,8 @@ When a write refuses, it gives no text, so nothing of that file is written.
 
 | Slot | Written |
 |---|---|
-| has a skill in the layout | `IsShow="true"`, `PendingType`, `PosX`, `PosY`, `RelativePosX`, `RelativePosY` |
+| has a skill and a place in the layout | `IsShow="true"`, `PendingType`, `PosX`, `PosY`, `RelativePosX`, `RelativePosY` |
+| has a skill and no place ([saved-data.md](saved-data.md), "Slots with no place") | `IsShow="false"` only. Its skill is written into the character's file like the others, when the choice of its kind is on |
 | has no skill yet, or is not in the layout | `IsShow="false"` only; its place stays as it was (decision 0014, point 1) |
 
 ### Where a slot is
@@ -201,7 +202,7 @@ Every screen and scale is allowed (0041, row 5). Only 3440 × 1440 at scale
 
 ## The skills of the slots
 
-In `characterFile.ts`. `skills` is what `knownNotes` of `skillCodes.ts` gives for the
+In `characterFile.ts`. `skills` is what `knownNotes` of `ownSkillTexts.ts` gives for the
 layout's class and spec: skill number → its `note_no`.
 
 | Function | Line | Written |
@@ -237,8 +238,8 @@ happens to its contents was decided by the owner on 2026-12-22 (0041, rows
   `applyCooldownSlots` changes only the characters the game does not know:
   `?` for each one outside plain ASCII, and for `"`, `&`, `<`, `>` (0097,
   point 10). For a note the user wrote, the dialog warns (point 8).
-- A text is written under the skill's `note_no` of `combos.json`, else its
-  `no` ([research-data-files.md](research-data-files.md)). A text written
+- A text is written under the skill's `note_no` of `skill-texts.json`, else its
+  own number ([research-data-files.md](research-data-files.md)). A text written
   under the number of the slot shows in the game, which moves it to the base
   number when it closes (`edit-experiments.md`, 2026-12-15 16:46 and 17:16).
 - A skill with no text keeps the note the character has. With "Show skill
@@ -406,7 +407,7 @@ The dialog does not say the first and third rows any more (owner,
 | A block whose notes are all removed, written `<SkillCoolTimeMemo Version="1"/>` | that form is observed on characters with no note; writing it was not tried |
 | A note is matched by its number only | when an emptied slot holds another number of a skill the layout still has in a slot, such as another rank, and a note is kept under that number, that note is deleted though the skill is still placed. Whether the game ever has two numbers of one skill this way is not known |
 | The note of an emptied slot whose skill has another base number | not found, so not deleted. How to find the base number without the game is not known (`format.md`) |
-| A new text for a skill whose base number is not known (no `note_no`, and the game uses another number than `no`), when the character already has a note for it | both notes are in the file until the game closes. Which one the game shows and keeps is not known. After the game moved the note, applying the same layout writes it again |
+| A new text for a skill whose base number is not known (no `note_no`, and the game uses another number than its own), when the character already has a note for it | both notes are in the file until the game closes. Which one the game shows and keeps is not known. After the game moved the note, applying the same layout writes it again |
 | `UISettingPreset0`, `1`, `2` as Preset 1, 2, 3 | confirmed on the owner's file, 2026-12-23 (`format.md`, "Which preset is which"); writing one was not tried in the game |
 | A screen other than 3440 × 1440, or a scale other than 1.00 | the rule was fitted on one screen and one scale. How the scale changes a box is taken from the research layout manager |
 | Quick slots 11 to 20: `Index` 110 and 101 to 109, `QuickSlot10` to `QuickSlot19` | fitted by the order of the lines; not confirmed in game |
@@ -427,7 +428,7 @@ these.
   deleted only where the game keeps it under the slot's own skill number;
   one kept under a base number is not found and stays in the file. The
   owner, 2026-12-22: "No problem for now, record it so we don't forget
-  about it". The way to fix it: `combos.json` now has the base numbers
+  about it". The way to fix it: `skill-texts.json` now has the base numbers
   (`note_no`); delete the notes under them too. A class with no such numbers keeps the limit.
 - A cooldown slot the layout gives another skill keeps the note of the
   skill it held before. The other option deletes that note too.

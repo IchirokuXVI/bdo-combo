@@ -18,6 +18,7 @@ import {
   duplicates,
   drawnAt,
   ICON,
+  placedSlots,
   SLOTS_OF_EACH_KIND,
   slotName,
   slotsProblem,
@@ -179,7 +180,7 @@ const isSize = (value: number) => Number.isInteger(value) && value > 0
 
 /**
  * The account file with the layout's positions in General or one preset. A
- * slot with a skill is shown where the layout has it; every other of the 40
+ * slot with a skill and a place is shown where the layout has it; every other of the 40
  * slots is hidden and keeps its place (decision 0014, point 1). Nothing else
  * changes, and no line is added or removed.
  */
@@ -204,7 +205,7 @@ export function applyPositions(text: string, layout: Pick<Layout, 'cd' | 'qs'>, 
     for (let slot = first; slot < first + SLOTS_OF_EACH_KIND; slot++) {
       const name = slotName(kind, slot)
       const index = slotIndex(kind, slot)
-      const used = layout[kind].find((one) => one.slot === slot && one.skill !== null)
+      const used = placedSlots(layout[kind]).find((one) => one.slot === slot && one.skill !== null)
       const values = used ? placed(kind, used, to) : { IsShow: 'false' }
       if (!values) return { refused: `${name} would not be whole on the screen.` }
 

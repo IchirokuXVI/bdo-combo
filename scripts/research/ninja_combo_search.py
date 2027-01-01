@@ -11,7 +11,7 @@ is read from docs/research/ninja-succession/skills.json
 from it with the formula of specs/dps-method.md and equals skills.md Table 2.
 
 Combos, strings and openers are read from
-docs/research/ninja-succession/combos.json (scripts/research/research_data.py);
+docs/research/ninja-succession/footage-combos.json (scripts/research/research_data.py);
 openers are the strings whose id starts with OP.
 
 Usage:
@@ -264,7 +264,7 @@ if __name__=='__main__':
     ap.add_argument('--seq');ap.add_argument('--beam',type=int,default=60000)
     ap.add_argument('--min',type=float,help='best DPS of a combo lasting at least this many seconds')
     ap.add_argument('--max',type=float,default=12,help='longest combo tried with --min (s)')
-    ap.add_argument('--table',metavar='ID',help='print the step table of a combo in combos.json')
+    ap.add_argument('--table',metavar='ID',help='print the step table of a combo in footage-combos.json')
     ap.add_argument('--frames',action='append',default=[],metavar='CODE=N',help='with --table: best frames of a skill, replacing its time')
     ap.add_argument('--strings',action='store_true',help='print the Openers and Strings tables')
     ap.add_argument('--buffs',type=float,metavar='S',help='with --min: every buff applied within S s and renewed every 9.5 s')

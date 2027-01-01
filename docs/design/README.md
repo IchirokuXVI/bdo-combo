@@ -246,7 +246,8 @@ Cancel loop and others) are no longer in the data. Real content comes from
 Screens 211 to 220 are selecting and moving several slots of a layout, moving a
 skill to another slot, and skills in slots that are not on the layout
 ([decision 0095](../../specs/decisions/0095-several-slots-and-any-slot.md)).
-The owner approved them on 2026-12-31. They are not built yet.
+The owner approved them on 2026-12-31. They are built, and wait for the owner to
+accept them.
 
 - 214 and 217 are not pages of the app: 214 has the bar in each state and the table
   of what each press and drag does, 217 the states of the slot's button and of the

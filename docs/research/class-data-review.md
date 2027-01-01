@@ -15,14 +15,14 @@ from [skill-classes.json](skill-classes.json) and the kept pages.
 
 | Data | File | Shown |
 |---|---|---|
-| name | `ninja-succession/combos.json`, by skill code | everywhere a skill is shown |
+| name | `ninja-succession/footage-combos.json`, by skill code | everywhere a skill is shown |
 | icon | `ui-layout/icons/<code>.webp`, 29 of 33 codes | every skill picture; the code when there is none |
 | damage | `ninja-succession/skills.json`, `hits` and `crit_bonus`, 21 of 33 codes | only as the computed damage of a combo's step; no screen shows a skill's damage lines |
 | cooldown | `skills.json`, `cooldown`, 18 codes (2 `null`) | the slot list of a layout ("Shift + E, 10 s cooldown"), the sweep on icons, the builder's cooldown check |
 | input | `skills.json`, `input`, 21 codes | the Press column, the text on a slot, the line under a skill in the builder's list |
 | effects | `skills.json`, `effects`: only the three damage buffs | the builder's Buffs and Checks. No screen shows the effect lines of a tooltip |
 | protections | none; text only, in `ninja-succession/skills.md` Table 2 | nowhere |
-| quick slot | `combos.json`, `quickslot` | the skill picker of a quick slot |
+| quick slot | `footage-combos.json`, `quickslot` | the skill picker of a quick slot |
 | timings | `skills.json`: `frames`, `whole`, `end`, `after`, `times`, `pairs` | every time, the DPS, the checks of the builder |
 | strings, combos, loops | `combos.json`, `combos` | Browse, the builder's Strings list |
 | layouts and links | `ui-layout/layouts.json` | Browse, the combo and layout page |
@@ -46,7 +46,7 @@ Checked on the 670 highest-rank skills of the six downloaded classes, in
 | input | yes | `command`, 667; 3 pages give none (386 Test, 5323, 5324) | the tooltip writes `SHIFT`, `SPACE` and arrows |
 | effects | yes | `effects`, `links`, `pvp` | every description line that is not a damage line |
 | protections | yes, as effect lines | not apart: they are among `effects` | `class_skill_data.py` takes them out: a line that starts with `Super Armor`, `Forward Guard` or `Invincible` |
-| quick slot | yes | a command line "Can be added to a Quick Slot" or "Can be used via a Quick Slot ..." | |
+| quick slot | yes | a command line "Can be added to a Quick Slot" or "Can be used via a Quick Slot ...", on the page of the skill's own number too | |
 | timings, links between skills | no | no | need footage; not part of this work ([decision 0027](../../specs/decisions/0027-combos-and-layouts-without-skill-data.md)) |
 | strings, combos, layouts | no | no | made by hand or by search; not part of this work |
 
@@ -238,7 +238,14 @@ follows the rules and can still mislead:
   the pages give them, because the builder lists them too.
 - **A quick-slot line that does not start with "Can be"**: Guardian 5108
   says "Only available via a Quick Slot after learning Gate Crasher"; its
-  `quickslot` is false and its `input` is the key line "S + F".
+  `quickslot` is false and its `input` is the key line "S + F". The same for
+  Guardian 5107, and for Dark Knight 2377 ("Performed while standing when
+  used via a Quick Slot"), in both specs of each class.
+- **`cooldown` of a skill shown as its Succession version** (found
+  2027-01-01, [succession-numbers.md](game-files/succession-numbers.md)). The
+  version's page may leave out the cooldown the base's page has: Ninja 1701,
+  3112 and 3113, Sorceress 161, 163, 1500 and 2883, Tamer 2919 and 2926. The
+  cooldown in `game-skills.json` is right for these nine.
 - **Several PvP lines or protections in one entry.** A skill with a PvP
   line for each attack (Corsair 6518) has them all in `pvp`, with only
   the text to tell them apart. "Super Armor -> Invincible -> Super Armor"

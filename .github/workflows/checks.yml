@@ -1,6 +1,7 @@
 # Checks every pull request into main or production, every push to main,
 # and every deploy (called from deploy.yml). Rulesets require the job by
-# its id, `checks`: do not give it a `name:` or a matrix.
+# its id, `checks`: do not give it a `name:` or a matrix. The work is in the
+# jobs `build` and `test`, which run at the same time; `checks` waits for them.
 name: checks
 
 on:
@@ -18,7 +19,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  checks:
+  build:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -32,9 +33,58 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run build
-      - run: npx playwright install --with-deps chromium
+      - &browser-cache
+        id: browser
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-shell-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+      # Without `--with-deps`: the runner has the libraries Chromium needs, so
+      # that only added fonts the app does not use, from a package server that
+      # sometimes took 5 minutes. `--only-shell`: everything here is headless.
+      - &browser-install
+        if: steps.browser.outputs.cache-hit != 'true'
+        run: npx playwright install --only-shell chromium
       # Here too, so a preview that cannot be made is found before a release.
       - run: npm run build:previews
-      - run: npm test
       - run: npm run build-storybook
       - run: python3 scripts/research/research_data.py
+
+  # `npm test` in parts. Together they must run every test: a project added to
+  # vite.config.ts is in the first part, and a new story in one of the others.
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        part:
+          - --project=!storybook
+          - --project=storybook --shard=1/2
+          - --project=storybook --shard=2/2
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - *browser-cache
+      - *browser-install
+      - run: npm test -- ${{ matrix.part }}
+
+  checks:
+    needs: [build, test]
+    # Always: a skipped job would count as passed for the rulesets.
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Every job passed
+        env:
+          PASSED: ${{ needs.build.result == 'success' && needs.test.result == 'success' }}
+        run: |
+          echo "build: ${{ needs.build.result }}, test: ${{ needs.test.result }}"
+          [[ $PASSED == true ]]

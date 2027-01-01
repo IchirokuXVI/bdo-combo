@@ -90,7 +90,7 @@ const meta = preview.meta({
 })
 
 /**
- * C1 has its DPS, its duration and the attack speed it needs (93,287 %/s,
+ * C1 has its DPS, its duration and the attack speed it needs (93,855 %/s,
  * 10.95 s, up to 46%), and comes first; the community combos show their skills.
  */
 export const Combos = meta.story()
@@ -139,7 +139,7 @@ export const ChangeTheClass = meta.story({
     await userEvent.click(canvas.getByRole('button', { name: 'Clear filters' }))
     await expect(
       canvas.getByText(
-        'So far there are only combos for Succession Ninja, Succession Guardian and Succession Drakania.',
+        'So far there are only combos for Succession Ninja, Succession Guardian, Succession Drakania and Awakening Agent.',
       ),
     ).toBeVisible()
     await userEvent.click(canvas.getByRole('button', { name: 'Layouts' }))
@@ -156,7 +156,7 @@ export const OrderByDurationTurnedRound = meta.story({
   play: async ({ canvas, userEvent }) => {
     const first = () => canvas.getAllByRole('heading', { level: 2 })[0]
     const order = canvas.getByRole('combobox', { name: 'Order by' })
-    // DPS, highest first: B2 (112,000) before C1 (93,287).
+    // DPS, highest first: B2 (112,000) before C1 (93,855).
     await expect(first()).toHaveTextContent('Leistar main damage combo')
     await userEvent.click(order)
     await userEvent.click(canvas.getByRole('option', { name: 'Duration, longest first' }))

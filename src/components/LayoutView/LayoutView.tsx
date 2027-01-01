@@ -7,6 +7,7 @@ import {
   useRef,
   useState,
   type CSSProperties,
+  type MouseEvent,
   type PointerEvent,
   type ReactNode,
 } from 'react'
@@ -17,7 +18,9 @@ import {
   fitView,
   GRID,
   ICON,
+  movedTogether,
   savedAt,
+  type SlotMove,
   type Spacing,
   wholeScreenView,
 } from '../../data/layoutEditing.ts'
@@ -68,20 +71,24 @@ export type SlotPlay = {
   left?: number
 }
 
-/** What changing the layout in the picture needs (decisions 0015, 0020 and 0035). */
+/** What a drag over an empty part of an unlocked layout does: moves the view, or draws a rectangle. */
+export type Dragging = 'view' | 'select'
+
+/** What changing the layout in the picture needs (decisions 0015, 0020, 0035 and 0095). */
 export type ViewEditing = {
   /** Put moved and new slots on the grid. */
   snap: boolean
-  /** The name of the selected slot. */
-  selected?: string
-  onSelect: (name: string | undefined) => void
-  /** A slot was dragged, or moved with an arrow key; `to` is its saved position. */
-  onMove: (name: string, to: IconPosition) => void
+  dragging: Dragging
+  /** The names of the selected slots. */
+  selected: readonly string[]
+  onSelect: (names: readonly string[]) => void
+  /** Slots were dragged, or moved with an arrow key; each `to` is a saved position. */
+  onMove: (moves: readonly SlotMove[]) => void
   /** The name of the slot being dragged in from its button, from the press on. */
   adding?: string
   /** It was dropped there, or nowhere: outside the picture, or with Escape. */
   onAdd: (at: IconPosition | undefined) => void
-  /** A `SlotBox` for the selected slot. */
+  /** A `SlotBox` for the selected slot. Shown with exactly one selected. */
   box?: ReactNode
 }
 
@@ -145,17 +152,59 @@ const ARROWS: Readonly<Record<string, readonly [x: number, y: number]>> = {
 
 type Point = { x: number; y: number }
 
-/** A slot held by the pointer. */
+/** A slot held by the pointer, and every slot that moves with it. */
 type Grab = {
   pointerId: number
   name: string
+  /** What is selected once it is dragged: these move. */
+  dragged: readonly string[]
+  /** What is selected when it is lifted without a drag. */
+  pressed: readonly string[]
   start: Point
   /** From the icon's corner to the pointer, in the layout's px. */
   offset: Point
-  /** Where it would be saved; none until the pointer moved. */
-  at?: IconPosition
-  /** Escape put it back: the rest of this press does nothing. */
+  /** Where they would be saved; none until the pointer moved. */
+  moves?: readonly SlotMove[]
+  /** Escape put them back: the rest of this press does nothing. */
   over?: boolean
+}
+
+/** A press beside every slot, until it moves the view. */
+type Press = {
+  pointerId: number
+  start: Point
+  /** Lifted without a drag, it takes the selection away. */
+  clears: boolean
+  /** It draws a rectangle: where that started, in the layout's px. */
+  rectangle?: Point
+  /** The rectangle adds to the selection. */
+  adds: boolean
+  /** It was dragged far enough to draw the rectangle. */
+  drawn?: boolean
+}
+
+/** A rectangle being drawn, by two of its corners in the layout's px: the wheel can zoom meanwhile. */
+type Rectangle = { from: Point; to: Point; adds: boolean }
+
+/** Ctrl, Shift or Cmd: adds to the selection (decision 0095, rows 2 to 4). */
+const isHeld = (event: { ctrlKey: boolean; shiftKey: boolean; metaKey: boolean }) =>
+  event.ctrlKey || event.shiftKey || event.metaKey
+
+/** The names with one more, or without it when it is there. */
+const toggled = (names: readonly string[], name: string) =>
+  names.includes(name) ? names.filter((one) => one !== name) : [...names, name]
+
+const union = (names: readonly string[], more: readonly string[]) => [...new Set([...names, ...more])]
+
+/** The slots a rectangle touches: any part of their 50 px square is enough. */
+function touched({ from, to }: Rectangle, slots: readonly ({ name: string } & IconPosition)[]) {
+  const [left, right] = [Math.min(from.x, to.x), Math.max(from.x, to.x)]
+  const [top, bottom] = [Math.min(from.y, to.y), Math.max(from.y, to.y)]
+  return slots
+    .filter(
+      ({ dx, dy }) => dx < right && dx + ICON > left && dy < bottom && dy + ICON > top,
+    )
+    .map(({ name }) => name)
 }
 
 /**
@@ -262,7 +311,9 @@ function SlotDetails({ slot }: { slot: ViewSlot }) {
  * what it holds. It is 16:9, or with `fill` as large as
  * the box it is in. With `editing`, every slot with no
  * key to show has its name, and each can be dragged, selected with a press,
- * and moved with the arrow keys. Use `LayoutMiniature` on a card.
+ * and moved with the arrow keys. Several are selected with a rectangle or
+ * with Ctrl or Shift, and move together (decision 0095). Use
+ * `LayoutMiniature` on a card.
  */
 export function LayoutView({
   label,
@@ -277,13 +328,14 @@ export function LayoutView({
   onViewChange,
   editing,
 }: LayoutViewProps) {
-  // The slot under the pointer, and where it would be saved if dropped now.
-  const [held, setHeld] = useState<{ name: string; at: IconPosition }>()
+  // The slots the pointer moves, and where they would be saved if dropped now.
+  const [held, setHeld] = useState<readonly SlotMove[]>()
+  const [rectangle, setRectangle] = useState<Rectangle>()
   const [pointed, setPointed] = useState<string>()
-  const placed: ViewSlot[] = slots.map((slot) =>
-    slot.name === held?.name ? { ...slot, ...held.at } : slot,
-  )
-  if (held && held.name === editing?.adding) placed.push({ name: held.name, ...held.at })
+  const moving = new Map(held?.map(({ name, to }) => [name, to]))
+  const placed: ViewSlot[] = slots.map((slot) => ({ ...slot, ...moving.get(slot.name) }))
+  const newPlace = editing?.adding && moving.get(editing.adding)
+  if (newPlace) placed.push({ name: editing.adding!, ...newPlace })
   const drawn = placed.map((slot) => ({ ...slot, ...drawnAt(slot, spacing) }))
   const box = useRef<HTMLDivElement>(null)
   const [size, setSize] = useState({ width: 0, height: 0 })
@@ -298,7 +350,15 @@ export function LayoutView({
         : fill
           ? fitView(view, ratio)
           : view
-  const marked = held?.name ?? editing?.selected
+  const selected = editing?.selected ?? []
+  const inRectangle = rectangle && touched(rectangle, drawn)
+  const marked = new Set(
+    held
+      ? moving.keys()
+      : inRectangle
+        ? union(rectangle.adds ? selected : [], inRectangle)
+        : selected,
+  )
   const outside = drawn.filter((slot) => !isInView(slot, shown)).length
 
   // The view as last sent, so moves between two renders add up.
@@ -306,8 +366,9 @@ export function LayoutView({
   const pointers = useRef(new Map<number, { x: number; y: number }>())
   const change = useRef(onViewChange)
   const grab = useRef<Grab>(undefined)
-  // Where a press beside every slot started, until it moves.
-  const pressed = useRef<Point>(undefined)
+  const pressed = useRef<Press>(undefined)
+  // Whether the press draws a rectangle now; Escape and a second finger drop it.
+  const drawing = useRef(false)
   const buttons = useRef(new Map<string, HTMLButtonElement>())
   // The slot that gets the focus once it is drawn.
   const wantsFocus = useRef<string>(undefined)
@@ -380,8 +441,8 @@ export function LayoutView({
     let best: { slot: (typeof drawn)[number]; distance: number } | undefined
     for (const slot of drawn) {
       const distance = Math.hypot(beside(point.x, slot.dx), beside(point.y, slot.dy))
-      // The selected slot is drawn over the others, then the later ones.
-      const upper = distance === best?.distance && best.slot.name !== marked
+      // The selected slots are drawn over the others, then the later ones.
+      const upper = distance === best?.distance && !marked.has(best.slot.name)
       if (!best || distance < best.distance || upper) best = { slot, distance }
     }
     return best?.slot
@@ -408,7 +469,7 @@ export function LayoutView({
     }
     function onMove(event: globalThis.PointerEvent) {
       const at = placeAt(event)
-      setHeld(at && { name: adding!, at })
+      setHeld(at && [{ name: adding!, to: at }])
     }
     const onUp = (event: globalThis.PointerEvent) => end(placeAt(event))
     const onCancel = () => end(undefined)
@@ -430,35 +491,49 @@ export function LayoutView({
     }
   }, [adding])
 
-  // Escape puts a dragged slot back, else takes the selection away. The
-  // arrow keys move the selected slot. On the window, because after a press
-  // on the page nothing has the focus.
+  // Escape puts dragged slots back or drops the rectangle, else takes the
+  // selection away. The arrow keys move the selected slots. On the window,
+  // because after a press on the page nothing has the focus.
   const unlocked = editing !== undefined
   useEffect(() => {
     if (!unlocked) return
     function onKeyDown(event: KeyboardEvent) {
       const { slots: all, editing: now } = latest.current
       if (!now) return
-      if (event.key === 'Escape' && grab.current?.at) {
+      if (event.key === 'Escape' && grab.current?.moves) {
         event.preventDefault()
         event.stopPropagation()
-        grab.current = { ...grab.current, at: undefined, over: true }
+        grab.current = { ...grab.current, moves: undefined, over: true }
         setHeld(undefined)
         return
       }
+      if (event.key === 'Escape' && drawing.current) {
+        event.preventDefault()
+        event.stopPropagation()
+        drawing.current = false
+        setRectangle(undefined)
+        return
+      }
       const here = event.target === document.body || box.current!.contains(event.target as Node)
-      const slot = all.find(({ name }) => name === now.selected)
-      if (!here || !slot) return
+      const chosen = all.filter(({ name }) => now.selected.includes(name))
+      if (!here || chosen.length === 0) return
       const arrow = ARROWS[event.key]
       if (event.key === 'Escape') {
         event.preventDefault()
-        wantsFocus.current = slot.name
-        now.onSelect(undefined)
-      } else if (arrow && !event.altKey && !event.ctrlKey && !event.metaKey) {
+        // The slot with the focus keeps it; the box goes away with the focus in it.
+        const focused = chosen.find(({ name }) => buttons.current.get(name) === event.target)
+        wantsFocus.current = (focused ?? chosen[0]).name
+        now.onSelect([])
+      } else if (arrow && !event.altKey && !event.metaKey) {
         // The page does not scroll.
         event.preventDefault()
-        if (grab.current) return
-        now.onMove(slot.name, { dx: slot.dx + arrow[0] * GRID, dy: slot.dy + arrow[1] * GRID })
+        if (grab.current || drawing.current) return
+        now.onMove(
+          chosen.map(({ name, dx, dy }) => ({
+            name,
+            to: { dx: dx + arrow[0] * GRID, dy: dy + arrow[1] * GRID },
+          })),
+        )
       }
     }
     window.addEventListener('keydown', onKeyDown, true)
@@ -466,42 +541,65 @@ export function LayoutView({
   }, [unlocked])
 
   function onPointerDown(event: PointerEvent<HTMLDivElement>) {
-    if (event.pointerType === 'mouse' && event.button !== 0) return
+    // The middle button only moves the view, also from a slot.
+    const middle = event.pointerType === 'mouse' && event.button === 1
+    if (event.pointerType === 'mouse' && event.button !== 0 && !middle) return
     event.currentTarget.setPointerCapture(event.pointerId)
     const point = { x: event.clientX, y: event.clientY }
     pointers.current.set(event.pointerId, point)
     pressed.current = undefined
     if (pointers.current.size > 1) {
-      // A second finger zooms: a slot held by the first goes back.
+      // A second finger zooms: slots held by the first go back, and its rectangle goes away.
       grab.current = undefined
       setHeld(undefined)
-    } else if (editing) {
+      drawing.current = false
+      setRectangle(undefined)
+    } else if (editing && !middle) {
+      const adds = isHeld(event)
       const at = layoutPoint(event)
-      // The grips say where a slot is taken, as the pointer shows; where two
-      // overlap, the nearest slot is.
-      const onGrip = (event.target as Element).closest(`.${styles.grip}`) !== null
-      const slot = onGrip ? nearestSlot(at) : undefined
+      // The grips say where a slot is taken, as the pointer shows: the slot
+      // that was pressed, or beside them all, where two overlap, the nearest.
+      const target = event.target as Element
+      const on = drawn.find(({ name }) => buttons.current.get(name)?.contains(target))
+      const onGrip = target.closest(`.${styles.grip}`) !== null
+      const slot = on ?? (onGrip ? nearestSlot(at) : undefined)
       if (slot) {
+        const { name } = slot
+        const only = !adds && !selected.includes(name)
         grab.current = {
           pointerId: event.pointerId,
-          name: slot.name,
+          name,
+          dragged: only ? [name] : union(selected, [name]),
+          pressed: adds ? toggled(selected, name) : [name],
           start: point,
           offset: { x: at.x - slot.dx, y: at.y - slot.dy },
         }
       } else {
-        pressed.current = point
+        pressed.current = {
+          pointerId: event.pointerId,
+          start: point,
+          clears: !adds,
+          rectangle: adds || editing.dragging === 'select' ? at : undefined,
+          adds,
+        }
       }
     }
   }
 
-  /** Moves the slot held by this pointer, once it is really dragged. */
+  /** Moves the slots held by this pointer, once it is really dragged. */
   function drag(slot: Grab, event: PointerEvent<HTMLDivElement>) {
     if (slot.over || !editing) return
     const moved = Math.hypot(event.clientX - slot.start.x, event.clientY - slot.start.y)
-    if (!slot.at && moved < DRAG_PX) return
+    if (!slot.moves && moved < DRAG_PX) return
     const { x, y } = layoutPoint(event)
-    slot.at = savedAt({ dx: x - slot.offset.x, dy: y - slot.offset.y }, spacing, editing.snap)
-    setHeld({ name: slot.name, at: slot.at })
+    slot.moves = movedTogether(
+      slots.filter(({ name }) => slot.dragged.includes(name)),
+      slot.name,
+      { dx: x - slot.offset.x, dy: y - slot.offset.y },
+      spacing,
+      editing.snap,
+    )
+    setHeld(slot.moves)
   }
 
   function onPointerMove(event: PointerEvent<HTMLDivElement>) {
@@ -512,9 +610,21 @@ export function LayoutView({
       drag(grab.current, event)
       return
     }
-    const from = pressed.current
-    if (from && Math.hypot(event.clientX - from.x, event.clientY - from.y) >= DRAG_PX) {
-      pressed.current = undefined
+    const press = pressed.current
+    if (press?.pointerId === event.pointerId) {
+      const { start, rectangle: from, adds } = press
+      const moved = Math.hypot(event.clientX - start.x, event.clientY - start.y) >= DRAG_PX
+      if (from) {
+        pointers.current.set(event.pointerId, { x: event.clientX, y: event.clientY })
+        // Once only: a rectangle that Escape dropped does not start again.
+        if (moved && !press.drawn) {
+          press.drawn = true
+          drawing.current = true
+        }
+        if (drawing.current) setRectangle({ from, to: layoutPoint(event), adds })
+        return
+      }
+      if (moved) pressed.current = undefined
     }
     const rect = box.current.getBoundingClientRect()
     const scale = rect.width / current.current.width
@@ -553,17 +663,33 @@ export function LayoutView({
   function onPointerUp(event: PointerEvent<HTMLDivElement>) {
     pointers.current.delete(event.pointerId)
     const lifted = event.type !== 'pointercancel'
-    // A press beside every slot takes the selection away.
-    if (pressed.current && lifted) editing?.onSelect(undefined)
-    pressed.current = undefined
+    const press = pressed.current
+    if (press?.pointerId === event.pointerId) {
+      pressed.current = undefined
+      if (drawing.current && press.rectangle) {
+        drawing.current = false
+        setRectangle(undefined)
+        const to = layoutPoint(event)
+        const names = touched({ from: press.rectangle, to, adds: press.adds }, drawn)
+        if (lifted) editing?.onSelect(press.adds ? union(selected, names) : names)
+      } else if (lifted && press.clears && !press.drawn) {
+        // A press beside every slot takes the selection away.
+        editing?.onSelect([])
+      }
+    }
     const slot = grab.current
     if (slot?.pointerId !== event.pointerId) return
     grab.current = undefined
     setHeld(undefined)
     if (slot.over || !lifted || !editing) return
-    if (slot.at) editing.onMove(slot.name, slot.at)
+    if (slot.moves) editing.onMove(slot.moves)
     wantsFocus.current = slot.name
-    editing.onSelect(slot.name)
+    editing.onSelect(slot.moves ? slot.dragged : slot.pressed)
+  }
+
+  /** The keyboard's press of a slot; a pointer's has selected it already, when it was lifted. */
+  function onSlotClick(event: MouseEvent, name: string) {
+    if (event.detail === 0) editing?.onSelect(isHeld(event) ? toggled(selected, name) : [name])
   }
 
   const scale = width > 0 ? width / shown.width : 0
@@ -572,8 +698,13 @@ export function LayoutView({
   const rowGap = GRID * (1 + spacing.rows / 100)
 
   const detailed = details ? drawn.find(({ name }) => name === pointed) : undefined
-  // The box goes away while a slot is dragged.
-  const boxed = held ? undefined : drawn.find(({ name }) => name === editing?.selected)
+  // The box goes away while slots are dragged or a rectangle is drawn.
+  const boxed =
+    held || rectangle || selected.length !== 1
+      ? undefined
+      : drawn.find(({ name }) => name === selected[0])
+  // Where the slots that move together were.
+  const left = moving.size > 1 ? slots.filter(({ name }) => moving.has(name)) : []
 
   const place = (slot: ViewSlot): CSSProperties => ({
     left: `${((slot.dx - shown.x) / shown.width) * 100}%`,
@@ -586,9 +717,17 @@ export function LayoutView({
       ref={box}
       role="group"
       aria-label={label}
-      className={[styles.view, fill && styles.fill, editing && styles.editing]
+      className={[
+        styles.view,
+        fill && styles.fill,
+        editing && styles.editing,
+        (editing?.dragging === 'select' || rectangle) && styles.selecting,
+        marked.size > 1 && styles.several,
+      ]
         .filter(Boolean)
         .join(' ')}
+      // The browser's own scrolling with the middle button.
+      onMouseDown={(event) => event.button === 1 && event.preventDefault()}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
       onPointerUp={onPointerUp}
@@ -630,6 +769,14 @@ export function LayoutView({
           )}
         </svg>
       )}
+      {left.map((slot) => (
+        <span
+          key={`${slot.name}left`}
+          aria-hidden="true"
+          className={styles.left}
+          style={place({ ...slot, ...drawnAt(slot, spacing) })}
+        />
+      ))}
       {/* Before every slot: an icon covers the text of another slot, as in the game. The labels say them. */}
       {texts &&
         scale > 0 &&
@@ -655,7 +802,7 @@ export function LayoutView({
             styles.slot,
             !slot.skill && !slot.tile && styles.empty,
             state?.current && styles.current,
-            editing && slot.name === marked && styles.selected,
+            editing && marked.has(slot.name) && styles.selected,
           ]
             .filter(Boolean)
             .join(' '),
@@ -710,9 +857,8 @@ export function LayoutView({
                 else buttons.current.delete(slot.name)
               }}
               type="button"
-              aria-pressed={slot.name === marked}
-              // For the keyboard: a pointer selects when it is lifted.
-              onClick={() => editing.onSelect(slot.name)}
+              aria-pressed={marked.has(slot.name)}
+              onClick={(event) => onSlotClick(event, slot.name)}
             >
               {content}
             </button>
@@ -753,6 +899,18 @@ export function LayoutView({
               </span>
             ),
         )}
+      {rectangle && (
+        <span
+          aria-hidden="true"
+          className={styles.rectangle}
+          style={{
+            left: (Math.min(rectangle.from.x, rectangle.to.x) - shown.x) * scale,
+            top: (Math.min(rectangle.from.y, rectangle.to.y) - shown.y) * scale,
+            width: Math.abs(rectangle.to.x - rectangle.from.x) * scale,
+            height: Math.abs(rectangle.to.y - rectangle.from.y) * scale,
+          }}
+        />
+      )}
       {detailed && scale > 0 && (
         <div className={styles.details} style={detailsPlace(detailed, shown, scale)}>
           <SlotDetails slot={detailed} />

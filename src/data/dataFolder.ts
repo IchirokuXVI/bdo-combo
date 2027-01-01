@@ -2,7 +2,14 @@
 // folder and nothing above it, so it cannot reach a game file (decision 0033,
 // point 2). The names and the rules: specs/saved-data.md.
 import { readRecord, type ReadResult, type SavedRecord } from './savedRecords.ts'
-import { readSnapshot, snapshotText, type Snapshot } from './snapshots.ts'
+import {
+  BEFORE_THIS_VERSION,
+  olderRecord,
+  readSnapshot,
+  snapshotText,
+  withOriginals,
+  type Snapshot,
+} from './snapshots.ts'
 
 export type SnapshotKind = 'day' | 'replaced'
 
@@ -10,6 +17,8 @@ export type KeptSnapshot = Snapshot & { name: string; kind: SnapshotKind; at: Da
 
 export type FolderItems = {
   records: SavedRecord[]
+  /** The same records as their files have them, maybe of an older version. */
+  stored: unknown[]
   /** The ids of files a newer version of the app wrote: never touched. */
   newer: Set<string>
   /** The text of files that could not be read, or whose name is not the id inside, by name. */
@@ -18,6 +27,9 @@ export type FolderItems = {
 
 /** The newest snapshots kept, of each kind. */
 const KEPT = 10
+
+/** The records as older versions wrote them. It is no `SNAPSHOT_NAME`, so clearing old snapshots never removes it. */
+const ORIGINALS = `${BEFORE_THIS_VERSION}.json`
 
 const SNAPSHOT_NAME =
   /^(\d{4})-(\d{2})-(\d{2}) (\d{2})-(\d{2})-(\d{2})\.(\d{3}) (day|replaced)\.json$/
@@ -75,7 +87,7 @@ export function dataFolder(folder: FileSystemDirectoryHandle) {
 
   async function keep(
     kind: SnapshotKind,
-    records: readonly SavedRecord[],
+    records: readonly unknown[],
     now: Date,
     damaged?: ReadonlyMap<string, string>,
   ) {
@@ -91,17 +103,42 @@ export function dataFolder(folder: FileSystemDirectoryHandle) {
   }
 
   async function readItems(): Promise<FolderItems> {
-    const items: FolderItems = { records: [], newer: new Set(), damaged: new Map() }
+    const items: FolderItems = { records: [], stored: [], newer: new Set(), damaged: new Map() }
     for await (const [name, handle] of (await itemsFolder()).entries()) {
       if (handle.kind !== 'file' || !name.endsWith('.json')) continue
       const id = name.slice(0, -'.json'.length)
       const text = await (await (handle as FileSystemFileHandle).getFile()).text()
       const result = readRecord(text)
-      if (result.ok && result.record.id === id) items.records.push(result.record)
-      else if (!result.ok && result.reason === 'newer') items.newer.add(id)
+      if (result.ok && result.record.id === id) {
+        items.records.push(result.record)
+        items.stored.push(JSON.parse(text))
+      } else if (!result.ok && result.reason === 'newer') items.newer.add(id)
       else items.damaged.set(id, text)
     }
     return items
+  }
+
+  /** The text of a file, or nothing when it is not there. */
+  async function textOf(from: FileSystemDirectoryHandle, name: string): Promise<string | null> {
+    try {
+      return await (await (await from.getFileHandle(name)).getFile()).text()
+    } catch (error) {
+      if (isMissing(error)) return null
+      throw error
+    }
+  }
+
+  /** Before a file of an older version is written over: keeps it and every other one of the folder as they are. */
+  async function keepOriginals(now: Date) {
+    const from = await itemsFolder()
+    const older: { id: string }[] = []
+    for await (const name of from.keys()) {
+      const record = name.endsWith('.json') && olderRecord(await textOf(from, name))
+      if (record) older.push(record)
+    }
+    const to = await snapshotsFolder()
+    const text = withOriginals(await textOf(to, ORIGINALS), older, now)
+    if (text) await writeFile(to, ORIGINALS, text)
   }
 
   return {
@@ -109,26 +146,25 @@ export function dataFolder(folder: FileSystemDirectoryHandle) {
 
     /** One item, or nothing when the folder does not have it. */
     async readItem(id: string): Promise<ReadResult | undefined> {
-      try {
-        const file = await (await itemsFolder()).getFileHandle(`${id}.json`)
-        const result = readRecord(await (await file.getFile()).text())
-        return result.ok && result.record.id !== id ? { ok: false, reason: 'damaged' } : result
-      } catch (error) {
-        if (isMissing(error)) return undefined
-        throw error
-      }
+      const text = await textOf(await itemsFolder(), `${id}.json`)
+      if (text === null) return undefined
+      const result = readRecord(text)
+      return result.ok && result.record.id !== id ? { ok: false, reason: 'damaged' } : result
     },
 
     async writeItem(record: SavedRecord) {
-      await writeFile(await itemsFolder(), `${record.id}.json`, JSON.stringify(record, null, 1))
+      const to = await itemsFolder()
+      const name = `${record.id}.json`
+      if (olderRecord(await textOf(to, name))) await keepOriginals(new Date())
+      await writeFile(to, name, JSON.stringify(record, null, 1))
     },
 
-    /** Before the first change of a day: everything the folder holds. */
+    /** Before the first change of a day: everything the folder holds, as it is. */
     async keepDay(now: Date) {
       const today = dayName(now)
       const files = await snapshotFiles()
       if (files.some(({ name, kind }) => kind === 'day' && name.startsWith(today))) return
-      await keep('day', (await readItems()).records, now)
+      await keep('day', (await readItems()).stored, now)
     },
 
     /** Versions that are about to be replaced. */

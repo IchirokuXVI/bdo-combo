@@ -17,12 +17,33 @@ export type SlotBoxProps = {
   /** The key of a quick slot was pressed: opens a `KeyDialog`. */
   onChangeKey: () => void
   onChooseSkill: () => void
+  /** The number was pressed: opens a `ChangeSlotDialog`. */
+  onChangeSlot: () => void
   onRemove: () => void
 }
 
 /**
+ * Phosphor's ArrowsLeftRight, bold, with its arrows further apart: the number
+ * under them can still be read (screen 217).
+ */
+function SwapIcon() {
+  return (
+    <svg viewBox="0 0 256 256" fill="currentColor" aria-hidden>
+      <path
+        d="M71.5,120.5a12,12,0,0,0,17-17L77,92H208a12,12,0,0,0,0-24H77L88.49,56.49a12,12,0,0,0-17-17l-32,32a12,12,0,0,0,0,17Z"
+        transform="translate(0 -48)"
+      />
+      <path
+        d="M216.49,184.49l-32,32a12,12,0,0,1-17-17L179,188H48a12,12,0,0,1,0-24H179l-11.52-11.51a12,12,0,0,1,17-17l32,32A12,12,0,0,1,216.49,184.49Z"
+        transform="translate(0 48)"
+      />
+    </svg>
+  )
+}
+
+/**
  * The raised box beside the selected slot of an unlocked layout (mock 37):
- * which slot it is, its skill, a button with a pencil for the skill's text or
+ * which slot it is, as a button that changes it, its skill, a button with a pencil for the skill's text or
  * the key of a quick slot, and the ways to change it. It has the same size for
  * every slot and text; a long text is cut. `LayoutView` places it. To choose
  * among the skills use a `SkillDialog`.
@@ -35,6 +56,7 @@ export function SlotBox({
   onChangeText,
   onChangeKey,
   onChooseSkill,
+  onChangeSlot,
   onRemove,
 }: SlotBoxProps) {
   const isQuick = kindOf(name) === 'qs'
@@ -42,7 +64,17 @@ export function SlotBox({
   return (
     <div role="group" aria-label={`Slot ${name}`} className={styles.box}>
       <div className={styles.head}>
-        <span className={styles.name}>{name}</span>
+        <span className={styles.name}>
+          <Button
+            kind="other"
+            aria-label={`${name}, change the slot`}
+            title="Change the slot"
+            onClick={onChangeSlot}
+          >
+            <span>{name}</span>
+            <SwapIcon />
+          </Button>
+        </span>
         <span className={styles.text}>
           <span>{isQuick ? 'Quick slot' : 'Cooldown slot'}</span>
           <span className={styles.skill}>{skillName ?? 'No skill yet'}</span>

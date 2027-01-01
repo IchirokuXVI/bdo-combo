@@ -128,10 +128,14 @@ function summary(
   end: string,
 ): string {
   const hidden = 40 - facts.shown
+  const notShown =
+    (cooldown ? facts.notShown.cooldown : 0) + (quick ? facts.notShown.quick : 0)
   // A slot the layout does not use is only hidden: its place stays as it was.
   const sentences = [
     facts.shown === 0
-      ? `This hides all 40 slots in ${where}: the layout has a skill in none of them.`
+      ? `This hides all 40 slots in ${where}: the layout ${
+          facts.cooldownSlots + facts.quickSlots > 0 ? 'shows' : 'has a skill in'
+        } none of them.`
       : `This writes the places of the ${count(facts.shown, 'slot')} the layout uses to ${where}` +
         (hidden > 0 ? `, and hides the other ${hidden}.` : '.'),
   ]
@@ -143,6 +147,11 @@ function summary(
     const keys =
       quick && facts.keys > 0 ? `, and sets the key of ${count(facts.keys, 'quick slot')}` : ''
     sentences.push(`${who} it puts a skill in ${slots}${keys}.`)
+    if (notShown > 0) {
+      sentences.push(
+        `${notShown} of these slots ${notShown === 1 ? 'stays hidden: it is' : 'stay hidden: they are'} not on the layout.`,
+      )
+    }
     if (inputs) {
       sentences.push(
         `It shows the input of ${count(facts.texts, 'skill')} under ${facts.texts === 1 ? 'its cooldown slot' : 'their cooldown slots'}, in place of any note there.`,

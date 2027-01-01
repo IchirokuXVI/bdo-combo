@@ -1,7 +1,7 @@
 """Build scripts/research/ninja-combo-builder.html from ninja-combo-builder.src.html.
 
 What it is for: research. The combo builder is one self-contained page, so
-this embeds docs/research/ninja-succession/combos.json (strings, openers,
+this embeds docs/research/ninja-succession/footage-combos.json (strings, openers,
 combos and loops; decision 0008) in place of the __COMBOS__ marker, and the
 buff damage bonus values of ninja_combo_search.py (BONUS) in place of
 __BONUS__, so they are written in one place. It checks the data files first

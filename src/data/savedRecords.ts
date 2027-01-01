@@ -2,16 +2,21 @@
 // reads them, and how they are made, changed, removed and compared. No
 // storage and no component. The rules: specs/saved-data.md.
 import type { LayoutSlots } from './layoutEditing.ts'
-import type { Parameters } from './parameters.ts'
-import { parametersIn } from './parametersKept.ts'
+import { CLIENT } from './client.ts'
 import { canBeSet, sameKey, type SlotKey } from './quickSlotKeys.ts'
-import { keysInNumbers, seqInNumbers, slotsInNumbers } from './skillCodes.ts'
+import type { SavedStats } from './savedStats.ts'
+import { keysInNumbers, seqInNumbers, slotsInNumbers } from './skillNumberNow.ts'
 import type { ComboEntry, Layout, LayoutSlot, Link } from './researchData.ts'
 import { skillsOfSeq } from './seq.ts'
+import { to2 } from './transformers/to2.ts'
 
 export const RECORD_FORMAT = 'bdo-combo-item'
 /** The version this app writes. */
-export const RECORD_VERSION = 1
+export const RECORD_VERSION = 2
+
+export const LONGEST_NAME = 200
+/** The most steps of a saved combo. */
+export const MOST_STEPS = 500
 
 /** What a saved combo and a saved layout both have. */
 type ItemData = {
@@ -22,16 +27,42 @@ type ItemData = {
   from?: string
   /** Ids of character records, none or more (decision 0034). */
   characters: readonly string[]
+  /**
+   * The game client of the app's data when its steps or slots were last
+   * saved. None: it was last saved in version 1 (decision 0098).
+   */
+  client?: number
 }
 
+/** The fields of a combo's `entry`, each by its name: no other one of a combos.json gets into a saved item or a link. */
+export type SavedEntry = Pick<ComboEntry, 'seq' | 'source' | 'about'> & { kind: 'combo' | 'loop' }
+
+export const savedEntry = ({
+  kind,
+  seq,
+  source,
+  about,
+}: Pick<ComboEntry, 'kind' | 'seq' | 'source' | 'about'>) =>
+  ({
+    kind,
+    seq,
+    ...(source !== undefined && { source }),
+    ...(about !== undefined && { about }),
+  }) as SavedEntry
+
 export type ComboData = ItemData & {
-  entry: Omit<ComboEntry, 'id' | 'name'>
+  /**
+   * The user's own steps, from the combo builder: its timings are on, it has
+   * no `source`, and it is never the saved copy of a ready-made combo.
+   */
+  built?: true
+  entry: SavedEntry
   /**
    * The user's stats when the combo builder last saved it, with the add-ons
    * of its own class and spec only (decision 0094, point 10). A note: only
-   * its page uses them.
+   * its page uses them, through `statsInUse`.
    */
-  stats?: Parameters
+  stats?: SavedStats
 }
 export type LayoutData = ItemData & { entry: LayoutSlots }
 
@@ -41,6 +72,9 @@ export type LinkEnd = { saved: string } | { shipped: string }
 export type LinkData = {
   combo: LinkEnd
   layout: LinkEnd
+  /** Those of its combo and layout: some numbers of a skill depend on the class. None: saved in version 1. */
+  class?: string
+  spec?: string
   inputs?: Link['inputs']
   steps?: Link['steps']
   /** The combo's card shows this layout. On at most one link of a combo. */
@@ -73,6 +107,8 @@ type Head = {
   format: typeof RECORD_FORMAT
   version: typeof RECORD_VERSION
   id: string
+  /** When it was first saved. None: that was in version 1. */
+  createdAt?: string
   /** `YYYY-MM-DDTHH:MM:SS.mmmZ`. Always moves forward. */
   updatedAt: string
 }
@@ -101,10 +137,12 @@ export function isLive<K extends RecordKind>(
 type Json = { readonly [key: string]: unknown }
 
 /**
- * From each old version to the next, `1: (record) => version 2`. Never
- * remove one (specs/saved-data.md, "Old formats").
+ * From each old version to the next, the `data` of each kind. Never remove
+ * one (specs/saved-data.md, "Old formats").
  */
-const CONVERTERS: Readonly<Record<number, (record: Json) => Json>> = {}
+const TRANSFORMERS: Readonly<Record<number, Readonly<Record<RecordKind, (data: Json) => Json>>>> = {
+  1: to2,
+}
 
 export type ReadResult =
   | { ok: true; record: SavedRecord }
@@ -114,11 +152,15 @@ export type ReadResult =
 const isObject = (value: unknown): value is Json =>
   typeof value === 'object' && value !== null && !Array.isArray(value)
 const isText = (value: unknown): value is string => typeof value === 'string'
+/** The limits are in saved-data.md: a stricter one later would damage what people have. */
+const isShort = (value: unknown, most: number) => isText(value) && value.length <= most
+const isName = (value: unknown) => isFilled(value) && value.length <= LONGEST_NAME
 const isFilled = (value: unknown): value is string => isText(value) && value !== ''
 /** An id is also a file name in the folder, so it holds nothing a path could use. */
 const isId = (value: unknown): value is string => isText(value) && /^[\w-]+$/.test(value)
 const isOptional = (value: unknown, check: (value: unknown) => boolean) =>
   value === undefined || check(value)
+const isNumberOfSkill = (value: unknown) => isText(value) && /^[1-9]\d*$/.test(value)
 const isListOf = (value: unknown, check: (value: unknown) => boolean) =>
   Array.isArray(value) && value.every(check)
 const isMapOf = (value: unknown, check: (value: unknown) => boolean) =>
@@ -129,15 +171,58 @@ function isTime(value: unknown): value is string {
   return !Number.isNaN(time) && new Date(time).toISOString() === value
 }
 
+/** 1 to 500 steps: `~` or nothing, a skill number, then the hits it lands, with the way it is played. */
+function isSeq(value: unknown) {
+  if (!isText(value)) return false
+  const steps = value.split(' ')
+  return steps.length <= MOST_STEPS && steps.every((step) => /^~?[1-9]\d*(:\d+[ht]?)?$/.test(step))
+}
+
+/** A text for each skill number. */
+const isInputs = (value: unknown) =>
+  isMapOf(value, (text) => isShort(text, 200)) && Object.keys(value as Json).every(isNumberOfSkill)
+
+const isPlace = (value: unknown) => Number.isFinite(value) && Math.abs(value as number) <= 10_000
+
+/** Slots with a number each. */
+function isSlots(value: unknown, first: number, last: number) {
+  if (!isListOf(value, isSlot(first, last))) return false
+  const numbers = (value as LayoutSlot[]).map(({ slot }) => slot)
+  return new Set(numbers).size === numbers.length
+}
+
+/** Step numbers, from 1, for `cd0` to `cd19` and `qs1` to `qs20`. */
+const isSteps = (value: unknown) =>
+  isMapOf(value, (steps) => isListOf(steps, (step) => Number.isInteger(step) && (step as number) >= 1)) &&
+  Object.keys(value as Json).every((slot) => /^(cd(\d|1\d)|qs([1-9]|1\d|20))$/.test(slot))
+
+/** Only the types: what the app no longer has stays in the item (decision 0098, point 6). */
+const isStats = (value: unknown) =>
+  isObject(value) &&
+  isMapOf(value.typed, isText) &&
+  Number.isInteger(value.attackSpeedLevel) &&
+  Number.isInteger(value.critRateLevel) &&
+  isOptional(
+    value.monster,
+    (monster) => isObject(monster) && isFilled(monster.zone) !== Number.isFinite(monster.dp),
+  ) &&
+  isListOf(value.ticks, isText) &&
+  isListOf(value.alwaysOn, isText) &&
+  isListOf(
+    value.addOns,
+    (row) => isObject(row) && isOptional(row.skill, Number.isInteger) && isListOf(row.addOns, isText),
+  )
+
 function isSlot(first: number, last: number) {
   return (value: unknown): value is LayoutSlot =>
     isObject(value) &&
     Number.isInteger(value.slot) &&
     (value.slot as number) >= first &&
     (value.slot as number) <= last &&
-    (value.skill === null || isFilled(value.skill)) &&
-    Number.isFinite(value.dx) &&
-    Number.isFinite(value.dy)
+    (value.skill === null || isNumberOfSkill(value.skill)) &&
+    // With no place it is not shown on the layout, and then it has a skill.
+    ((isPlace(value.dx) && isPlace(value.dy)) ||
+      (value.dx === undefined && value.dy === undefined && value.skill !== null))
 }
 
 const isKey = (value: unknown) =>
@@ -164,7 +249,8 @@ function isSpacing(value: unknown) {
 }
 
 const isItem = (data: Json) =>
-  isFilled(data.name) &&
+  isName(data.name) &&
+  isOptional(data.client, (client) => Number.isInteger(client) && (client as number) > 0) &&
   isFilled(data.class) &&
   isFilled(data.spec) &&
   isOptional(data.from, isFilled) &&
@@ -174,44 +260,43 @@ const isLinkEnd = (value: unknown) =>
   isObject(value) && isFilled(value.saved) !== isFilled(value.shipped)
 
 const DATA_CHECKS: Record<RecordKind, (data: Json) => boolean> = {
-  combo: ({ entry, stats, ...data }) =>
+  combo: ({ entry, stats, built, ...data }) =>
     isItem(data) &&
-    // Its parts are read one by one: a zone that is gone does not lose the combo.
-    isOptional(stats, isObject) &&
+    isOptional(stats, isStats) &&
+    isOptional(built, (own) => own === true) &&
     isObject(entry) &&
     (entry.kind === 'combo' || entry.kind === 'loop') &&
-    isText(entry.seq) &&
-    isText(entry.source) &&
-    isOptional(entry.about, isText),
+    isSeq(entry.seq) &&
+    isOptional(entry.source, (source) => !built && isShort(source, 500)) &&
+    isOptional(entry.about, (about) => isShort(about, 2000)),
   layout: ({ entry, ...data }) =>
     isItem(data) &&
     isObject(entry) &&
-    isOptional(entry.inputs, (inputs) => isMapOf(inputs, isText)) &&
+    isOptional(entry.inputs, isInputs) &&
     isOptional(entry.keys, isKeys) &&
     isOptional(entry.spacing, isSpacing) &&
-    isListOf(entry.cd, isSlot(0, 19)) &&
-    isListOf(entry.qs, isSlot(1, 20)),
+    isSlots(entry.cd, 0, 19) &&
+    isSlots(entry.qs, 1, 20),
   link: (data) =>
     isLinkEnd(data.combo) &&
     isLinkEnd(data.layout) &&
-    isOptional(data.inputs, (inputs) => isMapOf(inputs, isText)) &&
-    isOptional(data.steps, (steps) =>
-      isMapOf(steps, (numbers) => isListOf(numbers, Number.isInteger)),
-    ) &&
+    isOptional(data.class, isFilled) &&
+    isOptional(data.spec, isFilled) &&
+    isOptional(data.inputs, isInputs) &&
+    isOptional(data.steps, isSteps) &&
     isOptional(data.card, (card) => card === true),
   character: (data) =>
     isFilled(data.account) &&
     isFilled(data.number) &&
-    isOptional(data.name, isFilled) &&
+    isOptional(data.name, isName) &&
     isOptional(data.class, isFilled) &&
     isOptional(data.spec, isFilled),
 }
 
 /**
- * A record with the skill codes of Succession Ninja, which the app had before
- * decision 0071, as skill numbers, and with the number the app now knows a
- * skill by where it had another (decision 0089). Its time stays: nothing the user made
- * changed (specs/saved-data.md, "Old formats").
+ * A record with the number the app now knows a skill by where it had another
+ * (decision 0089), on every read: a patch can renumber a skill at any time. Its
+ * time stays: nothing the user made changed.
  */
 function inNumbers(record: SavedRecord): SavedRecord {
   if (isLive(record, 'combo')) {
@@ -234,15 +319,35 @@ function inNumbers(record: SavedRecord): SavedRecord {
     }
   }
   if (isLive(record, 'link') && record.data.inputs) {
-    return { ...record, data: { ...record.data, inputs: keysInNumbers(record.data.inputs) } }
+    return { ...record, data: { ...record.data, inputs: keysInNumbers(record.data.inputs, record.data.class) } }
   }
   return record
 }
 
-/** A record whose stats, if it has any, are read part by part, as those kept in the browser are. */
-function withReadStats(record: SavedRecord): SavedRecord {
-  if (!isLive(record, 'combo') || !record.data.stats) return record
-  return { ...record, data: { ...record.data, stats: parametersIn(record.data.stats) } }
+/** The version of a record as it was stored; none when the value is no record. */
+export function versionOf(value: unknown): number | undefined {
+  return isObject(value) && value.format === RECORD_FORMAT && Number.isInteger(value.version)
+    ? (value.version as number)
+    : undefined
+}
+
+/**
+ * A record of an older version as one of this version. Throws when a
+ * transformer does, or when there is none. A removed record has no data.
+ */
+function transformed(record: Json, from: number): Json {
+  let now = record
+  for (let version = from; version < RECORD_VERSION; version++) {
+    const { data } = now
+    now = {
+      ...now,
+      version: version + 1,
+      ...(data !== undefined && {
+        data: TRANSFORMERS[version][now.kind as RecordKind](data as Json),
+      }),
+    }
+  }
+  return now
 }
 
 /**
@@ -257,24 +362,25 @@ export function readRecord(text: string): ReadResult {
   } catch {
     return damaged
   }
-  if (!isObject(value) || value.format !== RECORD_FORMAT) return damaged
-  const version = value.version
-  if (!Number.isInteger(version)) return damaged
-  if ((version as number) > RECORD_VERSION) return { ok: false, reason: 'newer' }
-  for (let from = version as number; from < RECORD_VERSION; from++) {
-    const convert = CONVERTERS[from]
-    if (!convert) return damaged
-    value = convert(value as Json)
+  const version = versionOf(value)
+  if (version === undefined) return damaged
+  if (version > RECORD_VERSION) return { ok: false, reason: 'newer' }
+  let record: Json
+  try {
+    record = transformed(value as Json, version)
+  } catch {
+    // One damaged item: the others are read (decision 0098, point 11).
+    return damaged
   }
-
-  const record = value as Json
-  if (!isId(record.id) || !isTime(record.updatedAt)) return damaged
+  if (!isId(record.id) || !isTime(record.updatedAt) || !isOptional(record.createdAt, isTime)) return damaged
   if (!isText(record.kind) || !Object.hasOwn(DATA_CHECKS, record.kind)) return damaged
   const valid =
     record.deletedAt !== undefined
       ? isTime(record.deletedAt) && record.data === undefined
-      : isObject(record.data) && DATA_CHECKS[record.kind as RecordKind](record.data)
-  return valid ? { ok: true, record: inNumbers(withReadStats(value as SavedRecord)) } : damaged
+      : isObject(record.data) &&
+        DATA_CHECKS[record.kind as RecordKind](record.data) &&
+        (record.kind !== 'character' || record.id === `character-${record.data.number}`)
+  return valid ? { ok: true, record: inNumbers(record as SavedRecord) } : damaged
 }
 
 // ----------------------------------------------------- making and changing
@@ -294,6 +400,7 @@ function create<K extends RecordKind>(
     version: RECORD_VERSION,
     id: newId(),
     kind,
+    createdAt: now.toISOString(),
     updatedAt: now.toISOString(),
     data,
   } as LiveRecord<K>
@@ -309,8 +416,7 @@ export type Choices = { name: string; characters: readonly string[] }
 
 /**
  * The saved copy of a ready-made item, the one changed last when there are
- * several. A combo saved from the combo builder (its `source` starts with
- * `user,`) is never one, though it keeps `from`: it is the user's own combo,
+ * several. A combo saved from the combo builder (`built`) is never one, though it keeps `from`: it is the user's own combo,
  * and the ready-made one can still be saved.
  */
 export function savedCopy(
@@ -321,7 +427,7 @@ export function savedCopy(
   return records
     .filter((record) => isLive(record, kind))
     .filter((record) => record.data.from === from)
-    .filter((record) => !(record.kind === 'combo' && record.data.entry.source.startsWith('user,')))
+    .filter((record) => !(record.kind === 'combo' && record.data.built))
     .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))[0]
 }
 
@@ -337,10 +443,10 @@ export function saveCombo(
   { name, characters }: Choices,
   make: Making,
 ): SavedRecord[] {
-  const { id: _id, name: _name, ...entry } = combo.entry
+  const of = { class: combo.class, spec: combo.spec }
   const saved = create(
     'combo',
-    { name, class: combo.class, spec: combo.spec, from: combo.from, characters, entry },
+    { name, ...of, from: combo.from, characters, client: CLIENT, entry: savedEntry(combo.entry) },
     make,
   )
   const copies = links
@@ -352,6 +458,7 @@ export function saveCombo(
         {
           combo: { saved: saved.id },
           layout: layout ? { saved: layout.id } : { shipped: link.layout },
+          ...of,
           ...(link.inputs && { inputs: link.inputs }),
           ...(link.steps && { steps: link.steps }),
           ...(i === 0 && own.length > 1 && { card: true }),
@@ -375,14 +482,15 @@ export function saveLayout(
   make: Making,
   link?: Link,
 ): SavedRecord[] {
+  const of = { class: layout.class, spec: layout.spec }
   const saved = create(
     'layout',
     {
       name,
-      class: layout.class,
-      spec: layout.spec,
+      ...of,
       from: layout.id,
       characters,
+      client: CLIENT,
       entry: {
         ...(layout.inputs && { inputs: layout.inputs }),
         ...(layout.keys && { keys: layout.keys }),
@@ -399,7 +507,7 @@ export function saveLayout(
     .map((link) => ({
       ...link,
       updatedAt: later(link, make.now),
-      data: { ...link.data, layout: { saved: saved.id } },
+      data: { ...link.data, layout: { saved: saved.id }, ...of },
     }))
   const own = link && [
     create(
@@ -407,6 +515,7 @@ export function saveLayout(
       {
         combo: { shipped: link.combo },
         layout: { saved: saved.id },
+        ...of,
         ...(link.inputs && { inputs: link.inputs }),
         ...(link.steps && { steps: link.steps }),
       },
@@ -422,14 +531,15 @@ export type BuiltCombo = {
   seq: string
   loop: boolean
   /** The user's stats now, with the add-ons of the combo's class and spec only. */
-  stats?: Parameters
+  stats?: SavedStats
 }
 
-/** The `entry` of a combo saved from the builder: the user's own, so its timings are on. */
-const builtEntry = ({ seq, loop }: BuiltCombo, now: Date): ComboData['entry'] => ({
-  kind: loop ? 'loop' : 'combo',
-  seq,
-  source: `user, ${now.toISOString().slice(0, 10)}`,
+/** What the builder writes of a combo: the user's own steps, for the game as the app knows it now. */
+const builtData = ({ seq, loop, stats }: BuiltCombo) => ({
+  client: CLIENT,
+  built: true as const,
+  entry: savedEntry({ kind: loop ? 'loop' : 'combo', seq }),
+  ...(stats && { stats }),
 })
 
 /**
@@ -449,8 +559,7 @@ export function saveBuilt(
       spec: combo.spec,
       ...(combo.from !== undefined && { from: combo.from }),
       characters,
-      entry: builtEntry(combo, make.now),
-      ...(combo.stats && { stats: combo.stats }),
+      ...builtData(combo),
     },
     make,
   )
@@ -476,8 +585,7 @@ export function changeBuilt(
     updatedAt: later(saved, now),
     data: {
       ...saved.data,
-      entry: builtEntry(combo, now),
-      ...(combo.stats && { stats: combo.stats }),
+      ...builtData(combo),
     },
   }
 
@@ -514,7 +622,7 @@ export function saveOwnLayout(
   { name, characters }: Choices,
   make: Making,
 ): LiveRecord<'layout'> {
-  return create('layout', { name, class: className, spec, characters, entry }, make)
+  return create('layout', { name, class: className, spec, characters, client: CLIENT, entry }, make)
 }
 
 /** A new layout with no slots and no combo. */
@@ -524,7 +632,7 @@ export function newLayout(
 ): LiveRecord<'layout'> {
   return create(
     'layout',
-    { name, class: className, spec, characters, entry: { cd: [], qs: [] } },
+    { name, class: className, spec, characters, client: CLIENT, entry: { cd: [], qs: [] } },
     make,
   )
 }
@@ -545,7 +653,8 @@ export function saveShared(
   const end = (one: LinkEnd): LinkEnd => ('saved' in one ? { saved: newIds.get(one.saved)! } : one)
   const ids: { combo?: string; layout?: string } = {}
   const write = shared.map((record) => {
-    const changed = { ...record, id: newIds.get(record.id)!, updatedAt: make.now.toISOString() }
+    const time = make.now.toISOString()
+    const changed = { ...record, id: newIds.get(record.id)!, createdAt: time, updatedAt: time }
     if (record.kind === 'link') {
       const { data } = record
       return { ...changed, data: { ...data, combo: end(data.combo), layout: end(data.layout) } } as SavedRecord
@@ -571,8 +680,8 @@ export function changeItem(item: SavedItem, { name, characters }: Choices, now: 
 
 /**
  * A saved layout with other slots, texts, keys and spacing, written into the
- * record as it is now. A step of a saved link is dropped when its slot is gone or holds
- * another skill. Nothing when the layout does not exist any more.
+ * record as it is now. The steps of a saved link follow a skill to its new slot, and are
+ * dropped when its slot is gone or holds another skill. Nothing when the layout does not exist any more.
  */
 export function changeSlots(
   records: readonly SavedRecord[],
@@ -588,6 +697,7 @@ export function changeSlots(
     updatedAt: later(layout, now),
     data: {
       ...layout.data,
+      client: CLIENT,
       entry: {
         ...before,
         ...(inputs && { inputs }),
@@ -607,18 +717,31 @@ export function changeSlots(
     ])
   const was = skills(before)
   const is = skills({ cd, qs })
+  /** The slot that holds the skill of this one now: itself, or the only one the skill is new in. */
+  const slotNow = (slot: string) => {
+    const skill = was.get(slot)
+    if (is.has(slot) && is.get(slot) === skill) return slot
+    if (!skill) return undefined
+    const taken = [...is].filter(([name, held]) => held === skill && was.get(name) !== skill)
+    return taken.length === 1 ? taken[0][0] : undefined
+  }
   const links = records
     .filter((record) => isLive(record, 'link'))
     .flatMap((link) => {
       const { steps, ...data } = link.data
       if (!steps || !('saved' in data.layout) || data.layout.saved !== id) return []
       const all = Object.entries(steps)
-      const kept = all.filter(([slot]) => is.has(slot) && is.get(slot) === was.get(slot))
-      if (kept.length === all.length) return []
+      if (all.every(([slot]) => slotNow(slot) === slot)) return []
+      const kept = new Map<string, number[]>()
+      for (const [slot, numbers] of all) {
+        const now = slotNow(slot)
+        // Two slots of one skill can both have gone to the same one.
+        if (now) kept.set(now, [...(kept.get(now) ?? []), ...numbers].sort((a, b) => a - b))
+      }
       return {
         ...link,
         updatedAt: later(link, now),
-        data: { ...data, ...(kept.length > 0 && { steps: Object.fromEntries(kept) }) },
+        data: { ...data, ...(kept.size > 0 && { steps: Object.fromEntries(kept) }) },
       }
     })
   return [changed, ...links]
@@ -644,7 +767,8 @@ function mark(link: LiveRecord<'link'>, on: boolean, now: Date): LiveRecord<'lin
 /**
  * Assigns a layout to a combo: a link between them. Nothing when there is one.
  * The card of a saved combo keeps the layout it shows, so that one is marked
- * when none is yet.
+ * when none is yet. `records` have the saved ones of the two: the link keeps
+ * their class and spec.
  */
 export function assign(
   records: readonly SavedRecord[],
@@ -655,7 +779,11 @@ export function assign(
   const own = linksOf(records, combo)
   if (own.some(({ data }) => sameEnd(data.layout, layout))) return []
   const first = 'saved' in combo && own.length === 0
-  const link = create('link', { combo, layout, ...(first && { card: true }) }, make)
+  const end = [combo, layout].flatMap((one) =>
+    'saved' in one ? records.filter((record) => isLive(record, 'combo', 'layout') && record.id === one.saved) : [],
+  )[0] as SavedItem | undefined
+  const of = end && { class: end.data.class, spec: end.data.spec }
+  const link = create('link', { combo, layout, ...of, ...(first && { card: true }) }, make)
   const unmarked = 'saved' in combo && !own.some(({ data }) => data.card)
   return unmarked && own.length > 0 ? [link, mark(own[0], true, make.now)] : [link]
 }
@@ -692,9 +820,9 @@ export function showOnCard(
 
 /** What stays of a removed record. */
 function removed(record: SavedRecord, now: Date): RemovedRecord {
-  const { format, version, id, kind } = record
+  const { format, version, id, kind, createdAt } = record
   const time = later(record, now)
-  return { format, version, id, kind, updatedAt: time, deletedAt: time }
+  return { format, version, id, kind, ...(createdAt && { createdAt }), updatedAt: time, deletedAt: time }
 }
 
 /** Removes an item and its links: their records stay, with no data. */
@@ -726,7 +854,13 @@ export function saveCharacter(
   const id = `character-${data.number}`
   const before = records.find((record) => record.id === id)
   const record = create('character', data, { now, newId: () => id })
-  return before ? { ...record, updatedAt: later(before, now) } : record
+  if (!before) return record
+  const { createdAt: _now, ...rest } = record
+  return {
+    ...rest,
+    ...(before.createdAt && { createdAt: before.createdAt }),
+    updatedAt: later(before, now),
+  }
 }
 
 /** The saved combos and layouts that have a character. */

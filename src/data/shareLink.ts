@@ -1,29 +1,44 @@
 // The data in the link that Share copies (decision 0093; saved-data.md, "The
 // data in a link"): a combo, a layout, what joins them and, only when the user
 // says so, their stats. No component and no storage.
-import { specFolder } from './gameSkills.ts'
-import type { AddOnKind, AddOnSlot, Parameters, TypedStats } from './parameters.ts'
-import type { ComboEntry, Layout, LayoutSlot, Link } from './researchData.ts'
+import type { TypedStats } from './parameters.ts'
+import type { Layout, LayoutSlot, Link } from './researchData.ts'
 import {
   isLive,
   making,
   readRecord,
   RECORD_FORMAT,
   RECORD_VERSION,
+  savedEntry,
   type LiveRecord,
   type RecordKind,
+  type SavedEntry,
 } from './savedRecords.ts'
+import type { SavedStats } from './savedStats.ts'
+import { statsOfLink1 } from './transformers/link1.ts'
 
-type Named = { name: string; class: string; spec: string }
+/**
+ * The version of how a link is packed, apart from that of the items in it
+ * (decision 0098, point 15). `1.` is read for ever: its items are of version 1.
+ */
+const LINK_VERSION = 2
+
+type Named = {
+  name: string
+  class: string
+  spec: string
+  /** The game client its steps or slots are for, when it is known. */
+  client?: number
+}
 
 /** What is shared: at least a combo or a layout. */
 export type Shared = {
-  combo?: Named & { entry: Pick<ComboEntry, 'kind' | 'seq' | 'source' | 'about'> }
+  combo?: Named & { built?: true; entry: SavedEntry }
   layout?: Named & { entry: Pick<Layout, 'inputs' | 'keys' | 'spacing' | 'cd' | 'qs'> }
   /** What the link between the two adds. */
   link?: Pick<Link, 'inputs' | 'steps'>
   /** The user's stats: only with "Share with my stats" and a combo. */
-  stats?: Parameters
+  stats?: SavedStats
 }
 
 /** The records of a link, with new ids: kept in memory until the user saves them. */
@@ -58,14 +73,14 @@ type StatsList = [
   typed: string[],
   attackSpeedLevel: number,
   critRateLevel: number,
-  /** The name of a zone, or a custom DP. */
+  /** The id of a zone, or a custom DP. */
   monster: string | number | null,
   ticks: readonly string[],
-  alwaysOn: readonly AddOnKind[],
-  addOns: [skill: number | null, ...addOns: AddOnKind[]][],
+  alwaysOn: readonly string[],
+  addOns: [skill: number | null, ...addOns: string[]][],
 ]
 
-function toList(stats: Parameters, folder: string): StatsList {
+function toList(stats: SavedStats): StatsList {
   const { typed, monster } = stats
   return [
     TYPED.map((stat) => typed[stat]),
@@ -74,34 +89,34 @@ function toList(stats: Parameters, folder: string): StatsList {
     !monster ? null : 'zone' in monster ? monster.zone : monster.dp,
     stats.ticks,
     stats.alwaysOn,
-    (stats.addOns[folder] ?? []).map(({ skill, addOns }) => [skill ?? null, ...addOns]),
+    stats.addOns.map(({ skill, addOns }) => [skill ?? null, ...addOns]),
   ]
 }
 
+const listOf = (value: unknown): unknown[] => (Array.isArray(value) ? value : [])
+
 /** The list in the shape of a record's `stats`. Its values are not checked here: `readRecord` does. */
-function fromList(list: readonly unknown[], folder: string) {
+function fromList(list: readonly unknown[]) {
   const [typed, attackSpeedLevel, critRateLevel, monster, ticks, alwaysOn, rows] = list
-  const texts = Array.isArray(typed) ? typed : []
+  const texts = listOf(typed)
   return {
     typed: Object.fromEntries(TYPED.map((stat, i) => [stat, texts[i]])),
     attackSpeedLevel,
     critRateLevel,
-    monster: typeof monster === 'number' ? { dp: monster } : { zone: monster },
+    ...(monster !== null && { monster: typeof monster === 'number' ? { dp: monster } : { zone: monster } }),
     ticks,
     alwaysOn,
-    addOns: {
-      [folder]: (Array.isArray(rows) ? rows : []).map((row: unknown) => {
-        const [skill, ...addOns] = Array.isArray(row) ? row : []
-        return { skill, addOns } as AddOnSlot
-      }),
-    },
+    addOns: listOf(rows).map((row) => {
+      const [skill, ...addOns] = listOf(row)
+      return { ...(skill !== null && { skill }), addOns }
+    }),
   }
 }
 
 // ---------------------------------------------------------------- writing
 
 const slotsOf = (slots: readonly LayoutSlot[]) =>
-  slots.map(({ slot, skill, dx, dy }) => ({ slot, skill, dx, dy }))
+  slots.map(({ slot, skill, dx, dy }) => ({ slot, skill, dx, dy }) as LayoutSlot)
 
 /**
  * Only the fields a link may have, each by its name: characters, `from`, ids
@@ -109,17 +124,15 @@ const slotsOf = (slots: readonly LayoutSlot[]) =>
  */
 function content({ combo, layout, link, stats }: Shared) {
   return {
+    version: RECORD_VERSION,
     ...(combo && {
       combo: {
         name: combo.name,
         class: combo.class,
         spec: combo.spec,
-        entry: {
-          kind: combo.entry.kind,
-          seq: combo.entry.seq,
-          source: combo.entry.source,
-          about: combo.entry.about,
-        },
+        client: combo.client,
+        built: combo.built,
+        entry: savedEntry(combo.entry),
       },
     }),
     ...(layout && {
@@ -127,6 +140,7 @@ function content({ combo, layout, link, stats }: Shared) {
         name: layout.name,
         class: layout.class,
         spec: layout.spec,
+        client: layout.client,
         entry: {
           inputs: layout.entry.inputs,
           keys: layout.entry.keys,
@@ -137,7 +151,7 @@ function content({ combo, layout, link, stats }: Shared) {
       },
     }),
     ...(link && { link: { inputs: link.inputs, steps: link.steps } }),
-    ...(combo && stats && { stats: toList(stats, specFolder(combo)) }),
+    ...(combo && stats && { stats: toList(stats) }),
   }
 }
 
@@ -156,7 +170,7 @@ export async function writeLink(shared: Shared): Promise<string> {
     .stream()
     .pipeThrough(new CompressionStream('deflate-raw'))
   const bytes = new Uint8Array(await new Response(packed).arrayBuffer())
-  return `${RECORD_VERSION}.${toBase64Url(bytes)}`
+  return `${LINK_VERSION}.${toBase64Url(bytes)}`
 }
 
 // ---------------------------------------------------------------- reading
@@ -194,9 +208,9 @@ export async function readLink(text: string): Promise<ReadLink> {
   const damaged: ReadLink = { ok: false, reason: 'damaged' }
   const parts = /^(\d+)\.([\w-]+)$/.exec(text)
   if (!parts) return damaged
-  const version = Number(parts[1])
+  const linkVersion = Number(parts[1])
   // What a newer version wrote may not even be packed the same way.
-  if (version > RECORD_VERSION) return { ok: false, reason: 'newer' }
+  if (linkVersion > LINK_VERSION) return { ok: false, reason: 'newer' }
   let shared: unknown
   try {
     shared = JSON.parse(await unpack(fromBase64Url(parts[2])))
@@ -204,6 +218,10 @@ export async function readLink(text: string): Promise<ReadLink> {
     return damaged
   }
   if (!isObject(shared)) return damaged
+  const version = linkVersion === 1 ? 1 : shared.version
+  if (Number.isInteger(version) && (version as number) > RECORD_VERSION) {
+    return { ok: false, reason: 'newer' }
+  }
 
   const { now, newId } = making()
   const records: LiveRecord<'combo' | 'layout' | 'link'>[] = []
@@ -221,26 +239,30 @@ export async function readLink(text: string): Promise<ReadLink> {
   const ends: { combo?: { saved: string }; layout?: { saved: string } } = {}
   if (combo !== undefined) {
     if (!isObject(combo) || (stats !== undefined && !Array.isArray(stats))) return damaged
-    const { name, class: className, spec, entry } = combo
+    const { name, class: className, spec, client, built, entry } = combo
     ends.combo = add('combo', {
       name,
       class: className,
       spec,
       characters: [],
+      client,
+      built,
       entry,
-      ...(stats && { stats: fromList(stats, specFolder({ class: String(className), spec: String(spec) })) }),
+      ...(stats && { stats: linkVersion === 1 ? statsOfLink1(stats) : fromList(stats) }),
     })
     if (!ends.combo) return damaged
   }
   if (layout !== undefined) {
     if (!isObject(layout)) return damaged
-    const { name, class: className, spec, entry } = layout
-    ends.layout = add('layout', { name, class: className, spec, characters: [], entry })
+    const { name, class: className, spec, client, entry } = layout
+    ends.layout = add('layout', { name, class: className, spec, characters: [], client, entry })
     if (!ends.layout) return damaged
   }
   if (ends.combo && ends.layout) {
     if (link !== undefined && !isObject(link)) return damaged
-    if (!add('link', { ...ends, inputs: link?.inputs, steps: link?.steps })) return damaged
+    const { class: className, spec } = (isObject(combo) ? combo : layout) as Record<string, unknown>
+    const data = { ...ends, class: className, spec, inputs: link?.inputs, steps: link?.steps }
+    if (!add('link', data)) return damaged
   }
   return { ok: true, records }
 }

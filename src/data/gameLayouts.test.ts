@@ -57,6 +57,11 @@ test('a slot of the layout with no skill may be hidden in the game', () => {
   expect(samePlaces(inGame(0), app)).toBeDefined()
 })
 
+test('a cooldown slot that is not shown on the layout is not compared', () => {
+  const app = { cd: [...cooldown('4720', 0), { slot: 9, skill: '4719' }], qs: [] }
+  expect(samePlaces(inGame(0), app)).toBeDefined()
+})
+
 test('one of the Library comes first, then the one with the fewest other skills', () => {
   const character = slotsOf({ cd: new Map([[0, 4720]]) }) // Fox Claw
   const known = (...layouts: Layout[]) => knownLayout(inGame(0), character, layouts, {})

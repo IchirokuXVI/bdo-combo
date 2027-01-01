@@ -11,6 +11,8 @@ import { BUFFS, type Gives } from './skillData.ts'
 
 /** A zone of parameters.json. */
 export type ParameterZone = {
+  /** What saved stats name it by. Never renamed or used again (decision 0098, point 6). */
+  id: string
   name: string
   /** `edania`, `human`, `demihuman`, `kamasylvia` or `none`. */
   monster_type: string

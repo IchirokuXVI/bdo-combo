@@ -1,11 +1,14 @@
 """Work out a combo with the rules of specs/dps-method.md: what each buff gives, not a fixed bonus (research only).
 
+Not kept up since 2027-01-01 (the owner): it is from the first research and lacks the rule of decision 0099, that a
+skill gains from its own buffs. The app's figures come from src/data/dpsMethod.ts.
+
 The figures of the worked examples in dps-method.md come from here, and the
 app and the search scripts are compared with it. Everything is read from the
-data files: skills.json, combos.json, damage/buffs.json, damage/zones.json,
+data files: skills.json, footage-combos.json, damage/buffs.json, damage/zones.json,
 and for the parameters damage/parameters.json and damage/addon-skills.json.
 
-    python scripts/research/dps_method.py C1                      # a combo of combos.json
+    python scripts/research/dps_method.py C1                      # a combo of footage-combos.json
     python scripts/research/dps_method.py "SS FB RR" --have AP=6  # a sequence; AP is up with 6 s left
     python scripts/research/dps_method.py --loop "~M FB SS ..."   # a loop, in its steady state
     python scripts/research/dps_method.py C1 --rage --classbuff   # the two toggles

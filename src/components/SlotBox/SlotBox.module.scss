@@ -19,8 +19,38 @@
   margin-bottom: var(--space-12);
 }
 
-.name {
+// A square with the number, dimmed under two arrows once it is pointed at.
+.name > button {
   @include title-font(var(--text-22));
+  position: relative;
+  flex: none;
+  width: var(--height-pressable);
+  padding: 0;
+
+  > svg {
+    position: absolute;
+    inset: 0;
+    width: var(--icon-list);
+    height: var(--icon-list);
+    margin: auto;
+    overflow: visible;
+    visibility: hidden;
+  }
+
+  &:hover {
+    background: var(--color-line);
+  }
+
+  &:hover,
+  &:focus-visible {
+    > span {
+      opacity: 0.5;
+    }
+
+    > svg {
+      visibility: visible;
+    }
+  }
 }
 
 .text {

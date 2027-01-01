@@ -38,6 +38,6 @@ test('the versions of the file win, what it lacks stays and its removals are ign
 })
 
 test('a file with a record from a newer version of the app is refused whole', () => {
-  const newer = { ...layout('Newer'), version: 2 } as never
+  const newer = { ...layout('Newer'), version: 3 } as never
   expect(readSnapshot(snapshotText([layout('Mine'), newer], noon))).toEqual({ refused: 'newer' })
 })

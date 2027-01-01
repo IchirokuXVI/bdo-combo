@@ -26,7 +26,13 @@ import { specFolder } from './gameSkills.ts'
 import { shortInput } from './inputText.ts'
 import { ownSpacing, withSpacing } from './layoutSpacing.ts'
 import { cardLink, ownLinks } from './links.ts'
-import { duplicates, SLOTS_OF_EACH_KIND, slotName, type SlotKind } from './layoutEditing.ts'
+import {
+  duplicates,
+  placedSlots,
+  SLOTS_OF_EACH_KIND,
+  slotName,
+  type SlotKind,
+} from './layoutEditing.ts'
 import { hasSetStats, type Parameters } from './parameters.ts'
 import { keyLabel } from './quickSlotKeys.ts'
 import {
@@ -38,6 +44,7 @@ import {
   type ComboEntry,
   type ComboSource,
   type Layout,
+  type LayoutSlot,
   type LayoutsFile,
   type Link,
 } from './researchData.ts'
@@ -160,16 +167,21 @@ function stepSlotName(key: string): string | undefined {
 }
 
 /** Every slot of a layout, cooldown slots first, in the order of the file. */
-function namedSlots(layout: Layout) {
+function namedSlots<Slot extends LayoutSlot>(layout: { cd: readonly Slot[]; qs: readonly Slot[] }) {
   return [
     ...layout.cd.map((slot) => ({ ...slot, name: slotName('cd', slot.slot) })),
     ...layout.qs.map((slot) => ({ ...slot, name: slotName('qs', slot.slot) })),
   ]
 }
 
+/** Those that are shown on the layout. */
+const shownSlots = (layout: Layout) =>
+  namedSlots({ cd: placedSlots(layout.cd), qs: placedSlots(layout.qs) })
+
 /**
- * The slot a step lights: the one the link's `steps` gives it; with none,
- * the first slot that holds the skill. None when the layout has no such slot.
+ * The slot a step lights: the one the link's `steps` gives it; with none, or
+ * one that is not shown on the layout, the first shown one that holds the
+ * skill. None when the layout has no such slot.
  */
 function stepSlot({ layout, link }: Context, step: number, code: string) {
   if (!layout) return undefined
@@ -177,9 +189,10 @@ function stepSlot({ layout, link }: Context, step: number, code: string) {
   const listed = Object.entries(link?.steps ?? {}).find(([, steps]) => steps.includes(step))
   if (listed) {
     const name = stepSlotName(listed[0])
-    return slots.some((slot) => slot.name === name) ? name : undefined
+    const slot = slots.find((one) => one.name === name)
+    if (!slot || slot.dx !== undefined) return slot?.name
   }
-  return slots.find((slot) => slot.skill === code)?.name
+  return shownSlots(layout).find((slot) => slot.skill === code)?.name
 }
 
 /** A combo's steps and figures, with what its page writes under the figures. */
@@ -260,7 +273,7 @@ export function comboSteps(
   const method = methodDataOf({ ...source, folder })?.source
 
   const wholeOf = (code: string) => method?.whole(code) ?? code
-  const held = layout ? namedSlots(layout) : []
+  const held = layout ? shownSlots(layout) : []
 
   const steps = codes.map((code, i): ComboStep => {
     const result = score?.steps[i]
@@ -338,8 +351,9 @@ function slotList(context: Context, kind: SlotKind): ListSlot[] {
     const number = kind === 'cd' ? i : i + 1
     const name = slotName(kind, number)
     const slot = held.find((one) => one.slot === number)
-    if (!slot || !layout) return { name }
-    const hotkey = kind === 'qs' ? hotkeyOf(layout, number) : undefined
+    // A key is the slot's, also of one that is not on the layout.
+    const hotkey = kind === 'qs' && layout ? hotkeyOf(layout, number) : undefined
+    if (!slot) return { name, hotkey }
     if (slot.skill === null) return { name, placed: true, hotkey }
     // A quick slot has its key, and no text.
     const text = kind === 'cd' ? slotText(context, slot.skill) : undefined
@@ -348,7 +362,7 @@ function slotList(context: Context, kind: SlotKind): ListSlot[] {
       ?.slots.filter((other) => other !== name)
     return {
       name,
-      placed: true,
+      placed: slot.dx !== undefined,
       hotkey,
       alsoIn,
       skill: {
@@ -357,6 +371,7 @@ function slotList(context: Context, kind: SlotKind): ListSlot[] {
         icon: iconOf(source, slot.skill),
         input: text && drawnText(text),
         cooldown: cooldownOf(source, slot.skill),
+        quickslot: source.info?.[slot.skill]?.quickslot,
       },
     }
   })
@@ -387,7 +402,7 @@ function pageLayout(source: ComboSource, saved: Layout, link?: Link): PageLayout
   const hotkeys = new Map(
     layout.qs.map(({ slot }) => [slotName('qs', slot), hotkeyOf(layout, slot)]),
   )
-  const slots: ViewSlot[] = namedSlots(layout).map(({ name, skill, dx, dy }) => ({
+  const slots: ViewSlot[] = shownSlots(layout).map(({ name, skill, dx, dy }) => ({
     name,
     hotkey: hotkeys.get(name),
     ...(skill !== null && {

@@ -5,7 +5,9 @@ import {
   isLive,
   later,
   readRecord,
+  RECORD_VERSION,
   same,
+  versionOf,
   type LiveRecord,
   type SavedRecord,
 } from './savedRecords.ts'
@@ -23,11 +25,11 @@ export type Snapshot = {
 export type SnapshotRefusal = 'newer' | 'other'
 
 /**
- * The text of a snapshot. `damaged` holds the texts of entries that could not
+ * The text of a snapshot: records, also as they were stored. `damaged` holds the texts of entries that could not
  * be read and are about to be replaced, by id, so nothing is lost.
  */
 export function snapshotText(
-  records: readonly SavedRecord[],
+  records: readonly unknown[],
   now: Date,
   damaged: ReadonlyMap<string, string> = new Map(),
 ): string {
@@ -42,6 +44,47 @@ export function snapshotText(
     null,
     1,
   )
+}
+
+/** What the file with the records of older versions is called, in the browser and in the folder. Each version has its own. */
+export const BEFORE_THIS_VERSION = `before version ${RECORD_VERSION}`
+
+/** The record in a stored text as it is, when an older version of the app wrote it. */
+export function olderRecord(text: string | null): { id: string } | undefined {
+  try {
+    const value = JSON.parse(text ?? 'null')
+    const version = versionOf(value)
+    return version !== undefined && version < RECORD_VERSION && typeof value.id === 'string'
+      ? value
+      : undefined
+  } catch {
+    return undefined
+  }
+}
+
+/**
+ * The file with the records of older versions (decision 0098, point 10), with
+ * these added to those in `before`, its text until now. Nothing when it has
+ * them all. The app never takes one out.
+ */
+export function withOriginals(
+  before: string | null,
+  older: readonly { id: string }[],
+  now: Date,
+): string | undefined {
+  let kept: unknown
+  try {
+    kept = JSON.parse(before ?? 'null')?.records
+  } catch {
+    // Nothing in it can be read.
+  }
+  const records = new Map(
+    (Array.isArray(kept) ? (kept as { id: string }[]) : []).map((record) => [record.id, record]),
+  )
+  const added = older.filter((record) => !same(records.get(record.id), record))
+  if (added.length === 0) return undefined
+  for (const record of added) records.set(record.id, record)
+  return snapshotText([...records.values()], now)
 }
 
 /** Reads a snapshot, or says why it cannot. One newer record refuses the whole file. */

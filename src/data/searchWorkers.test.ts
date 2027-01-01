@@ -1,7 +1,7 @@
 // Which answers the page gets from the workers of the combo search, with
 // workers that answer when the test says so.
 import { expect, test, vi } from 'vitest'
-import combosFile from '../../docs/research/ninja-succession/combos.json'
+import combosFile from '../../docs/research/ninja-succession/footage-combos.json'
 import { fromSeq, skillPicks } from './comboBuilder.ts'
 import { suggesterOf, type SuggestInput } from './comboSearch.ts'
 import { methodData } from './dpsMethod.ts'

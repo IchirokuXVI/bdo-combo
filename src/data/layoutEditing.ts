@@ -4,9 +4,9 @@
 // component. The rules: specs/app-screens.md, "Spacing and the grid",
 // decisions 0018, 0020 and 0035.
 import type { MiniatureView } from '../components/LayoutMiniature/LayoutMiniature.tsx'
-import { miniatureView, RATIO, type IconPosition } from './miniatureView.ts'
+import { isInView, miniatureView, RATIO, type IconPosition } from './miniatureView.ts'
 import { withKey, type SlotKey } from './quickSlotKeys.ts'
-import type { Layout, LayoutSlot } from './researchData.ts'
+import type { Layout, LayoutSlot, PlacedSlot } from './researchData.ts'
 
 /** The slots of a layout, the texts of its skills, its keys and its spacing: the part of it that editing saves. */
 export type LayoutSlots = Pick<Layout, 'cd' | 'qs' | 'inputs' | 'keys' | 'spacing'>
@@ -61,6 +61,11 @@ export function slotsProblem(slots: readonly LayoutSlot[], kind: SlotKind): stri
     seen.add(slot)
   }
   return undefined
+}
+
+/** The slots that are on the layout: a slot with no place has only a skill. */
+export function placedSlots(slots: readonly LayoutSlot[]): PlacedSlot[] {
+  return slots.filter((slot): slot is PlacedSlot => slot.dx !== undefined)
 }
 
 // --------------------------------------------------------------- positions
@@ -154,22 +159,138 @@ function changeSlot(
   }
 }
 
-export function moveSlot(slots: LayoutSlots, name: string, { dx, dy }: IconPosition): LayoutSlots {
-  return changeSlot(slots, name, (slot) => [{ ...slot, dx, dy }])
+/** Where a slot goes: its name and its new saved position. */
+export type SlotMove = { name: string; to: IconPosition }
+
+/**
+ * Where several slots go when one of them is dragged to where it is drawn
+ * now: that one on the grid, the others by the same amount, so they keep their
+ * distances also off the grid (decision 0095, row 6).
+ */
+export function movedTogether(
+  slots: readonly ({ name: string } & IconPosition)[],
+  dragged: string,
+  drawn: IconPosition,
+  spacing: Spacing,
+  snap: boolean,
+): SlotMove[] {
+  const from = slots.find(({ name }) => name === dragged)
+  if (!from) return []
+  const at = savedAt(drawn, spacing, snap)
+  return slots.map(({ name, dx, dy }) => ({
+    name,
+    to: name === dragged ? at : { dx: dx + at.dx - from.dx, dy: dy + at.dy - from.dy },
+  }))
+}
+
+export function moveSlots(slots: LayoutSlots, moves: readonly SlotMove[]): LayoutSlots {
+  return moves.reduce(
+    (all, { name, to: { dx, dy } }) => changeSlot(all, name, (slot) => [{ ...slot, dx, dy }]),
+    slots,
+  )
 }
 
 export function removeSlot(slots: LayoutSlots, name: string): LayoutSlots {
-  const left = withUsedTexts(changeSlot(slots, name, () => []))
-  return kindOf(name) === 'qs' ? setKey(left, name, undefined) : left
-}
-
-export function setSkill(slots: LayoutSlots, name: string, skill: string): LayoutSlots {
-  return withUsedTexts(changeSlot(slots, name, (slot) => [{ ...slot, skill }]))
+  return withUsedTexts(changeSlot(slots, name, () => []))
 }
 
 /**
- * Sets the key of a quick slot, or none. The key is the slot's, not its
- * skill's. Another slot that had it is left with none (decision 0037).
+ * Gives a slot another number, also one of the other kind. A slot of the
+ * layout that has that number takes this one's. Each keeps its place and its
+ * skill; a key stays with its number (decision 0095, rows 9, 10 and 12).
+ */
+export function changeSlotNumber(slots: LayoutSlots, from: string, to: string): LayoutSlots {
+  const renamed = { [from]: to, [to]: from }
+  const all = (['cd', 'qs'] as const).flatMap((kind) =>
+    slots[kind].map((slot) => {
+      const before = slotName(kind, slot.slot)
+      const name = renamed[before] ?? before
+      return { kind: kindOf(name), slot: { ...slot, slot: slotNumber(name) } }
+    }),
+  )
+  const ofKind = (kind: SlotKind) => all.filter((one) => one.kind === kind).map(({ slot }) => slot)
+  return { ...slots, cd: ofKind('cd'), qs: ofKind('qs') }
+}
+
+/** A slot and the skill in it, with whether the game lets that skill go in a quick slot. */
+type HeldSkill = { name: string; skill?: { quickslot?: boolean } }
+
+/**
+ * The slot whose skill stops two slots from changing their numbers: it would
+ * go to a quick slot, and does not work from one. Nothing when they can
+ * change, as when both are quick slots: then no skill comes to one. A skill the app does not know this of can go anywhere
+ * (decision 0095, row 11).
+ */
+export function stopsChange<T extends HeldSkill>(from: T, to: T): T | undefined {
+  const stuck = (one: T, other: T) =>
+    kindOf(one.name) === 'cd' && kindOf(other.name) === 'qs' && one.skill?.quickslot === false
+  return stuck(from, to) ? from : stuck(to, from) ? to : undefined
+}
+
+/**
+ * Gives a slot a skill. One that is not there gets it with no place: it is not
+ * shown on the layout (decision 0095, rows 14 and 17).
+ */
+export function setSkill(slots: LayoutSlots, name: string, skill: string): LayoutSlots {
+  if (hasSlot(slots, name)) {
+    return withUsedTexts(changeSlot(slots, name, (slot) => [{ ...slot, skill }]))
+  }
+  const kind = kindOf(name)
+  return { ...slots, [kind]: [...slots[kind], { slot: slotNumber(name), skill }] }
+}
+
+const hasSlot = (slots: LayoutSlots, name: string) =>
+  slots[kindOf(name)].some(({ slot }) => slot === slotNumber(name))
+
+/** Puts a slot on the layout at a saved position: with its skill, or with none when it is not there. */
+export function showSlot(slots: LayoutSlots, name: string, { dx, dy }: IconPosition): LayoutSlots {
+  if (hasSlot(slots, name)) return moveSlots(slots, [{ name, to: { dx, dy } }])
+  const kind = kindOf(name)
+  return { ...slots, [kind]: [...slots[kind], { slot: slotNumber(name), skill: null, dx, dy }] }
+}
+
+/** How far from the middle a free place is looked for, in grid steps: more than 40 icons can fill. */
+const REACH = 24
+
+/**
+ * The saved position on the grid nearest to the middle of the view where an
+ * icon overlaps no other: inside the view when there is one (decision 0095,
+ * row 16).
+ */
+export function freePlace(
+  slots: readonly IconPosition[],
+  view: MiniatureView,
+  spacing: Spacing,
+): IconPosition {
+  const middle = {
+    dx: view.x + view.width / 2 - ICON / 2,
+    dy: view.y + view.height / 2 - ICON / 2,
+  }
+  const from = savedAt(middle, spacing, true)
+  const taken = slots.map((slot) => drawnAt(slot, spacing))
+  const steps = (size: number) => Math.max(REACH, Math.ceil(size / 2 / GRID))
+  const down = steps(view.height)
+  const across = steps(view.width)
+  let best: { at: IconPosition; inside: boolean; far: number } | undefined
+  for (let row = -down; row <= down; row++) {
+    for (let column = -across; column <= across; column++) {
+      const at = { dx: from.dx + column * GRID, dy: from.dy + row * GRID }
+      const drawn = drawnAt(at, spacing)
+      const inside = isInView(drawn, view)
+      const far = Math.hypot(drawn.dx - middle.dx, drawn.dy - middle.dy)
+      if (best && (best.inside === inside ? far >= best.far : best.inside)) continue
+      const overlaps = taken.some(
+        (one) => Math.abs(one.dx - drawn.dx) < ICON && Math.abs(one.dy - drawn.dy) < ICON,
+      )
+      if (!overlaps) best = { at, inside, far }
+    }
+  }
+  return best?.at ?? from
+}
+
+/**
+ * Sets the key of a quick slot, or none, also of one that is not on the
+ * layout. The key is the slot's, not its skill's. Another slot that had it is left with none (decision 0037).
  */
 export function setKey(slots: LayoutSlots, name: string, key: SlotKey | undefined): LayoutSlots {
   const { keys: before = {}, ...others } = slots
@@ -206,7 +327,8 @@ export type Duplicate = { skill: string; slots: readonly string[] }
 
 /**
  * The skills in two or more cooldown slots (decision 0020, point 4). A
- * quickslot never counts, nor does a slot with no skill.
+ * quickslot never counts, nor does a slot with no skill. One that is not shown
+ * on the layout does (decision 0095, row 19).
  */
 export function duplicates(slots: LayoutSlots): Duplicate[] {
   const bySkill = new Map<string, number[]>()

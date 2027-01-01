@@ -12,9 +12,11 @@ What it reads:
                                              planner's skill numbers
     docs/research/skill-classes.json         every skill's classes, ranks
                                              (top) and versions (base)
-    docs/research/<class-spec>/combos.json   where there is one: the skill
-                                             numbers (no), the names, and
-                                             note_no
+    docs/research/<class-spec>/footage-combos.json
+                                             where there is one: the skill
+                                             numbers (no) and the names
+    docs/research/<class-spec>/skill-texts.json
+                                             beside it: note_no
     the folders of docs/research             a class and spec is a folder
                                              named <class>-<spec>, such as
                                              dark-knight-succession
@@ -23,14 +25,14 @@ How it decides:
     Which skills a class and spec has: the rows the combo builder lists
     for it (specs/app-screens.md, "Which skills a class and spec has";
     the same steps as classSkills in src/data/skillVersions.ts), and every
-    skill with a number in its combos.json. A part of a skill (of) is not
+    skill with a number in its footage-combos.json. A part of a skill (of) is not
     a skill here: it has the add-ons of its skill.
 
     A skill's planner number is the first of these that is in addon_tiers:
       1. its own number;
       2. a lower rank of it (top), lowest number first;
       3. the skills in its base, each followed by its lower ranks;
-      4. its note_no in combos.json;
+      4. its note_no in skill-texts.json;
       5. for a Prime that the Witch and the Wizard have under a number each,
          his (`twins` of skill-versions.json).
     When one step finds several planner numbers of one tier, the first is
@@ -38,7 +40,7 @@ How it decides:
     out and printed, never guessed, unless SETTLED names its planner
     number from a reading in the game.
 
-    name: with a combos.json, the name there of the skill that has one of
+    name: with a footage-combos.json, the name there of the skill that has one of
     the numbers, else of the skill there with the same name once "Prime:",
     "Succession:", "Absolute:" and the rank are taken off. Otherwise the
     whole name in skill-classes.json, as the app shows it, of the version
@@ -64,7 +66,7 @@ import re
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 RESEARCH = os.path.join(ROOT, 'docs', 'research')
 OUT = os.path.join(RESEARCH, 'damage', 'addon-skills.json')
-SOURCE = 'computed: scripts/research/addon_skills.py, from parameters.json (S56), skill-classes.json and combos.json'
+SOURCE = 'computed: scripts/research/addon_skills.py, from parameters.json (S56), skill-classes.json, footage-combos.json and skill-texts.json'
 SPECS = ('Succession', 'Awakening', 'Ascension', 'Talent')
 PRIME = ('Prime:', 'Succession:')
 ABSOLUTE = 'Absolute:'
@@ -168,11 +170,12 @@ def built():
                 continue
             listed = {e['no']: None for e in class_skills(table, name, spec)}
             codes = {}
-            if os.path.isfile(os.path.join(RESEARCH, folder, 'combos.json')):
-                codes = {code: s for code, s in _load(folder, 'combos.json')['skills'].items() if 'of' not in s}
+            if os.path.isfile(os.path.join(RESEARCH, folder, 'footage-combos.json')):
+                codes = {code: s for code, s in _load(folder, 'footage-combos.json')['skills'].items() if 'of' not in s}
+                texts = _load(folder, 'skill-texts.json')['skills']
                 for s in codes.values():
                     if 'no' in s:
-                        listed[s['no']] = s.get('note_no')
+                        listed[s['no']] = texts.get(str(s['no']), {}).get('note_no')
             found, none = {}, []
             for no, note_no in listed.items():
                 hits = next((h for h in ([x for x in step if x in tier] for step in steps(no, note_no, twins.get(name, {}).get(no))) if h), None)

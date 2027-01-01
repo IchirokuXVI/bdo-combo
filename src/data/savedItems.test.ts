@@ -68,7 +68,7 @@ test('only a note the user wrote is a text the game may not show properly', () =
 })
 
 test('a saved combo has the figures of its class and spec, with the parameters', () => {
-  // dps-method.md, "Succession Ninja": C1 at the default stats is 93287 %/s and
+  // dps-method.md, "Succession Ninja": C1 at the default stats is 93855 %/s and
   // works up to 46%, with the 13% of Succession Ninja's passives in it.
   const { seq } = findCombo('ninja-succession', 'C1')!.entry
   const record = saveBuilt(
@@ -77,6 +77,6 @@ test('a saved combo has the figures of its class and spec, with the parameters',
     { now: new Date('2026-12-24T10:00:00.000Z'), newId: () => 'my-c1' },
   )
   const page = savedPageData([record], record.id, undefined, undefined, defaultParameters())!
-  expect(Math.round(page.combo!.figures.dps!)).toBe(93287)
+  expect(Math.round(page.combo!.figures.dps!)).toBe(93855)
   expect(page.combo!.figures.attackSpeed).toBe('Up to 46%')
 })

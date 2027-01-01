@@ -7,6 +7,7 @@ import {
   passivesOf,
   sourceData,
   type MethodData,
+  type Blow,
   type MethodSource,
   type SourceEffect,
   type Use,
@@ -29,6 +30,7 @@ import type {
 import { landingHits, specFolder } from './gameSkills.ts'
 import { routeTime } from './gameTimes.ts'
 import type { ComboSource } from './researchData.ts'
+import type { Way } from './seq.ts'
 import { BUFFS, type Gives } from './skillData.ts'
 
 /**
@@ -89,6 +91,8 @@ type Played = {
    * them together do, whatever line each has in the files.
    */
   together?: number
+  /** Which of the two ways of the start it is; none when it has one. */
+  way?: Way
   /** How many attacks the other way of playing the start has. */
   other?: number
   /** How many attacks have landed after each group of them. */
@@ -347,7 +351,10 @@ export function gameSource(file: GameSkillsFile, learned: readonly string[] = []
       onHit: byTooltip(skill) ? new Set() : onHit,
       together,
       groups: groupsOf(route.pieces),
-      ...(also && { also: { ...also, other: hits.length } }),
+      ...(also && {
+        way: route.held ? 'held' : 'plain',
+        also: { ...also, other: hits.length, way: route.held ? 'plain' : 'held' },
+      }),
     }
   }
   /**
@@ -370,6 +377,26 @@ export function gameSource(file: GameSkillsFile, learned: readonly string[] = []
       return cut ? routeTime(one.route.pieces, attackSpeed, cut) : Infinity
     }
     return timeOf(also) < timeOf(line) ? also : line
+  }
+  /**
+   * The route of a use that lands `hits` before `next`, and that number when the route can land it.
+   * With `way` only that way will do: one the data no longer has, or that lands another number,
+   * plays as if nothing was asked.
+   */
+  const leaving = (
+    number: string,
+    from: string | undefined,
+    next: string,
+    hits?: number,
+    way?: Way,
+  ): { line?: Played; hits?: number } => {
+    if (hits === undefined || !way) return { line: routeInto(number, from, next, hits), hits }
+    const line = routeOf(number, from)
+    const asked = [line, line?.also].find((one) => one?.way === way)
+    const cuts = asked?.route.cuts[next]
+    return asked && cuts && !byTooltip(skills[number]) && waysOut(number, asked, cuts).some((one) => one[3] === hits)
+      ? { line: asked, hits }
+      : { line: routeInto(number, from, next) }
   }
 
   /** The effects a buff list gives, by the place of each buff. */
@@ -473,6 +500,64 @@ export function gameSource(file: GameSkillsFile, learned: readonly string[] = []
     return waysOut(number, line.also, cuts).flatMap((way) => (way[3] === usual ? [] : [way[3]]))
   }
 
+  /** Whether the damage of each attack is known, and not only that of all of them together. */
+  const eachKnown = (skill: GameSkill, line: Played) =>
+    !byTooltip(skill) &&
+    !skill.hits_check?.startsWith('NO') &&
+    (line.together === undefined || line.together === sum(line.hits.map(({ damage }) => damage)))
+
+  /**
+   * The moments at which a use lands attacks, its own and those a passive adds, each with the damage that comes
+   * with it. What the class's mechanic adds lands spread over the own attacks (decision 0080).
+   */
+  const blowsOf = (
+    number: string,
+    line: Played,
+    landed: readonly Landed[],
+    added: Played['added'],
+    byHits: ReadonlyMap<string, readonly number[]>,
+    next: string | undefined,
+  ): Blow[] => {
+    const attacks = [...landed.map((hit, n) => ({ ...hit, n })), ...added.map((hit) => ({ ...hit, n: undefined }))].sort(
+      (a, b) => a.piece - b.piece || a.frame - b.frame,
+    )
+    const strong = strengthOf(mechanics, number, line.start)
+    const damages = line.hits.map(({ damage }) => damage)
+    const blows: Blow[] = []
+    /** All that has landed by then: the own damage, the number of own attacks, and what is always added. */
+    let before = { own: 0, landed: 0, more: 0 }
+    for (let i = 0; i < attacks.length; ) {
+      const { piece, frame } = attacks[i]
+      let { own, landed: count } = before
+      const gives: string[] = []
+      for (; i < attacks.length && attacks[i].piece === piece && attacks[i].frame === frame; i++) {
+        const { damage, n } = attacks[i]
+        own += damage * strong
+        if (n === undefined) continue
+        count += 1
+        for (const [code, places] of byHits) if (places.includes(n)) gives.push(code)
+      }
+      const then = before
+      const now = { own, landed: count, more: count > 0 ? addedBy(number, line.start, count, line.hits.length, next) : 0 }
+      blows.push({
+        at: (attackSpeed) => routeTime(line.route.pieces, attackSpeed, [piece, frame, '', 0]),
+        base: now.own + now.more - then.own - then.more,
+        ...(changed.has(number) && {
+          under: (up) => {
+            const sofar = partsWith(number, line.start, { ...then, damages }, up)
+            return partsWith(number, line.start, { ...now, damages }, up).map(({ base, crit }, part) => ({
+              base: base - sofar[part].base,
+              crit,
+            }))
+          },
+        }),
+        gives,
+      })
+      before = now
+    }
+    return blows
+  }
+
   /** One use: its route, left by a way out of `cuts` into `next`, or played to its end with none. */
   const ending = (
     number: string,
@@ -514,11 +599,24 @@ export function gameSource(file: GameSkillsFile, learned: readonly string[] = []
     const first = firstOf(landed[0], added[0])
     const given = new Set(landed.flatMap(({ buffs }) => buffs))
     const hit = byTooltip(skill) ? whole && base > 0 : landed.length > 0
-    const applies = buffEffects(number).flatMap((effect, place) =>
-      effect && (skill.buffs?.[place].on_hit ? hit : line.onHit.has(place) ? given.has(place) : true)
-        ? [effect.code]
-        : [],
-    )
+    const applies: string[] = []
+    /** The codes that no hit has to give, and those that hits do, with the places of these hits in `landed`. */
+    const fromStart = new Set<string>()
+    const byHits = new Map<string, number[]>()
+    for (const [place, effect] of buffEffects(number).entries()) {
+      if (!effect) continue
+      const { on_hit: any, unsure } = skill.buffs[place]
+      if (!(any ? hit : line.onHit.has(place) ? given.has(place) : true)) continue
+      applies.push(effect.code)
+      if (byTooltip(skill) || unsure) continue
+      if (!any && !line.onHit.has(place)) fromStart.add(effect.code)
+      else {
+        const giving = landed.flatMap(({ buffs }, n) => (any || buffs.includes(place) ? [n] : []))
+        byHits.set(effect.code, [...(byHits.get(effect.code) ?? []), ...giving].sort((a, b) => a - b))
+      }
+    }
+    const timeOf = ({ piece, frame }: { piece: number; frame: number }, attackSpeed: number) =>
+      routeTime(line.route.pieces, attackSpeed, [piece, frame, '', 0])
     return {
       frames: (attackSpeed) => Math.max(least, routeTime(line.route.pieces, attackSpeed, cut)),
       base,
@@ -527,6 +625,17 @@ export function gameSource(file: GameSkillsFile, learned: readonly string[] = []
       }),
       ...((changed.has(number) || givesByStart.has(number)) && { start: line.start }),
       applies: [...new Set(applies)],
+      fromStart,
+      given: new Map(
+        [...byHits].map(([code, places]) => [
+          code,
+          {
+            first: (attackSpeed: number) => timeOf(landed[places[0]], attackSpeed),
+            last: (attackSpeed: number) => timeOf(landed[places.at(-1)!], attackSpeed),
+          },
+        ]),
+      ),
+      ...(landed.length > 0 && eachKnown(skill, line) && { blows: () => blowsOf(number, line, landed, added, byHits, next) }),
       // 0070, point 1: where the pieces do not say when the attacks land, with the use when it counts their damage.
       firstHit: byTooltip(skill)
         ? base > 0
@@ -659,8 +768,8 @@ export function gameSource(file: GameSkillsFile, learned: readonly string[] = []
     mechanics,
     notCounted: (numbers) => leftOutOf(folder, numbers),
     leftOut: (number, style) => skills[number]?.not_in?.includes(style) ?? false,
-    before: (number, from, next, hits) => {
-      const line = routeInto(number, from, next, hits)
+    before: (number, from, next, asked, way) => {
+      const { line, hits } = leaving(number, from, next, asked, way)
       const cuts = line?.route.cuts[next]
       return cuts && wayOut(cuts) ? ending(number, line, cuts, hits, next) : undefined
     },
@@ -685,8 +794,10 @@ export function gameSource(file: GameSkillsFile, learned: readonly string[] = []
       return cuts && ending(number, line, cuts)?.frames(attackSpeed)
     },
     shorterBefore: () => undefined,
-    link: (number, from, next, hits) => {
-      const line = routeInto(number, from, next, hits)
+    wayOf: (number, from, next, hits) => routeInto(number, from, next, hits)?.way,
+    allows: (number, from, next, hits, way) => leaving(number, from, next, hits, way).hits !== undefined,
+    link: (number, from, next, asked, way) => {
+      const { line, hits } = leaving(number, from, next, asked, way)
       const cuts = line?.route.cuts[next]
       const early =
         line && cuts && hits !== undefined

@@ -15,7 +15,7 @@ Rules for writing and maintaining specs are in [`../AGENTS.md`](../AGENTS.md).
 | [class-mechanics.md](class-mechanics.md) | How what each class builds up, uses or switches counts in a combo, class by class, the exceptions that hold in one style only (Ghost Step in Low APM), and what the shared system must do. Not built | draft |
 | [ninja-succession-timings.md](ninja-succession-timings.md) | Succession Ninja skill times and link rules used to build combos | accepted |
 | [ninja-succession-strings.md](ninja-succession-strings.md) | Succession Ninja strings, openers (with the every-buff openers OP4 to OP6) and the community combo C1 | draft |
-| [research-data-files.md](research-data-files.md) | Shape of combos.json, skills.json, layouts.json, skill-classes.json, overrides.json, game-skills.json, skill-tooltips.json (`proposed`, decision 0044) and saved layout designs (version 2) | accepted |
+| [research-data-files.md](research-data-files.md) | Shape of combos.json, footage-combos.json, skill-texts.json, skills.json, layouts.json, skill-classes.json, overrides.json, game-skills.json, skill-tooltips.json (`proposed`, decision 0044) and saved layout designs (version 2) | accepted |
 | [applying-a-layout.md](applying-a-layout.md) | How a layout is put into the game's settings files and how a character's quick slot keys are read: what is written where, the checks, what is unverified | draft |
 | [saved-data.md](saved-data.md) | Shape of saved combos, layouts, links and characters, how the class and spec of a character are found, and the rules to read, change and compare them | draft |
 
@@ -123,5 +123,7 @@ Research findings are not specs. They live in
 | [0095](decisions/0095-several-slots-and-any-slot.md) | Several slots of a layout are selected and moved together; a skill can be moved to any slot number, and set in a slot that is not on the layout | accepted |
 | [0096](decisions/0096-the-library-shows-all-classes.md) | The Library starts on all classes, and the app's name in the navbar opens it (changes 0069, points 2 and 4) | accepted |
 | [0097](decisions/0097-skill-inputs-are-a-choice.md) | Showing the skill inputs in the game is a choice of its own when a layout is applied, and the dialog says "Update" in place of "Overwrite" | accepted |
+| [0098](decisions/0098-version-2-of-saved-items.md) | Version 2 of saved items, with what version 1 cannot tell later, and how transformers run from then on; no Ninja codes in the app (changes 0071, point 2) | accepted |
+| [0099](decisions/0099-a-skill-gains-from-its-own-buffs.md) | A skill gains from its own buffs: every hit from one the use gives, the later hits from one a hit gives (changes 0059, 0060 and 0070) | accepted |
 
 Template: [decisions/TEMPLATE.md](decisions/TEMPLATE.md)

@@ -28,7 +28,11 @@ can be found.
 A skill with a "Succession: ..." version the game shows in its place (its
 `versions` in skill-versions.json) has, in a Succession file, the tooltip of
 that version under its own number and name (decision 0089). The version's
-number is among its `ranks` there.
+number is among its `ranks` there. `quickslot` is read from both pages:
+the skill's own number is the one written into a slot, and the version's page
+often leaves the line out because it starts by itself ("Auto-activated with
+Ninjutsu: Concealment"). `input` of such a version is that of the skill's own
+page, as the version's page names only keys for later.
 
 Run, from any folder (standard library only):
     python -B scripts/research/class_skill_data.py --only Ninja,Kunoichi
@@ -79,6 +83,11 @@ KEY_WORDS = {'SHIFT': 'Shift', 'SPACE': 'Space', 'TAB': 'Tab', 'CTRL': 'Ctrl', '
              '\u2191': 'W', '\u2193': 'S', '\u2190': 'A', '\u2192': 'D'}
 KEY = re.compile(r'(?<![A-Za-z])(SHIFT|SPACE|TAB|CTRL|ALT|LMB|RMB|[A-Z]|[\u2190-\u2193])(?![A-Za-z\'])')
 QUICK_SLOT = re.compile(r'^Can be (?:added to|used via) a Quick Slot')
+# The first command line of a version that starts by itself with its skill.
+BY_ITSELF = re.compile(r'^(?:After Succession, )?(?:Auto-activated|Automatically activates)\b')
+# "A + RMB or D + RMB", "A or D + RMB", and both with D first, at the start of an input.
+EITHER_SIDE = re.compile(r'^(?=A\b.* or D\b|D\b.* or A\b)[AD](?: \+ (\w+))? or [AD] \+ ((?(1)\1|\w+))\b')
+WEAPON_IN_HAND = re.compile(r'(?<=^RMB) (?:with your kunai equipped|after equipping a shuriken)$')
 COOLDOWN = re.compile(r'^(?:(\d+)m)? ?(?:(\d+(?:\.\d+)?)s)?$')
 CRIT = re.compile(r'^Critical Hit Rate \+(\d+(?:\.\d+)?)%(?: \(PvE only\))?$')
 PROTECTION_WORDS = (('Super Armor', 'super armor'), ('Forward Guard', 'forward guard'),
@@ -113,6 +122,12 @@ def convert_keys(line):
     return KEY.sub(lambda m: KEY_WORDS.get(m.group(1), m.group(1)), line)
 
 
+def short_form(line):
+    """The input as the specs write it: 'A + RMB or D + RMB' and 'D or A + RMB'
+    are 'A/D + RMB'; the words on having the kunai or a shuriken in hand go."""
+    return WEAPON_IN_HAND.sub('', EITHER_SIDE.sub(r'A/D + \2', line))
+
+
 def input_of(command):
     """The usual input: the first command line that names a key (not one
     that starts with "Can be"), in the
@@ -124,10 +139,28 @@ def input_of(command):
         if KEY.search(line):
             if line.endswith(' or') and i + 1 < len(command):  # "← + SPACE or" / "→ + SPACE"
                 line += ' ' + command[i + 1]
-            return convert_keys(line)
-    if any(QUICK_SLOT.match(line) for line in command):
+            return short_form(convert_keys(line))
+    if fits_quick_slot({'command': command}):
         return 'quick slot'
     return None
+
+
+def fits_quick_slot(tip):
+    return any(QUICK_SLOT.match(line) for line in tip.get('command', []))
+
+
+def starts_by_itself(tip):
+    return bool(BY_ITSELF.match((tip.get('command') or [''])[0]))
+
+
+def with_input(entry, usual):
+    """The entry with this `input`, in its usual place: after `command`."""
+    out = {}
+    for field, value in entry.items():
+        out[field] = value
+        if field == 'command':
+            out['input'] = usual
+    return out
 
 
 def protection(line):
@@ -157,7 +190,7 @@ def entry_of(tip, ranks, icon):
     usual = input_of(command)
     if usual:
         e['input'] = usual
-    e['quickslot'] = any(QUICK_SLOT.match(line) for line in command)
+    e['quickslot'] = fits_quick_slot(tip)
     damage = {d['text']: d for d in tip.get('damage', [])}
     pvp = set(tip.get('pvp', []))
     other = False
@@ -290,7 +323,15 @@ def build_class(cls, specs, table, tips, lists, date, partial):
             if stem and icons.setdefault(stem, source) != source:
                 sys.exit('two icons named %s' % stem)
             lower = [n for n in sorted(ranks.get(s['no'], [])) if spec == 'Succession' or n not in succession]
-            skills[str(s['no'])] = entry_of(dict(tip, name=tips[s['no']]['name']) if shown != s['no'] else tip, lower, stem)
+            own = tips[s['no']] if shown != s['no'] else tip
+            entry = entry_of(dict(tip, name=own['name']), lower, stem)
+            if own is not tip and starts_by_itself(tip):
+                usual = None if starts_by_itself(own) else input_of(own.get('command', []))
+                entry.pop('input', None)
+                if usual:
+                    entry = with_input(entry, usual)
+            entry['quickslot'] = entry['quickslot'] or fits_quick_slot(own)
+            skills[str(s['no'])] = entry
             dates.append(date(shown))
         checked = max(dates) if dates else None
         data = {'checked': checked, 'region': REGION, 'patch': 'live as of %s' % checked,

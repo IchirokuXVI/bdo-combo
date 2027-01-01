@@ -133,7 +133,7 @@ Notes: whether the formula's order is the order of play is `unverified`.
 
 ## B1: Elmermol DPS combo
 
-Skill order: entry `B1` in [`combos.json`](combos.json).
+Skill order: entry `B1` in [`footage-combos.json`](footage-combos.json).
 
 Sources: S06 (video description, published 2026-01-22; the video has no
 captions, so there is no transcript) and S02 (Class Hub
@@ -196,7 +196,7 @@ Notes and unverified values:
 
 ## B2: Leistar main damage combo
 
-Skill order: entry `B2` in [`combos.json`](combos.json).
+Skill order: entry `B2` in [`footage-combos.json`](footage-combos.json).
 
 Source: S12 (video published 2026-10-06; description and auto-generated
 transcript read, footage not watched). The author says the combo is copied
@@ -275,7 +275,7 @@ Notes and unverified values:
 
 ## B3: AdoSGames loop combo
 
-Skill order: entry `B3` in [`combos.json`](combos.json).
+Skill order: entry `B3` in [`footage-combos.json`](footage-combos.json).
 
 Source: S14 (Spanish video guide published 2026-05-29; description,
 auto-generated transcript and footage read). The combo is written on screen
@@ -384,7 +384,7 @@ partly covered by the on-screen text and was not scanned.
 
 ## B4: Recknin low-APM loop
 
-Skill order: entry `B4` in [`combos.json`](combos.json).
+Skill order: entry `B4` in [`footage-combos.json`](footage-combos.json).
 
 Source: S16 (video published 2026-03-26; description, auto-generated
 transcript and footage read). The author's aim is a combo that is easy on

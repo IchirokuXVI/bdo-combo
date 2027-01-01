@@ -38,8 +38,9 @@ describe('a class from the game\'s files', () => {
     //     + 31.2 x 2, the last piece not changed by attack speed        121.970
     //   duration = 324.912 / 60                                         = 5.415 s
     // Damage, every skill with a critical chance of 100%, x 2.795:
-    //   5493: 6955 x 2 x 2.795                                          = 38878.45
-    //   5673: 8576 x 2 x 2.795 x 265 / 245 (All AP +20)                 = 51853.30
+    //   5493: 6955 x 2 x 2.795 x 265 / 245 (its own All AP +20, with the use) = 42052.20
+    //   5673: 8576 x 2.795 x (265 + 285) / 245 (its first hit gives monster
+    //     DP -20, which only the second gains from)                     = 53810.03
     //   5679: 9502 x 2 x 2.795 x 285 / 245 (and monster DP -20)         = 61788.21
     //   5666: 7218 x 2 x 2.795 x 285 / 245                              = 46936.15
     const result = scoreCombo(own('5493 5673 5679 5666'), data(hashashinFile, 'hashashin-succession'))
@@ -50,8 +51,8 @@ describe('a class from the game\'s files', () => {
       '2.033',
     ])
     expect(result.duration).toBeCloseTo(5.415, 3)
-    expect(result.damage).toBeCloseTo(199456.11, 1)
-    expect(Math.round(result.dps!)).toBe(36833)
+    expect(result.damage).toBeCloseTo(204586.58, 1)
+    expect(Math.round(result.dps!)).toBe(37780)
   })
 
   it('gives a first step cut short at once a DPS of 0', () => {
@@ -63,15 +64,14 @@ describe('a class from the game\'s files', () => {
   it('climbs a stacking passive with each skill that sets it off', () => {
     // dps-method.md, "A passive that stacks". Guardian Awakening:
     // Dragon's Calling gives critical rate +5% a stack for 20 s; Scalding
-    // Thorn (5180) and Infernal Steps (5168) give 2 stacks each, and a skill
-    // does not gain from the stacks of its own use.
-    //   5180, 0 stacks: 4599 x 2 x (1 + 1.795 x 0.63)        = 19599.56
-    //   5168, 2 stacks, its own critical +50%, key held, 6 hits: 1847 x 6 x 2.795 = 30974.19
-    //   5123, 4 stacks, key held, 3 hits: 1548 x 3 x (1 + 1.795 x (0.63 + 0.20)) = 11562.86
+    // Thorn (5180) and Infernal Steps (5168) give 2 stacks each, with the use.
+    //   5180, 2 stacks: 4599 x 2 x (1 + 1.795 x (0.63 + 0.10)) = 21250.60
+    //   5168, 4 stacks, its own critical +50%, key held, 6 hits: 1847 x 6 x 2.795 = 30974.19
+    //   5123 gives 1: 5 stacks, key held, 3 hits: 1548 x 3 x (1 + 1.795 x (0.63 + 0.25)) = 11979.66
     const result = scoreCombo(own('5180 5168 5123'), data(guardianFile, 'guardian-awakening'))
-    expect(result.steps[0].damage).toBeCloseTo(19599.56, 2)
+    expect(result.steps[0].damage).toBeCloseTo(21250.60, 2)
     expect(result.steps[1].damage).toBeCloseTo(30974.19, 2)
-    expect(result.steps[2].damage).toBeCloseTo(11562.86, 2)
+    expect(result.steps[2].damage).toBeCloseTo(11979.66, 2)
   })
 
   it('counts an always-on passive of casting speed as attack speed', () => {
@@ -124,10 +124,11 @@ describe('a class from the game\'s files', () => {
   it('goes on without a skill the game plays by itself with another', () => {
     // Musa: Carver: Typhoon (1278) comes with Prime: Carver, "3030% x2" and
     // critical +50%, so it is no step. The first Carver has its 2 hits of 3196%
-    // (class-mechanics.md, "Musa Succession"): (2 x 3030 + 2 x 3196) x 2.795 = 34803.34.
+    // (class-mechanics.md, "Musa Succession"), one with each of its own. The
+    // first gives monster DP -20: (3030 + 3196) x 2.795 x (1 + 265 / 245) = 36223.88.
     const result = scoreCombo(own('4756 1278'), data(musaFile, 'musa-succession'))
     expect(result.break).toBeUndefined()
-    expect(result.damage).toBeCloseTo(34803.34, 3)
+    expect(result.damage).toBeCloseTo(36223.88, 2)
     // Nor can a combo be made of it.
     expect(gameSource(musaFile as unknown as GameSkillsFile).hasTime('1278')).toBe(false)
   })
@@ -233,6 +234,39 @@ describe('the attack speed of the class buff (decision 0072)', () => {
   })
 })
 
+describe('what a skill gains from its own buffs (decision 0099)', () => {
+  const kunoichi = data(kunoichiSuccessionFile, 'kunoichi-succession')
+  // dps-method.md, "A skill's own buffs": Prime: Shadow Explosion (4662), 3 hits
+  // of 7030%, critical +100%; each gives monster DP -20 for 5 s. 245 net AP.
+  const hit = 7030 * 2.795
+
+  it('counts a buff for the hits after the one that gives it, and not for that hit', () => {
+    const [step] = scoreCombo(own('4662'), kunoichi).steps
+    expect(step.damage).toBeCloseTo(hit * (1 + 265 / 245 + 265 / 245), 2)
+  })
+
+  it('counts the higher of its own buff and one that is up, and not both', () => {
+    // Ninjutsu: Ankle Splitter (4031) gives monster DP -15 for 10 s.
+    const [, step] = scoreCombo(own('4031 4662'), kunoichi).steps
+    expect(step.damage).toBeCloseTo((hit * (260 + 265 + 265)) / 245, 2)
+  })
+
+  it('starts the buff again with each hit that gives it', () => {
+    // Its hits land 9 file frames apart: the buff starts with the first, and lasts 5 s from the last.
+    const [step] = scoreCombo(own('4662'), kunoichi).steps
+    const { times } = step.hits!
+    const buff = step.applies!.find(({ code }) => code === 'monster_dp:-20:5')!
+    expect(buff.after).toBeCloseTo(times[0], 9)
+    expect(buff.renewed).toBeCloseTo(times[2] - times[0], 9)
+    expect(buff.seconds).toBeCloseTo(5, 9)
+  })
+
+  it('takes the gain of its own hits away with the buff', () => {
+    const adds = buffAdds(own('4662'), kunoichi, {}, { step: 0, code: 'monster_dp:-20:5' })!
+    expect(adds.damage).toBeCloseTo((2 * hit * 20) / 245, 2)
+  })
+})
+
 describe('what a buff counts for (decision 0070)', () => {
   /** Back attack damage +5% on a skill, for some seconds. */
   const back = (skill: string, seconds: number): SkillAddOn => ({
@@ -252,18 +286,19 @@ describe('what a buff counts for (decision 0070)', () => {
 
   it('gives no add-on of a skill that is left before its first hit', () => {
     // Prime: Nocturne's only way out into Prime: Pervasive Darkness is at frame 0.
-    const result = scoreCombo(own('4811 4810'), data(darkKnightFile, 'dark-knight-succession'), {
-      addOns: [back('4811', 10)],
-    })
-    expect(result.steps[1].gain).toBe(0)
+    const darkKnight = data(darkKnightFile, 'dark-knight-succession')
+    const [, plain] = scoreCombo(own('4811 4810'), darkKnight).steps
+    const [, given] = scoreCombo(own('4811 4810'), darkKnight, { addOns: [back('4811', 10)] }).steps
+    expect(given.damage).toBe(plain.damage)
   })
 
   it('starts an add-on with the first hit of its skill, for its seconds', () => {
     // 1 s from 2.139 s: up until 3.139 s, so for 5673 and 5679 and not for 5666.
+    // Of the two equal hits of 5493 only the second comes after it.
     const plain = scoreCombo(four, hashashin).steps
     const { steps } = scoreCombo(four, hashashin, { addOns: [back('5493', 1)] })
     const gains = steps.map((step, i) => step.damage! / plain[i].damage! - 1)
-    for (const [i, expected] of [0, gain, gain, 0].entries()) expect(gains[i]).toBeCloseTo(expected, 9)
+    for (const [i, expected] of [gain / 2, gain, gain, 0].entries()) expect(gains[i]).toBeCloseTo(expected, 9)
   })
 
   it('counts all special attack damage of a skill in critical and back attacks', () => {
@@ -271,19 +306,21 @@ describe('what a buff counts for (decision 0070)', () => {
     // (8789) always hits critically (+50% and 63%). The example player: critical
     // damage 279.5%, 75% of the hits from behind at +27%.
     //   (2.815 / 2.795) x (1 + 0.75 x 0.79) / (1 + 0.75 x 0.77) = 1.016732
+    // Blaze also sets off All AP +22 for itself (Elements: Generate): x 267 / 245 = 1.108031.
     const options = methodOptions(examplePlayer('dosa-awakening'), { folder: 'dosa-awakening', skills: {} })
     const result = scoreCombo(own('8777 8789'), data(dosaFile, 'dosa-awakening'), options)
-    expect(result.steps[1].gain).toBeCloseTo(0.016732, 6)
+    expect(result.steps[1].gain).toBeCloseTo(0.108031, 6)
   })
 
   it('counts a buff renewed early only from when the old one would have ended', () => {
     // 5493 gives it from 2.139 to 3.139 s, 5673 from its own first hit on. Both
-    // cover 5679, which counts for neither: 5493 adds what 5673 gains, and
-    // 5673 what 5666 gains (their damage in the worked example).
+    // cover the second hit of 5673 and 5679, which count for neither. 5493 adds
+    // what its own second hit and the first of 5673 gain, and 5673 what 5666
+    // gains (their damage in the worked example).
     const options = { addOns: [back('5493', 1), back('5673', 10)] }
     const adds = (step: number) =>
       buffAdds(four, hashashin, options, { step, code: 'addon:back_damage' })!.damage
-    expect(adds(0)).toBeCloseTo(51853.3 * gain, 1)
+    expect(adds(0)).toBeCloseTo((42052.2 / 2 + (8576 * 2.795 * 265) / 245) * gain, 1)
     expect(adds(1)).toBeCloseTo(46936.15 * gain, 1)
   })
 })

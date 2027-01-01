@@ -13,10 +13,12 @@ describe('importing the keys of a character', () => {
     expect(importKeys(layout, { 6: { keyCode: 112 } }).keys).toEqual({ 6: { keyCode: 112 } })
   })
 
-  test('gives no key to a quick slot that is not on the layout', () => {
-    const layout = { cd: [], qs: [slot(1)] }
-    const character = { 1: { keyCode: 49 }, 2: { keyCode: 50 } }
-    expect(importKeys(layout, character).keys).toEqual({ 1: { keyCode: 49 } })
+  test('gives a key also to a quick slot that is not on the layout, after those that are', () => {
+    const one = { keyCode: 49 }
+    const two = { keyCode: 50 }
+    // The character has 1 on quick slots 1 and 3; only 3 is on the layout (decision 0095, row 13).
+    const layout = { cd: [], qs: [slot(3)] }
+    expect(importKeys(layout, { 1: one, 2: two, 3: one }).keys).toEqual({ 2: two, 3: one })
   })
 
   test('leaves out a key a quick slot cannot have', () => {

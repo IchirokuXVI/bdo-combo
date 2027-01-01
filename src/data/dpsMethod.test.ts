@@ -3,7 +3,7 @@
 // (worked out by scripts/research/dps_method.py) or hand calculations, never
 // the code's own output.
 import { describe, expect, test } from 'vitest'
-import combosFile from '../../docs/research/ninja-succession/combos.json'
+import combosFile from '../../docs/research/ninja-succession/footage-combos.json'
 import {
   attackSpeeds,
   methodData,

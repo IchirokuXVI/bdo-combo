@@ -2,7 +2,7 @@
 // (decision 0014, point 3). No browser and no component. The rules:
 // specs/app-screens.md, "Import my keybinds". Nothing here writes a file.
 import { checkCharacterFile, readQuickSlotKeys } from './characterFile.ts'
-import { slotName, type LayoutSlots } from './layoutEditing.ts'
+import { SLOTS_OF_EACH_KIND, slotName, type LayoutSlots } from './layoutEditing.ts'
 import { canBeSet, keyLabel, sameKey, type SlotKey, type SlotKeys } from './quickSlotKeys.ts'
 
 /** The quick slot keys of a character, or why they cannot be read. */
@@ -20,7 +20,7 @@ export function fileKeys(characterFile: string): KeysRead {
   return { refused: problem?.text ?? 'The ShortcutKey block is not in a form the app knows.' }
 }
 
-/** One quick slot of the layout in the import: its key now, and after. */
+/** One quick slot in the import: its key now, and after. */
 export type ImportRow = {
   /** The quick slot, 1 to 20. */
   slot: number
@@ -29,8 +29,7 @@ export type ImportRow = {
   after?: SlotKey
   /**
    * The key the character has there, when the layout cannot take it: a quick
-   * slot cannot have it, or a lower quick slot of the layout (`sameAs`) got
-   * the same key.
+   * slot cannot have it, or another quick slot (`sameAs`) got the same key.
    */
   leftOut?: { key: SlotKey; sameAs?: number }
 }
@@ -38,15 +37,19 @@ export type ImportRow = {
 type Keyed = Pick<LayoutSlots, 'qs' | 'keys'>
 
 /**
- * What the import does to each quick slot on the layout, by slot number. A
- * slot takes the key the character has there, and none when the character
- * has none. A key a quick slot cannot have is left out, and so is one a lower
- * slot of the layout already took: two slots never have the same key
- * (decision 0037).
+ * What the import does to each of the 20 quick slots, by slot number. A slot
+ * takes the key the character has there, and none when the character has
+ * none. A key a quick slot cannot have is left out, and so is one another slot
+ * took: two slots never have the same key (decision 0037). The slots on the
+ * layout take theirs first, then the others, each by number (decision 0095,
+ * row 13).
  */
 export function importRows({ qs, keys = {} }: Keyed, character: SlotKeys): ImportRow[] {
   const rows: ImportRow[] = []
-  for (const slot of qs.map((one) => one.slot).sort((a, b) => a - b)) {
+  const all = Array.from({ length: SLOTS_OF_EACH_KIND }, (_, i) => i + 1)
+  const placed = new Set(qs.map(({ slot }) => slot))
+  const inTurn = [...all.filter((slot) => placed.has(slot)), ...all.filter((slot) => !placed.has(slot))]
+  for (const slot of inTurn) {
     const now: SlotKey | undefined = keys[slot]
     const key: SlotKey | undefined = character[slot]
     const taken = key && rows.find(({ after }) => sameKey(after, key))
@@ -55,13 +58,10 @@ export function importRows({ qs, keys = {} }: Keyed, character: SlotKeys): Impor
     else if (taken) rows.push({ slot, now, leftOut: { key, sameAs: taken.slot } })
     else rows.push({ slot, now, after: key })
   }
-  return rows
+  return rows.sort((a, b) => a.slot - b.slot)
 }
 
-/**
- * The layout with the keys of the character on its quick slots. Every key it
- * had is replaced; a slot that is not on the layout gets none.
- */
+/** The layout with the keys of the character. Every key it had is replaced. */
 export function importKeys(slots: LayoutSlots, character: SlotKeys): LayoutSlots {
   const { keys: _before, ...others } = slots
   const keys = Object.fromEntries(

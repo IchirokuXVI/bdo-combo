@@ -7,13 +7,13 @@ import type { GamePlace } from './accountFile.ts'
 import { gameNote, type CharacterSlots } from './characterFile.ts'
 import type { ClassSpec } from './classes.ts'
 import { drawnInputs } from './comboPage.ts'
-import { drawnAt, savedAt, slotName, type LayoutSlots, type Spacing } from './layoutEditing.ts'
+import { drawnAt, placedSlots, savedAt, slotName, type LayoutSlots, type Spacing } from './layoutEditing.ts'
 import { findSpacing, withSpacing } from './layoutSpacing.ts'
 import { isSavedId } from './links.ts'
 import type { IconPosition } from './miniatureView.ts'
 import { canBeSet, keyLabel, sameKey, type SlotKey } from './quickSlotKeys.ts'
-import type { Layout, LayoutSlot } from './researchData.ts'
-import { knownNotes } from './skillCodes.ts'
+import type { Layout, LayoutSlot, PlacedSlot } from './researchData.ts'
+import { knownNotes } from './ownSkillTexts.ts'
 import type { ClassInfo } from './skillInfo.ts'
 import type { SkillTable, SkillTableEntry } from './skillVersions.ts'
 
@@ -129,8 +129,8 @@ function bestPercent(far: (percent: number) => number): number | undefined {
 
 function placedAs(
   places: readonly GamePlace[],
-  cd: readonly LayoutSlot[],
-  qs: readonly LayoutSlot[],
+  cd: readonly PlacedSlot[],
+  qs: readonly PlacedSlot[],
 ): Placed | undefined {
   if (cd.length + qs.length === 0) return undefined
   if (cd.length !== places.filter(({ kind }) => kind === 'cd').length) return undefined
@@ -154,14 +154,17 @@ function placedAs(
 
 /**
  * Whether a layout from the game is this one of the app, at any spacing. A
- * slot of it with no skill may be left out: applying hides such a slot.
+ * slot of it with no skill may be left out: applying hides such a slot. Those
+ * that are not shown on it are hidden too, and never compared.
  */
 export function samePlaces(
   places: readonly GamePlace[],
   layout: LayoutSlots,
 ): Placed | undefined {
-  const { cd, qs } = withSpacing(layout)
-  const used = (slots: readonly LayoutSlot[]) => slots.filter(({ skill }) => skill !== null)
+  const spaced = withSpacing(layout)
+  const cd = placedSlots(spaced.cd)
+  const qs = placedSlots(spaced.qs)
+  const used = (slots: readonly PlacedSlot[]) => slots.filter(({ skill }) => skill !== null)
   return placedAs(places, cd, qs) ?? placedAs(places, used(cd), used(qs))
 }
 

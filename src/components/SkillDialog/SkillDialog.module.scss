@@ -23,6 +23,12 @@
   color: var(--color-quiet-text);
 }
 
+.warning {
+  display: block;
+  margin-top: var(--space-4);
+  color: var(--color-text);
+}
+
 .map {
   box-sizing: border-box;
   width: var(--width-card-picture);
@@ -33,6 +39,18 @@
 
   @include phone {
     margin-left: 0;
+  }
+}
+
+.buttons {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  // Three of them come up to Close (screen 219).
+  padding-top: var(--space-16);
+
+  @include phone {
+    padding-top: 0;
   }
 }
 

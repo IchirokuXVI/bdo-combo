@@ -22,6 +22,7 @@ import {
   type MethodData,
   type MethodOptions,
 } from './dpsMethod.ts'
+import { leftOf, type Left } from './seq.ts'
 import { growerOf, sequenceOf, type Grower, type Grown, type Pass } from './growingCombo.ts'
 
 /** "Most damage", "Flow sequences" and "Low APM". */
@@ -182,14 +183,14 @@ function next(search: Search, combo: Grown | undefined, skill: string) {
   return waits && combo ? sound(search, grower.add(combo, skill, true)) : undefined
 }
 
-/** The combo with one more skill, once for each other number of hits its last skill can be left after. */
+/** The combo with one more skill, once for each other way its last skill can be left. */
 function nextEarly(search: Search, combo: Grown, skill: string): Grown[] {
   const { grower, apart, barred, early, bothWays } = search
   if (!early || barred.has(skill)) return []
   if (apart.get(skill)?.some((other) => combo.lastUse.has(other))) return []
-  return grower.leaves(combo, skill, !bothWays).flatMap((hits) => {
-    if (hits === 0 && early !== 'no-hits') return []
-    return sound(search, grower.add(combo, skill, false, hits)) ?? []
+  return grower.leaves(combo, skill, !bothWays).flatMap((left) => {
+    if (left.hits === 0 && early !== 'no-hits') return []
+    return sound(search, grower.add(combo, skill, false, left)) ?? []
   })
 }
 
@@ -197,14 +198,15 @@ function nextEarly(search: Search, combo: Grown, skill: string): Grown[] {
 function nextAll(search: Search, combo: Grown | undefined, { steps, leaves }: Sequence) {
   let grown = combo
   let left = leaves
-  for (const { skill, hits } of steps) {
+  for (const step of steps) {
+    const { skill } = step
     const early =
       left !== undefined && grown && !search.barred.has(skill)
         ? sound(search, search.grower.add(grown, skill, false, left))
         : undefined
     grown = early ?? next(search, grown, skill)
     if (!grown) return undefined
-    left = hits
+    left = leftOf(step)
   }
   return grown
 }
@@ -468,8 +470,8 @@ function loopRun(
     // A wait only where it needs one, as `next` does.
     const ways = [plainly ?? (waits ? grower.again(combo, true) : undefined)]
     if (early) {
-      for (const hits of grower.leaves(combo, combo.first.skill, !bothWays)) {
-        if (hits > 0 || early === 'no-hits') ways.push(grower.again(combo, false, hits))
+      for (const left of grower.leaves(combo, combo.first.skill, !bothWays)) {
+        if (left.hits > 0 || early === 'no-hits') ways.push(grower.again(combo, false, left))
       }
     }
     return ways.filter(
@@ -502,7 +504,7 @@ function loopRun(
     made = made.map((step, i) => ({
       ...step,
       ...(i === first && pass.wait && { wait: true }),
-      ...(i === made.length - 1 && pass.leaves !== undefined && { hits: pass.leaves }),
+      ...(i === made.length - 1 && pass.leaves),
     }))
     if (by.waits) made = keepHits(placeWaits(made, true, data, options), true, data)
     const result = scoreBuilding(made, true, data, options, comesOut(by, combo))
@@ -516,7 +518,7 @@ function loopRun(
     )
     if (runsLow) return undefined
     // The waits put in later take links away.
-    const last = made.at(-1)?.hits
+    const last = leftOf(made.at(-1)!)
     const whole = by.grower.addAll(undefined, made)
     const again = whole && (by.grower.again(whole, made[first].wait, last) ?? by.grower.again(whole, true))
     const links = again ?? pass
@@ -966,8 +968,8 @@ export type Suggestion = {
   labels: SuggestionLabel[]
   /** The skills to follow, at most 4 or those of the string: first those of `pick`. */
   sequence: BuildStep[]
-  /** The hits the last skill of the combo lands before them, when it is left early for them. */
-  leaves?: number
+  /** How the last skill of the combo is left, when that is early for them. */
+  leaves?: Left
   /** The damage a second of the combo at the end of the look ahead, `%/s`, when the best combo found is followed. */
   dps: number
   /** The codes of the buffs of the combo that `pick` renews. */
@@ -1014,7 +1016,7 @@ export type Look = {
   value: number
   /** As in `Suggestion`. */
   sequence: BuildStep[]
-  leaves?: number
+  leaves?: Left
   dps: number
   wait: number
   /** The buffs of the combo it renews, and when each would run out. */

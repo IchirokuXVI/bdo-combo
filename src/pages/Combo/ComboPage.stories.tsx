@@ -7,6 +7,7 @@ import { sampleScreenshot } from '../../components/Screenshot/sampleScreenshot.t
 import { ScreenshotContext } from '../../components/Screenshot/screenshotContext.ts'
 import type { ScreenshotRefusal } from '../../components/ScreenshotDialog/ScreenshotDialog.tsx'
 import { savedPageData } from '../../data/savedItems.ts'
+import { toSavedStats } from '../../data/savedStats.ts'
 import type { Applied } from '../../data/gameFolder.ts'
 import { setSkill } from '../../data/layoutEditing.ts'
 import type { SlotKeys } from '../../data/quickSlotKeys.ts'
@@ -85,7 +86,15 @@ const noFolder: PageKeyCharacters = {
 // The game's folder as Apply layout reads it. Made up, as in the Library's stories.
 const apply: PageApply = {
   // C1's layout: 18 cooldown slots and 13 quick slots.
-  facts: { shown: 31, cooldownSlots: 18, quickSlots: 13, keys: 0, texts: 0, unsureTexts: [] },
+  facts: {
+    shown: 31,
+    notShown: { cooldown: 0, quick: 0 },
+    cooldownSlots: 18,
+    quickSlots: 13,
+    keys: 0,
+    texts: 0,
+    unsureTexts: [],
+  },
   cannot: false,
   characterIds: [],
   characters: [],
@@ -154,7 +163,7 @@ const meta = preview.meta({
 })
 
 /**
- * Mocks 2 and 112, stopped, with the parameters of a first visit: 93,287
+ * Mocks 2 and 112, stopped, with the parameters of a first visit: 93,855
  * %/s, 10.95 s, attack speed up to 46%, and "With typical stats: Hermesia
  * Castle, 2,220 AP" under them. No warning about the 50% of a first visit,
  * which the user never set (mock 194). No damage: the user gave neither AP nor monster. Every slot in view.
@@ -318,15 +327,15 @@ function built(seq: string, loop = false): Partial<ComboPageProps> {
  */
 export const SavedComboWithUntimedSkills = meta.story({
   name: 'Saved combo, skills with no timings',
-  args: built('SS FB RR SF NS FC BH BM GC SS M TC'),
+  args: built('4701 4721 4724 4715 1684 4720 4719 4704 4038 4701 4711 1670'),
 })
 
-const loop = '~M FB SS HA EM BS FC BM GC SF M ST CT DC MD SM FB RR M EM'
+const loop = '~4711 4721 4701 6796 4723 4707 4720 4704 4038 4715 4711 3111 2078 2811 2756 4722 4721 4724 4711 4723'
 
 /**
  * A loop saved from the builder is scored: the repeating pass first, with
- * its wait back to the start (62,413 %/s over 14.84 s), then its first pass
- * (92,455 %/s), as mock 112. It works from 45% to 46% attack speed.
+ * its wait back to the start (63,117 %/s over 14.84 s), then its first pass
+ * (93,121 %/s), as mock 112. It works from 17% to 46% attack speed.
  */
 export const SavedLoop = meta.story({ name: 'Saved loop', args: built(loop, true) })
 
@@ -347,7 +356,7 @@ const madeCombo = saveBuilt(
     loop: false,
     class: 'Ninja',
     spec: 'Succession',
-    stats: madeWith,
+    stats: toSavedStats(madeWith, { class: 'Ninja', spec: 'Succession' }),
   },
   { name: 'My first Ninja combo', characters: [] },
   { now: new Date('2026-12-31T10:00:00.000Z'), newId: () => 'made-combo' },
@@ -619,6 +628,48 @@ const twice = [
   ...copy.slice(1),
 ]
 
+// Story data: Red Rain in Q14 and Fox Claw in Q15, which are not on the layout.
+const notShown = [
+  ...changeSlots(copy, copy[0].id, setSkill(setSkill(shipped, 'Q14', '4724'), 'Q15', '4720'), make.now),
+  ...copy.slice(1),
+]
+
+/** Screen 218: two slots have a skill and are not on the layout. */
+export const SlotsNotShown = meta.story({
+  name: 'Slots not shown on the layout',
+  args: onLayoutTab,
+  render: (args) => <SavedLayout {...args} records={notShown} />,
+})
+
+/** Screen 220. */
+export const SlotsNotShownPhone = meta.story({
+  name: 'Slots not shown on the layout, phone',
+  globals: { viewport: { value: 'phone' } },
+  args: onLayoutTab,
+  render: (args) => <SavedLayout {...args} records={notShown} />,
+})
+
+/** Gives Q14, which is not on the layout, a skill, then shows it there. */
+export const SkillInASlotNotShown = meta.story({
+  name: 'A skill in a slot not shown, then shown',
+  args: onLayoutTab,
+  render: (args) => <SavedLayout {...args} records={copy} />,
+  play: async ({ canvas, userEvent }) => {
+    const press = (name: string | RegExp) => userEvent.click(canvas.getByRole('button', { name }))
+    const warning = '1 more slot has a skill but is not shown on the layout'
+    await press('Q14 Not used Hidden in game')
+    await press(/^Prime: Red Rain/)
+    await expect(canvas.getByText(warning)).toBeVisible()
+    await expect(canvas.queryByRole('button', { name: /^Q14, / })).toBeNull()
+
+    await press(/^Q14 Prime: Red Rain Not shown on the layout/)
+    await press('Show on the layout')
+    await expect(canvas.queryByText(warning)).toBeNull()
+    await expect(canvas.getByRole('button', { name: /^Q14, Prime: Red Rain/ })).toBeVisible()
+    await expect(canvas.getByRole('group', { name: 'Slot Q14' })).toBeVisible()
+  },
+})
+
 /** Mock 31: Red Rain is in two cooldown slots. */
 export const DuplicateSkill = meta.story({
   name: 'The same skill twice',
@@ -703,6 +754,61 @@ export const AddASlotAndSave = meta.story({
     await userEvent.click(canvas.getByRole('button', { name: 'Lock' }))
     await expect(canvas.getByRole('img', { name: /^Q\d+, Prime: Red Rain$/ })).toBeVisible()
     await expect(canvas.getByRole('button', { name: 'Edit' })).toBeVisible()
+  },
+})
+
+/**
+ * Q6 has the key F1 and is not on the layout. A new quick slot, Q4, becomes Q6
+ * at its place, with that key; then its skill moves to C4, from the skill window.
+ */
+export const ChangeTheSlot = meta.story({
+  name: 'Change the slot of a skill',
+  args: onLayoutTab,
+  render: (args) => (
+    <SavedLayout
+      {...args}
+      records={changeSlots(
+        copy,
+        copy[0].id,
+        { ...shipped, qs: shipped.qs.filter(({ slot }) => slot < 4) },
+        make.now,
+      )}
+    />
+  ),
+  play: async ({ canvas, userEvent }) => {
+    const press = (name: string | RegExp) => userEvent.click(canvas.getByRole('button', { name }))
+    await press('Set key of Q6')
+    await press('F1')
+    await press('Use key')
+    await expect(canvas.getByRole('button', { name: 'F1, change the key of Q6' })).toBeVisible()
+
+    const view = canvas.getByRole('group', { name: 'My map' }).getBoundingClientRect()
+    const to = pointer(view.x + view.width / 2, view.y + view.height / 2)
+    await fireEvent.pointerDown(
+      canvas.getByRole('button', { name: 'Add a quick slot, 3 of 20 used' }),
+      pointer(0, 0),
+    )
+    await fireEvent.pointerMove(window, to)
+    await fireEvent.pointerUp(window, to)
+    const place = canvas.getByRole('button', { name: 'Q4, no skill yet' }).getBoundingClientRect()
+
+    await press('Q4, change the slot')
+    await press('Q6, F1, No skill')
+    await press('Move slot')
+    const moved = canvas.getByRole('group', { name: 'Slot Q6' })
+    await expect(within(moved).getByRole('button', { name: 'F1, change the key' })).toBeVisible()
+    await expect(
+      canvas.getByRole('button', { name: 'Q6, no skill yet, F1' }).getBoundingClientRect(),
+    ).toEqual(place)
+
+    await press('Choose skill')
+    await press(/^Prime: Red Rain/)
+    await press('Choose skill')
+    await press('Move to another slot')
+    await press('C4, No skill')
+    await press('Move skill')
+    await expect(canvas.getByRole('group', { name: 'Slot C4' })).toHaveTextContent('Prime: Red Rain')
+    await expect(canvas.getByRole('button', { name: 'F1, change the key of Q6' })).toBeVisible()
   },
 })
 

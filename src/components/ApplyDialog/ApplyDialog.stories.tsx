@@ -2,7 +2,7 @@ import { expect, fn, mocked, within } from 'storybook/test'
 import preview from '../../../.storybook/preview'
 import { applyFacts } from '../../data/applyLayout.ts'
 import type { Applied } from '../../data/gameFolder.ts'
-import { knownNotes } from '../../data/skillCodes.ts'
+import { knownNotes } from '../../data/ownSkillTexts.ts'
 import { LAYOUTS } from '../../data/researchData.ts'
 import { ApplyDialog, type ApplyWay } from './ApplyDialog.tsx'
 
@@ -135,6 +135,22 @@ export const SummarySaysWhatIsWritten = meta.story({
         `It empties the other ${20 - facts.cooldownSlots} cooldown slots, and deletes the notes it can find for them. ` +
         'Every other quick slot and key of the character stays as it is.',
     )
+  },
+})
+
+/** Only the slots of a choice that is on are counted: one of the three here is a cooldown slot. */
+export const SummarySaysWhatStaysHidden = meta.story({
+  name: 'The summary says which slots stay hidden',
+  args: { facts: { ...facts, notShown: { cooldown: 1, quick: 2 } } },
+  play: async ({ canvas, userEvent }) => {
+    const summary = canvas.getByText(/^This writes the places/)
+    await expect(summary).not.toHaveTextContent('hidden')
+    await userEvent.click(canvas.getByRole('switch', { name: /quick slots/ }))
+    await expect(summary).toHaveTextContent(
+      '2 of these slots stay hidden: they are not on the layout.',
+    )
+    await userEvent.click(canvas.getByRole('switch', { name: /cooldown slots/ }))
+    await expect(summary).toHaveTextContent('3 of these slots stay hidden')
   },
 })
 

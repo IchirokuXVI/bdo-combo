@@ -1,6 +1,7 @@
 // The parameters, kept in this browser (decision 0058, point 10;
 // saved-data.md, "Where it is kept"). One set for every combo. It is not a
 // record: neither export nor the folder has it. No component.
+import { CLASSES } from './classes.ts'
 import { DEFAULT_ALWAYS_ON, DEFAULT_TICKS, isAddOnKind, isTick, setTick } from './parameterTicks.ts'
 import {
   ADD_ON_ROWS,
@@ -11,6 +12,8 @@ import {
   type Parameters,
   type TypedStats,
 } from './parameters.ts'
+import { skillNumber } from './skillNumberNow.ts'
+import { zoneTo2 } from './transformers/to2.ts'
 
 /**
  * Local storage. One entry: with two tabs, the last change wins. The entry
@@ -18,6 +21,11 @@ import {
  * and not removed, as a tab still open on the older app uses it.
  */
 const KEY = 'bdo-combo:parameters-2'
+/**
+ * The version of the entry (decision 0098, point 7). One with none is version
+ * 1, which has its zone by name.
+ */
+const VERSION = 2
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value)
@@ -35,12 +43,11 @@ function readTyped(value: unknown): TypedStats {
 const readLevel = (value: unknown, start: number): number =>
   typeof value === 'number' && Number.isInteger(value) && value >= 0 && value <= 5 ? value : start
 
-/** A zone the files still have, or a custom DP; else no monster. */
+/** The zone of an id, if the files still have it, or a custom DP; else no monster. */
 function readMonster(value: unknown): Parameters['monster'] {
   if (!isRecord(value)) return undefined
-  if (typeof value.zone === 'string' && ZONES.some((zone) => zone.name === value.zone)) {
-    return { zone: value.zone }
-  }
+  const zone = ZONES.find(({ id }) => id === value.zone)
+  if (zone) return { zone: zone.name }
   if (typeof value.dp === 'number' && Number.isFinite(value.dp) && value.dp > 0) {
     return { dp: value.dp }
   }
@@ -62,26 +69,31 @@ function readAlwaysOn(value: unknown): readonly AddOnKind[] {
 }
 
 /** A row that cannot be read is an empty row, so the rows after it stay in place. */
-function readRow(value: unknown): AddOnSlot {
+function readRow(value: unknown, className?: string): AddOnSlot {
   if (!isRecord(value)) return { addOns: [] }
   const { skill, addOns } = value
   return {
-    ...(typeof skill === 'number' && Number.isInteger(skill) && { skill }),
+    ...(typeof skill === 'number' &&
+      Number.isInteger(skill) && { skill: Number(skillNumber(String(skill), className)) }),
     addOns: Array.isArray(addOns) ? readKinds(addOns).slice(0, 2) : [],
   }
 }
+
+/** `dark-knight-succession` → Dark Knight: some old numbers of a skill depend on the class. */
+const classOf = (folder: string) =>
+  CLASSES.find((name) => folder.startsWith(`${name.toLowerCase().replace(/ /g, '-')}-`))
 
 function readAddOns(value: unknown): Parameters['addOns'] {
   if (!isRecord(value)) return {}
   const addOns: Record<string, readonly AddOnSlot[]> = {}
   for (const [folder, rows] of Object.entries(value)) {
-    if (Array.isArray(rows)) addOns[folder] = rows.slice(0, ADD_ON_ROWS).map(readRow)
+    if (Array.isArray(rows)) addOns[folder] = rows.slice(0, ADD_ON_ROWS).map((row) => readRow(row, classOf(folder)))
   }
   return addOns
 }
 
 /**
- * The parameters in a value read from JSON, such as the entry or a saved combo. Each part that cannot be read
+ * The parameters in a value read from JSON, such as the entry or a saved combo, with the zone by its id. Each part that cannot be read
  * falls back alone to its default: a zone that is gone leaves no monster,
  * a tick that no longer exists is dropped, and the rest is kept. A skill of
  * an add-on row is not checked here: `skillAddOns` gives nothing for one
@@ -102,10 +114,44 @@ export function parametersIn(stored: unknown): Parameters {
   }
 }
 
-/** The parameters in the text of the entry; those of a first visit when it is not JSON. */
-export function readParameters(text: string | null): Parameters {
+/** A monster as it is saved: its zone by its id, which stays when the zone gets another name. */
+export function savedMonster(monster: NonNullable<Parameters['monster']>) {
+  if (!('zone' in monster)) return monster
+  return { zone: ZONES.find(({ name }) => name === monster.zone)?.id ?? zoneTo2(monster.zone) }
+}
+
+/** An entry of version 1 as version 2: the zone by its id. */
+function to2(stored: unknown): unknown {
+  if (!isRecord(stored) || stored.version !== undefined) return stored
+  const { monster } = stored
+  return isRecord(monster) && typeof monster.zone === 'string'
+    ? { ...stored, monster: { zone: zoneTo2(monster.zone) } }
+    : stored
+}
+
+/** Whether a newer version of the app wrote the entry: then it is not read and not written over. */
+function isNewer(text: string | null): boolean {
   try {
-    return parametersIn(JSON.parse(text ?? 'null'))
+    return (JSON.parse(text ?? 'null')?.version ?? 1) > VERSION
+  } catch {
+    return false
+  }
+}
+
+/** The text of the entry for the parameters. */
+function entryOf({ monster, ...parameters }: Parameters): string {
+  return JSON.stringify({
+    version: VERSION,
+    ...parameters,
+    ...(monster && { monster: savedMonster(monster) }),
+  })
+}
+
+/** The parameters in the text of the entry; those of a first visit when it is not JSON, or newer. */
+export function readParameters(text: string | null): Parameters {
+  if (isNewer(text)) return defaultParameters()
+  try {
+    return parametersIn(to2(JSON.parse(text ?? 'null')))
   } catch {
     return defaultParameters()
   }
@@ -160,7 +206,7 @@ export function parametersStore(storage: () => Storage) {
     keep(parameters: Parameters) {
       now = parameters
       try {
-        storage().setItem(KEY, JSON.stringify(parameters))
+        if (!isNewer(storage().getItem(KEY))) storage().setItem(KEY, entryOf(parameters))
       } catch {
         // Storage turned off or full: the parameters last until the page is closed.
       }

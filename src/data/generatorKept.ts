@@ -1,7 +1,7 @@
 // The settings of the suggestions and the combo generator, kept in this
 // browser (decision 0064, point 3; saved-data.md, "Where it is kept"). They
 // are not a record: neither export nor the folder has them. No component.
-import { skillNumber } from './skillCodes.ts'
+import { skillNumber } from './skillNumberNow.ts'
 import { DEFAULT_EXCLUSIONS, LONGEST_LOOP, STYLE_WORTH, type Exclusions, type Style } from './comboSearch.ts'
 
 /** Local storage. One entry: with two tabs, the last change wins. */
@@ -54,7 +54,7 @@ const ENDS: readonly unknown[] = ['time', 'damage', 'monster'] satisfies EndKind
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value)
 
-/** Ids of strings and skills; a skill kept by its code, as Succession Ninja's were, by its number. */
+/** Ids of strings and skills, a skill by the number it has now. */
 const readIds = (value: unknown): string[] =>
   Array.isArray(value) ? value.filter((id) => typeof id === 'string').map((id) => skillNumber(id)) : []
 

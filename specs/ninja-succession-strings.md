@@ -23,7 +23,7 @@ Damage per use is the tooltip-based value in
 `../docs/research/ninja-succession/skills.md` Table 2.
 
 Every opener, string, combo and loop named here is written once, as skill
-codes, in [`../docs/research/ninja-succession/combos.json`](../docs/research/ninja-succession/combos.json)
+codes, in [`../docs/research/ninja-succession/footage-combos.json`](../docs/research/ninja-succession/footage-combos.json)
 ([decision 0008](decisions/0008-one-file-for-combos-and-layouts.md)). This
 spec keeps the rules and the results; tables of steps are output of the
 script named above them.
@@ -122,7 +122,7 @@ bonus does not change which pass wins from an empty start.
 
 ## Strings
 
-The last skill's time is given for the follower named in `exit to` (the string's `exit` in `combos.json`).
+The last skill's time is given for the follower named in `exit to` (the string's `exit` in `footage-combos.json`).
 
 Output of `python scripts/research/ninja_combo_search.py --strings` (second table):
 
@@ -173,7 +173,7 @@ have shown in full.
 ## C1: community combo
 
 The community combo B1 (S06, also on S02), retimed with our times and the
-4% margin. Entry `C1` in `combos.json`; layout
+4% margin. Entry `C1` in `footage-combos.json`; layout
 `../docs/research/ui-layout/ninja-c1.md`. Strings: OP1, ST03, ST04, then
 Ghost Claw and Shuriken Flight as single skills, ST06 + ST07 (sharing Cut
 Throat), ST10, ST01. Its first four skills

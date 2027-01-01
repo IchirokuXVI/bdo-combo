@@ -125,6 +125,7 @@ function speedsOf(combo: ComboInput, data: MethodData, options: MethodOptions): 
     combo.seq,
     combo.kind,
     combo.source,
+    combo.built,
     { bonus, effectsUp, alwaysOn, timings },
     addOns,
     alwaysOnAddOns?.map(({ kind }) => kind),
@@ -167,7 +168,7 @@ export function scoreWith(
   cache.set(parameters, byData)
   const byKey = byData.get(data) ?? new Map<string, ScoredCombo>()
   byData.set(data, byKey)
-  const key = JSON.stringify([combo.seq, combo.kind, combo.source, of.folder, extra])
+  const key = JSON.stringify([combo.seq, combo.kind, combo.source, combo.built, of.folder, extra])
   const known = byKey.get(key)
   if (known) return known
 

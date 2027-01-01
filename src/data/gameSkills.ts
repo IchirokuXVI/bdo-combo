@@ -24,8 +24,10 @@ export type GameBuff = {
   level: number
   /** What it gives, one field. None: it counts for nothing. */
   gives?: Gives
-  /** Not in the files: any hit gives it, as a learned skill makes it do (`withGiven`). */
+  /** No hit lists it, but any hit gives it: the tooltip says so, or a learned skill makes it do (`withGiven`). */
   on_hit?: true
+  /** A hit gives it, and the data does not say which or when: it is taken as given with the use, and the use does not gain from it. */
+  unsure?: true
 }
 
 /** An attack of a piece. */
@@ -130,6 +132,8 @@ export type GameRoute = {
   cuts: Readonly<Record<string, GameCuts>>
   /** On a start: the other way of playing it, with the key held or without, with its own ways out (decision 0057, point 2). */
   also?: GameRoute
+  /** On a start: it is the way with the key held or pressed on, and `also` the start alone. */
+  held?: boolean
   /** The weapon it leaves in hand, in a class and spec with two. `back`: the one it was used with. */
   ends?: Weapon | 'back'
 }

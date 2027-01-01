@@ -2,10 +2,13 @@
 // local storage entry per record, so two tabs saving different items do not
 // overwrite each other.
 import { useSyncExternalStore } from 'react'
-import { readRecord, type SavedRecord } from './savedRecords.ts'
+import { readRecord, RECORD_VERSION, versionOf, type SavedRecord } from './savedRecords.ts'
+import { olderRecord, withOriginals } from './snapshots.ts'
 
 /** All sites under the same address share one storage (decision 0032, point 11). */
 const PREFIX = 'bdo-combo:item:'
+/** The records as older versions of the app wrote them, in the shape of an export. Never removed. */
+const ORIGINALS = `bdo-combo:before-version-${RECORD_VERSION}`
 
 /** An entry the check refused, with its text as it is. */
 export type Unreadable = { id: string; reason: 'newer' | 'damaged'; text: string }
@@ -16,8 +19,28 @@ export type SavedSnapshot = {
   unreadable: readonly Unreadable[]
 }
 
-/** `full`: no room left. `off`: the browser keeps nothing for this site. */
-export type WriteRefusal = 'full' | 'off'
+/**
+ * `full`: no room left. `off`: the browser keeps nothing for this site.
+ * `newer`: a newer version of the app saved one of the items, so it is not
+ * written over.
+ */
+export type WriteRefusal = 'full' | 'off' | 'newer'
+
+/** Whether a newer version of the app wrote a stored text. */
+function isNewer(text: string | null): boolean {
+  try {
+    return (versionOf(JSON.parse(text ?? 'null')) ?? 0) > RECORD_VERSION
+  } catch {
+    return false
+  }
+}
+
+/** The stored records of older versions, each as it is. */
+function olderIn(storage: Storage) {
+  return Array.from({ length: storage.length }, (_, i) => storage.key(i)).flatMap((key) =>
+    key?.startsWith(PREFIX) ? (olderRecord(storage.getItem(key)) ?? []) : [],
+  )
+}
 
 const EMPTY: SavedSnapshot = { records: [], unreadable: [] }
 
@@ -79,19 +102,31 @@ export function savedStore(storage: () => Storage) {
       }
     },
 
-    /** Writes every record, or none of them and says why. */
+    /**
+     * Writes every record, or none of them and says why. Before the first one
+     * of an older version is written over, all of them are kept as they are.
+     */
     write(records: readonly SavedRecord[]): WriteRefusal | undefined {
       const before: [key: string, text: string | null][] = []
       let refusal: WriteRefusal | undefined
       try {
         const to = storage()
+        const stored = records.map(({ id }) => to.getItem(PREFIX + id))
+        if (stored.some(isNewer)) {
+          reload()
+          return 'newer'
+        }
+        const put = (key: string, text: string) => {
+          const old = to.getItem(key)
+          to.setItem(key, text)
+          before.push([key, old])
+        }
         try {
-          for (const record of records) {
-            const key = PREFIX + record.id
-            const old = to.getItem(key)
-            to.setItem(key, JSON.stringify(record))
-            before.push([key, old])
+          if (stored.some(olderRecord)) {
+            const originals = withOriginals(to.getItem(ORIGINALS), olderIn(to), new Date())
+            if (originals) put(ORIGINALS, originals)
           }
+          for (const record of records) put(PREFIX + record.id, JSON.stringify(record))
         } catch (error) {
           // First what was added goes, so there is room for what was there.
           for (const [key] of before) to.removeItem(key)

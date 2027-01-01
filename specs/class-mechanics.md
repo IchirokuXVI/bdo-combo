@@ -210,25 +210,26 @@ and the damage by hand. 4664 has a critical chance of 100%. When it is used, All
 
 | step | start | damage without the mark | damage |
 |---|---|---|---|
-| 1 and 2, 4660 and 4640 | 0 s | 60 659 | 60 659: no hit has given the mark yet |
+| 1 4660 | 0 s | 17 346, with its own melee AP +20 | 17 346: no hit has given the mark yet |
+| 2 4640 | | 44 622 | 47 428: its first hit gives the mark to its other three |
 | 4 4664 | 1.15 s | 87 732 | 94 353 |
 | 8 4664 | 4.18 s, on cooldown | 87 732 | 94 353 |
-| the whole combo | 5.78 s | 391 302, 67 709 %/s | 416 257, 72 027 %/s |
+| the whole combo | 5.78 s | 392 611, 67 935 %/s | 420 372, 72 739 %/s |
 
 The hits of 4640, 4659 and 4662 come less than 5 s apart, so the mark is up for steps 3 to 8:
-60 659 + (391 302 − 60 659) × 285 / 265 = 416 256.
+17 346 + 47 428 + (392 611 − 17 346 − 44 622) × 285 / 265 = 420 372.
 
-| combo of the page | length | without the mark | %/s |
+| combo of the page | length | without the mark, before decision 0099 | %/s |
 |---|---|---|---|
-| A, of a player | 8.12 s | 80 011 | 85 486 |
-| B, of a player | 8.94 s | 76 695 | 81 504 |
-| ours, best of the generator at 16 s before the jutsu counted | 15.25 s | 83 741 | 86 952 |
-| the best one found by changing combos step by step at 15.2 to 16 s, not by the generator, with five releases of 4664 and Ghost Step twice | 15.24 s | 90 343 | 94 916 |
+| A, of a player | 8.12 s | 80 011 | 85 993 |
+| B, of a player | 8.94 s | 76 695 | 82 010 |
+| ours, best of the generator at 16 s before the jutsu counted | 15.25 s | 83 741 | 87 222 |
+| the best one found by changing combos step by step at 15.2 to 16 s, not by the generator, with five releases of 4664 and Ghost Step twice | 15.24 s | 90 343 | 95 186 |
 
-Ghost Step: that last combo without its two Ghost Steps does the same damage in 15.78 s, 91 646 %/s, so they
+Ghost Step: that last combo without its two Ghost Steps does the same damage in 15.78 s, 91 906 %/s, so they
 are worth 3.6%. Leaving a skill before its first hit added nothing to it. It does pay in the short
 combo above: with 4662 cut short by Ghost Step before it hits, 4.74 s and
-347 686, 73 386 %/s, 1.9% more a second for less damage in all.
+351 802, 74 255 %/s, 2.1% more a second for less damage in all.
 
 Measured: a hit of 3368% did 483.9, of 4032% 579.3 and of 10 478% 1505.6. That is 0.1437 for
 each percent in all three, so the release has no other bonus.

@@ -2,7 +2,7 @@
  "checked": "2026-12-24",
  "region": "NA/EU",
  "patch": "live as of 2026-12-24",
- "source": "computed: scripts/research/addon_skills.py, from parameters.json (S56), skill-classes.json and combos.json",
+ "source": "computed: scripts/research/addon_skills.py, from parameters.json (S56), skill-classes.json, footage-combos.json and skill-texts.json",
  "classes": {
   "warrior-succession": [
    {"no": 216, "skills": [2851], "name": "Absolute: Ground Roar", "tier": 1},

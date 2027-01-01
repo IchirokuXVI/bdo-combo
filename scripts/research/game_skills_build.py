@@ -183,6 +183,28 @@ def buffs_out(buffs, tooltip, marked=()):
     return out
 
 
+def when_given(buffs, skill):
+    """The buffs, with a mark on those that count but that no hit lists (specs/research-data-files.md, "A buff"). `on_hit`: the
+    tooltip says "on hits", so any hit of the skill gives it. `unsure`: a hit gives it and the data does not say which. The tooltip
+    names one attack ("on attack 2 and 3 hits"), or it is a debuff, which only a hit gives, of what the skill calls. The others are
+    given when the skill is used. Not for a skill whose pieces do not say when its hits land."""
+    if 'hits_under' in skill or skill.get('summons') or not skill['starts']:
+        return buffs
+    ways = [r for s in skill['starts'].values() for r in (s, s.get('held')) if r]
+    landed = [[h for p in r['pieces'] for h in p.get('hits', []) if h['frame'] <= p['end']] for r in ways]
+    listed = {i for hits in landed for h in hits if not h.get('percent') for k in ('buffs', 'pvp') for i in h.get(k, [])}
+    for i, b in enumerate(buffs):
+        named = reading({**b, 'ms': b['seconds'] * 1000})
+        if 'gives' not in b or not named or i in listed:
+            continue
+        rests = [found[6] for line in skill['tooltip'] if (found := LINE.match(line)) and (*named[:3], b['seconds']) in said([line])]
+        if all(landed) and any(rest.startswith(' on hits') for rest in rests):
+            b['on_hit'] = True
+        elif any(re.search(r'\bhits\b', rest) for rest in rests) or named[3] in ('monster_dp', 'monster_magic_dp'):
+            b['unsure'] = True
+    return buffs
+
+
 def piece_out(piece, gone):
     out = {k: piece[k] for k in ('start', 'end', 'speed', 'scales')}
     changes = []
@@ -425,6 +447,7 @@ def build(folder, data, spec, skills, entries, choices, figures=(), steps=(), gi
             out[number]['hits_under'] = int(number)
         if any(c['field'] == 'buffs' for c in changed):
             out[number]['buffs'] = buffs_out(skill['buffs'], None)
+        when_given(out[number]['buffs'], skill)
         if changed:
             out[number]['changed'] = changed
         for e in steps:

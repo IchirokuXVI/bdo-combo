@@ -13,7 +13,7 @@ the frontend, one plain app in React, TypeScript and Vite
 ([decision 0023](specs/decisions/0023-react-for-the-interface.md)). There is
 no backend for now
 ([decision 0024](specs/decisions/0024-this-repository-is-the-frontend.md)).
-The app is called "BDO Combo", a temporary name that may change. Current phase: building the interface from
+The app is called "BDO Combo"; the name may still change. Current phase: building the interface from
 the approved screens, starting with Succession Ninja. Application code is in
 `src/`; research code is in `scripts/research/`.
 
@@ -136,12 +136,12 @@ and not a to-do list.
   than adding a second copy.
 - Write tables with stable column names and one fact per cell, so the data
   can later be moved into whatever format the app uses.
-- Skill codes and the ids of ready-made combos and layouts are in users'
-  saved files. Before renaming or removing one, read
+- The ids of ready-made combos and layouts, of zones (`parameters.json`) and of
+  ticks are in users' saved files. Before renaming or removing one, read
   [`specs/saved-data.md`](specs/saved-data.md), "Old formats".
-- Saved items and the app know a skill by its number. A code of `combos.json`
-  is turned into its `no` as the file is read, so every skill there needs one
-  (the same section, "Skill numbers in place of codes").
+- Saved items, the app and the files it reads know a skill by its number. The
+  skill codes of Succession Ninja are in `footage-combos.json`, for the scripts
+  only ([`specs/research-data-files.md`](specs/research-data-files.md), "combos.json").
 - Do not state game numbers from model memory. BDO is patched often and
   memory is out of date. Fetch the source, or mark the value `unverified`.
 - Record the region and patch date a value applies to.
@@ -256,7 +256,7 @@ Research code in `scripts/research/` gets no test suite. Verify it with
 
 | Workflow | Runs on | Does |
 |---|---|---|
-| `.github/workflows/checks.yml` | pull requests into `main` or `production`, pushes to `main`, each deploy | job `checks`: install, lint, build, previews, story tests, Storybook build, `research_data.py` |
+| `.github/workflows/checks.yml` | pull requests into `main` or `production`, pushes to `main`, each deploy | jobs `build` (lint, build, previews, Storybook build, `research_data.py`) and `test` (`npm test` in three parts) at the same time, then job `checks`, which passes only when all of them did |
 | `.github/workflows/pr-title.yml` | pull requests into `main` or `production` | job `pr-title`: the title follows the form below |
 | `.github/workflows/deploy.yml` | pushes to `production`, or by hand | runs `checks`, then builds the app and its previews and publishes `dist/` to <https://ichirokuxvi.github.io/bdo-combo/> |
 
@@ -269,6 +269,9 @@ To try `main` before a release: `npm run build`, `npm run build:previews`, then 
 and open the address it prints (ending in `/bdo-combo/`).
 
 ### Undoing a release
+
+A release that raised `RECORD_VERSION` or `LINK_VERSION` is never undone: what
+people saved since could not be read. Repair it with a new release. Any other:
 
 1. On a branch from `production`, run `git revert -m 1 <release merge>`.
    Open a pull request into `production` and merge it. That deploys the
