@@ -139,7 +139,7 @@ export const ChangeTheClass = meta.story({
     await userEvent.click(canvas.getByRole('button', { name: 'Clear filters' }))
     await expect(
       canvas.getByText(
-        'So far there are only combos for Succession Ninja, Succession Guardian and Succession Drakania.',
+        'So far there are only combos for Succession Ninja, Succession Guardian, Succession Drakania and Awakening Agent.',
       ),
     ).toBeVisible()
     await userEvent.click(canvas.getByRole('button', { name: 'Layouts' }))

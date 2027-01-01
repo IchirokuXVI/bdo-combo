@@ -20,6 +20,7 @@ written (marked **added**). Links are many-to-many:
 | [`../docs/research/ninja-succession/skill-texts.json`](../docs/research/ninja-succession/skill-texts.json) | Of some skills of Succession Ninja: our input, and the number the game keeps the input guide text under |
 | [`../docs/research/guardian-succession/combos.json`](../docs/research/guardian-succession/combos.json) | Succession Guardian: a loop and a player's combo, in skill numbers |
 | [`../docs/research/drakania-succession/combos.json`](../docs/research/drakania-succession/combos.json) | Succession Drakania: a loop and a player's combo, in skill numbers |
+| [`../docs/research/agent-awakening/combos.json`](../docs/research/agent-awakening/combos.json) | Awakening Agent: a loop and a player's loop, in skill numbers |
 | [`../docs/research/ninja-succession/skills.json`](../docs/research/ninja-succession/skills.json) | Succession Ninja skill data: hits, crit bonus, cooldowns, inputs, frames, link pairs, effects |
 | [`../docs/research/damage/buffs.json`](../docs/research/damage/buffs.json) | Black Spirit's Rage and the class buff of each class and spec: what each gives |
 | [`../docs/research/damage/class-passives.json`](../docs/research/damage/class-passives.json) | The passives of each class and spec that change a skill's percent: critical hits, special attack damage, attack and casting speed |

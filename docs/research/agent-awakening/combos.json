@@ -1,0 +1,10 @@
+{
+ "checked": "2027-01-02",
+ "region": "NA/EU",
+ "patch": "client 3569",
+ "skills": {},
+ "combos": [
+  {"id": "L1", "kind": "loop", "name": "Main loop, Blink every second pass", "seq": "9168 9147 9167 9140 9164 9966 9171 9158 9162 9168 9147 9167 9140 9164 9171 9158 9162", "source": "computed: scripts/research/combo_compare.mjs", "note": "Made by the agent from searches with the app's generator, and added at the user's request, 2027-01-02. Two passes, as Blink (9966, 14 s) is ready only in every second one. It starts on Reaper's Due and Wraith's Lament, so their buff and debuff are up early on a new pack (the user, 2027-01-01)"},
+  {"id": "L2", "kind": "loop", "name": "CIVIL's loop", "seq": "9167 9140 9147 9164 9966 9162 9171 9158 9167 9140 9147 9164 9162 9171 9158", "source": "computed: scripts/research/combo_compare.mjs", "note": "The main loop of the Agent Awakening guide by CIVIL on BDO Class Hub (S232), read 2027-01-02, with our times. Two passes: the guide says to use Blink whenever it is ready. Without its optional Violation. Added at the user's request, 2027-01-02"}
+ ]
+}

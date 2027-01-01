@@ -210,6 +210,8 @@ parameters of a first visit, `computed` 2027-01-01 from `game-skills.json`
 | Succession Guardian C1 | `computed` | on | 772840 with buffs | 63095 `%/s` at 37%, 12.25 s |
 | Succession Drakania L1, a loop | `computed` | on | 811687 a pass | 80575 `%/s` at 37%, 10.07 s |
 | Succession Drakania C1 | `computed` | on | 740848 with buffs | 56914 `%/s` at 37%, 13.02 s |
+| Awakening Agent L1, a loop | `computed` | on | 1606408 a pass | 96354 `%/s` at 37%, 16.67 s |
+| Awakening Agent L2, a loop | `computed` | on | 1543274 a pass | 90677 `%/s` at 37%, 17.02 s |
 
 A missing figure counts as 0 when combos are put in order (user,
 2026-12-18).

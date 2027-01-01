@@ -2,6 +2,7 @@
 // them there too), with types for the fields the app reads. Field names and
 // rules: specs/research-data-files.md. Nothing that spec marks optional is
 // required here.
+import agentAwakeningFile from '../../docs/research/agent-awakening/combos.json'
 import drakaniaSuccessionFile from '../../docs/research/drakania-succession/combos.json'
 import guardianSuccessionFile from '../../docs/research/guardian-succession/combos.json'
 import ninjaSuccessionFile from '../../docs/research/ninja-succession/combos.json'
@@ -171,6 +172,13 @@ export const COMBO_SOURCES: readonly ComboSource[] = [
     class: 'Drakania',
     spec: 'Succession',
     file: drakaniaSuccessionFile as CombosFile,
+  },
+  {
+    // docs/research/agent-awakening/combos.json
+    folder: 'agent-awakening',
+    class: 'Agent',
+    spec: 'Awakening',
+    file: agentAwakeningFile as CombosFile,
   },
 ]
 

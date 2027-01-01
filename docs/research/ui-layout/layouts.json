@@ -200,6 +200,40 @@
     {"slot": 3, "skill": "6895", "dx": -425, "dy": 25},
     {"slot": 4, "skill": "6984", "dx": -375, "dy": 25}
    ]
+  },
+  {
+   "id": "agent-awakening:rows",
+   "name": "Combo rows and full kit",
+   "class": "Agent",
+   "spec": "Awakening",
+   "note": "Reasoning: docs/research/ui-layout/agent-awakening-rows.md",
+   "inputs": {"9167": "RMB", "9140": "LMB", "9147": "Shift + F", "9164": "LMB+RMB", "9966": "Shift + E", "9162": "SFT+LMB", "9171": "S + RMB", "9158": "Shift + Q", "9168": "F", "9170": "S + LMB", "9144": "SFT+RMB", "9970": "Shift + X", "9992": "Shift + Z", "9163": "SFT+WASD", "9150": "W + RMB", "9154": "S + F", "9165": "W + F", "9166": "A/D+RMB", "9169": "W + E", "9141": "SFT+Space"},
+   "spacing": {"rows": 30, "columns": 30},
+   "cd": [
+    {"slot": 0, "skill": "9168", "dx": -425, "dy": -100},
+    {"slot": 1, "skill": "9147", "dx": -375, "dy": -100},
+    {"slot": 2, "skill": "9167", "dx": -325, "dy": -100},
+    {"slot": 3, "skill": "9140", "dx": -275, "dy": -100},
+    {"slot": 4, "skill": "9164", "dx": -225, "dy": -100},
+    {"slot": 5, "skill": "9966", "dx": -425, "dy": -50},
+    {"slot": 6, "skill": "9171", "dx": -375, "dy": -50},
+    {"slot": 7, "skill": "9158", "dx": -325, "dy": -50},
+    {"slot": 8, "skill": "9162", "dx": -275, "dy": -50},
+    {"slot": 9, "skill": "9170", "dx": -425, "dy": 25},
+    {"slot": 10, "skill": "9144", "dx": -375, "dy": 25},
+    {"slot": 11, "skill": "9970", "dx": -325, "dy": 25},
+    {"slot": 12, "skill": "9992", "dx": -275, "dy": 25},
+    {"slot": 13, "skill": "9163", "dx": 175, "dy": -100},
+    {"slot": 14, "skill": "9150", "dx": 225, "dy": -100},
+    {"slot": 15, "skill": "9154", "dx": 275, "dy": -100},
+    {"slot": 16, "skill": "9165", "dx": 325, "dy": -100},
+    {"slot": 17, "skill": "9166", "dx": 175, "dy": -50},
+    {"slot": 18, "skill": "9169", "dx": 225, "dy": -50},
+    {"slot": 19, "skill": "9141", "dx": 275, "dy": -50}
+   ],
+   "qs": [
+    {"slot": 1, "skill": "9138", "dx": 175, "dy": 25}
+   ]
   }
  ],
  "links": [
@@ -232,6 +266,18 @@
    "layout": "drakania-succession:rows",
    "inputs": {"6900": "Shift + RMB, then RMB", "6826": "RMB", "6923": "E"},
    "steps": {"cd6": [1, 9], "cd0": [2], "cd1": [3], "cd2": [5], "cd3": [6], "cd4": [7], "cd5": [8], "cd7": [10], "cd9": [11], "cd11": [12], "cd12": [13]}
+  },
+  {
+   "combo": "agent-awakening/L1",
+   "layout": "agent-awakening:rows",
+   "inputs": {"9158": "Shift + Q, then LMB", "9966": "Shift + E, then LMB"},
+   "steps": {"cd0": [1, 10], "cd1": [2, 11], "cd2": [3, 12], "cd3": [4, 13], "cd4": [5, 14], "cd5": [6], "cd6": [7, 15], "cd7": [8, 16], "cd8": [9, 17]}
+  },
+  {
+   "combo": "agent-awakening/L2",
+   "layout": "agent-awakening:rows",
+   "inputs": {"9158": "Shift + Q, then LMB", "9966": "Shift + E, then LMB"},
+   "steps": {"cd2": [1, 9], "cd3": [2, 10], "cd1": [3, 11], "cd4": [4, 12], "cd5": [5], "cd8": [6, 13], "cd6": [7, 14], "cd7": [8, 15]}
   }
  ]
 }
