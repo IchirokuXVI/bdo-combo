@@ -1,7 +1,7 @@
 # Research data files: combos.json, skills.json, buffs.json, class-passives.json, class-mechanics.json, sheet-figures.json, zones.json, parameters.json, monster-hp.json, addon-skills.json, layouts.json, skill-classes.json, skill-versions.json and skill-tooltips.json
 
 Status: accepted
-Last updated: 2026-12-29
+Last updated: 2027-01-01
 
 The shape of the data files that hold every string, combo, loop, layout
 and combo–layout link, as
@@ -596,7 +596,7 @@ prints; a field the page does not give is left out.
 | `cooldown` | no | seconds (`1m 30s` → 90) |
 | `command` | no | the tooltip's key command, line by line, word for word |
 | `input` | no, only with `command` | the usual input, by the rule below |
-| `quickslot` | yes | `true` when a command line starts with "Can be added to a Quick Slot" or "Can be used via a Quick Slot" |
+| `quickslot` | yes | `true` when a command line starts with "Can be added to a Quick Slot" or "Can be used via a Quick Slot". For a skill shown with the tooltip of its "Succession: ..." version, the line may also be on the page of its own number, the one written into a slot: 1701 is `true` by its own page, though that of 2080 has no such line |
 | `damage` | no | one entry for each damage line that prints a percent: `text` (the line), `attack` (what the line calls it: `Attack`, `Last attack`, `Extra attack`), `percent`, `hits` (from `x3`; "x 2" with a space counts, skill 9800), `rest` (what follows the hits, such as `max 3 hits`), `block` (the heading the line stands under, when it has one; see below). "Damage" with a capital counts too ("Dash attack Damage 1514% x1", skill 1999). The name of the attack may start with a count ("0 and 1 times charged attack damage 456% 1, max 7 hits", skill 1100). A damage line with no percent stays in `effects` |
 | `crit_bonus` | no, only with `damage` | 0.5 for a line "Critical Hit Rate +50%", also with "(PvE only)". A conditional line ("… on jump attacks") gives none. The line stays in `effects` |
 | `effects` | no | every other line of the tooltip's effects, in order: buffs, debuffs, crowd control, target counts, resource recovery |
@@ -609,14 +609,31 @@ joined with the next one. The key words are written as the specs print
 them: `SHIFT` → `Shift`, `SPACE` → `Space`, `TAB` → `Tab`, `CTRL` → `Ctrl`,
 `ALT` → `Alt`, `↑` → `W`, `↓` → `S`, `←` → `A`, `→` → `D`; everything else
 is kept ("Hold S + RMB during Beastly Wind Slash"). With no such line,
-`quick slot` when `quickslot` is true, else no `input`. Worked examples
-(S04, read 2026-12-21):
+`quick slot` when `command` has a quick slot line, else no `input`.
+
+Two things are then written shorter (owner, 2027-01-01). `command` keeps the
+tooltip's words.
+
+| The line | `input` |
+|---|---|
+| starts with the same key for A and for D, in either order: `A + RMB or D + RMB`, `D or A + RMB` | `A/D + RMB`, and what follows is kept ("A/D + LMB during Take Cover") |
+| `RMB with your kunai equipped`, `RMB after equipping a shuriken` (935, 939, 3103, 3104) | `RMB` |
+
+A skill shown with the tooltip of its "Succession: ..." version follows the
+rule on the `command` of its own page when that version starts by itself: its
+first command line starts with "Auto-activated" or "Automatically activates",
+also after "After Succession, ". When its own page starts so too, it has no
+`input` (785, 1483). `command` stays that of the version, so `input` may be
+in none of its lines.
+
+Worked examples (S04, read 2026-12-21):
 
 | Skill | `command` | `input` |
 |---|---|---|
 | 2810 Ninjutsu: Heart Snatch | `SHIFT + Z`, `Can be added to a Quick Slot` | `Shift + Z` |
-| 921 Flow: Sky Stepping (Ninja and Kunoichi) | `Can be used with your sah chakram`, `← + SPACE or`, `→ + SPACE`, … | `A + Space or D + Space` |
+| 921 Flow: Sky Stepping (Ninja and Kunoichi) | `Can be used with your sah chakram`, `← + SPACE or`, `→ + SPACE`, … | `A/D + Space` |
 | 984 Smokescreen V | `Can be added to a Quick Slot`, `Can be used with SPACE during other skills, but unavailable for certain skills`, … | `quick slot` |
+| 3113 Absolute: Crescent Slash, in Succession | of 5321: `Auto-activated when using Absolute: Crescent Slash for Ninja only`, `RMB to perform extra attacks`, …; its own page: `↓ + LMB`, `Can be added to a Quick Slot` | `S + LMB` |
 
 **Blocks.** A tooltip may print a heading in angle brackets before a part
 of its lines: "<Regular Ammo>" and "<Marni Rounds>" (Deadeye 8936),
