@@ -121,5 +121,6 @@ Research findings are not specs. They live in
 | [0093](decisions/0093-sharing-with-links-and-images.md) | Share copies a link that holds the combo and layout, and an image of the layout; previews in a chat for ready-made items only; the user's stats go along only with "Share with my stats" | accepted |
 | [0094](decisions/0094-one-set-of-stats-and-a-flat-navbar.md) | One set of stats for every combo, in a dialog from the navbar; a combo keeps the stats it was made with, as a note its page can show; no menus in the navbar | accepted |
 | [0095](decisions/0095-several-slots-and-any-slot.md) | Several slots of a layout are selected and moved together; a skill can be moved to any slot number, and set in a slot that is not on the layout | accepted |
+| [0096](decisions/0096-the-library-shows-all-classes.md) | The Library starts on all classes, and the app's name in the navbar opens it (changes 0069, points 2 and 4) | accepted |
 
 Template: [decisions/TEMPLATE.md](decisions/TEMPLATE.md)

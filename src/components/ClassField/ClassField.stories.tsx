@@ -1,18 +1,31 @@
 import { useState } from 'react'
 import { expect, fn } from 'storybook/test'
 import preview from '../../../.storybook/preview'
+import type { ClassSpec } from '../../data/classes.ts'
 import { ClassField, type ClassFieldProps } from './ClassField.tsx'
 
 // Keeps what is chosen, as a page does.
-function Kept({ value: start, onChange, note }: ClassFieldProps) {
-  const [value, setValue] = useState(start)
+function Kept(props: ClassFieldProps) {
+  const [value, setValue] = useState(props.value)
+  if (props.all) {
+    return (
+      <ClassField
+        {...props}
+        value={value}
+        onChange={(of: ClassSpec | undefined) => {
+          setValue(of)
+          props.onChange(of)
+        }}
+      />
+    )
+  }
   return (
     <ClassField
-      value={value}
-      note={note}
+      {...props}
+      value={value!}
       onChange={(of) => {
         setValue(of)
-        onChange(of)
+        props.onChange(of)
       }}
     />
   )
@@ -52,5 +65,21 @@ export const ChooseAClass = meta.story({
       class: 'Drakania',
       spec: 'Awakening',
     })
+  },
+})
+
+/** In the Library: "All classes" is first, and a class can be left for it again. */
+export const WithAllClasses = meta.story({
+  name: 'With all classes',
+  args: { all: true, value: undefined },
+  play: async ({ args, canvas, userEvent }) => {
+    const field = canvas.getByRole('combobox', { name: 'Class' })
+    await expect(field).toHaveTextContent('All classes')
+    await userEvent.click(field)
+    await userEvent.click(canvas.getByRole('option', { name: 'Ninja, Succession' }))
+    await expect(args.onChange).toHaveBeenLastCalledWith({ class: 'Ninja', spec: 'Succession' })
+    await userEvent.click(field)
+    await userEvent.click(canvas.getByRole('option', { name: 'All classes' }))
+    await expect(args.onChange).toHaveBeenLastCalledWith(undefined)
   },
 })

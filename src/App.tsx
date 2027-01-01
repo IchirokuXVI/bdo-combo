@@ -135,7 +135,7 @@ export default function App() {
     <ScreenshotContext value={picture}>
       <OpenDialogContext value={openDialog}>
         <Navbar
-          home={link('browse', 'Browse')}
+          home={link('saved', 'Library')}
           links={navbarLinks(savedItems(records).length)}
           buttons={[
             {

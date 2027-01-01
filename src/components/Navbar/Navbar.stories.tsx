@@ -12,7 +12,7 @@ const meta = preview.meta({
   // Room for More.
   decorators: [(Story) => <div style={{ minHeight: '200px' }}><Story /></div>],
   args: {
-    home: { id: 'browse', href: '#/' },
+    home: { id: 'saved', href: '#/library' },
     links: [
       { id: 'browse', label: 'Browse', href: '#/' },
       { id: 'saved', label: 'Library (4)', phoneLabel: 'Library', href: '#/library' },
@@ -46,12 +46,12 @@ export const OnComboBuilder = meta.story({ name: 'On Combo builder', args: { cur
 
 export const OnSkills = meta.story({ name: 'On Skills', args: { current: 'skills' } })
 
-export const NameOpensBrowse = meta.story({
-  name: "The app's name opens Browse",
+export const NameOpensLibrary = meta.story({
+  name: "The app's name opens the Library",
   args: { current: 'skills' },
   play: async ({ args, canvas, userEvent }) => {
     await userEvent.click(canvas.getByRole('link', { name: 'BDO Combo' }))
-    await expect(args.onNavigate).toHaveBeenCalledWith('browse')
+    await expect(args.onNavigate).toHaveBeenCalledWith('saved')
   },
 })
 
