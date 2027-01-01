@@ -5,6 +5,7 @@ import { dataFolder } from './dataFolder.ts'
 import { copyChanges, matchSides } from './folderCopy.ts'
 import { changeItem, newLayout, type SavedRecord } from './savedRecords.ts'
 import { savedStore } from './savedStore.ts'
+import version1 from './transformers/samples/version-1.json?raw'
 
 const store = savedStore(() => window.localStorage)
 let disk: FileSystemDirectoryHandle
@@ -67,7 +68,7 @@ test('the version that loses can be found in a snapshot', async () => {
 
 test('a file from a newer version of the app is left as it is', async () => {
   const mine = layout('Mine')
-  const newer = JSON.stringify({ ...mine, version: 2 })
+  const newer = JSON.stringify({ ...mine, version: 3 })
   store.write([mine])
   await put('items', `${mine.id}.json`, newer)
   expect(await matchSides(store, dataFolder(disk), noon)).toMatchObject({ unused: 1 })
@@ -132,4 +133,29 @@ test('only the oldest snapshots of the same kind are removed, and no other file'
   expect(await names('snapshots')).toEqual(
     [...copies, ...days.slice(1), replaced, '2026-12-19 12-00-00.000 day.json'].sort(),
   )
+})
+
+test('files of version 1 are kept as they were, also when old snapshots are cleared', async () => {
+  const folder = dataFolder(disk)
+  const [first, second]: SavedRecord[] = JSON.parse(version1).records
+  await put('items', `${first.id}.json`, JSON.stringify(first))
+  await matchSides(store, folder, noon)
+  const change = async (id: string) => {
+    const before = store.readAgain().records.find((one) => one.id === id)!
+    store.write([rename(before, 'Renamed', '2027-01-02T10:00:00.000Z')])
+    await copyChanges(store, folder, [{ id, before }], noon)
+  }
+  await change(first.id)
+  expect(JSON.parse(await read('items', `${first.id}.json`))).toMatchObject({ version: 2 })
+  // The snapshot of the day has the record as its file had it.
+  const day = (await names('snapshots')).find((name) => name.endsWith('day.json'))!
+  expect(JSON.parse(await read('snapshots', day)).records).toEqual([first])
+
+  // An older version of the app adds one more.
+  await put('items', `${second.id}.json`, JSON.stringify(second))
+  await matchSides(store, folder, noon)
+  await change(second.id)
+  for (let i = 1; i <= 11; i++) await folder.keepDay(new Date(2027, 1, i))
+  const kept = JSON.parse(await read('snapshots', 'before version 2.json'))
+  expect(kept.records).toEqual([first, second])
 })

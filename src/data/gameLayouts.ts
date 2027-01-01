@@ -13,7 +13,7 @@ import { isSavedId } from './links.ts'
 import type { IconPosition } from './miniatureView.ts'
 import { canBeSet, keyLabel, sameKey, type SlotKey } from './quickSlotKeys.ts'
 import type { Layout, LayoutSlot, PlacedSlot } from './researchData.ts'
-import { knownNotes } from './skillCodes.ts'
+import { knownNotes } from './ownSkillTexts.ts'
 import type { ClassInfo } from './skillInfo.ts'
 import type { SkillTable, SkillTableEntry } from './skillVersions.ts'
 

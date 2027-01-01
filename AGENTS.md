@@ -136,8 +136,8 @@ and not a to-do list.
   than adding a second copy.
 - Write tables with stable column names and one fact per cell, so the data
   can later be moved into whatever format the app uses.
-- Skill codes and the ids of ready-made combos and layouts are in users'
-  saved files. Before renaming or removing one, read
+- The ids of ready-made combos and layouts, of zones (`parameters.json`) and of
+  ticks are in users' saved files. Before renaming or removing one, read
   [`specs/saved-data.md`](specs/saved-data.md), "Old formats".
 - Saved items, the app and the files it reads know a skill by its number. The
   skill codes of Succession Ninja are in `footage-combos.json`, for the scripts
@@ -269,6 +269,9 @@ To try `main` before a release: `npm run build`, `npm run build:previews`, then 
 and open the address it prints (ending in `/bdo-combo/`).
 
 ### Undoing a release
+
+A release that raised `RECORD_VERSION` or `LINK_VERSION` is never undone: what
+people saved since could not be read. Repair it with a new release. Any other:
 
 1. On a branch from `production`, run `git revert -m 1 <release merge>`.
    Open a pull request into `production` and merge it. That deploys the

@@ -7,18 +7,20 @@ import { fromSeq, saveProblem, toSeq, type SaveProblem } from './comboBuilder.ts
 import { findCombo } from './comboPage.ts'
 import { methodDataOf } from './gameMethod.ts'
 import { specFolder } from './gameSkills.ts'
-import { defaultParameters, statsFor, type Parameters } from './parameters.ts'
+import { defaultParameters, type Parameters } from './parameters.ts'
 import { isSavedId } from './links.ts'
 import { COMBO_SOURCES, SAVED_FOLDER, sourceFor, type ComboSource } from './researchData.ts'
 import {
   changeBuilt,
   isLive,
+  MOST_STEPS,
   saveBuilt,
   type Choices,
   type LiveRecord,
   type Making,
   type SavedRecord,
 } from './savedRecords.ts'
+import { toSavedStats } from './savedStats.ts'
 
 /** What saving needs of the combo being built. */
 export type Built = Pick<KeptBuilder, 'class' | 'spec' | 'steps' | 'loop' | 'from'>
@@ -143,10 +145,11 @@ export function builtRecords(
   make: Making,
   sources: readonly ComboSource[] = COMBO_SOURCES,
   parameters: Parameters = defaultParameters(),
-): { write: SavedRecord[]; id: string } | { refused: SaveProblem | 'gone' } {
+): { write: SavedRecord[]; id: string } | { refused: SaveProblem | 'gone' | 'long' } {
   const problem = builtProblem(built, sources, parameters)
   if (problem) return { refused: problem }
-  const stats = statsFor(parameters, specFolder(built))
+  if (built.steps.length > MOST_STEPS) return { refused: 'long' }
+  const stats = toSavedStats(parameters, built)
   const combo = { seq: toSeq(built.steps), loop: built.loop, stats }
   const saved = savedCombo(built.from, records)
   if (saved) return { write: changeBuilt(records, saved.id, combo, make.now), id: saved.id }

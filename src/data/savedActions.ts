@@ -178,7 +178,7 @@ export function createLayout(
   const make = making()
   const record = newLayout(choices, make)
   const { records } = saved.read()
-  const links = combo ? assign(records, linkEnd(combo), { saved: record.id }, make) : []
+  const links = combo ? assign([...records, record], linkEnd(combo), { saved: record.id }, make) : []
   const notSaved = keep([record, ...links, ...firstPicked(records, choices.characters)])
   return notSaved ? { notSaved } : { id: record.id }
 }

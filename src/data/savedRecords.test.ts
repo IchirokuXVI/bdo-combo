@@ -26,6 +26,7 @@ import {
   type Making,
   type SavedRecord,
 } from './savedRecords.ts'
+import { statsInUse, toSavedStats } from './savedStats.ts'
 
 let ids = 0
 const at = (time: string): Making => ({ now: new Date(time), newId: () => `id-${++ids}` })
@@ -245,6 +246,21 @@ describe('reading a record', () => {
     expect(readRecord(JSON.stringify(wrong)).ok).toBe(false)
   })
 
+  test('refuses a slot that is there twice, and a step that is no number', () => {
+    // Decision 0098, point 8.
+    const item = layout(morning)
+    const place = { dx: 0, dy: 0 }
+    const withSlots = (...slots: number[]) => {
+      const cd = slots.map((slot) => ({ slot, skill: null, ...place }))
+      return changeSlots([item], item.id, { cd, qs: [] }, new Date(noon))[0]
+    }
+    const withSteps = (seq: string) =>
+      saveBuilt({ class: 'Ninja', spec: 'Succession', loop: false, seq }, choices, at(morning))
+    const reads = (record: SavedRecord) => readRecord(JSON.stringify(record)).ok
+    expect([withSlots(3, 4), withSlots(3, 3)].map(reads)).toEqual([true, false])
+    expect(['4719 ~4711:2', '4719 BH'].map(withSteps).map(reads)).toEqual([true, false])
+  })
+
   test('accepts a slot with a skill and no place, and refuses half a place or no skill', () => {
     const item = layout(morning)
     const reads = (slot: object) => {
@@ -311,64 +327,41 @@ describe('reading a record', () => {
     expect(seqRead('4963', 'Wizard')).toBe('4963')
   })
 
-  test('turns the skill codes the app once saved for Succession Ninja into skill numbers', () => {
-    // combos.json: BH 4719, its part BH1, FC 4720. The time of the record stays.
-    const at0 = { dx: 0, dy: 0 }
-    const read = (record: SavedRecord) => {
-      const result = readRecord(JSON.stringify(record))
-      return result.ok ? result.record : result.reason
-    }
-    const item = layout(morning)
-    const [codes, numbers] = [['FC', 'BH'], ['4720', '4719']].map(([fox, beheading]) =>
-      changeSlots(
-        [item],
-        item.id,
-        {
-          cd: [{ slot: 0, skill: fox, ...at0 }, { slot: 1, skill: null, ...at0 }],
-          qs: [{ slot: 1, skill: beheading, ...at0 }],
-          inputs: { [fox]: 'my note' },
-        },
-        new Date(noon),
-      )[0],
-    )
-    expect(read(codes)).toEqual(numbers)
-    const [combo, same] = ['BH1 ~FC', '4719 ~4720'].map((seq) => ({
-      ...saveBuilt({ seq, loop: false, class: 'Ninja', spec: 'Succession' }, choices, at(morning)),
-      id: 'combo',
-    }))
-    expect(read(combo)).toEqual(same)
-  })
-
-  test('keeps the number of hits of a skill left early, also beside an old skill code', () => {
-    // saved-data.md, `seq`: `2157:1` is 2157 left after 1 hit. combos.json: FC 4720.
+  test('keeps the number of hits of a skill left early', () => {
+    // saved-data.md, `seq`: `2157:1` is 2157 left after 1 hit.
     const read = (seq: string) => {
       const making = { class: 'Kunoichi', spec: 'Awakening', loop: false }
       const result = readRecord(JSON.stringify(saveBuilt({ ...making, seq }, choices, at(morning))))
       return result.ok && (result.record as LiveRecord<'combo'>).data.entry.seq
     }
     expect(read('2157:1 2128 ~2157')).toBe('2157:1 2128 ~2157')
-    expect(read('FC:1 ~FC')).toBe('4720:1 ~4720')
   })
 
-  test('a combo made with stats whose zone is gone is still read, with its other stats', () => {
+  test('a combo whose zone is gone keeps it, also when it is renamed', () => {
+    // Decision 0098, point 6: it is only left out of the figures.
+    const of = { class: 'Kunoichi', spec: 'Awakening' }
     const start = defaultParameters()
     const stats = {
-      ...start,
-      typed: { ...start.typed, ap: '2,310' },
-      monster: { zone: 'A zone the game removed' },
+      ...toSavedStats({ ...start, typed: { ...start.typed, ap: '2,310' } }, of),
+      monster: { zone: 'a-zone-the-game-removed' },
     }
-    const making = { class: 'Kunoichi', spec: 'Awakening', loop: false, seq: '2142', stats }
-    const record = saveBuilt(making, choices, at(morning))
-    const { monster: _gone, ...rest } = stats
-    expect(readRecord(JSON.stringify(record))).toEqual({
-      ok: true,
-      record: { ...record, data: { ...record.data, stats: rest } },
-    })
+    const record = saveBuilt({ ...of, loop: false, seq: '2142', stats }, choices, at(morning))
+    const read = (one: SavedRecord) => {
+      const result = readRecord(JSON.stringify(one))
+      if (!result.ok) throw new Error(result.reason)
+      return result.record as LiveRecord<'combo'>
+    }
+    const renamed = changeItem(read(record), { ...choices, name: 'Renamed' }, new Date(noon))
+    const again = read(renamed)
+    expect(again.data).toMatchObject({ name: 'Renamed', stats: { monster: stats.monster } })
+    const used = statsInUse(again.data.stats!, of)
+    expect(used).toMatchObject({ typed: { ap: '2,310' } })
+    expect(used.monster).toBeUndefined()
   })
 
   test('tells one from a newer version of the app from a damaged one', () => {
     const item = layout(morning)
-    expect(readRecord(JSON.stringify({ ...item, version: 2 }))).toEqual({
+    expect(readRecord(JSON.stringify({ ...item, version: 3 }))).toEqual({
       ok: false,
       reason: 'newer',
     })

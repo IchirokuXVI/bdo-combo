@@ -185,7 +185,8 @@ with no buff and every use counted as off cooldown, and it is labelled
 as such. Such a combo shows its total damage and the share of each skill on
 its own page, and the number of skills on a card.
 
-Timings are on only for a combo of our own: one whose `source` in
+Timings are on only for a combo of our own: one saved from the combo builder
+(`built`, [saved-data.md](saved-data.md)), or one whose `source` in
 `combos.json` starts with `computed` or `user`. A combo taken from a
 community source (B1 to B4) is left as it is and has its timings off
 (user, 2026-12-18): it counts as a combo with damage and no times, even

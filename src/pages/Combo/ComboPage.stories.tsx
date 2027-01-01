@@ -7,6 +7,7 @@ import { sampleScreenshot } from '../../components/Screenshot/sampleScreenshot.t
 import { ScreenshotContext } from '../../components/Screenshot/screenshotContext.ts'
 import type { ScreenshotRefusal } from '../../components/ScreenshotDialog/ScreenshotDialog.tsx'
 import { savedPageData } from '../../data/savedItems.ts'
+import { toSavedStats } from '../../data/savedStats.ts'
 import type { Applied } from '../../data/gameFolder.ts'
 import { setSkill } from '../../data/layoutEditing.ts'
 import type { SlotKeys } from '../../data/quickSlotKeys.ts'
@@ -355,7 +356,7 @@ const madeCombo = saveBuilt(
     loop: false,
     class: 'Ninja',
     spec: 'Succession',
-    stats: madeWith,
+    stats: toSavedStats(madeWith, { class: 'Ninja', spec: 'Succession' }),
   },
   { name: 'My first Ninja combo', characters: [] },
   { now: new Date('2026-12-31T10:00:00.000Z'), newId: () => 'made-combo' },

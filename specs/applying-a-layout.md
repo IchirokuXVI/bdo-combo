@@ -202,7 +202,7 @@ Every screen and scale is allowed (0041, row 5). Only 3440 × 1440 at scale
 
 ## The skills of the slots
 
-In `characterFile.ts`. `skills` is what `knownNotes` of `skillCodes.ts` gives for the
+In `characterFile.ts`. `skills` is what `knownNotes` of `ownSkillTexts.ts` gives for the
 layout's class and spec: skill number → its `note_no`.
 
 | Function | Line | Written |

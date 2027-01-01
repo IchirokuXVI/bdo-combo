@@ -9,7 +9,7 @@ import layoutsFile from '../../docs/research/ui-layout/layouts.json'
 import { loadedGameSkills, type GameSkillsFile } from './gameSkills.ts'
 import type { Spacing } from './layoutEditing.ts'
 import type { SlotKeys } from './quickSlotKeys.ts'
-import { withOwnInputs } from './skillCodes.ts'
+import { withOwnInputs } from './ownSkillTexts.ts'
 import { loadedSkillInfo, type ClassInfo } from './skillInfo.ts'
 
 export type ComboKind = 'string' | 'combo' | 'loop'
@@ -20,8 +20,10 @@ export type ComboEntry = {
   name: string
   /** Skill numbers separated by spaces, codes in footage-combos.json; `~X` is a wait before X. */
   seq: string
-  /** Source ids, `computed: <script>`, `user, <date>` or `agent, <date>`. */
-  source: string
+  /** Source ids, `computed: <script>`, `user, <date>` or `agent, <date>`. None for the user's own. */
+  source?: string
+  /** The user's own combo, from the combo builder. Only a saved one has it. */
+  built?: true
   /** `false` for a result recorded but not taken up. Default `true`. */
   adopted?: boolean
   /** The paragraph under the figures on the combo's page; none when missing. */

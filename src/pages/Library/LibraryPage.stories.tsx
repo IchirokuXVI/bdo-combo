@@ -34,7 +34,7 @@ const next = (): Making => {
 }
 const character = (number: string, name: string): SavedRecord => ({
   format: 'bdo-combo-item',
-  version: 1,
+  version: 2,
   id: `character-${number}`,
   kind: 'character',
   updatedAt: '2026-12-19T09:00:00.000Z',

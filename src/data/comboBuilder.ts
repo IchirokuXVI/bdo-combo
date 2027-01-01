@@ -50,7 +50,7 @@ export const fromSeq: (seq: string) => BuildStep[] = parseSeq
 
 /** The combo being built as the method takes it. Its source is the user: timings are on. */
 export function comboOf(steps: readonly BuildStep[], loop: boolean): ComboInput {
-  return { seq: toSeq(steps), kind: loop ? 'loop' : 'combo', source: 'user' }
+  return { seq: toSeq(steps), kind: loop ? 'loop' : 'combo', built: true }
 }
 
 /** The figures of the combo being built. Timings are on: it is the user's own. `comesOut`: as in `scoreCombo`. */

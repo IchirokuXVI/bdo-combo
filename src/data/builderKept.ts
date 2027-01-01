@@ -3,7 +3,7 @@
 // export nor the folder has it. Undo is not kept here (decision 0040).
 import { CLASS_SPECS, FIRST_CLASS, type ClassSpec } from './classes.ts'
 import { fromSeq, toSeq, type BuildStep } from './comboBuilder.ts'
-import { skillNumber } from './skillCodes.ts'
+import { skillNumber } from './skillNumberNow.ts'
 
 /** Local storage. One entry: with two tabs, the last change wins. */
 const KEY = 'bdo-combo:builder'

@@ -15,6 +15,9 @@ If the class or the spec is missing, ask for it; decide the rest yourself.
 
 1. One JSON file the user imports with **Saved > Backups > Import a file**:
    one layout, its combos, and a link from each combo to the layout.
+   Records of `version` 2, each with a `createdAt`; the combos and the layout
+   with the `client` of `src/data/client.ts`, skill numbers only, and the links
+   with their `class` and `spec`.
 2. A short summary: the combos with their keys and figures, where things are on
    the layout, the movement combo, what was left out and why, what is not sure.
 

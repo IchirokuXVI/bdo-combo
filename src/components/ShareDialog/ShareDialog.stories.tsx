@@ -121,7 +121,7 @@ export const WithMyStats = meta.story({
     await expect(mySwitch).not.toBeChecked()
 
     await userEvent.click(mySwitch)
-    await waitFor(() => expect(field.value).toMatch(/#\/shared\/1\./))
+    await waitFor(() => expect(field.value).toMatch(/#\/shared\/2\./))
     await expect(top()).toBe(was)
 
     await userEvent.click(mySwitch)

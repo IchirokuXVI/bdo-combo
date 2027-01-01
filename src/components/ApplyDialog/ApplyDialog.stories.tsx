@@ -2,7 +2,7 @@ import { expect, fn, mocked, within } from 'storybook/test'
 import preview from '../../../.storybook/preview'
 import { applyFacts } from '../../data/applyLayout.ts'
 import type { Applied } from '../../data/gameFolder.ts'
-import { knownNotes } from '../../data/skillCodes.ts'
+import { knownNotes } from '../../data/ownSkillTexts.ts'
 import { LAYOUTS } from '../../data/researchData.ts'
 import { ApplyDialog, type ApplyWay } from './ApplyDialog.tsx'
 
